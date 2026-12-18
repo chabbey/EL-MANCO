@@ -17,3 +17,6 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
   - Sufijos libres: increased Critical Hit Chance for Spells (hasta 90-109, ilvl 76), maná, Inteligencia.
   - Base: bastón de nivel de objeto 80+ (para los tramos altos).
 - Estado: pendiente (plan, monedas, coste en Divine; comparar con comprarlo hecho).
+
+### 2026-12-18 — Encargo: amuleto para Sorceress ArcNova (pendiente)
+- Ver encargos/Dedalo - amuleto ArcNova.txt. Base Solar o Lapis, ilvl 75+: +3 hechizos, Spirit 47-50, 45-50% ES; secundarios % maná, resistencias, Int.

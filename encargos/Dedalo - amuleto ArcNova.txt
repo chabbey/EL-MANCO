@@ -1,0 +1,44 @@
+PETICIÓN A DÉDALO — Amuleto para Sorceress Disciple of Varashta («CoEA ArcNova»)
+
+CONTEXTO
+Mismo personaje que el bastón. La build necesita mucho Spirit (mínimo 130, recomendado 160), mucho maná (cada hechizo cuesta unos 250) y escudo de energía (objetivo de la guía: 5.000 ES).
+
+BASE (elegir una)
+- Solar Amulet: implícito +(10-15) to Spirit. RECOMENDADA si falta Spirit.
+- Lapis Amulet: implícito +(10-15) to Intelligence. La que muestra la guía.
+Nivel de objeto 75 o más (el +3 a hechizos, el 45-50% de ES y el 7-8% de maná piden ilvl 75).
+
+=== PRIORITARIO (en este orden) ===
+
+1. SUFIJO — Niveles de hechizo
+   +3 to Level of all Spell Skills  ("of the Sorcerer", ilvl 75). Obligatorio.
+
+2. PREFIJO — Spirit
+   Ideal:  +(47-50) to Spirit  ("Countess'", ilvl 54)
+   Mínimo: lo que haga falta para llegar a 130 de Spirit total con el resto del equipo.
+
+3. PREFIJO — Escudo de energía
+   Ideal:  (45-50)% increased maximum Energy Shield  ("Unassailable", ilvl 75)
+   Bueno:  (39-44)% "Indomitable" (ilvl 65)
+   Alternativa plana: +(80-89) to maximum Energy Shield ("Incandescent", ilvl 80)
+
+=== SECUNDARIO (en los huecos que queden) ===
+
+4. PREFIJO LIBRE (si el Spirit ya llega con otras piezas):
+   (7-8)% increased maximum Mana ("Mnemonic", ilvl 75), o maná plano.
+
+5. SUFIJOS LIBRES, por orden:
+   a) Resistencias que falten (sobre todo rayo y frío).
+   b) Intelligence.
+   c) Otra resistencia o regeneración de maná.
+
+DESPUÉS
+Anoint: pendiente (la guía no dice ninguno); lo decide Minos con el motor.
+
+ENTREGAR
+- Plan paso a paso con monedas, omens y probabilidades.
+- Coste esperado en Divine (con su equivalente en ex).
+- Comparar con comprarlo hecho (pedir precio a Pluto: +3 a hechizos, Spirit ≥ 47, % ES ≥ 39).
+- Anotarlo en bitacoras/dedalo.md y añadir una línea en el «Registro común» de BITACORA.md (repositorio chabbey/EL-MANCO).
+
+NOTA: este amuleto es para la Sorceress. El del Blood Mage (Solar con Spirit ≥ 36, +3 a hechizos y maná) sigue pendiente por separado en bitacoras/dedalo.md.
