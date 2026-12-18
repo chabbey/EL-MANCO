@@ -4,7 +4,9 @@ Proyecto para diseñar y mejorar builds de PoE2 con cálculo real (Path of Build
 
 ## Estructura
 
-- `BITACORA.md` — decisiones, aciertos, errores y pendientes. **Empieza por aquí.**
+- `BITACORA.md` — bitácora común (Minos) y Registro común de todos los agentes. **Empieza por aquí.**
+- `PROTOCOLO.md` — cómo escribe cada agente en su bitácora.
+- `bitacoras/` — bitácoras de Dédalo, Pluto y Dante.
 - `motor/` — scripts de Minos (Python que maneja el motor Lua de PoB2 0.26.0).
   - `sess.py` — sesión rápida (~0,5 s por cálculo): cargar, cambiar gemas/nodos, recalcular.
   - `lib.py` / `calib.py` — evaluación con presets (jefe "Pinnacle", mapas "None").

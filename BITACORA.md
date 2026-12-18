@@ -68,3 +68,15 @@ Resultado del día: ×2,1 de daño contra jefes con algo más de EHP y resistenc
 4. **Wither Away** (3 puntos): +4–6% en mapas; buscar qué 3 puntos rinden menos.
 5. **Optimizador**: que el motor pruebe solo nodos, gemas y stats y saque una lista de lo que más compensa por punto y por divine (cuando el usuario lo indique).
 6. Monje Chayula Ice Shot: subida de nivel con la guía.
+
+---
+
+## Registro común (una línea por entrada de cualquier agente; ver `PROTOCOLO.md`)
+
+- 2026-12-17 · Minos · decisión · Seguir con sapos; Exsanguinate descartado (145–165k vs 382k) · BITACORA.md#decisiones
+- 2026-12-17 · Pluto · precio · Cadiro 4,63 div (−75%/7 d), Asphyxia 0,04 div · bitacoras/pluto.md
+- 2026-12-17 · Minos · acierto · Pecho Blight Mantle + Eagle Circle: +22% jefe / +30% mapas · BITACORA.md#resumen-de-la-evolución-blood-mage-sapos
+- 2026-12-17 · Minos · error · Cadiro evaluado con efectos antiguos; corregido con notas 1.0 · BITACORA.md#errores-y-cómo-se-detectaron
+- 2026-12-17 · Dédalo · pendiente · Plan amuleto Solar con Spirit · bitacoras/dedalo.md
+- 2026-12-18 · Minos · acierto · Varita Sorrow Cry + runa +1 hechizos: 802k jefe (×2,1 desde 382k) · BITACORA.md
+- 2026-12-18 · Minos · error · Spellslinger + Ritual Cadence no automatiza Despair (probado en juego) · BITACORA.md#decisiones
