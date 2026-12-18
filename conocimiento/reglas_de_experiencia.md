@@ -33,7 +33,8 @@ Etiquetas: **[C]** confirmada por nosotros (motor + juego) · **[G]** consenso d
 2. **[G]** Si te matan de un golpe: mirar golpe máximo, resistencias y mitigación física. Si te matan poco a poco: mirar recuperación (regeneración, robo, recuperación al matar).
 3. **[G]** Resistencias al tope antes de culpar a la build.
 4. **[G]** La velocidad de movimiento y el control de masas (congelar, aturdir, ralentizar) cuentan como defensa.
-5. **[C]** Con Mind Over Matter el maná es la primera barrera: subir maná es a la vez daño (sapos) y aguante.
+5. **[C]** Con Mind Over Matter el maná es la primera barrera: subir maná es a la vez daño (sapos) y aguante. Nuestro MoM ya está al 100%: más «damage taken from mana before life» no hace nada; lo que cuenta es recuperar maná (al matar, regeneración, robo), que el EHP del motor no mide.
+7. **[C]** El daño de los sapos no es elemental: la magnitud de Elemental Weakness no les sube el daño (solo los dispara). La magnitud de maldición solo rinde por Despair (+0,4% por 4%).
 6. **[G]** Matar antes es la mejor defensa, pero solo si el daño llega antes que el golpe.
 
 ## 4. Recursos (maná, vida, Spirit)
