@@ -6,3 +6,14 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Contexto: Minos pide un amuleto para Blasphemy + Despair automático.
 - Objetivo: Solar Amulet, ilvl 75+, Spirit total ≥ 36 (implícito + prefijo), +3 to Level of all Spell Skills, 7-8% increased maximum Mana, +125 maximum Mana o más; sufijo libre recoup.
 - Estado: pendiente (plan y coste en Divine).
+
+### 2026-12-18 — Encargo: bastón para Sorceress Varashta «CoEA ArcNova» (pendiente)
+- Contexto: segundo personaje (Disciple of Varashta, Cast on Elemental Ailment → Arc, Ice Nova + Cold Exposure, Frost Wall). Mínimo de la guía de OperatorOtter: bastón con +3 a todos los hechizos (o +4 a frío), +60% more damage y +30% de velocidad de lanzamiento.
+- Objetivo (tramos de PoB 0.26):
+  - Prefijo: +3 to Level of all Spell Skills (Evoker's, ilvl 55) / ideal +4 (Sorceror's, ilvl 78). Alternativa para Arc: +4/+5 to Level of all Lightning Spell Skills (Storming ilvl 55 / Thunderous ilvl 78).
+  - Prefijo: «more Spell Damage» ≥ 58% (Occultist's 58-66, ilvl 46). Ideal: Incanter's 67-76 (ilvl 60), Glyphic 77-87 (ilvl 70), Runic 88-99 (ilvl 80).
+  - Tercer prefijo (opcional): segundo «more» pequeño (hasta Lich's 35-40), o Gain % as Extra Lightning/Cold Damage (hasta 55-60, ilvl 80).
+  - Sufijo: increased Cast Speed ≥ 29% (Sortilege 29-33, ilvl 45). Ideal Legerdemain 34-37 (ilvl 60) o superior.
+  - Sufijos libres: increased Critical Hit Chance for Spells (hasta 90-109, ilvl 76), maná, Inteligencia.
+  - Base: bastón de nivel de objeto 80+ (para los tramos altos).
+- Estado: pendiente (plan, monedas, coste en Divine; comparar con comprarlo hecho).
