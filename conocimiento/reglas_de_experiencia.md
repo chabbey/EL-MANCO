@@ -22,7 +22,7 @@ Etiquetas: **[C]** confirmada por nosotros (motor + juego) · **[G]** consenso d
 3. **[C]** Niveles de gema: en hechizos, cada +1 nivel (de su tipo, de maldición o de todos los hechizos) da ≈ +15-16% de daño. Los niveles de un tipo que la habilidad no tiene dan 0.
 4. **[C]** «more» multiplica, «increased» suma con todo lo demás «increased». Un 40% increased suena a mucho pero puede dar un 8% real si ya se lleva mucho.
 5. **[C]** Velocidad de lanzamiento: 30% ≈ +19% de daño. Crítico de hechizos 50% ≈ +11%.
-6. **[C]** Penetración elemental solo vale para la parte elemental del daño: con daño sobre todo de caos rinde poco.
+6. **[C]** Penetración elemental solo vale para la parte elemental del daño, y se satura: con Elemental Weakness puesta, Stormcharged solo ya da +4,3% y los 3 nodos de Elemental Penetration encima solo +0,5%. Penetración de varias fuentes no se suma sin límite: medir siempre el conjunto, no cada nodo suelto.
 7. **[C]** Las condiciones que la build cumple siempre (p. ej. «has disparado una habilidad hace poco» con habilidades disparadas) hay que activarlas a mano en el motor, o el motor infravalora nodos como Dynamism.
 8. **[C]** «Al menos X% de vida reservada» en el enemigo (Whispers of the Flesh) equivale a 1/(1−X) de daño efectivo: 15% → +17,6%.
 9. **[G]** El daño plano rinde mucho al principio, cuando el daño base es bajo.
