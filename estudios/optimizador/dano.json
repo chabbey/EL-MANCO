@@ -1,0 +1,205 @@
+{
+"base": {
+"dps": 718161.1244165036,
+"ehp": 22379.128777705,
+"life": 2511,
+"mana": 3139
+},
+"cambios": [
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Spell Damage if Critically Hit recently"
+],
+"dps": 733587,
+"ehp": 22379,
+"score": 733587.003276173
+},
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Spell Critical Damage"
+],
+"dps": 751289,
+"ehp": 22379,
+"score": 751289.0511469808
+},
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Sudden Escalation"
+],
+"dps": 811263,
+"ehp": 22379,
+"score": 811262.55289004
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Spell Critical Damage"
+],
+"dps": 822561,
+"ehp": 22379,
+"score": 822561.2165546577
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Spell Damage if Critically Hit recently"
+],
+"dps": 831613,
+"ehp": 22379,
+"score": 831612.7274187197
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Triggered Spell Damage"
+],
+"dps": 838970,
+"ehp": 22379,
+"score": 838970.4409840768
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Triggered Spell Damage"
+],
+"dps": 846340,
+"ehp": 22379,
+"score": 846339.9063194339
+},
+{
+"quita": [
+"Potent Incantation"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 847064,
+"ehp": 22379,
+"score": 847064.3342125318
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 849000,
+"ehp": 22379,
+"score": 849000.4019725318
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 850935,
+"ehp": 22379,
+"score": 850935.2302525318
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 852871,
+"ehp": 22379,
+"score": 852871.2980125318
+},
+{
+"quita": [
+"Triggered Spell Damage"
+],
+"pone": [
+"Bringer of Order"
+],
+"dps": 864256,
+"ehp": 22379,
+"score": 864256.0512482277
+},
+{
+"quita": [
+"Ingenuity",
+"Intelligence"
+],
+"pone": [
+"Triggered Spell Damage",
+"Sentinels"
+],
+"dps": 874533,
+"ehp": 22070,
+"score": 874533.1816470616
+},
+{
+"quita": [
+"Sentinels",
+"Triggered Spell Damage",
+"Triggered Spell Damage",
+"Spell Damage if Critically Hit recently"
+],
+"pone": [
+"Sacrificial Blood",
+"Life Spell Damage",
+"Life Spell Damage and Costs",
+"Attribute"
+],
+"dps": 879467,
+"ehp": 22070,
+"score": 879466.6690472576
+},
+{
+"quita": [
+"All Natural",
+"Speed with Elemental Skills",
+"Elemental"
+],
+"pone": [
+"All Natural",
+"Speed with Elemental Skills",
+"Elemental",
+"Master of Hexes",
+"Curse Effect",
+"Curse Effect",
+"Curse Effect",
+"Elemental Damage"
+],
+"dps": 905184,
+"ehp": 22070,
+"score": 905184.4386792864
+}
+],
+"fallidos": [],
+"terminado": true,
+"final": {
+"dps": 905184.4386792864,
+"ehp": 22069.877815398,
+"life": 2511,
+"mana": 3046,
+"fr": 77,
+"cr": 76,
+"lr": 78,
+"xr": 75,
+"spirit": 4
+}
+}

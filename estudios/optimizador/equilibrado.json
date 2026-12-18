@@ -1,0 +1,159 @@
+{
+"base": {
+"dps": 718161.1244165036,
+"ehp": 22379.128777705,
+"life": 2511,
+"mana": 3139
+},
+"cambios": [
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Evasion and Energy Shield"
+],
+"dps": 718161,
+"ehp": 24125,
+"score": 1.0382742261082003
+},
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Spell Damage if Critically Hit recently"
+],
+"dps": 733587,
+"ehp": 24125,
+"score": 1.0493658858473927
+},
+{
+"quita": [
+"Spell Area of Effect"
+],
+"pone": [
+"Spell Critical Damage"
+],
+"dps": 751289,
+"ehp": 24125,
+"score": 1.0619514374381067
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Sudden Escalation"
+],
+"dps": 803572,
+"ehp": 24125,
+"score": 1.0982809491090624
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Spell Critical Damage"
+],
+"dps": 814696,
+"ehp": 24125,
+"score": 1.105857044276667
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Spell Damage if Critically Hit recently"
+],
+"dps": 823755,
+"ehp": 24125,
+"score": 1.1119884600297807
+},
+{
+"quita": [
+"Chaos Damage"
+],
+"pone": [
+"Triggered Spell Damage"
+],
+"dps": 831112,
+"ehp": 24125,
+"score": 1.1169427013348976
+},
+{
+"quita": [
+"Potent Incantation"
+],
+"pone": [
+"Triggered Spell Damage"
+],
+"dps": 833568,
+"ehp": 24125,
+"score": 1.118592149013728
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 835503,
+"ehp": 24125,
+"score": 1.1198896004857897
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 837439,
+"ehp": 24125,
+"score": 1.1211863802549265
+},
+{
+"quita": [
+"Spell Damage"
+],
+"pone": [
+"Sentinels"
+],
+"dps": 839374,
+"ehp": 24125,
+"score": 1.1224808331148535
+},
+{
+"quita": [
+"Sentinels",
+"Sentinels",
+"Sentinels"
+],
+"pone": [
+"Turn the Clock Forward",
+"Spell Damage and Projectile Speed",
+"Spell Damage"
+],
+"dps": 840502,
+"ehp": 24125,
+"score": 1.1232345244448023
+}
+],
+"fallidos": [],
+"terminado": true,
+"final": {
+"dps": 840501.771242338,
+"ehp": 24125,
+"life": 2511,
+"mana": 3139,
+"fr": 77,
+"cr": 76,
+"lr": 78,
+"xr": 75,
+"spirit": 4
+}
+}

@@ -1,0 +1,34 @@
+{
+"base": {
+"dps": 718161.1244165036,
+"ehp": 22379.128777705,
+"life": 2511,
+"mana": 3139
+},
+"cambios": [
+{
+"quita": [
+"Pure Chaos"
+],
+"pone": [
+"Evasion and Energy Shield"
+],
+"dps": 683322,
+"ehp": 24125,
+"score": 24125
+}
+],
+"fallidos": [],
+"terminado": true,
+"final": {
+"dps": 683322.488322932,
+"ehp": 24125,
+"life": 2511,
+"mana": 3139,
+"fr": 77,
+"cr": 76,
+"lr": 78,
+"xr": 75,
+"spirit": 4
+}
+}
