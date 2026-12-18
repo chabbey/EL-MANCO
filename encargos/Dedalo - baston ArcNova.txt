@@ -1,0 +1,41 @@
+PETICIÓN A DÉDALO — Bastón para Sorceress Disciple of Varashta («CoEA ArcNova»)
+
+CONTEXTO
+Segundo personaje para la semana que viene. Cast on Elemental Ailment dispara Arc; Ice Nova congela y aplica Cold Exposure; Frost Wall contra jefes.
+Mínimo de la guía (OperatorOtter): +3 a todos los hechizos, +60% more damage y +30% de velocidad de lanzamiento.
+
+BASE
+Bastón con nivel de objeto 80 o más (los tramos altos piden ilvl 78-80).
+
+=== PRIORITARIO (en este orden) ===
+
+1. PREFIJO — Niveles de hechizo
+   Ideal:  +4 to Level of all Spell Skills  ("Sorceror's", ilvl 78)
+   Mínimo: +3 to Level of all Spell Skills  ("Evoker's", ilvl 55)
+   Alternativa válida para Arc: +5 to Level of all Lightning Spell Skills ("Thunderous", ilvl 78) o +4 ("Storming", ilvl 55)
+
+2. PREFIJO — More Spell Damage
+   Ideal:  (88-99)% more Spell Damage  ("Runic", ilvl 80)
+   Bueno:  (77-87)% "Glyphic" (ilvl 70) · (67-76)% "Incanter's" (ilvl 60)
+   Mínimo: (58-66)% "Occultist's" (ilvl 46)
+
+3. SUFIJO — Velocidad de lanzamiento
+   Ideal:  (34-37)% increased Cast Speed  ("of Legerdemain", ilvl 60) o superior
+   Mínimo: (29-33)% "of Sortilege" (ilvl 45)
+
+=== SECUNDARIO (en los huecos que queden) ===
+
+4. PREFIJO LIBRE, una de estas:
+   - Segundo «more Spell Damage» pequeño, hasta (35-40)% ("Lich's", ilvl 79)
+   - Gain (55-60)% of Damage as Extra Lightning Damage ("Stormbound", ilvl 80) o Extra Cold Damage ("Frostbound", ilvl 80)
+
+5. SUFIJOS LIBRES, por orden:
+   a) increased Critical Hit Chance for Spells, hasta (90-109)% ("of Unmaking", ilvl 76)
+   b) maximum Mana
+   c) Intelligence
+
+ENTREGAR
+- Plan paso a paso con monedas, omens y probabilidades.
+- Coste esperado en Divine (con su equivalente en ex).
+- Si sale más barato comprarlo hecho: pedir a Pluto el precio de bastones con +3 a hechizos, 60% more y 30% de velocidad de lanzamiento.
+- Anotarlo en bitacoras/dedalo.md y añadir una línea en el «Registro común» de BITACORA.md (repositorio chabbey/EL-MANCO).
