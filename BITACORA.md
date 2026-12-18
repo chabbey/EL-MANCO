@@ -71,6 +71,17 @@ Resultado del día: ×2,1 de daño contra jefes con algo más de EHP y resistenc
 
 ---
 
+## 2026-12-18 — Siguientes puntos del árbol (barrido del motor, PoB v4, sin Despair)
+
+Barrido de 952 caminos de 1-4 puntos. Ganancia por punto (daño jefe / EHP):
+1. Ingenuity (1 pt): +2,0% daño, +1,1% EHP.
+2. Lightning Penetration (1 pt, +2,9%; 2 pts +5,4%): cuenta por el daño de rayo de Archmage.
+3. Mental Alacrity (3 pts): +8,1% daño, +0,5% EHP.
+4. Spell Critical Damage (1 pt): +2,4%.
+5. Sacrificial Blood (4 pts): +8,0%.
+Defensa: Core of the Guardian (4 pts) +9,6% EHP; Wide Barrier (4 pts) +9%.
+Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6% en mapas. Condicional.
+
 ## Registro común (una línea por entrada de cualquier agente; ver `PROTOCOLO.md`)
 
 - 2026-12-17 · Minos · decisión · Seguir con sapos; Exsanguinate descartado (145–165k vs 382k) · BITACORA.md#decisiones
@@ -80,3 +91,4 @@ Resultado del día: ×2,1 de daño contra jefes con algo más de EHP y resistenc
 - 2026-12-17 · Dédalo · pendiente · Plan amuleto Solar con Spirit · bitacoras/dedalo.md
 - 2026-12-18 · Minos · acierto · Varita Sorrow Cry + runa +1 hechizos: 802k jefe (×2,1 desde 382k) · BITACORA.md
 - 2026-12-18 · Minos · error · Spellslinger + Ritual Cadence no automatiza Despair (probado en juego) · BITACORA.md#decisiones
+- 2026-12-18 · Minos · decisión · Orden de puntos: Ingenuity, Lightning Penetration, Mental Alacrity, Spell Crit Dmg, Sacrificial Blood · BITACORA.md
