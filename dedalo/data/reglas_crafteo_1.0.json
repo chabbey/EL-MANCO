@@ -1,0 +1,66 @@
+{
+  "_version": "2026-12-18 · Dédalo · parches 1.0.0, 1.0.0b y 1.0.0c",
+  "_fuentes": [
+    "GGG, notas de parche 1.0.0 (8/12/2026), 1.0.0b y 1.0.0c, copiadas en poe2db.tw/us/Version_1.0.0, Version_1.0.0B, Version_1.0.0C (consultado 18/12/2026)",
+    "poe2db.tw/us/Forgemarks, Bloodmarks, Crafting, Omen, Desecrated_Modifiers y páginas de cada objeto (consultado 18/12/2026)",
+    "Craft of Exile poec_data.json (16/12/2026): pesos estimados por la comunidad"
+  ],
+  "orbes": {
+    "nivel_minimo_modificador": {"exalt/regal/chaos greater": 35, "exalt/regal/chaos perfect": 50, "transmute/augment greater": 44, "transmute/augment perfect": 70},
+    "fracturing_orb": "Solo en raros con al menos 4 modificadores FRACTURABLES (1.0.0). Los desecrados no se pueden fracturar.",
+    "fluxes": "Chilling/Blazing/Crackling/Void Flux transforman UN modificador al azar a su tipo (1.0.0)."
+  },
+  "forgemark": {
+    "que_es": "Marca sin terminar que sustituye un afijo elegido. En la Mesa del Maestro Forjador (antes Reforging Bench) se convierte en un afijo FRACTURADO nuevo, del conjunto de afijos que podría salir normalmente en el objeto.",
+    "limite": "Sin límite de Forgemarks por objeto; no se puede poner Forgemark en un objeto que ya tenga un afijo fracturado.",
+    "nivel_minimo": {"normal": 0, "greater": 35, "perfect": 50},
+    "materiales": {
+      "arma o carcaj": ["Crimson Iron (normal)", "Sanguine Iron (greater)", "Sovereign Iron (perfect)"],
+      "armadura o cinturón": ["Scarlet Hide (normal)", "Incurable Hide (greater)", "Undying Hide (perfect)"],
+      "amuleto o anillo": ["Vermilion Gold (normal)", "Auric Gold (greater)", "Eternal Gold (perfect)"],
+      "joya": ["Raw Bloodstone (normal)"]
+    },
+    "mejora": "Upgrading Forgemark: Sanguar Resin (arma/carcaj), Sanguar Thread (armadura/cinturón), Sanguar Oil (amuleto/anillo); antes Crimson Copper/Leather/Silver (renombrados en 1.0.0c). Sube 1 tier el afijo marcado. Solo actos 1-2 y objetos de nivel 35 o menos.",
+    "PENDIENTE": "No publicado: si el afijo nuevo conserva el lado (prefijo/sufijo) del marcado y con qué pesos sale. El programa supone mismo lado y pesos de Craft of Exile (CONDICIONAL)."
+  },
+  "bloodmark": {
+    "que_es": "Igual que el Forgemark pero solo en un SUFIJO y se convierte en un afijo exclusivo «Bloodforged». Máximo 1 por objeto.",
+    "bloodvials": {"Komaki": "arma", "Eldra": "armadura", "Rithva": "amuleto o anillo", "Sevira": "amuleto o cinturón"},
+    "cambio_1.0.0c": "El Bloodforged «Opening Blows Leech % of Physical Attack Damage as Life» pasa a 30% (antes 1%).",
+    "PENDIENTE": "Pesos de los Bloodforged no publicados: el programa supone igual probabilidad."
+  },
+  "desecracion": {
+    "regla": "El hueso añade un afijo desecrado sin revelar; si el objeto está lleno quita antes un afijo al azar. En el Pozo de las Almas se revelan 3 opciones y eliges una. Un objeto con desecrado no se puede desecrar otra vez. Los desecrados no se pueden fracturar.",
+    "huesos": {
+      "Gnawed": "objetos de nivel 64 o menos",
+      "Preserved": "cualquier nivel",
+      "Ancient": "nivel mínimo de modificador 40",
+      "Collarbone": "amuleto, anillo o cinturón", "Jawbone": "arma o carcaj", "Rib": "armadura", "Preserved Cranium": "joya"
+    },
+    "omens": {
+      "Sinistral Necromancy": "solo prefijo", "Dextral Necromancy": "solo sufijo",
+      "Abyssal Echoes": "una segunda tanda de 3 opciones; puedes elegir de cualquiera de las dos",
+      "Liege": "garantiza un afijo Amanamu (armas y joyería)", "Sovereign": "garantiza un afijo Ulaman (armas y joyería)", "Blackblooded": "garantiza un afijo Kurgal (armas y joyería)",
+      "Putrefaction": "sustituye TODOS los afijos por hasta 6 desecrados sin revelar y corrompe el objeto",
+      "Light": "el siguiente Orb of Annulment solo quita afijos desecrados"
+    },
+    "cambios_1.0.0": ["Bleeding on Hit ya no sale en desecración", "Incision on Hit desecrado ya no sale", "Varita: 27-38% Bleeding Magnitude sustituido por 74-89% increased Damage Over Time", "Foco: el +1-2 a esbirros de Amanamu pasa a prefijo +1"],
+    "PENDIENTE": "No publicado: de qué conjunto salen las 3 opciones (solo exclusivos o mezcla con afijos normales) ni sus pesos. El programa da dos escenarios."
+  },
+  "omens_basicos": {
+    "Sinistral/Dextral Exaltation": "el Exalted añade solo prefijo/sufijo",
+    "Greater Exaltation": "el Exalted añade 2 afijos",
+    "Homogenising Exaltation/Coronation": "añade un afijo del mismo tipo que uno existente",
+    "Sinistral/Dextral Erasure": "el Chaos quita solo prefijo/sufijo",
+    "Whittling": "el Chaos quita el afijo de menor nivel",
+    "Sinistral/Dextral/Greater Annulment": "Annulment quita solo prefijo/sufijo / quita 2",
+    "Sinistral/Dextral Crystallisation": "la Perfect/Corrupted Essence (y aleaciones) quita el prefijo/sufijo",
+    "Corruption": "el Vaal Orb siempre cambia algo"
+  },
+  "caster_1.0": [
+    "Bastón: hasta +4 a todos los hechizos (antes +6), +5 a un tipo (antes +7); ahora son PREFIJOS",
+    "Varita: hasta +3 a todos los hechizos (antes +4), +4 a un tipo (antes +5); PREFIJOS",
+    "Foco: +1 a todos los hechizos (antes hasta +2); PREFIJO",
+    "Prefijos de increased Spell Damage en bastón/varita/foco pasan a «more» damage"
+  ]
+}

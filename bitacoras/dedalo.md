@@ -20,3 +20,13 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 
 ### 2026-12-18 — Encargo: amuleto para Sorceress ArcNova (pendiente)
 - Ver encargos/Dedalo - amuleto ArcNova.txt. Base Solar o Lapis, ilvl 75+: +3 hechizos, Spirit 47-50, 45-50% ES; secundarios % maná, resistencias, Int.
+
+### 2026-12-18 — Motor de crafteo v2 (datos 1.0, Forgemark, desecración)
+- Contexto: el usuario pide arreglar el programa de crafteo (Drive, carpeta «Datos y motor de crafteo PoE2 1.0», v1 del 16/12), revisar parches de GGG, la mecánica Forgemark de la liga y poe2db, y subirlo a Drive y GitHub.
+- Resultado:
+  - Pesos de Craft of Exile: el importador v1 dejaba 6.555 tramos sin emparejar y guardaba pesos por nombre de base. v2 empareja por texto+nivel, grupo y orden de tier, por grupo de base CoE: 63/67 grupos completos (faltan Grasping Mail, Belt, Ring especiales y 2 afijos de Crossbow).
+  - Nuevos comandos: `forja` (Forgemark normal/greater/perfect y de mejora), `sangre` (Bloodvial), `desecrar` (huesos, Necromancy, facción, Abyssal Echoes).
+  - Reglas 1.0.0/1.0.0b/1.0.0c con fuentes en `dedalo/data/reglas_crafteo_1.0.json`.
+  - Copia en Drive: carpeta «v2 - 2026-12-18»; en GitHub: carpeta `dedalo/`.
+- Estado: acierto (probado con un Solar de prueba) / condicional en tres puntos: lado del afijo nuevo en Forgemark, pesos Bloodforged, y de dónde salen las 3 opciones de la desecración (no publicado por GGG ni poe2db). poe2wiki bloqueó el acceso (Pendiente).
+- Lección: comprobar la cobertura de pesos por grupo de base, no solo el total de tramos emparejados.

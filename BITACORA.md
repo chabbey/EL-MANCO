@@ -97,3 +97,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-18 · Minos · pendiente · Encargo amuleto ArcNova a Dédalo · encargos/Dedalo - amuleto ArcNova.txt
 - 2026-12-18 · Minos · decisión · Pluto cerrado (tarea programada borrada): trade2 inaccesible; poe.ninja lo mira Minos y los raros los pasa el usuario · archivo/pluto_tarea_programada.md
 - 2026-12-18 · Minos · decisión · Instrucciones de Dante actualizadas: sin Pluto, Dédalo en conversación propia, memoria en GitHub, build vigente sapos · bitacoras/dante.md
+- 2026-12-18 · Dédalo · crafteo · Motor de crafteo v2: pesos CoE arreglados (63/67 bases), Forgemark, Bloodvial y desecración; reglas 1.0.0c · bitacoras/dedalo.md
