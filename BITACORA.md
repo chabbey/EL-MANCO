@@ -92,3 +92,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-18 · Minos · acierto · Varita Sorrow Cry + runa +1 hechizos: 802k jefe (×2,1 desde 382k) · BITACORA.md
 - 2026-12-18 · Minos · error · Spellslinger + Ritual Cadence no automatiza Despair (probado en juego) · BITACORA.md#decisiones
 - 2026-12-18 · Minos · decisión · Orden de puntos: Ingenuity, Lightning Penetration, Mental Alacrity, Spell Crit Dmg, Sacrificial Blood · BITACORA.md
+- 2026-12-18 · Minos · decisión · Sorrow Cry: precio visto 188 div (anuncio, Condicional). Plan: craftear otra varita antes de vender. Sin ella: Woe Cry+runa +1 = −23% jefe; varita con un solo «more» = −19% · BITACORA.md
