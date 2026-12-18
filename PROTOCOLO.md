@@ -37,3 +37,6 @@ Todo el equipo (Minos, Dédalo, Pluto, Dante) guarda su memoria en este reposito
 - Presupuestos en Divine (con su equivalente en ex).
 - Nombres de builds y versiones: Divina Comedia.
 - Commits cortos y en español: `Pluto: precios amuleto M2`, `Dédalo: plan amuleto Solar`.
+
+## Regla: lo que no se puede medir
+Nunca se responde «no se pudo medir» y ya está. Se anota por qué el motor no lo mide (condición apagada, mecánica no modelada, nombre distinto, falta de datos) y se busca la solución: activar la condición, calcularlo a mano, añadirlo a motor/correcciones.py o pedir una prueba en el juego. El resultado se apunta en BITACORA.md y, si es una regla general, en conocimiento/reglas_de_experiencia.md.
