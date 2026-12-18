@@ -1,0 +1,70 @@
+# Bitácora — EL MANCO (PoE2 1.0, Conquerors of Wraeclast)
+
+Registro de decisiones, aciertos, errores y pendientes. Cada entrada: fecha, qué se decidió, con qué cifras (motor Minos, set 1, nivel 90, preset jefe "Pinnacle" / mapas "None") y si salió bien.
+
+Convención de cifras: "jefe" y "mapas" sin Despair = lo realista; "con Despair" = Despair siempre puesto (irreal a mano). En builds con Power Siphon se excluye "Full Culling DPS".
+
+---
+
+## Resumen de la evolución (Blood Mage, sapos)
+
+| Fecha | PoB | Cambio principal | Jefe (con Despair) | Jefe (sin Despair) | Mapas (sin Despair) | EHP |
+|---|---|---|---|---|---|---|
+| 17-dic | v1 (`pobs/now5`) | punto de partida | 382k | — | — | 19,7k |
+| 17-dic | v2 (`pobs/now7`) | Nascent Hope, Lavianga's Spirits, Damnation Call, 3 nodos | 428k | 353k | 481k | 19,3k |
+| 17-dic | v3 (`pobs/now8`) | Blight Mantle (+2 Greater Mind), Eagle Circle, Zalatl en casco, Mind en Sunsplinter, sin Clarity | 507k | 429k | 625k | 20,2k |
+| 18-dic | v4 (`pobs/now9`) | Varita Sorrow Cry (+4 frío, 45% + 13% more, 23% cast, 49% crit hechizos, runa +1 hechizos) | **802k** | **674k** | **966k** | 20,3k |
+
+Resultado del día: ×2,1 de daño contra jefes con algo más de EHP y resistencias al máximo.
+
+---
+
+## Decisiones
+
+- **Seguir con los sapos (Dark Consequences) y no cambiar a Exsanguinate.** Exsanguinate real (personaje de poe.ninja con Mageblood + Morior) ≈ 145–165k contando Corrupted Blood a mano; sapos 382k ya entonces.
+- **Escalar por niveles de hechizos de frío / maldición, "more Spell Damage" y maná**, no por % de daño.
+- **Pecho Blight Mantle (10 div) + Eagle Circle (50 ex)**: +22% jefe / +30% mapas realistas, EHP +5%. Las dos piezas se tapan las resistencias entre sí (frío ↔ rayo).
+- **No comprar Rift Circle (5 div), Cataclysm Knuckle (9 div), Pain Knot (2 div), Viper Spiral (7 div)**: +0–3% o peor que el Chimeric Band.
+- **Mantener el Chimeric Band**: su 38% de daño de rayo cuenta (+2,3%).
+- **Varita Sorrow Cry** con runa **+1 a todos los hechizos** (mejor que +90 de maná: +10–12% frente a −2% EHP).
+- **Anoint: Aspiring Genius** (+10%). Cooked descartado (−4% EHP, menos daño).
+- **Despair automático**: Spellslinger + Ritual Cadence **no funciona** en el juego (probado). Plan B: Blasphemy + Despair con amuleto Solar (Spirit total ≥ 36 con el equipo v4).
+- **Ice Shot (monje)**: Asphyxia's Wrath > Cadiro's Gambit contra jefes tras el nerf 1.0; Cadiro solo para mapas.
+
+## Aciertos (lo que el motor predijo bien)
+
+- Ganancia por niveles: cada +1 nivel a hechizos de frío / maldición / todos los hechizos ≈ +15–16%. Confirmado con The Vertex, runas y varitas.
+- El maná escala a los sapos: +1.000 de maná ≈ +25–32%.
+- Calibración contra personajes reales de poe.ninja: Exsanguinate 126k (ninja 149k) y sapo 1,48M; desvío ~16–25% por la configuración, relativo correcto.
+- Comparación justa de Despair: punto de equilibrio 47% de tiempo puesto; Blasphemy compensa en mapas.
+
+## Errores (y cómo se detectaron)
+
+| Error | Corrección | Lección |
+|---|---|---|
+| Recomendé quitar Lifetap | El usuario vio que gastaba el maná; el motor confirmó coste de 236 maná/s | Medir coste y regeneración antes de quitar un soporte de coste |
+| Usé efectos antiguos de Cadiro's Gambit (poe2db desactualizado) → "Cadiro mejor" | Notas oficiales 1.0: Diamond pasa a Lucky, Crescendo sin +60% por salto | Contrastar siempre con las notas oficiales del parche actual |
+| Dije que la velocidad de lanzamiento no contaba | Los anillos comparados tenían la misma velocidad | Variar una sola cosa por prueba |
+| Dije que el +4 a frío no importaba (leí niveles sin recalcular) | Recalculado: sin varita EW nivel 29, con +4 frío nivel 33 | Recalcular antes de leer salidas del motor |
+| Dije que "more damage with spells that cost Life" no contaba | El motor sí lo aplica (Sanguimancy) | No afirmar sin medir; marcar como Condicional lo que el motor no sabe |
+| El motor trata Withered como daño en el tiempo | En PoE2 es +5% de daño de caos recibido por acumulación (máx. 10) | El motor (PoB 0.26) tiene huecos: Withered, Corrupted Blood, Cadiro, weapon sets |
+| No comprobé la Inteligencia al cambiar el pecho | Faltaban 7 de Int (150/157) | Revisar requisitos de atributos en cada cambio de equipo |
+| Transcribí a mano un código PoB y salió corrupto | Extraer por partes con huella (sha256) | Verificar todo dato transferido con hash |
+
+## Huecos conocidos del motor (PoB 0.26.0)
+
+- No calcula Corrupted Blood (Exsanguinate) ni el efecto de Cadiro's Gambit.
+- Withered: lo modela como daño en el tiempo (incorrecto para PoE2 1.0).
+- Weapon sets: hay que emularlos (set1 / set2) a mano.
+- Las líneas "Bonded" de las runas no cuentan.
+- Spellslinger: no modela su Spirit ni cómo se dispara.
+- "Full Culling DPS" infla las cifras con Power Siphon.
+
+## Pendientes
+
+1. **Amuleto Solar** para Blasphemy + Despair: Spirit total ≥ 36, +3 a hechizos, % de maná y maná plano (objetivo de Dédalo).
+2. **Probar Withering Touch** en el grupo de Elemental Weakness (en lugar de Fire Mastery): ¿se acumulan 10 Withered? Estimado +25–30%.
+3. **Comprobar en el juego** si el bonus "spells that cost Life" llega a los sapos.
+4. **Wither Away** (3 puntos): +4–6% en mapas; buscar qué 3 puntos rinden menos.
+5. **Optimizador**: que el motor pruebe solo nodos, gemas y stats y saque una lista de lo que más compensa por punto y por divine (cuando el usuario lo indique).
+6. Monje Chayula Ice Shot: subida de nivel con la guía.

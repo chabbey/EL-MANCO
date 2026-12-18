@@ -1,0 +1,107 @@
+{
+ "limbo_plan_cadiro": {
+  "ice_pinnacle": 190828,
+  "full_pinnacle": 644873,
+  "full_mapping": 924087,
+  "ehp": 35623,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4215
+ },
+ "limbo": {
+  "ice_pinnacle": 268095,
+  "full_pinnacle": 848696,
+  "full_mapping": 1213534,
+  "ehp": 35623,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4215
+ },
+ "caina": {
+  "ice_pinnacle": 335480,
+  "full_pinnacle": 919627,
+  "full_mapping": 1321718,
+  "ehp": 35623,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4215
+ },
+ "antenora": {
+  "ice_pinnacle": 366543,
+  "full_pinnacle": 1004462,
+  "full_mapping": 1443617,
+  "ehp": 36093,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4270
+ },
+ "tolomea": {
+  "ice_pinnacle": 396536,
+  "full_pinnacle": 1001167,
+  "full_mapping": 1478214,
+  "ehp": 36093,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4270
+ },
+ "giudecca": {
+  "ice_pinnacle": 424067,
+  "full_pinnacle": 1030147,
+  "full_mapping": 1521291,
+  "ehp": 36093,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4270
+ },
+ "giudecca_hitandrun": {
+  "ice_pinnacle": 494258,
+  "full_pinnacle": 1104033,
+  "full_mapping": 1631323,
+  "ehp": 36093,
+  "life": 1422,
+  "es": 2978,
+  "res": [
+   75,
+   75,
+   75,
+   85
+  ],
+  "phys_max_hit": 4270
+ }
+}

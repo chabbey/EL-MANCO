@@ -1,0 +1,96 @@
+{
+ "dite88": {
+  "full_pinnacle": 266712,
+  "full_mapping": 393410,
+  "ehp": 18962,
+  "life": 2443,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   78,
+   75
+  ],
+  "phys_max_hit": 5696,
+  "spirit": 17
+ },
+ "dite95": {
+  "full_pinnacle": 266716,
+  "full_mapping": 393418,
+  "ehp": 19475,
+  "life": 2534,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   78,
+   75
+  ],
+  "phys_max_hit": 5850,
+  "spirit": 17
+ },
+ "flegetonte": {
+  "full_pinnacle": 466741,
+  "full_mapping": 693339,
+  "ehp": 19475,
+  "life": 2534,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   78,
+   75
+  ],
+  "phys_max_hit": 5850,
+  "spirit": 17
+ },
+ "nesso": {
+  "full_pinnacle": 589795,
+  "full_mapping": 880740,
+  "ehp": 19609,
+  "life": 2534,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   78,
+   75
+  ],
+  "phys_max_hit": 5890,
+  "spirit": 17
+ },
+ "gerione": {
+  "full_pinnacle": 767059,
+  "full_mapping": 1148163,
+  "ehp": 19609,
+  "life": 2534,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   78,
+   75
+  ],
+  "phys_max_hit": 5890,
+  "spirit": 17
+ },
+ "gerione_snake": {
+  "full_pinnacle": 813968,
+  "full_mapping": 1220403,
+  "ehp": 18089,
+  "life": 2534,
+  "es": 0,
+  "res": [
+   77,
+   76,
+   64,
+   75
+  ],
+  "phys_max_hit": 5845,
+  "spirit": 17
+ },
+ "gerione_egrin": {
+  "full_pinnacle": 797348,
+  "ehp": 19458
+ }
+}

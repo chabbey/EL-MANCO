@@ -1,0 +1,1269 @@
+{
+ "build": "Gerione (Blood Mage Toads)",
+ "xml": "bm_gerione_egrin.xml",
+ "metric": "Full DPS vs pinnacle boss",
+ "base": {
+  "dmg": 797348,
+  "ehp": 19458.264086445,
+  "res": 76,
+  "chaos": 75,
+  "life": 2534,
+  "es": 0
+ },
+ "items": [
+  {
+   "slot": "Weapon 1",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Sol Spire",
+   "base": "Galvanic Wand",
+   "stats": [
+    {
+     "stat": "+4 to Level of all Cold Spell Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 44.1,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "4"
+     ],
+     "acceptable": [
+      "3.4-4.8"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "46% more Spell Damage",
+     "type": "crafted",
+     "dmg_loss_if_removed_pct": 29.7,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "46"
+     ],
+     "acceptable": [
+      "39.1-55.2"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "78% increased Elemental Damage",
+     "type": "desecrated",
+     "dmg_loss_if_removed_pct": 3.9,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "78"
+     ],
+     "acceptable": [
+      "66.3-93.6"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "Bonded: 25% increased Cold Damage",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 4
+    },
+    {
+     "stat": "When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 5
+    },
+    {
+     "stat": "Grants Skill: Level 18 Galvanic Field",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "Gain 38 Mana per enemy killed",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    },
+    {
+     "stat": "79% increased Freeze Buildup",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    },
+    {
+     "stat": "35% increased Exposure Effect",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 9
+    }
+   ]
+  },
+  {
+   "slot": "Weapon 1 Swap",
+   "price": "",
+   "rarity": "NORMAL",
+   "name": "Chiming Staff",
+   "base": "Chiming Staff",
+   "stats": [
+    {
+     "stat": "Grants Skill: Level 20 Sigil of Power",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 12.3,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "20"
+     ],
+     "acceptable": [
+      "17-24"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "Bonded: +100 to maximum Energy Shield",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    },
+    {
+     "stat": "+24 to Intelligence",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    }
+   ]
+  },
+  {
+   "slot": "Weapon 2",
+   "price": "",
+   "rarity": "UNIQUE",
+   "name": "Sunsplinter",
+   "base": "Array Buckler",
+   "stats": [
+    {
+     "stat": "+2 to Level of all Cold Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 25.2,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    },
+    {
+     "stat": "+1 to Level of all Fire Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 13.6,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    },
+    {
+     "stat": "+1 to Level of all Lightning Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 13.6,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    },
+    {
+     "stat": "245% increased Evasion Rating",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 3.3,
+     "res_drop_if_removed": 0,
+     "roll_range": [
+      "100-300"
+     ],
+     "acceptable": [
+      "200-300"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "+3% to Maximum Lightning Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 1.6,
+     "res_drop_if_removed": 1,
+     "priority": 5
+    },
+    {
+     "stat": "+2% to Maximum Fire Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 1.1,
+     "res_drop_if_removed": 1,
+     "priority": 6
+    },
+    {
+     "stat": "+1% to Maximum Cold Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.5,
+     "res_drop_if_removed": 1,
+     "priority": 7
+    },
+    {
+     "stat": "Bonded: +20 to maximum Life",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    },
+    {
+     "stat": "+40 to maximum Mana",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 9
+    },
+    {
+     "stat": "Bonded: +20 to maximum Mana",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 10
+    },
+    {
+     "stat": "Grants Skill: Parry",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 11
+    }
+   ]
+  },
+  {
+   "slot": "Helmet",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Hypnotic Cowl",
+   "base": "Gladiatorial Helm",
+   "stats": [
+    {
+     "stat": "+34% to Cold Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 13.6,
+     "res_drop_if_removed": 29,
+     "reference": [
+      "34"
+     ],
+     "acceptable": [
+      "28.9-40.8"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+28% to Lightning Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 11.5,
+     "res_drop_if_removed": 22,
+     "reference": [
+      "28"
+     ],
+     "acceptable": [
+      "23.8-33.6"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+188 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 3.9,
+     "ehp_loss_if_removed_pct": 3.6,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "188"
+     ],
+     "acceptable": [
+      "159.8-225.6"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "Enemies you Curse take 6% increased Damage",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 5.7,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "6"
+     ],
+     "acceptable": [
+      "5.1-7.2"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "20% increased Critical Hit Chance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 4.7,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "20"
+     ],
+     "acceptable": [
+      "17-24"
+     ],
+     "priority": 5
+    },
+    {
+     "stat": "+118 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.9,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "118"
+     ],
+     "acceptable": [
+      "100.3-141.6"
+     ],
+     "priority": 6
+    },
+    {
+     "stat": "39% increased Armour and Evasion",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 1.7,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "39"
+     ],
+     "acceptable": [
+      "33.1-46.8"
+     ],
+     "priority": 7
+    }
+   ]
+  },
+  {
+   "slot": "Body Armour",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Gloom Salvation",
+   "base": "Falconer&apos;s Jacket",
+   "stats": [
+    {
+     "stat": "+30% to Cold Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 11.9,
+     "res_drop_if_removed": 25,
+     "reference": [
+      "30"
+     ],
+     "acceptable": [
+      "25.5-36"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+294 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 7.3,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "294"
+     ],
+     "acceptable": [
+      "249.9-352.8"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "40% increased Evasion and Energy Shield",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 1.7,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "40"
+     ],
+     "acceptable": [
+      "34-48"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "Bonded: +20 to maximum Life",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 4
+    },
+    {
+     "stat": "Bonded: +20 to maximum Mana",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 5
+    },
+    {
+     "stat": "+12 to Intelligence",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "5% increased Movement Speed",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    },
+    {
+     "stat": "+47 to Spirit",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    }
+   ]
+  },
+  {
+   "slot": "Gloves",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Storm Knuckle",
+   "base": "Elegant Wraps",
+   "stats": [
+    {
+     "stat": "+37% to Fire Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 14.7,
+     "res_drop_if_removed": 31,
+     "reference": [
+      "37"
+     ],
+     "acceptable": [
+      "31.4-44.4"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+124 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 2.0,
+     "ehp_loss_if_removed_pct": 2.4,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "124"
+     ],
+     "acceptable": [
+      "105.4-148.8"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+9% to Lightning Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.6,
+     "res_drop_if_removed": 3,
+     "reference": [
+      "9"
+     ],
+     "acceptable": [
+      "7.6-10.8"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "+136 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 3.4,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "136"
+     ],
+     "acceptable": [
+      "115.6-163.2"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "+14% to Chaos Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.5,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "14"
+     ],
+     "acceptable": [
+      "11.9-16.8"
+     ],
+     "priority": 5
+    },
+    {
+     "stat": "Bonded: +20 to maximum Life",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "Bonded: +20 to maximum Mana",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    },
+    {
+     "stat": "+18% to Lightning Resistance",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    },
+    {
+     "stat": "+205 to Accuracy Rating",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 9
+    }
+   ]
+  },
+  {
+   "slot": "Boots",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Pandemonium Spur",
+   "base": "Bound Sandals",
+   "stats": [
+    {
+     "stat": "+33% to Fire Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 13.1,
+     "res_drop_if_removed": 27,
+     "reference": [
+      "33"
+     ],
+     "acceptable": [
+      "28.1-39.6"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+113 to maximum Life",
+     "type": "crafted",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.8,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "113"
+     ],
+     "acceptable": [
+      "96-135.6"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+12 to Strength and Intelligence",
+     "type": "desecrated",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 1.1,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "12"
+     ],
+     "acceptable": [
+      "10.2-14.4"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "+23 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.4,
+     "res_drop_if_removed": 0,
+     "priority": 4
+    },
+    {
+     "stat": "Bonded: +20 to maximum Life",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 5
+    },
+    {
+     "stat": "Bonded: +20 to maximum Mana",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "+18% to Lightning Resistance",
+     "type": "enchant,rune",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    },
+    {
+     "stat": "30% increased Movement Speed",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    },
+    {
+     "stat": "17% increased Energy Shield Recharge Rate",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 9
+    }
+   ]
+  },
+  {
+   "slot": "Amulet",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Dread Locket",
+   "base": "Jade Amulet",
+   "stats": [
+    {
+     "stat": "+3 to Level of all Spell Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 36.6,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "3"
+     ],
+     "acceptable": [
+      "2.5-3.6"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+30% to Fire Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 11.9,
+     "res_drop_if_removed": 24,
+     "reference": [
+      "30"
+     ],
+     "acceptable": [
+      "25.5-36"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "Allocates Endless Blizzard",
+     "type": "enchant",
+     "dmg_loss_if_removed_pct": 13.6,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    },
+    {
+     "stat": "+101 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 2.0,
+     "ehp_loss_if_removed_pct": 2.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "101"
+     ],
+     "acceptable": [
+      "85.8-121.2"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "+135 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 3.3,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "135"
+     ],
+     "acceptable": [
+      "114.8-162"
+     ],
+     "priority": 5
+    },
+    {
+     "stat": "+36 to maximum Energy Shield",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.7,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "36"
+     ],
+     "acceptable": [
+      "30.6-43.2"
+     ],
+     "priority": 6
+    },
+    {
+     "stat": "+10 to Dexterity",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    },
+    {
+     "stat": "19% of Damage taken Recouped as Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 8
+    }
+   ]
+  },
+  {
+   "slot": "Ring 1",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Chimeric Band",
+   "base": "Sapphire Ring",
+   "stats": [
+    {
+     "stat": "+35% to Cold Resistance",
+     "type": "crafted",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 14.0,
+     "res_drop_if_removed": 30,
+     "reference": [
+      "35"
+     ],
+     "acceptable": [
+      "29.8-42"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+27% to Cold Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 10.6,
+     "res_drop_if_removed": 22,
+     "reference": [
+      "27"
+     ],
+     "acceptable": [
+      "22.9-32.4"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+167 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 3.9,
+     "ehp_loss_if_removed_pct": 3.2,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "167"
+     ],
+     "acceptable": [
+      "141.9-200.4"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "+25% to Chaos Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 4.7,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "25"
+     ],
+     "acceptable": [
+      "21.2-30"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "38% increased Lightning Damage",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 1.9,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "38"
+     ],
+     "acceptable": [
+      "32.3-45.6"
+     ],
+     "priority": 5
+    },
+    {
+     "stat": "3% increased Skill Speed",
+     "type": "desecrated",
+     "dmg_loss_if_removed_pct": 1.9,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "3"
+     ],
+     "acceptable": [
+      "2.5-3.6"
+     ],
+     "priority": 6
+    },
+    {
+     "stat": "Adds 13 to 19 Cold damage to Attacks",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    }
+   ]
+  },
+  {
+   "slot": "Ring 2",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Victory Coil",
+   "base": "Amethyst Ring",
+   "stats": [
+    {
+     "stat": "+27% to Lightning Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 11.1,
+     "res_drop_if_removed": 21,
+     "reference": [
+      "27"
+     ],
+     "acceptable": [
+      "22.9-32.4"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+25% to Chaos Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 4.7,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "25"
+     ],
+     "acceptable": [
+      "21.2-30"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+93 to maximum Mana",
+     "type": "crafted",
+     "dmg_loss_if_removed_pct": 2.0,
+     "ehp_loss_if_removed_pct": 1.8,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "93"
+     ],
+     "acceptable": [
+      "79-111.6"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "+13% to Chaos Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.3,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "13"
+     ],
+     "acceptable": [
+      "11-15.6"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "+80 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "80"
+     ],
+     "acceptable": [
+      "68-96"
+     ],
+     "priority": 5
+    },
+    {
+     "stat": "Adds 1 to 17 Lightning damage to Attacks",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "29% increased Mana Regeneration Rate",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    }
+   ]
+  },
+  {
+   "slot": "Belt",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Vortex Shackle",
+   "base": "Rawhide Belt",
+   "stats": [
+    {
+     "stat": "+27% to Lightning Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 11.1,
+     "res_drop_if_removed": 21,
+     "reference": [
+      "27"
+     ],
+     "acceptable": [
+      "22.9-32.4"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "+27% to Fire Resistance",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 10.6,
+     "res_drop_if_removed": 21,
+     "reference": [
+      "27"
+     ],
+     "acceptable": [
+      "22.9-32.4"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "+112 to maximum Mana",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 2.0,
+     "ehp_loss_if_removed_pct": 2.2,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "112"
+     ],
+     "acceptable": [
+      "95.2-134.4"
+     ],
+     "priority": 3
+    },
+    {
+     "stat": "+166 to maximum Life",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 4.1,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "166"
+     ],
+     "acceptable": [
+      "141.1-199.2"
+     ],
+     "priority": 4
+    },
+    {
+     "stat": "38% increased Life Recovery from Flasks",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 5
+    },
+    {
+     "stat": "33% increased Flask Life Recovery rate",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 6
+    },
+    {
+     "stat": "21% reduced Charm Charges used",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 7
+    }
+   ]
+  },
+  {
+   "slot": "Charm 1",
+   "price": "",
+   "rarity": "MAGIC",
+   "name": "Vibrant Stone Charm of the Surgeon",
+   "base": "Vibrant Stone Charm of the Surgeon",
+   "stats": [
+    {
+     "stat": "Used when you become Stunned",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    },
+    {
+     "stat": "Also grants 243 Guard",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    },
+    {
+     "stat": "34% Chance to gain a charge when you kill an enemy",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    }
+   ]
+  },
+  {
+   "slot": "Charm 2",
+   "price": "",
+   "rarity": "MAGIC",
+   "name": "Sunburst Silver Charm of the Plentiful",
+   "base": "Sunburst Silver Charm of the Plentiful",
+   "stats": [
+    {
+     "stat": "Also grants 367 Guard",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 2.1,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "367"
+     ],
+     "acceptable": [
+      "311.9-440.4"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "Used when you are affected by a Slow",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    },
+    {
+     "stat": "44% increased maximum Charges",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    }
+   ]
+  },
+  {
+   "slot": "Charm 3",
+   "price": "",
+   "rarity": "UNIQUE",
+   "name": "Arakaali's Gift",
+   "base": "Antidote Charm",
+   "stats": [
+    {
+     "stat": "Used when you become Poisoned",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    },
+    {
+     "stat": "Recover Life equal to 40% of Mana Flask&apos;s Recovery Amount when used",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    },
+    {
+     "stat": "Recover Mana equal to 16% of Life Flask&apos;s Recovery Amount when used",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    }
+   ]
+  },
+  {
+   "slot": "Flask 1",
+   "price": "",
+   "rarity": "MAGIC",
+   "name": "Condensed Transcendent Life Flask of the Abundant",
+   "base": "Condensed Transcendent Life Flask of the Abundant",
+   "stats": [
+    {
+     "stat": "64% increased Recovery rate",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    },
+    {
+     "stat": "59% increased maximum Charges",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    }
+   ]
+  },
+  {
+   "slot": "Flask 2",
+   "price": "",
+   "rarity": "MAGIC",
+   "name": "Bubbling Ultimate Mana Flask of the Sylvan",
+   "base": "Bubbling Ultimate Mana Flask of the Sylvan",
+   "stats": [
+    {
+     "stat": "Gains 0.25 Charges per Second",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    },
+    {
+     "stat": "30% of Recovery applied Instantly",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 2
+    }
+   ]
+  },
+  {
+   "slot": "Jewel (node 38615)",
+   "price": "rare: ver horquillas",
+   "rarity": "RARE",
+   "name": "Loath Heart",
+   "base": "Sapphire",
+   "stats": [
+    {
+     "stat": "3% increased Cast Speed",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 1.9,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "3"
+     ],
+     "acceptable": [
+      "2.5-3.6"
+     ],
+     "priority": 1
+    },
+    {
+     "stat": "12% increased Spell Damage",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 1.6,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "reference": [
+      "12"
+     ],
+     "acceptable": [
+      "10.2-14.4"
+     ],
+     "priority": 2
+    },
+    {
+     "stat": "Fragment Skills deal 13% increased Damage",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 0.0,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 3
+    }
+   ]
+  },
+  {
+   "slot": "Jewel (node 47055)",
+   "price": "Pendiente (variante con +2 a la gema concreta)",
+   "rarity": "UNIQUE",
+   "name": "Prism of Belief",
+   "base": "Diamond",
+   "stats": [
+    {
+     "stat": "+2 to Level of all Elemental Weakness Skills",
+     "type": "explicit",
+     "dmg_loss_if_removed_pct": 25.2,
+     "ehp_loss_if_removed_pct": 0.0,
+     "res_drop_if_removed": 0,
+     "priority": 1
+    }
+   ]
+  }
+ ]
+}
