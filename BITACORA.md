@@ -99,3 +99,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-18 · Minos · decisión · Instrucciones de Dante actualizadas: sin Pluto, Dédalo en conversación propia, memoria en GitHub, build vigente sapos · bitacoras/dante.md
 - 2026-12-18 · Dédalo · crafteo · Motor de crafteo v2: pesos CoE arreglados (63/67 bases), Forgemark, Bloodvial y desecración; reglas 1.0.0c · bitacoras/dedalo.md
 - 2026-12-18 · Minos · decisión · Plan de leveo Sorceress ArcNova: Chronomancer con Ice Nova+Snap en campaña, Frost Wall a jefes; paso a Varashta (CoEA+Arc) con bastón Dédalo + foco +1 + ~5k ES · doc «Sorceress ArcNova — plan de leveo (1.0)»
+- 2026-12-18 · Dédalo · crafteo · Amuleto +4 a hechizos (guía Anime Princess 1.0: +3 fracturado + Essence of the Breach + Sibilant): Spirit ~103 Greater Chaos; propuesto para el Blood Mage · bitacoras/dedalo.md

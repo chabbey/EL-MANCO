@@ -30,3 +30,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
   - Copia en Drive: carpeta «v2 - 2026-12-18»; en GitHub: carpeta `dedalo/`.
 - Estado: acierto (probado con un Solar de prueba) / condicional en tres puntos: lado del afijo nuevo en Forgemark, pesos Bloodforged, y de dónde salen las 3 opciones de la desecración (no publicado por GGG ni poe2db). poe2wiki bloqueó el acceso (Pendiente).
 - Lección: comprobar la cobertura de pesos por grupo de base, no solo el total de tramos emparejados.
+
+### 2026-12-18 — Amuleto +4 a hechizos (vídeo de Anime Princess, 18/12) aplicado al Blood Mage
+- Contexto: el usuario pide estudiar el vídeo «This +4 Spell Amulet Is Easier to Craft Than You Think!» (anime princess, 18/12/2026) y su guía escrita en Mobalytics (1.0).
+- Método de la guía: base ilvl 75+ con +3 a hechizos FRACTURADO → Essence of the Breach (+20% de calidad máxima, también fracturado en 1.0) → Chaos para Spirit (los dos fracturados no se pierden) → Skittering Catalysts 40% + Omens Dextral, Catalysing y Greater Exaltation + Perfect Exalted (velocidad de lanzamiento) → Preserved Collarbone en el último prefijo → Sibilant Catalysts ≥34% de calidad de caster: el +3 pasa a +4.
+- Cálculo con el motor v2 (Solar ilvl 82, pesos CoE, Rango): Spirit por Chaos normal 1,38% (~72 Chaos cualquier tier; ~193 para ≥43). Con Greater Chaos solo salen tiers ≥46: Spirit ≥43 en ~103 Greater Chaos. Perfect Chaos: solo T1, ~157.
+- Estado: pendiente. Para el Blood Mage cambia el plan del amuleto: +4 en vez de +3 (≈ +15% por nivel según la regla de la bitácora; Condicional, lo mide Minos). Faltan: maná (prefijo) y Dex ≥6, y comprobar que el Blood Mage quiere velocidad de lanzamiento.
