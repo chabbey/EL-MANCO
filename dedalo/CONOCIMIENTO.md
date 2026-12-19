@@ -44,3 +44,11 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 - Su varita tiene 6 huecos y está corrupta: el sexto hueco sale del Vaal Orb (apuesta sobre un objeto de ~200 div).
 - Cómo se hace la Legacy of Cursecarver (poe2db): Aldur's Legacy se pone en un hueco de aumento vacío de una única Ezomyte o Kalguuran NO corrupta (Cursecarver, varita Acrid Wand) → destruye la única y crea la runa. La runa es solo para varitas, «Socket-bound», límite 1 Aldur's Legacy por objeto, y no se puede quitar ni reemplazar. En varita normal da +3 a maldiciones; en Runeseeker's Call, +6.
 - Casco The Vertex (Tribal Mask, única): poe2db no da fuente concreta (caída general, nivel 33+). poe.ninja 19/12: ~6,5 div (~600 en venta); Runemastered ~9 div. Dos variantes fijas al caer: «Skill Gems» o «Equipment» sin requisitos de atributos. Con Vaal Cultivation Orb (~1,15 div) puede salir +(3-5) a maldiciones, entre otros afijos posibles (mecánica exacta Pendiente).
+
+## Vaal Cultivation Orb (19/12/2026; poe2db, mobalytics 10/12, poe2wiki, timesaver)
+
+- Sobre una única Vaal CORRUPTA: sustituye 1 o 2 de sus afijos (al azar, no se elige cuál) por afijos «cultivados» de la lista propia de esa única. No destruye el objeto, pero sale mal a menudo.
+- Sobre una única Vaal SIN corromper o una única normal: la convierte en OTRA única corrupta de la misma clase. Peligro: pierdes el objeto. Corromper antes (Vaal Orb).
+- The Vertex (es única Vaal) — afijos cultivados posibles: +(3-5) a maldiciones; (5-10)% atributos; (13-17)% eficiencia de coste de maná; (20-30)% de probabilidad de alterar; «Equipment and Skill Gems have 50% reduced Attribute Requirements». Pesos no publicados: con pesos iguales, ~20% (1 cambio) a ~40% (2 cambios) por orbe de sacar el de maldiciones (Rango). Puede quitar la línea de «sin requisitos de atributos».
+- No está confirmado si otro orbe puede quitar un cultivado bueno. Precio 19/12: Vaal Cultivation Orb ~1,15 div; The Vertex ~6,5 div.
+- Estrategia: Vertex barato → Vaal Orb (si no está corrupto) → Cultivation hasta +3-5 maldiciones; parar en cuanto salga. Alternativa: comprar uno ya cultivado con maldiciones.

@@ -20,3 +20,5 @@ QUÉ NECESITO
 
 RESPUESTA
 En BITACORA.md (Registro común) y en este archivo, debajo de esta línea.
+
+AÑADIDO (Dédalo, 19/12): medir también el casco The Vertex cultivado con +4 to Level of all Curse Skills (centro del rango 3-5), solo y junto con la opción A. Ojo: el cultivado puede quitar «Equipment/Skill Gems have no Attribute Requirements»; medir también sin esa línea (atributos).
