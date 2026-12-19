@@ -26,3 +26,55 @@ PRIORIDAD 3 · ANILLO 1 · BASE: Breach Ring (sustituye a «Chimeric Band», +9%
 - Spell Damage (el Breach Ring lo admite: NomadXXxuu lleva 47%)
 
 NOTA ANILLOS: base Breach Ring (implícito +20% to Maximum Quality, ayuda a subir el maná con calidad). Los mínimos de resistencia son totales: no cuentan con implícitos de Sapphire/Amethyst.
+
+══════════ TODA LA INFORMACIÓN DE MINOS (léela entera antes de planificar) ══════════
+
+1) POR QUÉ ESTAS PIEZAS
+- El usuario vendió la Sorrow Cry. Ahora lleva una Attuned Wand: jefe 1,626M (antes 2,047M).
+- Comparando con NomadXXxuu (el Blood Mage de sapos con más daño de poe.ninja), su ventaja está en Cast Speed, Crit for Spells y Spell Damage en joyería y guantes.
+- Copiar sus piezas tal cual hunde las resistencias del usuario. Por eso se cambian solo las líneas que no aportan nada.
+- Medido con el motor (base v10):
+  - Amuleto, recoup → 30% Cast Speed: +15%.
+  - Anillo 2, +29 Str → 20% Cast Speed: +10%.
+  - Anillo 1, Skill Speed → 20% Cast Speed: +9%.
+  - Cada anillo, línea muerta → 40% Spell Damage: +5%.
+  - Todo junto: 2,397M (+47%), con las resistencias en 77/76/78/75.
+
+2) PIEZAS ACTUALES DEL USUARIO (texto)
+AMULETO «Dread Locket», Jade Amulet. Es FRACTURED ITEM: la Essence of the Breach dejó «+20% to Maximum Quality» como prefijo crafteado y fracturado, así que bloquea Forgemarks. Lleva Sibilant: +3 → +4.
+  +10 to Dexterity (implícito) | {crafted}{fractured}+20% to Maximum Quality | +135 to maximum Life | +101 to maximum Mana | +4 to Level of all Spell Skills | +30% to Fire Resistance | 19% of Damage taken Recouped as Life
+  Sufijos llenos: +4 hechizos, fuego y recoup. Para poner Cast Speed hay que quitar el recoup. Con Annulment de sufijo hay 1/3 de quitar el +4: NO arriesgar sobre esta pieza. Mejor una pieza nueva o comprada.
+ANILLO 1 «Chimeric Band», Sapphire Ring:
+  +27% to Cold Resistance | Adds 13 to 19 Cold damage to Attacks | 38% increased Lightning Damage | +200 to maximum Mana | +25% to Chaos Resistance | {desecrated}3% increased Skill Speed | {crafted}+35% to Cold Resistance
+ANILLO 2 «Eagle Circle», Amethyst Ring:
+  +8% to Chaos Resistance | 26% increased Fire Damage | +204 to maximum Mana | +29 to Strength | +23% to Cold Resistance | +20% to Chaos Resistance | {crafted}7% increased maximum Mana
+Guantes corruptos: no se tocan.
+
+3) POR QUÉ BREACH RING
+- Los dos anillos de NomadXXxuu (poe.ninja, 19/12):
+  - Breach Ring: implícito +20% to Maximum Quality | 47% increased Spell Damage | +171 to maximum Mana | +42% to Fire Resistance | {desecrated}28% increased Cast Speed | 23% increased Critical Hit Chance for Spells.
+  - Mnemonic Ring: implícito 7% increased maximum Mana | +211 to maximum Mana | +35% to Lightning Resistance | +21% to Chaos Resistance | {desecrated}20% increased Cast Speed | 34% increased Chaos Damage.
+- Conclusión 1: en anillo, Cast Speed SALE como desecrado (los dos suyos lo llevan desecrado: 28% y 20%).
+- Conclusión 2: el Breach Ring admite Spell Damage, y su +20% de calidad máxima ayuda a subir el maná.
+
+4) MÍNIMOS DE RESISTENCIA (medidos con el motor: el resto del equipo aporta lo demás)
+- Amuleto: Fire ≥18.
+- Anillo 2: Cold ≥12 y Chaos ≥12.
+- Anillo 1: Cold ≥51 en total y Chaos ≥17.
+- Si un anillo trae menos, otro tiene que compensar.
+
+5) MANÁ
+El usuario lo sube con calidad. Pon el mínimo de base antes de calidad, para llegar a ~200 con la calidad que admita la pieza. Tú sabes cuánto sube cada catalizador: calcúlalo tú.
+
+6) MOTOR DE DÉDALO (pasado por Minos, 19/12)
+- Desecrar sufijo en anillo con Omen of Dextral Necromancy + Preserved Collarbone: P(Cast Speed entre 3) ≈ 14,9% (Condicional, escenario B); con Omen of Abyssal Echoes (6 opciones), ≈ 27,6%.
+- Pool de anillo: Cast Speed normal T1 (19-20)%; Spell Damage normal T1 (30-34)% (pesos de anillo sin Craft of Exile: Rango).
+
+7) PRECIOS poe.ninja HOY 20:10 (div)
+Exalted 0,0034 · Greater Exalted 0,041 · Perfect Exalted 1,71 · Orb of Annulment 0,27 · Omen of Dextral Necromancy 0,10 · Omen of Sinistral Necromancy 0,28 · Omen of Dextral Exaltation 0,038 · Omen of Greater Exaltation 0,022 · Omen of Dextral Annulment 3,52 · Omen of Abyssal Echoes 2,38 · Omen of Light 11,96 · Preserved Collarbone 0,21 · Gnawed Collarbone 0,043 · Ancient Collarbone 1,64 · Sanguine Iron 0,68 · Crimson Iron 0,004.
+Presupuesto del usuario: casi nada ahora mismo (gastó en la varita). El plan tiene que dar el coste de cada pieza para ir haciéndolas cuando haya dinero.
+
+8) LO QUE NO SÉ
+- Si el truco de marcas (Forgemark encima del desecrado malo) funciona igual en anillos.
+- Pesos reales de la Well of Souls en anillos.
+- Cuánto cuesta comprar un Breach Ring base con resistencias.

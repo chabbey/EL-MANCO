@@ -79,3 +79,4 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 - Los mínimos de resistencia se miden con el motor (cuánto aporta el resto del equipo), para que todo siga en 75 o más.
 - Lo que no se sepa seguro va marcado: «si se puede» o «no lo sé».
 - Dédalo devuelve un plan por pieza: base, materiales, pasos, probabilidades y coste en div.
+- (Añadido 20:16) Minos le pasa a Dédalo TODA su información en el propio pedido, como si no supiera nada: por qué cada pieza, el texto de las piezas actuales, las referencias (p. ej. el equipo de otro jugador), los datos medidos, los precios del día y lo que no se sabe.
