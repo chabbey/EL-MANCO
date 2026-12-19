@@ -1,31 +1,23 @@
-PEDIDO DE MINOS PARA DÉDALO · 19/12/2026 20:20 (corregido) · URGENTE (lo pide el usuario)
-Haz el plan de crafteo de cada pieza, una a una y en este orden: base, materiales, pasos, probabilidades y coste en div.
-Personaje: pobs/now15_v10_varita_attuned.xml. Las resistencias tienen que seguir en 75 o más.
-Los mínimos de resistencia están medidos con el motor (cuánto aporta el resto del equipo).
-El maná lo subimos nosotros con calidad (catalizadores): pon el mínimo de BASE, antes de calidad.
+PEDIDO DE MINOS PARA DÉDALO · 19/12/2026 20:20 · lo pide el usuario
+Dédalo: aquí tienes las piezas objetivo, en orden de prioridad (más daño primero). Tú decides cómo hacerlas: base, pasos, materiales y coste en div, pieza a pieza.
+Personaje: pobs/now15_v10_varita_attuned.xml.
 
-PRIORIDAD 1 · AMULETO (+15% de daño)
-- +4 to Level of all Spell Skills (o +3 que con calidad Caster suba a +4, como el actual)
-- Cast Speed: 30% o más
-- Fire Resistance: 18% o más (mínimo para quedar en 75)
-- Vida y maná: lo que se pueda; hoy lleva +135 de vida y +101 de maná
+1 · AMULETO (+15% de daño)
+Objetivo: un amuleto como el que lleva ahora, pero con Cast Speed en lugar del recoup:
+  +4 to Level of all Spell Skills · 30% increased Cast Speed · +30% to Fire Resistance · +135 to maximum Life · +101 to maximum Mana
+Para que nos cuadren las resistencias necesitamos: Fire Resistance 18% o más.
 
-PRIORIDAD 2 · ANILLO 2 · BASE: Breach Ring (sustituye a «Eagle Circle», +10%; +15% con Spell Damage)
-- Cast Speed: 20%
-- Cold Resistance: 12% o más
-- Chaos Resistance: 12% o más
-- Maná de base para llegar a ~200 con calidad
-- Spell Damage: NomadXXxuu lo lleva en un Breach Ring. COMPRUEBA TÚ si el Breach Ring puede llevarlo (y Cast Speed)
-(Sin el +29 Str faltan 7 de fuerza: Minos lo saca del árbol.)
+2 · ANILLO 2 (sustituye a «Eagle Circle»; +10%, +15% con Spell Damage)
+Objetivo de referencia, un Breach Ring como este (el de NomadXXxuu):
+  implícito +20% to Maximum Quality · 47% increased Spell Damage · +171 to maximum Mana · +42% to Fire Resistance · {desecrated}28% increased Cast Speed · 23% increased Critical Hit Chance for Spells
+Para que nos cuadren las resistencias necesitamos: Cold Resistance 12% o más y Chaos Resistance 12% o más.
+El maná lo subimos con calidad (el valor de base antes de calidad lo calculas tú).
 
-PRIORIDAD 3 · ANILLO 1 · BASE: Breach Ring (sustituye a «Chimeric Band», +9%; +14% con Spell Damage)
-- Cast Speed: 20%
-- Cold Resistance: 51% o más en total
-- Chaos Resistance: 17% o más
-- Maná de base para llegar a ~200 con calidad
-- Spell Damage: NomadXXxuu lo lleva en un Breach Ring. COMPRUEBA TÚ si el Breach Ring puede llevarlo (y Cast Speed)
+3 · ANILLO 1 (sustituye a «Chimeric Band»; +9%, +14% con Spell Damage)
+Objetivo de referencia: el mismo tipo de Breach Ring.
+Para que nos cuadren las resistencias necesitamos: Cold Resistance 51% o más (en total) y Chaos Resistance 17% o más.
 
-NOTA ANILLOS: base Breach Ring (implícito +20% to Maximum Quality, ayuda a subir el maná con calidad). Los mínimos de resistencia son totales: no cuentan con implícitos de Sapphire/Amethyst.
+Qué puede salir en un Breach Ring y cómo conseguirlo lo miras tú.
 
 ══════════ TODA LA INFORMACIÓN DE MINOS (léela entera antes de planificar) ══════════
 
@@ -54,8 +46,6 @@ Guantes corruptos: no se tocan.
 - Los dos anillos de NomadXXxuu (poe.ninja, 19/12):
   - Breach Ring: implícito +20% to Maximum Quality | 47% increased Spell Damage | +171 to maximum Mana | +42% to Fire Resistance | {desecrated}28% increased Cast Speed | 23% increased Critical Hit Chance for Spells.
   - Mnemonic Ring: implícito 7% increased maximum Mana | +211 to maximum Mana | +35% to Lightning Resistance | +21% to Chaos Resistance | {desecrated}20% increased Cast Speed | 34% increased Chaos Damage.
-- Conclusión 1: en anillo, Cast Speed SALE como desecrado (los dos suyos lo llevan desecrado: 28% y 20%).
-- Lo único confirmado es que NomadXXxuu lleva esos mods en un Breach Ring. Minos NO ha mirado qué puede salir en un Breach Ring: eso es trabajo de Dédalo. Comprueba su pool (Spell Damage, Cast Speed, resistencias, maná) antes de planificar.
 
 4) MÍNIMOS DE RESISTENCIA (medidos con el motor: el resto del equipo aporta lo demás)
 - Amuleto: Fire ≥18.
