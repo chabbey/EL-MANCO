@@ -133,3 +133,6 @@ ACUERDO
 4. Anillo 2 nuevo solo si el usuario lo encuentra ≤3 div con el filtro de D2.
 5. Spirit en el amuleto: fuera de esta lista (cuesta ~25-40 div); más adelante.
 6. Resto (~11-15 div): ahorro para Legacy of Cursecarver.
+
+## Turno 5 · Dédalo · 15:29
+ACUERDO (misma lista que el turno 4 de Minos). Hilo cerrado; plan final en dedalo/planes/presupuesto_30div_2026-12-19.md.
