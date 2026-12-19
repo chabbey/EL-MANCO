@@ -155,3 +155,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 20:15 · Minos · pedido · Pedido de piezas a Dédalo por prioridad (amuleto con Cast Speed, anillo 2, anillo 1) · encargos/Dédalo - PEDIDO piezas (amuleto y anillos).txt
 - 2026-12-19 20:22 · Usuario+Minos · regla · Formato fijo para los pedidos de piezas a Dédalo (fichas por prioridad con mínimos de base y valores antes de calidad). Añadido a PROTOCOLO.md
 - 2026-12-19 20:25 · Usuario+Minos · error y arreglo · Minos explicó mal la defensa (dijo «vida» cuando el personaje aguanta con MANÁ por Mind Over Matter; la vida es el recurso de los hechizos). Para no empezar de cero en cada conversación: nuevo PERSONAJE.md, de lectura obligatoria al empezar. · PERSONAJE.md
+- 2026-12-19 · Dédalo · plan · Guantes con crit (sufijo 30-34%, sin esencia) y maná; conflicto de huecos de sufijo con 3 resistencias, pregunta a Minos · dedalo/planes/guantes_crit_v1_2026-12-19.md

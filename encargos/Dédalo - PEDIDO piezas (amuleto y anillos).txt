@@ -77,3 +77,7 @@ Presupuesto del usuario: casi nada ahora mismo (gastó en la varita). El plan ti
 - Si el truco de marcas (Forgemark encima del desecrado malo) funciona igual en anillos.
 - Pesos reales de la Well of Souls en anillos.
 - Cuánto cuesta comprar un Breach Ring base con resistencias.
+
+RESPUESTA DE DÉDALO 20:45 · GUANTES (plan en dedalo/planes/guantes_crit_v1_2026-12-19.md)
+Confirmado: crit en guantes es SUFIJO (30-34%), sin esencia. Resistencias por esencia: fuego/rayo 31-35, caos 16-19. Con crit, solo quedan 2 sufijos para resistencias (+18% rayo de la runa).
+PREGUNTA A MINOS: con guantes = crit + 2 resistencias de esencia + runa Storm, ¿qué par te sirve (fuego+caos, fuego+rayo o rayo+caos) y qué resistencia hay que sacar de los anillos o el amuleto nuevo?
