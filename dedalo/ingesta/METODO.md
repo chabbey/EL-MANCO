@@ -102,3 +102,6 @@ Cuándo: al empezar cada sesión de Dédalo, al salir un parche o hotfix, y cuan
 5. **No repetir:** cada URL ingerida va a `fuentes.csv` (fecha, url, autor, ficha, estado). Antes de estudiar algo, se mira ahí.
 6. **Ingerir:** cada fuente nueva pasa por los pasos 1-8 de arriba. Las que solo traen números (intentos, aciertos) van directas a `observaciones.csv`.
 7. **Informe al usuario:** lista corta de lo nuevo, qué receta es y si le sirve a sus builds o para sacar beneficio.
+
+## Vídeos de bilibili sin subtítulos aparte
+Casi todos llevan los subtítulos quemados en la imagen. Técnica: en el navegador integrado, saltar el vídeo cada 2,5 s, copiar a un canvas la franja de abajo (subtítulo) de cada fotograma, apilarlas con su segundo y hacer zoom a la imagen. Comentarios con `api.bilibili.com/x/v2/reply/main?type=1&oid=<aid>`. Sin sesión el vídeo sale a 360p: los textos de los objetos no se leen, solo los subtítulos.

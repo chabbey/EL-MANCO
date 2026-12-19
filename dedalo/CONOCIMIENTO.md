@@ -135,3 +135,6 @@ Método y herramienta: `dedalo/ingesta/METODO.md` y `ingesta.py` (fichas en `rec
 - Corea: Kakao Games publica el juego; 1.0 el 12/12.
 - Taiwán: lo publica Hotcool; estado del servidor en 1.0: Pendiente.
 - Bilibili accesible: decenas de vídeos de crafteo 1.0 al día. Temas vistos el 19/12: bastón +5 a hechizos de caos barato, amulet de nivel+Spirit «DIY», desecrar sufijos «sin fin» con moneda de la liga, alternativa barata al Omen of Light, botas inmunes a chill, «radar de mercado» hecho con IA. Pendiente de ingerir.
+
+## Bilibili 19/12/2026: el bucle de marcas es la técnica de moda en China
+Tres vídeos (老暗TY ×2, 迷之mian) usan lo mismo que Lolcohol: Forgemark sobre el afijo malo (también sobre un desecrado malo) y desecrar otra vez, en vez de Omen of Light + Annulment. Al final se reforjan las marcas. Aplicado a: arma física (sufijos) y amuleto con nivel/crit/res comprado ~5 div al que se le busca Spirit 40+ por desecración de prefijo (dice que vale 200+ div en anuncios). Motor: Spirit ≈5,9% por revelado de prefijo (11,9% con Echoes) → media ~17 (o ~8) revelados; el bucle de marcas cuesta ~la mitad que Light+Annul. Fichas en dedalo/ingesta/recetas/.

@@ -1,0 +1,81 @@
+{
+  "barrido": "Forgemark/Bloodmark y Forgemaster's Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; sin cambios en 1.0.0b/c sobre marcas.",
+  "valor_declarado_div": [
+    200,
+    null
+  ],
+  "id": "amuleto_spirit_bucle_marcas",
+  "nombre": "Amuleto con niveles/crit/res + Spirit por bucle de marcas (DIY)",
+  "fuente": {
+    "url": "https://www.bilibili.com/video/BV1D8UtzKE3F/",
+    "autor": "老暗TY (bilibili)",
+    "fecha": "2026-12-17",
+    "version": "1.0.0",
+    "tipo": "video"
+  },
+  "uso": "Casters (amuleto con +nivel de gemas, crit y Spirit)",
+  "base": {
+    "tipo": "Amuleto raro",
+    "ilvl_min": 0,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "sufijos: resistencia, crit chance, +# to Level of all ... Skills (comprado por ~5 div; prefijos dan igual)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Llenar los prefijos con lo que sea; con esencias baratas si hay hueco",
+      "materiales": [
+        "esencia barata"
+      ],
+      "busca": "objeto lleno",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Forgemark (moneda de la liga) sobre un prefijo basura",
+      "materiales": [
+        "Forgemark (Crimson Iron / Sanguine)"
+      ],
+      "busca": "hueco de prefijo libre",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 3,
+      "accion": "Desecrar (hueso; con sufijos llenos cae en prefijo) y revelar en la Well of Souls",
+      "materiales": [
+        "Ancient Rib/Jawbone/Collarbone",
+        "Omen of Abyssal Echoes (opcional)"
+      ],
+      "busca": "+# to Spirit",
+      "si_falla": "Forgemark sobre el desecrado malo y desecrar otra vez (sin Omen of Light)",
+      "suerte": true,
+      "mecanica": "desecrar_ancient:amulet_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Reforjar en el Forgemaster's Bench: las marcas se convierten en prefijos al azar (fracturados)",
+      "materiales": [],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+# to Spirit (40+ en el vídeo)",
+      "2 prefijos reforjados al azar"
+    ],
+    "sufijos": [
+      "+# to Level",
+      "Critical chance",
+      "resistencia"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Valor = anuncios de trade vistos en el vídeo, no venta. Motor Dédalo: Spirit sale en ~5,9% de los revelados de prefijo (11,9% con Echoes); bucle de marcas ≈ la mitad de coste que Omen of Light + Annulment. Comentarios: «30 div y nada», mucha suerte. Solo se elige el desecrado; los prefijos marcados salen al azar."
+}

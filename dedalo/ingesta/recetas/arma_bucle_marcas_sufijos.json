@@ -1,0 +1,79 @@
+{
+  "barrido": "Forgemark/Bloodmark y Forgemaster's Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; sin cambios en 1.0.0b/c sobre marcas.",
+  "valor_declarado_div": null,
+  "id": "arma_bucle_marcas_sufijos",
+  "nombre": "Arma física: sufijos por bucle de marcas y desecración (variante china del truco de Lolcohol)",
+  "fuente": {
+    "url": "https://www.bilibili.com/video/BV1oHmZzFErC/",
+    "autor": "老暗TY (bilibili); también 迷之mian BV1uoUhzLErW",
+    "fecha": "2026-12-17",
+    "version": "1.0.0",
+    "tipo": "video"
+  },
+  "uso": "Armas físicas baratas (doble esencia de prefijo)",
+  "base": {
+    "tipo": "arma física",
+    "ilvl_min": 0,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "% increased Physical Damage",
+      "Adds # Physical Damage (doble esencia)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Prefijos: % físico + daño físico plano con esencias",
+      "materiales": [
+        "esencias"
+      ],
+      "busca": "2 prefijos físicos",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Sufijos al azar (Perfect Exalted)",
+      "materiales": [
+        "Perfect Exalted Orb"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 3,
+      "accion": "Forgemark sobre un sufijo basura; Omen of Dextral Necromancy + hueso; revelar",
+      "materiales": [
+        "Forgemark",
+        "Omen of Dextral Necromancy",
+        "hueso"
+      ],
+      "busca": "sufijo deseado (crit chance, attack speed)",
+      "si_falla": "Forgemark sobre el desecrado malo y repetir; las marcas se reforjan al final",
+      "suerte": true,
+      "mecanica": "desecrar:arma_sufijo"
+    },
+    {
+      "n": 4,
+      "accion": "Reforjar las marcas en el Forgemaster's Bench",
+      "materiales": [],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "% físico",
+      "físico plano"
+    ],
+    "sufijos": [
+      "1 desecrado elegido",
+      "resto reforjado al azar"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Solo garantiza UN desecrado elegido; lo demás es azar. Comentarios: «más de 10 div para un crit de 25», «el techo es bajo». Precios en el servidor chino (no el nuestro): Omen of Light ~10 div vs Forgemark 1-3 div."
+}
