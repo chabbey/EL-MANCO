@@ -1,0 +1,31 @@
+{
+  "id": "pecho_es_heart_of_ice",
+  "nombre": "Pecho ES con Heart of Ice",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=RcVILpCdxKU",
+    "autor": "Anime Princess (método de xshiroo)",
+    "fecha": "2026-12-19",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "guia_escrita": "https://mobalytics.gg/poe-2/profile/animeprincess/guides/1-0-heart-of-ice-body-armour-crafting-guide",
+  "barrido": "Bloodvials y Forgemaster's Bench nacen en 1.0.0 (11/12/2026); sin cambios en 1.0.0b/c. En 1.0.0 la única Pandemonius también otorga Heart of Ice.",
+  "uso": "Casters de frío (Spark Comet Stormweaver) · body armour",
+  "base": {"tipo": "Vile Robe (u otra base ES)", "ilvl_min": 75, "rareza": "magic", "afijos_entrada": ["+# to Spirit"]},
+  "pasos": [
+    {"n": 1, "accion": "Orb of Augmentation si solo tiene el Spirit", "materiales": ["Orb of Augmentation"], "busca": "1 prefijo + 1 sufijo", "si_falla": "", "suerte": false},
+    {"n": 2, "accion": "Greater Essence of Enhancement", "materiales": ["Greater Essence of Enhancement"], "busca": "(68-79)% increased Energy Shield", "si_falla": "", "suerte": false},
+    {"n": 3, "accion": "Omen of Greater Exaltation + Omen of Dextral Exaltation + Greater Exalted Orb", "materiales": ["Omen of Greater Exaltation", "Omen of Dextral Exaltation", "Greater Exalted Orb"], "busca": "2 sufijos nuevos, prefijo libre", "si_falla": "", "suerte": false},
+    {"n": 4, "accion": "Bloodvial of Eldra sobre el peor sufijo y reforjar en el Forgemaster's Bench", "materiales": ["Bloodvial of Eldra"], "busca": "Grants Skill: Heart of Ice", "si_falla": "descartar el pecho y pasar al siguiente", "suerte": true, "mecanica": "bloodvial_eldra:body_es"},
+    {"n": 5, "accion": "Ancient Rib + Omen of Abyssal Echoes, revelar en la Well of Souls", "materiales": ["Ancient Rib", "Omen of Abyssal Echoes"], "busca": "+# to maximum Energy Shield (tier alto)", "si_falla": "Omen of Light + Orb of Annulment y repetir (no vale el truco de marcas: tras reforjar todo está fracturado)", "suerte": false},
+    {"n": 6, "accion": "Armourer's Scrap a 20%, Artificer's Orb, 2 runas", "materiales": ["Armourer's Scrap", "Artificer's Orb", "Greater Iron Rune x2 o Perfect Iron Rune x2"], "busca": "", "si_falla": "", "suerte": false}
+  ],
+  "resultado": {
+    "prefijos": ["+# to Spirit", "% increased Energy Shield", "+# to maximum Energy Shield"],
+    "sufijos": ["Grants Skill: Heart of Ice", "sufijo útil", "sufijo útil"],
+    "otros": ["20% quality", "2 Iron Runes", "659 ES en el vídeo"]
+  },
+  "valor_declarado_div": [82, 140],
+  "estado": "Rango",
+  "notas": "Valor = precio pedido por la autora, no venta. Precios pedidos a Minos. Resultados vistos en pecho ES: Gain % of max Life as extra max ES, Elemental Damage Recouped as Life, Withering Presence, Corrupted Blood cannot be inflicted, Heart of Ice."
+}

@@ -122,3 +122,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · método · Nueva regla en PROTOCOLO.md: barrido histórico de parches (origen → hoy, oficial y extraoficial) para adquirir conocimiento; aplicada al Cultivation Orb/Vertex · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · estudio · Pecho ES Heart of Ice (Anime Princess): método y probabilidad observada ~6% · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · encargo · Precios del pecho Heart of Ice pedidos a Minos (Pluto cerrado) · encargos/Minos - precios pecho Heart of Ice.txt
+- 2026-12-19 · Dédalo · método · Nueva técnica de ingesta de crafteos de la comunidad (fichas + observaciones + estimación Wilson) · dedalo/ingesta/METODO.md

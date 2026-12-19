@@ -1,0 +1,22 @@
+{
+  "id": "vertex_maldiciones",
+  "nombre": "The Vertex con +(3-5) a maldiciones",
+  "fuente": {
+    "url": "https://poe2db.tw/us/The_Vertex",
+    "autor": "poe2db + notas de parche GGG + vídeo corto «Easy +4 Curse Skills Vertex»",
+    "fecha": "2026-12-19",
+    "version": "1.0.0c",
+    "tipo": "guia"
+  },
+  "barrido": "Cultivation Orb desde 0.4.0; 0.4.0b arregla los mods de atributos; 0.5.0 cambia +2-4 a todas las gemas por +3-5 a maldiciones; sin cambios hasta 1.0.0c. Ver dedalo/CONOCIMIENTO.md.",
+  "uso": "Blood Mage del usuario · casco",
+  "base": {"tipo": "The Vertex (Vaal Helmet)", "ilvl_min": 0, "rareza": "unique", "afijos_entrada": ["Corrupted"]},
+  "pasos": [
+    {"n": 1, "accion": "Comprar un Vertex ya corrupto", "materiales": [], "busca": "Corrupted", "si_falla": "", "suerte": false},
+    {"n": 2, "accion": "Vaal Cultivation Orb hasta que salga el mod de maldiciones; parar en ese momento", "materiales": ["Vaal Cultivation Orb"], "busca": "+(3-5) to Level of all Curse Skill Gems", "si_falla": "repetir; límite 8 orbes", "suerte": true, "mecanica": "vaal_cultivation:the_vertex"}
+  ],
+  "resultado": {"prefijos": [], "sufijos": [], "otros": ["+3 a +5 a maldiciones"]},
+  "valor_declarado_div": null,
+  "estado": "Pendiente",
+  "notas": "Sin pesos publicados. Simulación de Dédalo: 2,5-3,4 orbes de media. Cada orbe que el usuario use se apunta aquí con ingesta.py observar."
+}

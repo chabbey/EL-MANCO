@@ -126,3 +126,6 @@ Pasos:
 Datos medidos en el vídeo (Extraoficial, muestra pequeña): resultados vistos en pecho ES: Gain % of max Life as extra max ES, Elemental Damage Recouped as Life, Withering Presence, Corrupted Blood cannot be inflicted, Heart of Ice. Heart of Ice salió 1 de 24 en el lote y 1 de ~10 antes → ~2/34 ≈ 6% (Rango 4-10%). No son pesos iguales.
 Coste: Bloodvial ~0,4 div (5 por 2 div) = la parte cara; 24 intentos ≈ 10 div solo en vials. Resultado 659 ES. Ella lo tasó en 82-140 div (precio pedido, no venta: Pendiente de Minos).
 Cálculo Dédalo: con p≈6%, media ~17 intentos; p90 ~37. Coste por acierto ≈ 17 × (0,4 vial + base + esencia + exalt + 2 omens). Rentable solo si se vende muy por encima de eso.
+
+## Ingesta de crafteos de la comunidad
+Método y herramienta: `dedalo/ingesta/METODO.md` y `ingesta.py` (fichas en `recetas/`, datos en `observaciones.csv`). Fichas actuales: pecho_es_heart_of_ice (Rango), vertex_maldiciones (Pendiente: apuntar cada orbe del usuario).

@@ -52,3 +52,6 @@ Pedida por el usuario el 19/12/2026. Vale para todos los agentes.
 4. **Cronología:** escribir la línea de tiempo (versión · fecha · cambio · fuente) y el estado vigente hoy.
 5. **Etiquetar:** cada dato como Confirmado / Calculado / Rango / Condicional / Pendiente, y señalar contradicciones entre fuentes.
 6. **Guardar:** el resultado va al conocimiento del agente (p. ej. `dedalo/CONOCIMIENTO.md`) y una línea al Registro común.
+
+## Regla: ingesta de crafteos de la comunidad
+Pedida por el usuario el 19/12/2026. Todo crafteo que publique la gente (vídeo, guía, post, stream) se convierte en ficha + observaciones con el método de `dedalo/ingesta/METODO.md` y el script `dedalo/ingesta/ingesta.py`. Los intentos y aciertos que se vean (también los del usuario) se apuntan siempre, para que las probabilidades salgan de datos y no de impresiones.
