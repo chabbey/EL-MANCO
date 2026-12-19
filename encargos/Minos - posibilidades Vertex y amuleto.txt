@@ -86,7 +86,7 @@ PARTE 1 · VERTEX (actual: 1,169M / 1,405M con Despair / EHP 22.453 / vida 2.524
 - EHP: el Vertex quita +118 vida, +34% frío y +28% rayo del casco actual. Resistencias quedan en 77/45/51/75. Hay que recolocar ~31% frío y ~27% rayo en otras piezas; con eso EHP 20.626 (−8%, vida −131).
 - V5/V7 ATRIBUTOS: no se rompe nada en ningún caso (el Vertex no tiene requisitos). «Skill Gems have no Attribute Requirements» baja el requisito de Int de 157 a 86 (sobran 109 de Int → puntos de atributo del árbol que se pueden mover). «Equipment has no...» no baja el de Int. Mejor la de Skill Gems.
 - V8: C2 (7% increased Attributes) +2,2% sobre V2. C3 (Mana Cost Efficiency) 0: el Blood Mage paga vida. C4 sin texto, no medido.
-- QUÉ ACEPTAR: cualquier resultado con +3 o más a maldiciones. Lo único que duele es perder el crit (−7% frente al techo); perder caos, Ev/ES o atributos no cambia el daño. No hace falta rehacer salvo que el +X quite... nada: con +3 ya es +41-50%.
+- QUÉ ACEPTAR: cualquier resultado con +3 o más a maldiciones. Lo único que duele es perder el crit (−7% frente al techo); perder caos, Ev/ES o atributos no cambia el daño. No hace falta rehacer: con +3 ya es +41-50%.
 - VEREDICTO: el Vertex gana al casco actual de largo en daño. Condición: arreglar antes las resistencias (frío y rayo).
 - CON LA LEGACY: Legacy + Vertex +4 sin crit = 2,588M (+121%), con Despair 3,190M (+127%). EW llega al tope 40.
 
