@@ -1,0 +1,84 @@
+{
+  "id": "cetro_minion_4_spirit_desecrado",
+  "nombre": "Cetro +4 minions: comprar y subir con Spirit desecrado (beneficio)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=TOIvwOOmsD8",
+    "autor": "MinionCasualMaster",
+    "fecha": "2026-12-18",
+    "version": "1.0.0b",
+    "tipo": "video"
+  },
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados: 1.0.0 hotfixes 1-9, 1.0.0b y hotfixes 1-2 (poe-vault tracker, 18/12) sin cambios en marcas, desecración ni esencias. 1.0.0c: según conquestcapped (13/12) renombra las Forgemarks de mejora (Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil); solo una fuente: Condicional. Desecración desde 0.3.0. Las fuentes discrepan sobre el nombre de la mesa (Reforging Bench de Varric vs Forgemaster's Bench).",
+  "uso": "Cetro para builds de minions. Crafteo de beneficio; no sirve al usuario.",
+  "base": {
+    "tipo": "Cetro ilvl 82 con +4 a minions (p. ej. +4 Skeletal Warrior)",
+    "ilvl_min": 82,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "+4 to Level of all Minion Skills",
+      "a veces Attack Speed de minions"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Comprar el cetro +4 (14-16 div)",
+      "materiales": [
+        "cetro +4"
+      ],
+      "busca": "ilvl 82",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Esencia y Greater Exalted en los huecos",
+      "materiales": [
+        "esencia",
+        "Greater Exalted Orb"
+      ],
+      "busca": "vida, cast speed, atributos",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "greater_exalt:cetro_minion"
+    },
+    {
+      "n": 3,
+      "accion": "Desecrar prefijo con Omen of Abyssal Echoes y revelar",
+      "materiales": [
+        "Preserved Jawbone",
+        "Omen of Sinistral Necromancy (supuesto)",
+        "Omen of Abyssal Echoes"
+      ],
+      "busca": "Spirit",
+      "si_falla": "el autor dice que sin Spirit el cetro no vale nada",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_echoes:cetro_spirit"
+    },
+    {
+      "n": 4,
+      "accion": "Calidad y runas; vender",
+      "materiales": [
+        "calidad",
+        "runas"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+4 Minion",
+      "# to Spirit (19 y otro)"
+    ],
+    "sufijos": [],
+    "otros": []
+  },
+  "valor_declarado_div": [
+    35,
+    80
+  ],
+  "estado": "Rango",
+  "notas": "2 de 2 cetros con Spirit (muestra mínima). Coste ~18 div por cetro. Puesto a la venta a 35 div (pedido, no venta); la herramienta de precio decía ~80. El omen de necromancia no se ve en el texto: Pendiente."
+}

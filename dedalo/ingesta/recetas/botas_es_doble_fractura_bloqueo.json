@@ -1,0 +1,83 @@
+{
+  "id": "botas_es_doble_fractura_bloqueo",
+  "nombre": "Botas ES con doble fractura (bloquear afijos + Incurable Hide)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=r27vfGGkn-U",
+    "autor": "CaptainLance9",
+    "fecha": "2026-12-17",
+    "version": "1.0.0b",
+    "tipo": "video"
+  },
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados: 1.0.0 hotfixes 1-9, 1.0.0b y hotfixes 1-2 (poe-vault tracker, 18/12) sin cambios en marcas, desecración ni esencias. 1.0.0c: según conquestcapped (13/12) renombra las Forgemarks de mejora (Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil); solo una fuente: Condicional. Desecración desde 0.3.0. Las fuentes discrepan sobre el nombre de la mesa (Reforging Bench de Varric vs Forgemaster's Bench).",
+  "uso": "Botas ES (sirve para cualquier botas cambiando qué se bloquea). Crafteo de beneficio; no es pieza del usuario (defensa por maná/MoM).",
+  "base": {
+    "tipo": "Botas ES (Sandals) raras de desecho",
+    "ilvl_min": 82,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "afijos malos de peso alto (life, mana, stun threshold, shock/chill duration, regen)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Comprar 8 botas raras ilvl 82 con afijos basura (4-5 chaos cada una)",
+      "materiales": [
+        "botas ilvl 82"
+      ],
+      "busca": "bases con bloqueos de peso alto ya puestos",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Llenar huecos: Preserved Rib (desecrar) y revelar a propósito un afijo MALO de peso alto (life en prefijo, stun threshold en sufijo) para bloquearlo; o Exalt si ya hay bloqueos",
+      "materiales": [
+        "Preserved Rib",
+        "Exalted Orb"
+      ],
+      "busca": "2 prefijos y 2 sufijos bloqueadores que NO queremos",
+      "si_falla": "vale cualquier afijo malo de peso alto",
+      "suerte": false
+    },
+    {
+      "n": 3,
+      "accion": "Incurable Hide (Greater Forgemark de armadura, mod nivel ≥35, ~8 chaos) sobre el 3.er prefijo y sobre el 3.er sufijo; reforjar",
+      "materiales": [
+        "2× Incurable Hide"
+      ],
+      "busca": "prefijo fracturado ES plano (T1/T2 50/50), %ES (1/4 T1) o Movement Speed (1/3 35%); sufijo res/atributo (~2/3 según el autor)",
+      "si_falla": "vender la base o tirarla; el coste es bajo",
+      "suerte": true,
+      "mecanica": "forgemark_incurable:botas_es_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Sobre una doble fractura buena: Annul hasta dejar 1 afijo libre y Chaos spam buscando afijos útiles; luego exaltar/terminar",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb",
+        "Exalted Orb"
+      ],
+      "busca": "completar ES/MS + res",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "chaos_spam:botas_doble_fractura"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "fractured #% increased Movement Speed (35%)",
+      "fractured +# to maximum Energy Shield"
+    ],
+    "sufijos": [
+      "fractured resistencia o Rarity"
+    ],
+    "otros": [
+      "doble fractura"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Resultados del vídeo (8 botas, 16 hides): prefijo bueno 6/8, Hybrid (malo) 2/8; dobles fracturas usables 3/8 (una MS 35% + Rarity). Las cifras de peso (65.000 total, 16.000 bloqueado, 32.000 bueno) son del autor con poe2db."
+}

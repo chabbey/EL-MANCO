@@ -1,0 +1,67 @@
+{
+  "id": "beneficio_botas_rellenar_sufijo",
+  "nombre": "Beneficio: botas MS+res con esencia barata y «rellenar» raros con desecrado",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=qcHPlPUTYik",
+    "autor": "Daviddav",
+    "fecha": "2026-12-17",
+    "version": "1.0.0b",
+    "tipo": "video"
+  },
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados: 1.0.0 hotfixes 1-9, 1.0.0b y hotfixes 1-2 (poe-vault tracker, 18/12) sin cambios en marcas, desecración ni esencias. 1.0.0c: según conquestcapped (13/12) renombra las Forgemarks de mejora (Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil); solo una fuente: Condicional. Desecración desde 0.3.0. Las fuentes discrepan sobre el nombre de la mesa (Reforging Bench de Varric vs Forgemaster's Bench).",
+  "uso": "Crafteo de beneficio de bajo coste (botas, guantes, cascos, pechos). El autor evita anillos y amuletos (demasiado volátiles).",
+  "base": {
+    "tipo": "(A) botas mágicas con Movement Speed + resistencia; (B) raros casi acabados con un sufijo libre",
+    "ilvl_min": 0,
+    "rareza": "magic|rare",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "(A) Esencia de un elemento (fuego, >5 veces más barata que la Opulent de 4-5 chaos) → raro; Exalt; runa de res o Iron",
+      "materiales": [
+        "esencia de fuego",
+        "Exalted Orb",
+        "runa"
+      ],
+      "busca": "vida, res, rarity",
+      "si_falla": "vender barato",
+      "suerte": true,
+      "mecanica": "esencia_fuego_exalt:botas_ms_res"
+    },
+    {
+      "n": 2,
+      "accion": "(B) Omen of Dextral Necromancy + hueso (Rib en armadura, Collarbone en cinturón) y revelar",
+      "materiales": [
+        "Omen of Dextral Necromancy",
+        "Preserved Rib/Collarbone"
+      ],
+      "busca": "buena res; en base de armadura «Armour applies to Elemental Damage»",
+      "si_falla": "comprar piezas con prefijo libre para exaltar si sale mal",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo:armadura_rellenar"
+    },
+    {
+      "n": 3,
+      "accion": "Vender en chaos (salen antes) por debajo del precio de comprobación",
+      "materiales": [],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [],
+    "sufijos": [],
+    "otros": [
+      "ventas anunciadas 15 chaos a 9 div por par de botas"
+    ]
+  },
+  "valor_declarado_div": [
+    0.75,
+    9
+  ],
+  "estado": "Rango",
+  "notas": "Dice 1 div = 20 chaos (17/12). Desecrados vistos en (B): 4 sufijos revelados en botas/pecho, ninguno el bueno. Precios del autor = pedidos."
+}

@@ -48,3 +48,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Fuentes: bugfree.gg (10/12), timesaver.gg (precios poe.ninja 16/12), poe2.junhots.com (craft finder), poebuilds.cc (vídeos 1.0), outputlag/fextralife. Reddit bloqueado para el navegador; solo citas indirectas.
 - Ideas: (1) básico esencia + desecración en casco +2 esbirros / botas / pecho: ~4-5 div de coste, 20+ div si salen buenos tiers; (2) fracturar bases con un T1 y 4 afijos fracturables (en 1.0 el desecrado no cuenta); (3) Omen of Sanctification + Divine en cetro +4 esbirros (~20% a +5); (4) apuestas de Bloodvial: Sevira en cinturón por +1 charm, Komaki en armas; (5) vender Forgemarks perfect (~2,75 div) y usar los baratos (~1 ex).
 - AVISO: bugfree y u4gm dicen que los Forgemarks tienen tope de nivel de objeto 64; poe2db no lo muestra. Si es cierto, el cálculo de Forgemark perfect en amuleto ilvl 82 no vale. Pendiente de verificar en el juego.
+
+## 2026-12-19 (barrido programado, tarde)
+- Contexto: barrido de la red (METODO.md).
+- Resultado: 3 recetas nuevas (botas ES doble fractura, cetro +4 minions con Spirit, beneficio barato de botas/relleno), 5 observaciones, 11 fuentes en fuentes.csv. Parches: nada nuevo que afecte al crafteo; 1.0.0c renombra Forgemarks de mejora (Condicional).
+- Estado: Belton y Keyson pendientes de transcripción. Guías de anillo/guantes Cast Speed Blood Mage descartadas (0.3).
+- Lección: los subtítulos de YouTube se leen abriendo «Mostrar transcripción» en el navegador integrado; timedtext devuelve vacío.
