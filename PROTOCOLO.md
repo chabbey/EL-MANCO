@@ -40,3 +40,6 @@ Todo el equipo (Minos, Dédalo, Pluto, Dante) guarda su memoria en este reposito
 
 ## Regla: lo que no se puede medir
 Nunca se responde «no se pudo medir» y ya está. Se anota por qué el motor no lo mide (condición apagada, mecánica no modelada, nombre distinto, falta de datos) y se busca la solución: activar la condición, calcularlo a mano, añadirlo a motor/correcciones.py o pedir una prueba en el juego. El resultado se apunta en BITACORA.md y, si es una regla general, en conocimiento/reglas_de_experiencia.md.
+
+## Preferencia del usuario: estadísticas en inglés
+Cuando se den estadísticas, mods de objetos, tablillas, waystones, nodos o gemas, se escriben siempre con su texto en inglés, tal como salen en el juego y en trade (p. ej. «Area is overrun by the Abyssal»). La explicación va en español.
