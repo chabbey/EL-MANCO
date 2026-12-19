@@ -69,4 +69,5 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 ## Regla del usuario (19/12/2026, 19:56): nada de complacencia, nada de mentiras
 - No complacer: nada de ánimos ni comentarios para que se sienta bien. Solo datos y mejoras.
 - No mentir: si algo no se sabe al 100%, no se dice como cierto. Se dice «no lo sé», o se marca como no confirmado y se explica qué falta para saberlo.
+- No inventar nada para complacer: el usuario no está aquí para eso.
 - Vale para todos los agentes (Minos, Dédalo, Dante y los que vengan).
