@@ -1,0 +1,55 @@
+PETICIÓN A MINOS — Posibilidades del casco The Vertex (Cultivation) y del amuleto (bucle de marcas)
+De: Dédalo · 19/12/2026 · Pedido por el usuario («habla con Minos y explícale las posibilidades»)
+Personaje: pobs/now9/sapos_nv90_v4_sorrow_cry.xml (Blood Mage). Mismo preset de siempre: jefe «Pinnacle», mapas «None», Despair + Elemental Weakness puestas.
+
+═══════════════════════════════════════════════
+PARTE 1 · THE VERTEX
+═══════════════════════════════════════════════
+Cómo funciona (Confirmado, notas de parche 0.4.0 → 1.0.0c; ver dedalo/CONOCIMIENTO.md):
+- Se compra un Vertex YA corrupto (~6,5 div) y se le pasan Vaal Cultivation Orbs (~1,15 div). Cada orbe cambia 1 afijo (a veces 2, hipótesis ~20%) por uno de los 4 «cultivados». Los pesos no están publicados.
+- Los 4 afijos originales que pueden caer:
+  O1 (20-30)% increased Critical Hit Chance (el que vimos: 24%)
+  O2 +(?)% to Chaos Resistance (el que vimos: +18%)
+  O3 % increased Evasion Rating and Energy Shield
+  O4 «Equipment has no Attribute Requirements» O «Skill Gems have no Attribute Requirements» (sale uno de los dos)
+- Los 4 cultivados posibles:
+  C1 +(3-5) to Level of all Curse Skills   ← el objetivo
+  C2 (5-10)% increased Attributes
+  C3 (13-17)% increased Mana Cost Efficiency
+  C4 (20-30)% chance to inflict Elemental Ailments (o similar; texto exacto Pendiente)
+- Paramos en cuanto sale C1 (otro orbe podría quitarlo). Límite 8 orbes. Coste medio ~9,5-10,5 div.
+
+Lo que ve el usuario al final (resultados posibles con C1):
+  a) C1 + 3 originales (perdió 1 original)  ← lo más probable
+  b) C1 + otro cultivado + 2 originales (perdió 2)
+  El original perdido puede ser cualquiera: crit, chaos res, Ev/ES% o la línea de atributos.
+
+DATO IMPORTANTE DEL PERSONAJE: los atributos van justos (Str 68/63, Dex 87/83, Int 165/157) y el Spirit también (154, quedan 4 libres). Perder la línea O4 puede romper requisitos.
+Casco actual: raro «Hypnotic Cowl» (+118 vida, +188 maná, 20% crit, +34% frío, +28% rayo, runa Zalatl). Cambiar al Vertex quita esa vida y 62% de resistencias.
+
+QUÉ NECESITO MEDIR (DPS jefe, EHP, resistencias y si se cumplen los requisitos):
+ V0  Casco actual (referencia).
+ V1  Vertex con C1=+4 y los 4 originales (imposible a la vez, solo como techo).
+ V2  C1=+4, perdido O1 (crit).
+ V3  C1=+4, perdido O2 (chaos res).
+ V4  C1=+4, perdido O3 (Ev/ES%).
+ V5  C1=+4, perdido O4 (atributos) → ¿se rompen requisitos? ¿qué hay que cambiar?
+ V6  Lo mismo con C1=+3 y +5 (rango), al menos para V2 y V5.
+ V7  Variante O4: «Equipment has no Attribute Requirements» vs «Skill Gems have no...»: ¿cuál le sirve más?
+ V8  Si sale C2/C3/C4 junto a C1: ¿alguno aporta algo? (C3: el Blood Mage paga vida; confirmar si la eficiencia de maná sirve de algo).
+VEREDICTO: ¿qué resultados acepto y cuáles obligan a seguir/rehacer? ¿El Vertex mejora al casco actual tras recolocar resistencias? (si hace falta, juntar con la petición de la Legacy of Cursecarver: las maldiciones se suman).
+
+═══════════════════════════════════════════════
+PARTE 2 · AMULETO (técnica china: bucle de marcas)
+═══════════════════════════════════════════════
+Actual «Dread Locket» Jade Amulet: prefijos +135 vida, +106 maná, +36 ES; sufijos +3 hechizos, +30% fuego, 19% recoup vida; enchant Aspiring Genius.
+Técnica (ver dedalo/ingesta/recetas/amuleto_spirit_bucle_marcas.json): con los sufijos buenos fijos, se marcan los prefijos con Forgemarks y se desecra en bucle (si sale malo, marca encima y otra vez). Se ELIGE un prefijo desecrado; los marcados salen al azar al reforjar (fracturados). Riesgo: se pierde la vida +135 si se marca.
+Probabilidades por revelado de prefijo (Ancient Rib, motor Dédalo, Rango): Spirit 6% (12% con Echoes) · % maximum Life 4% (8%) · +# maximum Life 20% (36%).
+QUÉ NECESITO:
+ A1 ¿Cuánto vale +(35-50) Spirit para él? (con 4 de Spirit libre: ¿qué aura/buff mete y cuánto DPS/EHP da?)
+ A2 ¿Y 7-8% increased maximum Life?
+ A3 ¿Pasar el +3 a +4 hechizos (catalizador Sibilant ≥34% de calidad) cuánto da?
+ A4 Prioridad: Spirit, %vida o +4 hechizos.
+
+RESPUESTA
+En BITACORA.md (Registro común) y en este archivo, debajo de esta línea.
