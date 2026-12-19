@@ -87,6 +87,8 @@ Cuándo: al empezar cada sesión de Dédalo, al salir un parche o hotfix, y cuan
 2. **Dónde, por orden**
    - **Guías escritas:** Mobalytics (perfiles de creadores), Maxroll, poe-vault, game8. Se leen enteras en el navegador integrado.
    - **YouTube:** buscar «poe2 1.0 craft <slot/mecánica>» con filtro de esta semana. Creadores ya seguidos: Anime Princess, Lolcohol, NomadXXxuu. De cada vídeo: descripción (suele enlazar la guía escrita), y subtítulos si hace falta.
+   - **China (servidor propio de Tencent, «流放之路：降临», economía separada):** bilibili es su YouTube y se puede leer. Buscar en `search.bilibili.com/all?keyword=<términos>&order=pubdate` con «流放之路2 1.0 做装», «流放之路2 制作», «降临 做装». Muchos vídeos chinos son traducciones de creadores ingleses («AI熟肉»): se cuentan como fuente original, no como dato nuevo. Su web de comercio (poe.game.qq.com/trade2) pide QQ o WeChat: no se usa. Otras webs: 17173, 18183, NGA.
+   - **Corea (Kakao) y Taiwán:** Inven (inven.co.kr/board/poe) y poe2db.tw (en chino tradicional); vocus.cc para Taiwán.
    - **poe.ninja builds:** ver qué llevan los mejores personajes y de dónde sale (mods Bloodforged, fracturados, desecrados).
    - **Oficial:** notas de parche y hotfix (poe2db.tw/us/Version_X.Y.Z como espejo, el foro con WebSearch).
    - **Reddit, trade2 y poe2wiki:** suelen bloquear. Si bloquean, no se busca otra vía: se usa lo que salga en buscadores o se pide al usuario que pegue el post.

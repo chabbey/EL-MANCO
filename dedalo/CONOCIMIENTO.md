@@ -129,3 +129,9 @@ Cálculo Dédalo: con p≈6%, media ~17 intentos; p90 ~37. Coste por acierto ≈
 
 ## Ingesta de crafteos de la comunidad
 Método y herramienta: `dedalo/ingesta/METODO.md` y `ingesta.py` (fichas en `recetas/`, datos en `observaciones.csv`). Fichas actuales: pecho_es_heart_of_ice (Rango), vertex_maldiciones (Pendiente: apuntar cada orbe del usuario).
+
+## Mercado chino y asiático (19/12/2026, primer vistazo)
+- China: servidor de Tencent «流放之路：降临», 1.0 lanzada a la vez que el internacional (12/12). Economía y comercio separados: no se puede comprar ni vender entre servidores. Su web de comercio pide QQ/WeChat (no accesible). Prensa china habla de mucho bot y precios altos.
+- Corea: Kakao Games publica el juego; 1.0 el 12/12.
+- Taiwán: lo publica Hotcool; estado del servidor en 1.0: Pendiente.
+- Bilibili accesible: decenas de vídeos de crafteo 1.0 al día. Temas vistos el 19/12: bastón +5 a hechizos de caos barato, amulet de nivel+Spirit «DIY», desecrar sufijos «sin fin» con moneda de la liga, alternativa barata al Omen of Light, botas inmunes a chill, «radar de mercado» hecho con IA. Pendiente de ingerir.
