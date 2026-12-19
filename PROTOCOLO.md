@@ -71,3 +71,11 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 - No mentir: si algo no se sabe al 100%, no se dice como cierto. Se dice «no lo sé», o se marca como no confirmado y se explica qué falta para saberlo.
 - No inventar nada para complacer: el usuario no está aquí para eso.
 - Vale para todos los agentes (Minos, Dédalo, Dante y los que vengan).
+
+## Cómo pasa Minos un pedido de piezas a Dédalo (regla del usuario, 19/12/2026; vale para todas las ligas)
+- Un archivo `encargos/Dédalo - PEDIDO <piezas>.txt`. Una ficha por pieza, en orden de PRIORIDAD (la que más daño da por div primero), con el % de daño medido de cada una.
+- Cada ficha es una lista de mods en inglés con el MÍNIMO que tiene que traer la BASE. Nada de explicaciones largas.
+- Los valores que se suben con calidad (catalizadores), como el maná, van como mínimo de base ANTES de la calidad, no como valor final.
+- Los mínimos de resistencia se miden con el motor (cuánto aporta el resto del equipo), para que todo siga en 75 o más.
+- Lo que no se sepa seguro va marcado: «si se puede» o «no lo sé».
+- Dédalo devuelve un plan por pieza: base, materiales, pasos, probabilidades y coste en div.
