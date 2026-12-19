@@ -15,7 +15,7 @@ PRIORIDAD 2 · ANILLO 2 · BASE: Breach Ring (sustituye a «Eagle Circle», +10%
 - Cold Resistance: 12% o más
 - Chaos Resistance: 12% o más
 - Maná de base para llegar a ~200 con calidad
-- Spell Damage (el Breach Ring lo admite: NomadXXxuu lleva 47%)
+- Spell Damage: NomadXXxuu lo lleva en un Breach Ring. COMPRUEBA TÚ si el Breach Ring puede llevarlo (y Cast Speed)
 (Sin el +29 Str faltan 7 de fuerza: Minos lo saca del árbol.)
 
 PRIORIDAD 3 · ANILLO 1 · BASE: Breach Ring (sustituye a «Chimeric Band», +9%; +14% con Spell Damage)
@@ -23,7 +23,7 @@ PRIORIDAD 3 · ANILLO 1 · BASE: Breach Ring (sustituye a «Chimeric Band», +9%
 - Cold Resistance: 51% o más en total
 - Chaos Resistance: 17% o más
 - Maná de base para llegar a ~200 con calidad
-- Spell Damage (el Breach Ring lo admite: NomadXXxuu lleva 47%)
+- Spell Damage: NomadXXxuu lo lleva en un Breach Ring. COMPRUEBA TÚ si el Breach Ring puede llevarlo (y Cast Speed)
 
 NOTA ANILLOS: base Breach Ring (implícito +20% to Maximum Quality, ayuda a subir el maná con calidad). Los mínimos de resistencia son totales: no cuentan con implícitos de Sapphire/Amethyst.
 
@@ -55,7 +55,7 @@ Guantes corruptos: no se tocan.
   - Breach Ring: implícito +20% to Maximum Quality | 47% increased Spell Damage | +171 to maximum Mana | +42% to Fire Resistance | {desecrated}28% increased Cast Speed | 23% increased Critical Hit Chance for Spells.
   - Mnemonic Ring: implícito 7% increased maximum Mana | +211 to maximum Mana | +35% to Lightning Resistance | +21% to Chaos Resistance | {desecrated}20% increased Cast Speed | 34% increased Chaos Damage.
 - Conclusión 1: en anillo, Cast Speed SALE como desecrado (los dos suyos lo llevan desecrado: 28% y 20%).
-- Conclusión 2: el Breach Ring admite Spell Damage, y su +20% de calidad máxima ayuda a subir el maná.
+- Lo único confirmado es que NomadXXxuu lleva esos mods en un Breach Ring. Minos NO ha mirado qué puede salir en un Breach Ring: eso es trabajo de Dédalo. Comprueba su pool (Spell Damage, Cast Speed, resistencias, maná) antes de planificar.
 
 4) MÍNIMOS DE RESISTENCIA (medidos con el motor: el resto del equipo aporta lo demás)
 - Amuleto: Fire ≥18.
