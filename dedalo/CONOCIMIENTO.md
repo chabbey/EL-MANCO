@@ -141,3 +141,7 @@ Tres vídeos (老暗TY ×2, 迷之mian) usan lo mismo que Lolcohol: Forgemark so
 
 ## Essence of the Breach en joyería (Confirmado, amuleto del usuario 19/12/2026)
 Con Omen of Sinistral Crystallisation quitó un prefijo y puso «+20% to Maximum Quality» como **Fractured Crafted Prefix**; el objeto queda «Fractured Item» (ocupa el crafteado y bloquea Forgemarks). Sibilant Catalyst cambia el tipo de calidad a Caster y llega a 40%: +3 hechizos pasa a +4 (3 × 1,4). El texto avanzado (Ctrl+Alt+C) sigue mostrando el valor base.
+
+## CORRECCIÓN Vaal Cultivation Orb (Confirmado en el juego por el usuario, 19/12/2026, 1.0.0c)
+Un objeto que YA tiene un afijo cultivado («Vaal Unique Modifier», sale como «(mutated)») NO admite otro Vaal Cultivation Orb: el juego dice que el objeto ya tiene un modificador Vaal. Es **un solo intento por objeto**. Lo anterior (varios orbes seguidos sobre el mismo casco) era falso.
+Consecuencia: para cultivar hay que usar un Vertex corrupto SIN «(mutated)», o uno sin corromper + Vaal Orb (0,02 div) y luego el orbe. Probabilidad de maldiciones por intento (Rango, pesos iguales y ~20% de 2 cambios): ~30%.

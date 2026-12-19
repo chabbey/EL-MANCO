@@ -21,3 +21,6 @@ Todo junto (1+2+3): jefe 1,169M → **2,122M (+81%)**, con Despair 2,625M; EHP 2
 Sinistral Crystallisation + Essence of the Breach quitó el **ES** (mejor caso). Calidad Caster 40% → +3 × 1,4 = +4 hechizos (el texto avanzado muestra el valor base +3 con «40% Increased»).
 Aprendido (Confirmado, objeto del usuario): el mod de Breach sale como **Fractured Crafted Prefix** («Breachlord's») y el objeto pasa a «Fractured Item» → ocupa el hueco de crafteado y el amuleto **ya no admite Forgemarks** (regla: no se marca un objeto con afijo fracturado). El Spirit por bucle de marcas en este amuleto queda descartado; habría que desecrar sin marcas o usar otra pieza.
 La calidad de maná anterior (20%) se sustituyó por Caster al usar Sibilant; se llegó a 40%.
+
+## Cambio en el paso 2 (19/12 17:15)
+El Vaal Cultivation Orb solo se puede usar una vez por objeto. El Vertex comprado (6 chaos, ya con eficiencia de maná cultivada) no admite más orbes. Nueva ruta: comprar Vertex corruptos SIN afijo «(mutated)» (o sin corromper + Vaal Orb) y un orbe por casco. ~30% por intento → ~3-4 intentos de media; coste = intentos × (base + 1,05).
