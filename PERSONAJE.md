@@ -7,6 +7,7 @@ Actualizado: 19/12/2026 20:25 · Último PoB: pobs/now15_v10_varita_attuned.xml 
 - **DEFENSA = MANÁ.** Mind Over Matter al 100%: el daño que recibe se lo come el MANÁ. El maná es la barrera.
 - **LA VIDA ES EL RECURSO para lanzar hechizos** (Blood Mage: los hechizos cuestan vida). La vida NO es lo que le mantiene vivo.
 - Por eso: subir maná = más aguante (y más daño con Archmage). Las resistencias reducen cada golpe ANTES de que llegue al maná.
+- **Lifetap NO se quita** de los grupos de maldición: hace que cuesten vida y no maná (el maná es la defensa).
 - La «vida efectiva» (EHP) del motor YA cuenta el maná. Al hablar con el usuario: «aguante» o «maná», no «vida».
 
 ## Estado actual (19/12)
