@@ -55,3 +55,10 @@ Pedida por el usuario el 19/12/2026. Vale para todos los agentes.
 
 ## Regla: ingesta de crafteos de la comunidad
 Pedida por el usuario el 19/12/2026. Todo crafteo que publique la gente (vídeo, guía, post, stream) se convierte en ficha + observaciones con el método de `dedalo/ingesta/METODO.md` y el script `dedalo/ingesta/ingesta.py`. Los intentos y aciertos que se vean (también los del usuario) se apuntan siempre, para que las probabilidades salgan de datos y no de impresiones.
+
+## Regla: no dar nada por hecho (pedida por el usuario el 19/12/2026)
+Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (dato de pruebas de 0.4 sin comprobar en 1.0) y supuso precios de bases sin mirarlos.
+1. Antes de un plan con dinero, cada mecánica en la que se apoya debe estar **Confirmada para la versión actual** (texto del objeto en el juego, nota de parche o fuente fechada de esta versión). Lo de versiones anteriores no vale sin comprobar.
+2. Cada precio que entra en un cálculo se mira **ese día** (poe.ninja o lo que pegue el usuario). Si no se puede mirar, se dice y el cálculo queda Pendiente.
+3. Si algo no se puede confirmar, se dice claramente **antes** de que el usuario gaste, y se propone una prueba barata primero (un solo uso, el objeto más barato).
+4. Nunca escribir como hecho lo que es suposición: etiqueta Condicional/Pendiente y explicarlo en la respuesta.
