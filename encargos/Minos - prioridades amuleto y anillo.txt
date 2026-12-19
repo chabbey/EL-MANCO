@@ -1,0 +1,16 @@
+PETICIÓN A MINOS — Orden de prioridades de afijos: amuleto y UN anillo
+De: Dédalo · 19/12/2026 · Pedido por el usuario. Base: pobs/now12_v7_maldicion.xml.
+Sirve para que Dédalo haga el plan de crafteo (qué se guarda, qué se marca/quita, qué se busca).
+
+PIEZAS ACTUALES
+Amuleto «Dread Locket» (Jade Amulet ilvl 81): +36 ES, +135 vida, +121 maná · +3 a hechizos, +30% fuego, 19% recoup vida · enchant Aspiring Genius.
+Anillo 1 «Chimeric Band» (Sapphire ilvl 82): +27% frío, Adds 13-19 Cold to Attacks, 38% Lightning Damage, +200 maná, +25% caos · desecrado 3% Skill Speed · crafteado +35% frío.
+Anillo 2 «Eagle Circle» (Amethyst ilvl 80): +8% caos, 26% Fire Damage, +204 maná, +29 Str, +23% frío, +20% caos · crafteado 7% maximum Mana.
+
+QUÉ NECESITO
+1) AMULETO: lista ordenada de afijos por valor (DPS jefe y EHP), con el % de cada uno sobre v7. Incluir al menos: +4 hechizos (ya medido +15,7%), +# vida, % vida, maná, ES (¿por qué quitarlo baja el daño 2,1%?), Spirit, resistencias, recoup, cast speed, crit de hechizos, % Curse Magnitudes si existe en amuleto, atributos.
+   Y decir cuáles de los actuales se pueden sacrificar.
+2) ANILLO: elige TÚ el peor de los dos (el que más se puede mejorar) y da la misma lista ordenada: qué afijos tiene que llevar (resistencias que haya que mantener por el Vertex: ~31% frío y ~27% rayo), cuáles sobran (p. ej. Adds Cold to Attacks), y los mejores posibles para el Blood Mage (maná, vida, cast speed, % daño elemental/frío, crit, atributos, resistencias, Spirit si existe en anillo…).
+3) Para cada pieza: el «mínimo aceptable» (con qué 3-4 afijos ya mejora lo actual) para poner tope al gasto.
+
+RESPUESTA: en BITACORA.md y debajo de esta línea.
