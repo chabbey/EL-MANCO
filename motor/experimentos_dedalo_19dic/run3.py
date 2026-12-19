@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0,'.')
+from exp import *
+B=BASE
+run('base',B)
+run('A1 Spirit +42 en lugar de ES',sub_in_item(B,AMU,'+36 to maximum Energy Shield','+42 to Spirit'))
+run('A2 8% vida en lugar de ES',sub_in_item(B,AMU,'+36 to maximum Energy Shield','8% increased maximum Life'))
+run('A2b 8% vida en lugar de +135 vida',sub_in_item(B,AMU,'+135 to maximum Life','8% increased maximum Life'))
+run('A2c pierde +135 vida (sin nada)',sub_in_item(B,AMU,'+135 to maximum Life','+1 to Dexterity'))
+run('A3 +4 hechizos',sub_in_item(B,AMU,'+3 to Level of all Spell Skills','+4 to Level of all Spell Skills'))
+def focus(lines):
+    return '\n'.join(['Rarity: RARE','Test Focus','Tasalian Focus','Item Level: 82','Quality: 0','LevelReq: 60','Implicits: 0']+lines)
+F=lambda l: set_item(B,OFF,focus(l))
+run('S0 focus vacio (pierde Sunsplinter)',F([]))
+run('S focus +1 hechizos',F(['+1 to Level of all Spell Skills']))
+run('S focus +2 hechizos',F(['+2 to Level of all Spell Skills']))
+run('S focus +3 hechizos frio',F(['+3 to Level of all Cold Spell Skills']))
+run('S focus 16% Curse Magnitudes',F(['16% increased Curse Magnitudes']))
+run('S focus 30% faster Curse Activation',F(['30% faster Curse Activation']))
+run('S focus +100 vida',F(['+100 to maximum Life']))
+run('S focus combo +2 hech +16% mag +100 vida',F(['+2 to Level of all Spell Skills','16% increased Curse Magnitudes','+100 to maximum Life']))

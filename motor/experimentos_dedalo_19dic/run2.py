@@ -1,0 +1,23 @@
+import sys; sys.path.insert(0,'.')
+from exp import *
+B=BASE
+RN='Rune: Hedgewitch Assandra&apos;s Rune of Wisdom'
+A=sub_in_item(sub_in_item(B,WAND,RN,'Rune: Legacy of Cursecarver'),WAND,SPELL1,'{enchant}{rune}+3 to Level of all Curse Skills')
+V=lambda x,**k: set_item(x,HELM,vertex(**k))
+run('V0 casco actual',B)
+run('V1 techo +4 y 4 originales',V(B))
+run('V1 techo +4 res arregladas',V(B,fixres=True))
+run('V2 +4 pierde crit',V(B,lose='crit'))
+run('V3 +4 pierde chaos',V(B,lose='chaos'))
+run('V4 +4 pierde EvES',V(B,lose='eves'))
+run('V5 +4 pierde atributos',V(B,lose='attr'))
+run('V2 +3 pierde crit',V(B,c1=3,lose='crit'))
+run('V2 +5 pierde crit',V(B,c1=5,lose='crit'))
+run('V5 +3 pierde atributos',V(B,c1=3,lose='attr'))
+run('V5 +5 pierde atributos',V(B,c1=5,lose='attr'))
+run('V7 Equipment no attr',V(B,o4='Equipment has no Attribute Requirements'))
+run('V8 +4 con C2 7% attributes (pierde crit y chaos)',V(B,lose='crit',extra=['7% increased Attributes']))
+run('V8 +4 con C3 15% mana cost eff',V(B,lose='crit',extra=['15% increased Mana Cost Efficiency']))
+run('V sin maldicion (solo Vertex base)',V(B,c1=0))
+run('A+V2 Legacy y Vertex +4 sin crit',V(A,lose='crit'))
+run('A+V2 res arregladas',V(A,lose='crit',fixres=True))

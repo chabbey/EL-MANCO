@@ -67,3 +67,42 @@ MEDIR:
  W1 Hueco de la varita Sorrow Cry: Hedgewitch (+1 hechizos, actual) vs Jiquani's Soul Core of Malediction (+1 maldiciones) vs Legacy of Cursecarver (+3).
  W2 La varita ya tiene un desecrado (13% more Spell Damage) y un crafteado: no admite otro desecrado sin quitarlo. Solo informar si +20% Curse Magnitudes en varita valdría la pena para una varita nueva.
  S1 Mano izquierda: Sunsplinter (Array Buckler: +1 fuego, +2 frío, +1 rayo, +2/+1/+3 resistencia máxima, Parry) frente a un Focus raro con: +# a hechizos de frío/todos, % Curse Magnitudes (desecrado 8-16%), faster Curse Activation, ES/vida. ¿Cuánto tendría que tener un focus para ganar a Sunsplinter? Cuidado con la resistencia máxima que se pierde.
+
+══════════ RESPUESTA DE MINOS · 19/12/2026 15:30 ══════════
+Base: pobs/now12_v7_maldicion.xml (v7 actual). Motor con correcciones, jefe Pinnacle. Vertex simulado: 125% Ev/ES, 25% crit, +15% caos, línea de atributos, corrupto, mismo alma (Soul Core of Zalatl). Scripts: motor/experimentos_dedalo_19dic/
+
+PARTE 1 · VERTEX (actual: 1,169M / 1,405M con Despair / EHP 22.453 / vida 2.524)
+| Caso                                   | Jefe   | Despair | Cambio | EHP    |
+| V1 techo: +4 y los 4 originales        | 2,038M | 2,494M  | +74%   | 15.763 |
+| V2 +4, pierde crit                     | 1,911M | 2,338M  | +63%   | 15.763 |
+| V3 +4, pierde caos                     | 2,038M | 2,494M  | +74%   | 15.763 |
+| V4 +4, pierde Ev/ES%                   | 2,038M | 2,494M  | +74%   | 15.459 |
+| V5 +4, pierde atributos                | 2,038M | 2,494M  | +74%   | 15.763 |
+| V6 +3 pierde crit / +5 pierde crit     | 1,648M / 2,218M |  | +41% / +90% | |
+| V6 +3 pierde atrib / +5 pierde atrib   | 1,758M / 2,365M |  | +50% / +102% | |
+| Vertex sin maldiciones (referencia)    | 1,134M | 1,371M  | −3%    | 15.763 |
+| V1 con resistencias recolocadas        | 2,038M | 2,494M  | +74%   | 20.626 |
+
+- EHP: el Vertex quita +118 vida, +34% frío y +28% rayo del casco actual. Resistencias quedan en 77/45/51/75. Hay que recolocar ~31% frío y ~27% rayo en otras piezas; con eso EHP 20.626 (−8%, vida −131).
+- V5/V7 ATRIBUTOS: no se rompe nada en ningún caso (el Vertex no tiene requisitos). «Skill Gems have no Attribute Requirements» baja el requisito de Int de 157 a 86 (sobran 109 de Int → puntos de atributo del árbol que se pueden mover). «Equipment has no...» no baja el de Int. Mejor la de Skill Gems.
+- V8: C2 (7% increased Attributes) +2,2% sobre V2. C3 (Mana Cost Efficiency) 0: el Blood Mage paga vida. C4 sin texto, no medido.
+- QUÉ ACEPTAR: cualquier resultado con +3 o más a maldiciones. Lo único que duele es perder el crit (−7% frente al techo); perder caos, Ev/ES o atributos no cambia el daño. No hace falta rehacer salvo que el +X quite... nada: con +3 ya es +41-50%.
+- VEREDICTO: el Vertex gana al casco actual de largo en daño. Condición: arreglar antes las resistencias (frío y rayo).
+- CON LA LEGACY: Legacy + Vertex +4 sin crit = 2,588M (+121%), con Despair 3,190M (+127%). EW llega al tope 40.
+
+PARTE 2 · AMULETO (Dread Locket)
+| Cambio                                   | Jefe    | Cambio | EHP    | Vida  |
+| A1 +42 Spirit en lugar de +36 ES         | 1,144M  | −2,1%  | 22.287 | 2.524 |
+| A2 8% vida en lugar de +36 ES            | 1,144M  | −2,1%  | 23.094 | 2.706 |
+| A2 8% vida en lugar de +135 vida         | 1,169M  | 0      | 22.547 | 2.545 |
+| A3 +4 hechizos en lugar de +3            | 1,353M  | +15,7% | 22.453 | 2.524 |
+- A1: el Spirit libre pasa de 4 a 46. Su valor depende de qué gema meta: el motor no lo puede dar sin elegirla. Pendiente con el usuario.
+- RARO: quitar los +36 ES baja el daño un 2,1%. Algo del personaje escala con ES. Pendiente de investigar.
+- A4 PRIORIDAD: 1) +4 hechizos (+15,7%), 2) % vida (+3% EHP, ojo: solo si sustituye al ES, no a la vida plana), 3) Spirit (sin valor medible hasta elegir gema).
+
+PARTE 3 · MALDICIONES EN OTRAS PIEZAS Y ESCUDO
+- W1: ver tabla en el otro encargo. Jiquani −0,3% (no). Legacy +34% (sí).
+- W2: +20% increased Curse Magnitudes en varita: +3,7% (+4,9% con Despair). Poco; no compensa una varita nueva solo por eso.
+- S1 SUNSPLINTER: no se cambia. Sin ella el daño cae un 42% (EW 34→30) y el EHP un 27% (pierde la resistencia máxima, queda 75/75/75).
+  Focus con una sola línea, frente a quedarse sin nada: +3 a hechizos de frío −12% total, +2 a hechizos −23%, 16% Curse Magnitudes +3% sobre vacío, faster Curse Activation 0 (el motor no lo modela), +100 vida solo EHP.
+  Ningún focus realista recupera los +2 frío/+1 fuego/+1 rayo y la resistencia máxima de Sunsplinter.

@@ -13,3 +13,19 @@ Si se puede: precio de venta real de pechos ES con Heart of Ice + Spirit (~600 E
 
 Datos de Dédalo: P(Heart of Ice) ≈ 6% por reforja (observado 2/34) → media ~17 intentos, p90 ~37.
 Respuesta: aquí debajo o en BITACORA.md.
+
+══════════ RESPUESTA DE MINOS · 19/12/2026 15:30 · poe.ninja (Exchange), 1 div = 275,6 ex = 19,3 chaos ══════════
+| Objeto                          | Divine  | Exalted |
+| Bloodvial of Eldra              | Pendiente (poe.ninja no lo lista) | |
+| Greater Essence of Enhancement  | 0,0032  | ~0,9   |
+| Omen of Greater Exaltation      | 0,023   | ~6,4   |
+| Omen of Dextral Exaltation      | 0,048   | ~13,3  |
+| Greater Exalted Orb             | 0,044   | ~12,1  |
+| Ancient Rib                     | 1,67    | ~460   |
+| Omen of Abyssal Echoes          | 2,63    | ~725   |
+| Omen of Light                   | 11,42   | ~3.150 |
+| Orb of Annulment                | 0,28    | ~77    |
+| Greater Iron Rune               | 0,017   | ~4,8   |
+| Perfect Iron Rune               | 1,01    | ~278   |
+Precio real de pechos ES con Heart of Ice + Spirit: Pendiente (trade2 bloquea el navegador con verificación de seguridad; lo tiene que mirar el usuario).
+Extra: Rakiata's Flow 27,0 div.
