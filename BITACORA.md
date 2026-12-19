@@ -136,3 +136,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo+Minos · decisión · ACUERDO 30 div: amuleto +4 (4) → Vertex hasta +3 (15) + runas C2 el mismo día → anillo solo si ≤3 div → Spirit fuera → resto ahorro Legacy. Total +81% daño · dedalo/planes/presupuesto_30div_2026-12-19.md
 - 2026-12-19 · Dédalo · crafteo · Amuleto +4 HECHO: la esencia quitó el ES, calidad Caster 40%. Breach queda como fractured crafted (bloquea marcas) · dedalo/planes/presupuesto_30div_2026-12-19.md
 - 2026-12-19 · Dédalo · corrección · Vaal Cultivation Orb: un solo uso por objeto (ya con afijo Vaal no admite más). Cambia la ruta del Vertex · dedalo/CONOCIMIENTO.md
+- 2026-12-19 · Dédalo · decisión · Vertex: comprar ya cultivado con maldiciones (~24 div) en vez de craftear (~27 de media, un orbe por casco y bases sin cultivar a ~7 div) · dedalo/planes/presupuesto_30div_2026-12-19.md

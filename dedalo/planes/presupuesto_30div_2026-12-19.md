@@ -24,3 +24,6 @@ La calidad de maná anterior (20%) se sustituyó por Caster al usar Sibilant; se
 
 ## Cambio en el paso 2 (19/12 17:15)
 El Vaal Cultivation Orb solo se puede usar una vez por objeto. El Vertex comprado (6 chaos, ya con eficiencia de maná cultivada) no admite más orbes. Nueva ruta: comprar Vertex corruptos SIN afijo «(mutated)» (o sin corromper + Vaal Orb) y un orbe por casco. ~30% por intento → ~3-4 intentos de media; coste = intentos × (base + 1,05).
+
+## Cambio 2 en el paso 2 (19/12 17:19) · comprar hecho
+El Vertex sin cultivar más barato cuesta ~7 div (los baratos ya están todos cultivados). Craftear: ~8 div por intento × ~30% → media ~27 div (p90 ~56). Comprar uno YA con «+X to Level of all Curse Skills (mutated)»: ~24 div por +3 (visto el 19/12). → **Comprar hecho**. Buscar: The Vertex, Curse Skills ≥3, ordenar por precio; preferir el que conserve el crit; Ev/ES, caos y línea de atributos dan igual (Minos). Presupuesto: amuleto ~1 + Vertex ≤24-26 + runas 0,02 → el ahorro para la Legacy se retrasa.
