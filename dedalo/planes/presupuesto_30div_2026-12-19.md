@@ -16,3 +16,8 @@ Todo junto (1+2+3): jefe 1,169M → **2,122M (+81%)**, con Despair 2,625M; EHP 2
 - Amuleto: la esencia quita un prefijo AL AZAR (ES, vida o maná). Los tres casos siguen siendo positivos. Usar SIEMPRE omens del lado prefijo para no tocar el +3 (sufijo).
 - Vertex: aceptar cualquier +3 o más y parar; perder el crit es lo peor y aun así compensa. Mejor variante «Skill Gems have no Attribute Requirements».
 - El usuario compra y usa los orbes en el juego; Dédalo revisa cada resultado que pegue.
+
+## Resultado paso 1 (19/12 17:07) · HECHO
+Sinistral Crystallisation + Essence of the Breach quitó el **ES** (mejor caso). Calidad Caster 40% → +3 × 1,4 = +4 hechizos (el texto avanzado muestra el valor base +3 con «40% Increased»).
+Aprendido (Confirmado, objeto del usuario): el mod de Breach sale como **Fractured Crafted Prefix** («Breachlord's») y el objeto pasa a «Fractured Item» → ocupa el hueco de crafteado y el amuleto **ya no admite Forgemarks** (regla: no se marca un objeto con afijo fracturado). El Spirit por bucle de marcas en este amuleto queda descartado; habría que desecrar sin marcas o usar otra pieza.
+La calidad de maná anterior (20%) se sustituyó por Caster al usar Sibilant; se llegó a 40%.

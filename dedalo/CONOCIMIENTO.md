@@ -138,3 +138,6 @@ Método y herramienta: `dedalo/ingesta/METODO.md` y `ingesta.py` (fichas en `rec
 
 ## Bilibili 19/12/2026: el bucle de marcas es la técnica de moda en China
 Tres vídeos (老暗TY ×2, 迷之mian) usan lo mismo que Lolcohol: Forgemark sobre el afijo malo (también sobre un desecrado malo) y desecrar otra vez, en vez de Omen of Light + Annulment. Al final se reforjan las marcas. Aplicado a: arma física (sufijos) y amuleto con nivel/crit/res comprado ~5 div al que se le busca Spirit 40+ por desecración de prefijo (dice que vale 200+ div en anuncios). Motor: Spirit ≈5,9% por revelado de prefijo (11,9% con Echoes) → media ~17 (o ~8) revelados; el bucle de marcas cuesta ~la mitad que Light+Annul. Fichas en dedalo/ingesta/recetas/.
+
+## Essence of the Breach en joyería (Confirmado, amuleto del usuario 19/12/2026)
+Con Omen of Sinistral Crystallisation quitó un prefijo y puso «+20% to Maximum Quality» como **Fractured Crafted Prefix**; el objeto queda «Fractured Item» (ocupa el crafteado y bloquea Forgemarks). Sibilant Catalyst cambia el tipo de calidad a Caster y llega a 40%: +3 hechizos pasa a +4 (3 × 1,4). El texto avanzado (Ctrl+Alt+C) sigue mostrando el valor base.
