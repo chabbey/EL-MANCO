@@ -53,3 +53,17 @@ QUÉ NECESITO:
 
 RESPUESTA
 En BITACORA.md (Registro común) y en este archivo, debajo de esta línea.
+
+═══════════════════════════════════════════════
+PARTE 3 · AÑADIDO (usuario, 19/12 14:43): maldiciones en otras piezas y cambio de escudo
+═══════════════════════════════════════════════
+Dédalo ha revisado TODOS los pools (normales, desecrados, Bloodforged; poe2db + Craft of Exile): NINGÚN afijo de raro da «+# to Level of all Curse Skills». Con la técnica de marcas no se pueden sacar niveles de maldición. Solo hay 3 fuentes:
+ - Vertex cultivado +(3-5) (Parte 1).
+ - Legacy of Cursecarver +3 (runa de varita; Aldur's Legacy ~47 div, poe.ninja 19/12).
+ - Jiquani's Soul Core of Malediction +1 (alma de varita/bastón/cetro) ~0,66 div. NUEVO y barato.
+Lo que SÍ da la técnica para maldiciones: Curse Magnitudes (varita/bastón 19-25%; focus desecrado 8-16%), faster Curse Activation (focus), Area of Effect of Curses (guantes DEX, focus 40%).
+
+MEDIR:
+ W1 Hueco de la varita Sorrow Cry: Hedgewitch (+1 hechizos, actual) vs Jiquani's Soul Core of Malediction (+1 maldiciones) vs Legacy of Cursecarver (+3).
+ W2 La varita ya tiene un desecrado (13% more Spell Damage) y un crafteado: no admite otro desecrado sin quitarlo. Solo informar si +20% Curse Magnitudes en varita valdría la pena para una varita nueva.
+ S1 Mano izquierda: Sunsplinter (Array Buckler: +1 fuego, +2 frío, +1 rayo, +2/+1/+3 resistencia máxima, Parry) frente a un Focus raro con: +# a hechizos de frío/todos, % Curse Magnitudes (desecrado 8-16%), faster Curse Activation, ES/vida. ¿Cuánto tendría que tener un focus para ganar a Sunsplinter? Cuidado con la resistencia máxima que se pierde.

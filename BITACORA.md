@@ -125,3 +125,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · método · Nueva técnica de ingesta de crafteos de la comunidad (fichas + observaciones + estimación Wilson) · dedalo/ingesta/METODO.md
 - 2026-12-19 · Dédalo · estudio · 3 vídeos de bilibili ingeridos (bucle de marcas en arma y amuleto Spirit) · dedalo/ingesta/recetas/
 - 2026-12-19 · Dédalo · encargo · A Minos: posibilidades del Vertex (4 originales/4 cultivados, atributos justos) y del amuleto con bucle de marcas · encargos/Minos - posibilidades Vertex y amuleto.txt
+- 2026-12-19 · Dédalo · crafteo · Ningún afijo de raro da niveles de maldición; fuentes: Vertex, Legacy (+3, ~47 div), Jiquani's Soul Core of Malediction (+1, ~0,66 div). Pedido a Minos medir hueco de varita y Sunsplinter vs focus · encargos/Minos - posibilidades Vertex y amuleto.txt
