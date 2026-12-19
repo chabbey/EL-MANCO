@@ -76,3 +76,27 @@ python3 dedalo/ingesta/ingesta.py observar --mecanica bloodvial_eldra:body_es \
 python3 dedalo/ingesta/ingesta.py estimar [--mecanica X]   # probabilidades e intentos
 python3 dedalo/ingesta/ingesta.py ficha <id>               # receta + estimación de sus pasos de suerte
 ```
+
+## Barrido de la red (buscar crafteos nuevos)
+Cuándo: al empezar cada sesión de Dédalo, al salir un parche o hotfix, y cuando el usuario lo pida.
+
+1. **Qué buscar**
+   - Las mecánicas de la liga: Forgemark, Bloodvial, Bloodforged, desecración, Cultivation, esencias.
+   - Los slots que más se venden (poe.ninja/poe2/builds: anillos, botas, guantes, amuleto, casco ES).
+   - Los objetos de las builds del usuario.
+2. **Dónde, por orden**
+   - **Guías escritas:** Mobalytics (perfiles de creadores), Maxroll, poe-vault, game8. Se leen enteras en el navegador integrado.
+   - **YouTube:** buscar «poe2 1.0 craft <slot/mecánica>» con filtro de esta semana. Creadores ya seguidos: Anime Princess, Lolcohol, NomadXXxuu. De cada vídeo: descripción (suele enlazar la guía escrita), y subtítulos si hace falta.
+   - **poe.ninja builds:** ver qué llevan los mejores personajes y de dónde sale (mods Bloodforged, fracturados, desecrados).
+   - **Oficial:** notas de parche y hotfix (poe2db.tw/us/Version_X.Y.Z como espejo, el foro con WebSearch).
+   - **Reddit, trade2 y poe2wiki:** suelen bloquear. Si bloquean, no se busca otra vía: se usa lo que salga en buscadores o se pide al usuario que pegue el post.
+3. **Consultas tipo (WebSearch, modo estándar; extended si sale poco o viejo)**
+   - `poe2 1.0 <mecánica> craft guide`
+   - `poe2 <objeto o mod> craft`
+   - `"Conquerors of Wraeclast" craft profit`
+   - `poe2 <mecánica> odds attempts` (para encontrar intentos y aciertos)
+   Las de mecánicas o slots distintos se lanzan por separado y en el mismo turno.
+4. **Filtrar:** solo fuentes con fecha y versión 1.0 (o anteriores que el barrido histórico confirme vigentes). Se descartan las que repiten otra sin datos nuevos.
+5. **No repetir:** cada URL ingerida va a `fuentes.csv` (fecha, url, autor, ficha, estado). Antes de estudiar algo, se mira ahí.
+6. **Ingerir:** cada fuente nueva pasa por los pasos 1-8 de arriba. Las que solo traen números (intentos, aciertos) van directas a `observaciones.csv`.
+7. **Informe al usuario:** lista corta de lo nuevo, qué receta es y si le sirve a sus builds o para sacar beneficio.
