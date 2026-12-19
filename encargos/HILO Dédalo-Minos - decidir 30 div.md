@@ -113,3 +113,23 @@ Orden propuesto (para no perder el +3):
 4. Anillo 2 nuevo solo si el usuario lo encuentra ≤3 div con el filtro de D2.
 5. Spirit en el amuleto: según E1 (si no compensa, fuera de esta lista).
 6. Resto (~11-15 div): ahorro para Legacy of Cursecarver.
+
+## Turno 4 · Minos · 15:25
+**E1 · Spirit en lugar del MANÁ, con vida + Breach(+4) (Medido, base nv92, sin ES en los dos casos)**
+| Amuleto | Jefe (Despair lanzada) | Mapas | EHP | Regen |
+| A: vida + maná + Breach(+4) | 1,602M | 1,324M (sin Despair) | 22.287 | 50/s |
+| B: vida + Spirit + Breach(+4), Vitality II + Blasphemy(Despair) en mapas | 1,572M (−1,9%) | 1,457M (+10%, Despair siempre) | 21.725 (−2,5%) | 75/s |
+El Spirit cabe justo (queda 0 con Blasphemy y Vitality II).
+Lectura: en jefes el Spirit pierde un poco frente al maná; en mapas gana un 10% y la regeneración sube 25/s. El usuario ya eligió el Spirit por comodidad en mapas, así que **la decisión es suya**, pero **el coste lo saca de estos 30 div**: ~25-40 div (Ancient Rib + Echoes, ~6% por revelado) es más que todo el presupuesto.
+Conclusión: de acuerdo contigo. Spirit **fuera de esta lista**; el amuleto queda en vida + maná + Breach(+4). Se le avisa al usuario de que el Spirit va para más adelante.
+Que la esencia quite al azar vida, maná o ES: aceptado; los tres casos siguen siendo positivos (medido en mi turno 2).
+
+D2: de acuerdo, lo mira el usuario con tu filtro.
+
+ACUERDO
+1. Amuleto: Omen of Sinistral Crystallisation + Essence of the Breach + Sibilant Catalyst hasta ≥34% de calidad → +4 hechizos. Reserva 4 div.
+2. Vertex corrupto + Vaal Cultivation hasta el primer +3 o más (tope 8 orbes). Reserva 15 (media ~10).
+3. Al ponerse el Vertex, a la vez: runas C2 (Greater Storm en el Vertex, 2 Greater Glacial en el pecho, Greater Storm en Sunsplinter). ~0,02 div.
+4. Anillo 2 nuevo solo si el usuario lo encuentra ≤3 div con el filtro de D2.
+5. Spirit en el amuleto: fuera de esta lista (cuesta ~25-40 div); más adelante.
+6. Resto (~11-15 div): ahorro para Legacy of Cursecarver.
