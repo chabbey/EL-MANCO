@@ -145,3 +145,9 @@ Con Omen of Sinistral Crystallisation quitó un prefijo y puso «+20% to Maximum
 ## CORRECCIÓN Vaal Cultivation Orb (Confirmado en el juego por el usuario, 19/12/2026, 1.0.0c)
 Un objeto que YA tiene un afijo cultivado («Vaal Unique Modifier», sale como «(mutated)») NO admite otro Vaal Cultivation Orb: el juego dice que el objeto ya tiene un modificador Vaal. Es **un solo intento por objeto**. Lo anterior (varios orbes seguidos sobre el mismo casco) era falso.
 Consecuencia: para cultivar hay que usar un Vertex corrupto SIN «(mutated)», o uno sin corromper + Vaal Orb (0,02 div) y luego el orbe. Probabilidad de maldiciones por intento (Rango, pesos iguales y ~20% de 2 cambios): ~30%.
+
+## Varita Blood Mage: desecrado de Amanamu (Confirmado, poe2db Omen of the Liege + datos 1.0, 19/12/2026)
+- «(43-49)% more Spell Damage with Spells that cost Life» es **prefijo** de **Amanamu**, nivel 65, en varitas (el 71-81% es la versión de bastón).
+- Receta: **Omen of Sinistral Necromancy** (prefijo, 0,28 div) + **Omen of the Liege** (garantiza afijo de Amanamu en armas y joyería, 0,004 div) + **Preserved Jawbone** (hueso de armas, 0,014 div) → elegir en la Well of Souls.
+- «Omen of the Lich» no existe; el de Amanamu es Omen of the Liege.
+- Greater Essence of Sorcery en varita mágica: raro + (42-46)% more Spell Damage (al usuario le salió 43%).

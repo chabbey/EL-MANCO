@@ -62,3 +62,5 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 2. Cada precio que entra en un cálculo se mira **ese día** (poe.ninja o lo que pegue el usuario). Si no se puede mirar, se dice y el cálculo queda Pendiente.
 3. Si algo no se puede confirmar, se dice claramente **antes** de que el usuario gaste, y se propone una prueba barata primero (un solo uso, el objeto más barato).
 4. Nunca escribir como hecho lo que es suposición: etiqueta Condicional/Pendiente y explicarlo en la respuesta.
+
+5. **Nunca decir algo que no se sabe al 100%** (usuario, 19/12/2026 19:43). Si no está comprobado en los datos, primero se comprueba y luego se responde. Nunca un «sí» antes de mirarlo.
