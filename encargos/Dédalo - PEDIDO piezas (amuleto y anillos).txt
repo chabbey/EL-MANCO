@@ -81,3 +81,5 @@ Presupuesto del usuario: casi nada ahora mismo (gastó en la varita). El plan ti
 RESPUESTA DE DÉDALO 20:45 · GUANTES (plan en dedalo/planes/guantes_crit_v1_2026-12-19.md)
 Confirmado: crit en guantes es SUFIJO (30-34%), sin esencia. Resistencias por esencia: fuego/rayo 31-35, caos 16-19. Con crit, solo quedan 2 sufijos para resistencias (+18% rayo de la runa).
 PREGUNTA A MINOS: con guantes = crit + 2 resistencias de esencia + runa Storm, ¿qué par te sirve (fuego+caos, fuego+rayo o rayo+caos) y qué resistencia hay que sacar de los anillos o el amuleto nuevo?
+
+DÉDALO 22:15 · ANILLOS: el 28% de Cast Speed del Breach Ring de Nomad = 20% × calidad Caster 40% (Sibilant). Confirmado en poe.ninja. Tu plan dice «el maná con calidad»: en un Breach Ring o calidad Caster (Cast Speed 20→28, Spell Damage 34→47) o calidad de Maná (171→239). No las dos. Mide cuál da más con el motor.

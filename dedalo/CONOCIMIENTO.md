@@ -166,3 +166,11 @@ Consecuencia: para cultivar hay que usar un Vertex corrupto SIN «(mutated)», o
 - Bloodforged «Curse Skills have (30 — -50)% reduced Skill Effect Duration» (sufijo, nivel 65): peso **solo en CASCOS** (helmet 1, default 0). No sale en cinturón, anillo, amuleto ni arma. El casco del usuario es The Vertex (único corrupto): no admite marcas.
 - Alternativa confirmada: **Compressed Duration II** (soporte): 35% less Skill Effect Duration (I: 30%).
 - Ojo 1.0.0: Impending Doom ahora lanza Doom Blast al matar a un enemigo maldito, no al expirar la maldición.
+
+## Anillo de NomadXXxuu: de dónde sale el 28% de Cast Speed (Confirmado, poe.ninja API 19/12/2026 22:15)
+Breach Ring «Sorrow Turn»: implícito +20% to Maximum Quality, **Quality (Caster Modifiers) +40%** (catalizador Sibilant).
+- {desecrated} 28% increased Cast Speed = sufijo normal T1 (19-20%) × 1,4 de la calidad Caster. No es un afijo especial.
+- 47% increased Spell Damage = T1 (30-34%) × 1,4.
+- {fractured} 23% Critical Hit Chance for Spells (sale de una reforja de marca) · +171 maná · +42% fuego · {crafted} 5% maximum Mana.
+Su otro anillo (Mnemonic Ring) lleva calidad de MANÁ +20% y 20% Cast Speed desecrado (sin multiplicar).
+CONSECUENCIA para el pedido de Minos: en un Breach Ring hay que ELEGIR el tipo de calidad: Caster (+40% a Cast Speed y Spell Damage) o Mana (+40% al maná). No las dos.
