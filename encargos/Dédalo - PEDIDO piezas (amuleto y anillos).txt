@@ -10,17 +10,19 @@ PRIORIDAD 1 · AMULETO (+15% de daño)
 - Fire Resistance: 18% o más (mínimo para quedar en 75)
 - Vida y maná: lo que se pueda; hoy lleva +135 de vida y +101 de maná
 
-PRIORIDAD 2 · ANILLO 2 (sustituye a «Eagle Circle», +10%; +15% con Spell Damage)
+PRIORIDAD 2 · ANILLO 2 · BASE: Breach Ring (sustituye a «Eagle Circle», +10%; +15% con Spell Damage)
 - Cast Speed: 20%
 - Cold Resistance: 12% o más
 - Chaos Resistance: 12% o más
 - Maná de base para llegar a ~200 con calidad
-- Spell Damage si se puede
+- Spell Damage (el Breach Ring lo admite: NomadXXxuu lleva 47%)
 (Sin el +29 Str faltan 7 de fuerza: Minos lo saca del árbol.)
 
-PRIORIDAD 3 · ANILLO 1 (sustituye a «Chimeric Band», +9%; +14% con Spell Damage)
+PRIORIDAD 3 · ANILLO 1 · BASE: Breach Ring (sustituye a «Chimeric Band», +9%; +14% con Spell Damage)
 - Cast Speed: 20%
 - Cold Resistance: 51% o más en total
 - Chaos Resistance: 17% o más
 - Maná de base para llegar a ~200 con calidad
-- Spell Damage si se puede
+- Spell Damage (el Breach Ring lo admite: NomadXXxuu lleva 47%)
+
+NOTA ANILLOS: base Breach Ring (implícito +20% to Maximum Quality, ayuda a subir el maná con calidad). Los mínimos de resistencia son totales: no cuentan con implícitos de Sapphire/Amethyst.
