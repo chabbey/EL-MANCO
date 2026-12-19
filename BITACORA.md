@@ -118,3 +118,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · encargo · A Minos: medir Legacy of Cursecarver (+3 maldiciones) frente a Hedgewitch (+1 hechizos) en la varita Sorrow Cry, y la opción +6 (Runeseeker's Call) · encargos/Minos - Legacy of Cursecarver en varita.txt
 - 2026-12-19 · Dédalo · crafteo · Estudio a fondo: reglas de marcas confirmadas (tope ilvl 64 solo en el normal, mismo lado, una reforja), crafteados/Astrid/aleaciones, guía de bastón de anime princess; nuevo comando `bucle` · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · crafteo · Vertex con +3-5 maldiciones (Cultivation): ~10-15 div, 2,65 orbes de media (Rango); presupuesto 30 div · dedalo/planes/vertex_maldiciones_v1_2026-12-19.md
+- 2026-12-19 · Dédalo · crafteo · Decisión del usuario: craftear el Vertex con maldiciones (no comprar uno de +3 a 24 div); presupuesto 30 div · dedalo/planes/vertex_maldiciones_v1_2026-12-19.md
