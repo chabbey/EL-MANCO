@@ -25,3 +25,9 @@ Coste esperado: 6,5 + 3-4 orbes (~3,5-4,5 div) ≈ 10-11 div; malo (p90) ≈ 15 
 - CORRECCIÓN: el Vertex tiene 4 cultivados posibles, no 5: +(3-5) maldiciones, (5-10)% atributos, (13-17)% eficiencia de coste de maná, (20-30)% prob. de alterar. «50% reduced Attribute Requirements» es un afijo ORIGINAL (poe2db).
 - poe2wiki: hipótesis de ~20% de cambiar 2 afijos (80% cambia 1). Algunas únicas tienen afijos que el orbe no puede cambiar (bug reportado en Plaguefinger, foro GGG).
 - Nueva simulación (Rango): 20% dos cambios y pesos iguales → 2,54 orbes de media, p90 5, coste ~9,4 div; si la maldición pesa la mitad → 3,36 orbes, p90 6, ~10,4 div. P(más de 8 orbes) 0,2-1,6%.
+
+## Medidas de Minos (19/12, base v7) → reglas finales
+- Aceptar CUALQUIER resultado con +3 o más a maldiciones y parar: +41% (+3, sin crit) a +102% (+5) de daño contra jefe. Solo duele perder el crit (−7% frente al techo); perder caos, Ev/ES% o la línea de atributos no cambia el daño.
+- Atributos: no se rompe nada. Mejor «Skill Gems have no Attribute Requirements» (baja Int de 157 a 86).
+- ANTES de ponérselo: recolocar ~31% frío y ~27% rayo en otras piezas (el casco actual las da). Con eso el EHP queda −8%.
+- Con Legacy of Cursecarver además: +121% (+127% con Despair).

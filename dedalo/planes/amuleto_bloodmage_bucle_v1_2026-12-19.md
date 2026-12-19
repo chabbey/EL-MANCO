@@ -35,3 +35,8 @@ Por vuelta: 1 Forgemark + 1 Ancient Rib (+ Echoes). Spirit ≈ 17 vueltas. Lími
 - Solo el desecrado se elige; las marcas se reforjan al azar.
 - Una sola reforja por objeto; después queda fracturado y no admite marcas.
 - Comentarios en bilibili: «30 div y nada». Ir con límite.
+
+## Medidas de Minos (19/12) → cambia la prioridad
+1) +4 a hechizos: +15,7% de daño. 2) % vida en lugar del ES: +3% EHP. 3) Spirit: sin valor hasta elegir qué gema meter.
+Quitar los +36 ES baja el daño un 2,1% (Pendiente de investigar por qué).
+Conclusión: el bucle de marcas para Spirit NO es prioridad. Lo primero es el +4 (ruta del catalizador Sibilant ≥34% de Anime Princess, ver CONOCIMIENTO).
