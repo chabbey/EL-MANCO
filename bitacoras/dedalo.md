@@ -43,3 +43,8 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Piezas a craftear: 1) espada a dos manos (Greatsword): % físico, precisión, físico plano, +melee, vel. ataque; Bloodforged de Sand Disks (13/51). 2) guantes de armadura: +melee (38/51) + vida + físico plano + vel. ataque. 3) amuleto: +melee (40/51) + vida + Spirit. 4) anillos: vida, rareza, físico plano, resistencias. 5) botas: velocidad + vida + resistencias.
 - Motor v2 (Rango): Greatsword, prefijo % físico T1-2 6,5% con Perfect Exalted + Omen; guantes +melee 0,9% por sufijo (pieza cara y buscada); amuleto +melee 0,8%.
 - Estado: pendiente de precios (Pluto o el usuario).
+
+### 2026-12-19 — Crafteos para hacer currency (búsqueda web)
+- Fuentes: bugfree.gg (10/12), timesaver.gg (precios poe.ninja 16/12), poe2.junhots.com (craft finder), poebuilds.cc (vídeos 1.0), outputlag/fextralife. Reddit bloqueado para el navegador; solo citas indirectas.
+- Ideas: (1) básico esencia + desecración en casco +2 esbirros / botas / pecho: ~4-5 div de coste, 20+ div si salen buenos tiers; (2) fracturar bases con un T1 y 4 afijos fracturables (en 1.0 el desecrado no cuenta); (3) Omen of Sanctification + Divine en cetro +4 esbirros (~20% a +5); (4) apuestas de Bloodvial: Sevira en cinturón por +1 charm, Komaki en armas; (5) vender Forgemarks perfect (~2,75 div) y usar los baratos (~1 ex).
+- AVISO: bugfree y u4gm dicen que los Forgemarks tienen tope de nivel de objeto 64; poe2db no lo muestra. Si es cierto, el cálculo de Forgemark perfect en amuleto ilvl 82 no vale. Pendiente de verificar en el juego.
