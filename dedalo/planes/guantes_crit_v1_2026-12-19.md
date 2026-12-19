@@ -13,3 +13,11 @@ Ruta (más barata):
 4. Omen of Dextral Exaltation + Greater Exalted → último sufijo (otra resistencia).
 5. Runa Greater Storm en el hueco (+18% rayo).
 Coste sin la base: < 0,5 div (precios 20:10).
+
+## Corrección 20:42 (verificado con dedalo/verificar_pasos.py)
+Solo cabe UNA esencia (Greater solo en mágico; 1 crafteado). Plan válido:
+1. Guantes mágicos con (30-34)% Critical Hit Chance.
+2. Greater Essence of Ruin → raro + caos 16-19% (el caos es el más difícil: ~2% con Exalted).
+3. Omen of Dextral Necromancy + Preserved Rib → elegir fuego entre 3 (~28% estimado).
+4. Exalted SIN omen (los sufijos ya están llenos) → prefijos, buscando maná.
+5. Greater Storm Rune en el hueco.
