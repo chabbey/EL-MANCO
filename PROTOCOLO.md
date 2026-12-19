@@ -1,5 +1,7 @@
 # Protocolo de bitácoras — EL MANCO
 
+> Al empezar cualquier conversación, leer primero PERSONAJE.md (cómo funciona el personaje: el maná es la defensa y la vida es el recurso).
+
 Todo el equipo (Minos, Dédalo, Dante; Pluto cerrado el 2026-12-18, su mercado lo lleva Minos) guarda su memoria en este repositorio: así ningún agente depende de su memoria de chat y cada liga empieza desde lo aprendido.
 
 ## Dónde escribe cada uno
