@@ -111,3 +111,18 @@ Coste según comentario: >20 div. Último vídeo del canal a 19/12: el del amule
 | 1.0.0c · dic 2026 | Las únicas Vaal y Ezomyte muestran en el texto que admiten Vaal Cultivation Orb / Aldur's Legacy. | Notas 1.0.0c |
 Extraoficial: hipótesis ~20% de cambiar 2 afijos (poe2wiki, sin muestra publicada); pruebas 0.4 de koni_pu3 (~40 objetos: funciona en doble corruptos, Architect's Orb después, algunas únicas con afijos inmunes); vídeo corto 0.5 «Easy +4 Curse Skills Vertex» (Vaal Orb + Cultivation). Nadie publica pesos.
 Estado hoy (1.0.0c): 4 originales cambiables, 4 cultivados posibles (maldiciones +3-5, atributos, eficiencia de maná, alteraciones). poe2db aún muestra el texto original antiguo de los requisitos de atributos (anterior a 0.4.0).
+
+## Pecho ES con Heart of Ice (Anime Princess, 19/12/2026)
+Fuente: vídeo RcVILpCdxKU y guía escrita en Mobalytics (método de xshiroo). Para builds de frío (Spark Comet Stormweaver).
+Barrido: Bloodvials nacen en 1.0.0 (11/12/2026); sin cambios en 1.0.0b/c. 1.0.0 también hizo que la única Pandemonius otorgue Heart of Ice.
+Pasos:
+1. Comprar varios pechos ES **mágicos** con +# to Spirit (Vile Robe, ilvl 75+).
+2. Orb of Augmentation si no tiene sufijo.
+3. Greater Essence of Enhancement → rare + 68-79% increased Energy Shield (prefijo).
+4. Omen of Greater Exaltation + Omen of Dextral Exaltation + Greater Exalted Orb → 2 sufijos más (deja libre un prefijo).
+5. Bloodvial of Eldra sobre el peor sufijo → Forgemaster's Bench → reforjar. Buscar «Grants Skill: Heart of Ice». Paso de suerte.
+6. Solo si sale: Ancient Rib + Omen of Abyssal Echoes → buscar flat ES. Si falla: Omen of Light + Orb of Annulment (el truco de marcas no sirve: tras reforjar todo queda fracturado y no se puede marcar).
+7. Armourer's Scrap a 20%, Artificer's Orb, 2 Greater/Perfect Iron Rune.
+Datos medidos en el vídeo (Extraoficial, muestra pequeña): resultados vistos en pecho ES: Gain % of max Life as extra max ES, Elemental Damage Recouped as Life, Withering Presence, Corrupted Blood cannot be inflicted, Heart of Ice. Heart of Ice salió 1 de 24 en el lote y 1 de ~10 antes → ~2/34 ≈ 6% (Rango 4-10%). No son pesos iguales.
+Coste: Bloodvial ~0,4 div (5 por 2 div) = la parte cara; 24 intentos ≈ 10 div solo en vials. Resultado 659 ES. Ella lo tasó en 82-140 div (precio pedido, no venta: Pendiente de Pluto).
+Cálculo Dédalo: con p≈6%, media ~17 intentos; p90 ~37. Coste por acierto ≈ 17 × (0,4 vial + base + esencia + exalt + 2 omens). Rentable solo si se vende muy por encima de eso.
