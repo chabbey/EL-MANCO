@@ -36,3 +36,10 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Método de la guía: base ilvl 75+ con +3 a hechizos FRACTURADO → Essence of the Breach (+20% de calidad máxima, también fracturado en 1.0) → Chaos para Spirit (los dos fracturados no se pierden) → Skittering Catalysts 40% + Omens Dextral, Catalysing y Greater Exaltation + Perfect Exalted (velocidad de lanzamiento) → Preserved Collarbone en el último prefijo → Sibilant Catalysts ≥34% de calidad de caster: el +3 pasa a +4.
 - Cálculo con el motor v2 (Solar ilvl 82, pesos CoE, Rango): Spirit por Chaos normal 1,38% (~72 Chaos cualquier tier; ~193 para ≥43). Con Greater Chaos solo salen tiers ≥46: Spirit ≥43 en ~103 Greater Chaos. Perfect Chaos: solo T1, ~157.
 - Estado: pendiente. Para el Blood Mage cambia el plan del amuleto: +4 en vez de +3 (≈ +15% por nivel según la regla de la bitácora; Condicional, lo mide Minos). Faltan: maná (prefijo) y Dex ≥6, y comprobar que el Blood Mage quiere velocidad de lanzamiento.
+
+### 2026-12-19 — Clase más jugada y piezas para craftear (venta)
+- Fuente: poe.ninja, liga Conquerors of Wraeclast (19/12/2026, ~03:45): Master at Arms 23,1% (28.666 personajes), Acolyte of Chayula 13,4%, Infiltrator 10,0%, Deadeye 6,3%, Infernalist 6,0%. Mods leídos de los raros de 51 Master at Arms de nivel 97-99.
+- Perfil Master at Arms: sin críticos (100%), físico 88%; Engage/Eviscerate/Sandblast; 56% dos espadas a dos manos.
+- Piezas a craftear: 1) espada a dos manos (Greatsword): % físico, precisión, físico plano, +melee, vel. ataque; Bloodforged de Sand Disks (13/51). 2) guantes de armadura: +melee (38/51) + vida + físico plano + vel. ataque. 3) amuleto: +melee (40/51) + vida + Spirit. 4) anillos: vida, rareza, físico plano, resistencias. 5) botas: velocidad + vida + resistencias.
+- Motor v2 (Rango): Greatsword, prefijo % físico T1-2 6,5% con Perfect Exalted + Omen; guantes +melee 0,9% por sufijo (pieza cara y buscada); amuleto +melee 0,8%.
+- Estado: pendiente de precios (Pluto o el usuario).
