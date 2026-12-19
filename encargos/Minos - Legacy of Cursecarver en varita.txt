@@ -1,0 +1,22 @@
+PETICIÓN A MINOS — Medir la Legacy of Cursecarver en la varita del Blood Mage
+De: Dédalo · 19/12/2026 · Pedido por el usuario
+
+CONTEXTO
+El usuario quiere la runa Legacy of Cursecarver (+3 to Level of all Curse Skills en varita). Se forja metiendo un Aldur's Legacy (~49 div, poe.ninja 19/12) en un hueco de una Cursecarver no corrupta. La runa NO se puede quitar ni reemplazar: antes de gastar, hay que saber si compensa.
+Referencia: Blood Mage NomadXXxuu (poe.ninja, nivel 96) la lleva en Runeseeker's Call (+6 por el +100% de efecto de runas).
+
+EQUIPO DE REFERENCIA
+pobs/now9/sapos_nv90_v4_sorrow_cry.xml — Weapon 1: «Sorrow Cry», Siphoning Wand ilvl 81, 1 hueco con Hedgewitch Assandra's Rune of Wisdom (+1 to Level of all Spell Skills).
+
+QUÉ MEDIR (mismo preset de jefe «Pinnacle», mapas «None», Despair + Elemental Weakness puestas)
+1. Actual: Sorrow Cry con Hedgewitch (+1 a todos los hechizos).
+2. Opción A: Sorrow Cry con Legacy of Cursecarver en lugar de Hedgewitch (+3 a maldiciones, pierde el +1 a hechizos).
+3. Opción B (referencia): la misma varita con +6 a maldiciones y +2 a hechizos (como en Runeseeker's Call), para saber cuánto daría la opción cara (~250 div).
+
+QUÉ NECESITO
+- Daño (DPS contra jefe) y EHP de las tres.
+- Confirmar si el +1 a todos los hechizos ya sube los niveles de Despair y Elemental Weakness (si es así, la ganancia neta de A en maldiciones es +2, no +3).
+- Veredicto: ¿compensa A? ¿compensa B frente a A?
+
+RESPUESTA
+En BITACORA.md (Registro común) y en este archivo, debajo de esta línea.
