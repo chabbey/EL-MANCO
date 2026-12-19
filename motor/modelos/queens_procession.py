@@ -12,7 +12,11 @@ Cálculo:
   intervalo          = 0,3 / (1 + CDR)
   DPS                = daño por explosión / intervalo × tiempo que pasas corriendo
 Etiqueta: Calculado (modelo), SIN VALIDAR con daño visto en el juego.
-Uso: python3 queens_procession.py pob.xml [tiempo_corriendo=1.0]
+IMPORTANTE: Queen's Procession no existe en PoB, así que su grupo desaparece del
+XML y la CDR de sus soportes no llega al modDB. Hay que pasarla a mano
+(Cooldown Recovery II = +40, Cooldown Recovery I = +30), mirando las gemas del
+personaje en poe.ninja.
+Uso: python3 queens_procession.py pob.xml [tiempo_corriendo=1.0] [cdr_soportes=0]
 """
 import sys
 sys.path.insert(0, '/home/claude/study/plus25')
@@ -41,9 +45,20 @@ function qp_scan()
  return best, bestg, cdr
 end'''
 
-def medir(xml, uptime=1.0):
+def medir(xml, uptime=1.0, cdr_soportes=0):
+    # Shadow Illusion usa el set de armas que llevas al correr: probamos los dos y nos quedamos con el mejor
+    import re
+    best = None
+    for ws in ('1', '2'):
+        x2 = re.sub(r'(<ItemSet [^>]*?)weaponSet="\d"', r'\1weaponSet="%s"' % ws, xml)
+        r = _medir(x2, uptime, cdr_soportes); r['set_armas'] = ws
+        if best is None or r['dps'] > best['dps']: best = r
+    return best
+
+def _medir(xml, uptime=1.0, cdr_soportes=0):
     S = Sess(); S.load(xml); c = S.calc()
     eng.rt.execute(LUA); hit, grp, cdr = eng.rt.globals().qp_scan()
+    cdr = cdr + cdr_soportes
     interval = BASE_INTERVAL / (1 + cdr / 100)
     return {'golpe_explosion': round(hit), 'grupo': grp, 'cdr_pct': cdr,
             'intervalo_s': round(interval, 3), 'explosiones_s': round(1 / interval, 2),
@@ -51,4 +66,5 @@ def medir(xml, uptime=1.0):
 
 if __name__ == '__main__':
     up = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
-    print(medir(open(sys.argv[1]).read(), up))
+    cs = float(sys.argv[3]) if len(sys.argv) > 3 else 0
+    print(medir(open(sys.argv[1]).read(), up, cs))
