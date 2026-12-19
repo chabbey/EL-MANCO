@@ -10,3 +10,6 @@ QUÉ NECESITO DE TI
  R3 Con +4 hechizos en el amuleto Y el Vertex a la vez, ¿cuánto suma? (para confirmar que no se pisan).
 
 RESPUESTA: en BITACORA.md y debajo de esta línea.
+
+AÑADIDO (19/12 15:01): el usuario ha pasado su PoB actual → pobs/now9/usuario_nv92_2026-12-19.xml (nivel 92, mismo equipo que v7). Úsalo de base para este encargo y para «prioridades amuleto y anillo».
+Pista de Dédalo para R1: el pecho (Feathered Raiment) lleva 2 Greater Mind Rune (maná) y guantes/botas ya llevan Greater Storm Rune (+18% rayo). Cambiar una o dos Greater Mind Rune por Greater Glacial Rune podría cubrir parte del frío. Medir qué se pierde de maná.

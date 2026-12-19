@@ -130,3 +130,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · decisión · Con las medidas de Minos: Vertex aceptar cualquier +3 o más (recolocar frío/rayo antes); Legacy sí; Jiquani no; Sunsplinter se queda; amuleto: primero +4 hechizos, no Spirit · dedalo/planes/
 - 2026-12-19 · Dédalo · decisión · Propuesta 30 div: runas de resistencia → Vertex (reserva 15) → amuleto +4 (4) → ahorro Legacy; vida % en amuleto descartada (~50 div para +3% EHP). Confirmación pedida a Minos · dedalo/planes/presupuesto_30div_2026-12-19.md
 - 2026-12-19 · Dédalo · encargo · A Minos: orden de prioridades de afijos del amuleto y del peor anillo, con mínimo aceptable · encargos/Minos - prioridades amuleto y anillo.txt
+- 2026-12-19 · Dédalo · datos · PoB actual del usuario (nivel 92) guardado para Minos · pobs/now9/usuario_nv92_2026-12-19.xml
