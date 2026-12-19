@@ -17,6 +17,10 @@ El maná lo subimos con calidad (el valor de base antes de calidad lo calculas t
 Objetivo de referencia: el mismo tipo de Breach Ring.
 Para que nos cuadren las resistencias necesitamos: Cold Resistance 51% o más (en total) y Chaos Resistance 17% o más.
 
+RESISTENCIAS: lo que necesitamos ENTRE LAS TRES PIEZAS (amuleto + anillo 1 + anillo 2), medido con el motor:
+  Fire Resistance 18% · Cold Resistance 74% · Chaos Resistance 45% · Lightning: nada (el resto del equipo ya la cubre)
+  Repártelo entre las tres como mejor te salga. (Los mínimos por pieza de arriba son una forma de repartirlo, no la única.)
+
 Qué puede salir en un Breach Ring y cómo conseguirlo lo miras tú.
 
 ══════════ TODA LA INFORMACIÓN DE MINOS (léela entera antes de planificar) ══════════
