@@ -22,7 +22,7 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 
 ## Reglas a vigilar
 
-- **PENDIENTE de verificar en el juego**: bugfree.gg y u4gm dicen que los Forgemarks tienen nivel de objeto máximo 64 y los Bloodvials nivel de modificador mínimo 65. poe2db no lo muestra. Si es cierto, no hay Forgemark en objetos de nivel 82.
+- Tope de nivel de los Forgemarks: bugfree.gg cita el tooltip del Vermilion Gold (Forgemark NORMAL) con nivel de objeto máximo 64. Lolcohol (vídeo 18/12) usa Sanguine Iron (GREATER) en una daga de endgame (~480 pDPS): el tope parece solo del normal. Pendiente de confirmar en el juego para Greater/Perfect.
 - Un objeto solo se reforja una vez; tras reforjar queda con fracturados y no admite más Forgemark.
 - Reddit bloquea el navegador de Claude: usar fuentes que lo citen.
 
@@ -52,3 +52,17 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 - The Vertex (es única Vaal) — afijos cultivados posibles: +(3-5) a maldiciones; (5-10)% atributos; (13-17)% eficiencia de coste de maná; (20-30)% de probabilidad de alterar; «Equipment and Skill Gems have 50% reduced Attribute Requirements». Pesos no publicados: con pesos iguales, ~20% (1 cambio) a ~40% (2 cambios) por orbe de sacar el de maldiciones (Rango). Puede quitar la línea de «sin requisitos de atributos».
 - No está confirmado si otro orbe puede quitar un cultivado bueno. Precio 19/12: Vaal Cultivation Orb ~1,15 div; The Vertex ~6,5 div.
 - Estrategia: Vertex barato → Vaal Orb (si no está corrupto) → Cultivation hasta +3-5 maldiciones; parar en cuanto salga. Alternativa: comprar uno ya cultivado con maldiciones.
+
+## Truco Forgemark/Bloodmark + desecración (Lolcohol, «PoE 2 Budget Crafting a Physical Dagger with Forgemarks», 18/12/2026)
+
+Idea: un desecrado malo no se quita con Omen of Light + Annulment (caro) ni se repite con Abyssal Echoes (~55 ex): se tapa con una MARCA y se vuelve a desecrar.
+1. Comprar daga mágica (Storm Dagger, más barata que Plate Piercer) con % físico T2 y buen sufijo (~10 div con T2).
+2. Greater Essence of Abrasion → raro con físico plano T3.
+3. Omen of Dextral Necromancy + Preserved Jawbone → desecrar sufijo. Buscar: velocidad de ataque (lo mejor), crítico, máx. impalamientos.
+4. Si sale mal: Bloodvial of Komaki (~18-19 chaos) ENCIMA del desecrado malo (bloodmark en un sufijo a elegir) → desecrar otra vez.
+5. Si vuelve a salir mal: Sanguine Iron (Greater Forgemark, ~19 chaos) encima del desecrado malo → desecrar otra vez. Repetir con más Sanguine Iron (hasta salir 16% vel. ataque T5).
+6. Perfect Exalted en el último prefijo (salió físico híbrido). Si sale mal, Sanguine Iron encima.
+7. Mesa del Maestro Forjador: revela y FRACTURA todas las marcas a la vez (salió «Trigger Engulf in Darkness» de Komaki).
+8. Extras: runa Masa (+2%), Divine para subir tiradas.
+Resultado del vídeo: ~480-500 pDPS, anunciado entre 35 y 85 div (precios de anuncios, «no sé si vale tanto»). Vender los fallos.
+Lección: un objeto puede llevar varias marcas a la vez (Forgemarks + 1 Bloodmark) y se reforja todo junto; las marcas sirven para «borrar» un afijo malo por ~1 div.
