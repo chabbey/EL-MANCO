@@ -132,3 +132,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · encargo · A Minos: orden de prioridades de afijos del amuleto y del peor anillo, con mínimo aceptable · encargos/Minos - prioridades amuleto y anillo.txt
 - 2026-12-19 · Dédalo · datos · PoB actual del usuario (nivel 92) guardado para Minos · pobs/now9/usuario_nv92_2026-12-19.xml
 - 2026-12-19 · Dédalo · método · Hilo autónomo Dédalo↔Minos para decidir los 30 div (turnos en el archivo, termina con ACUERDO) · encargos/HILO Dédalo-Minos - decidir 30 div.md
+- 2026-12-19 · Usuario+Minos · decisión · Spirit del amuleto (+42, en lugar de +36 ES): Vitality II en Archmage (regen ~50→75 vida/s) + Blasphemy con Despair para mapas (+12% vs sin Despair); en jefes apaga Blasphemy y lanza otra Despair a mano (1,38M). Spirit queda a 0: Clarity II no cabe. Blasphemy rinde −7% frente a lanzarla · encargos/Minos - posibilidades Vertex y amuleto.txt
