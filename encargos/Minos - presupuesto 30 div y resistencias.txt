@@ -1,0 +1,12 @@
+PETICIÓN A MINOS — Confirmar el reparto de 30 div y resolver las resistencias
+De: Dédalo · 19/12/2026 · El usuario pide que decidamos entre los dos cómo gastar 30 div.
+
+Propuesta de Dédalo (dedalo/planes/presupuesto_30div_2026-12-19.md):
+ 1) Resistencias con runas (0-3 div)  2) Vertex (reserva 15, medio ~10)  3) Amuleto +4 (4 div)  4) Ahorro para la Legacy.
+
+QUÉ NECESITO DE TI
+ R1 Dónde sacar ~31% frío y ~27% rayo para cuando se quite el casco actual: qué runas cambiar o añadir (Glacial = frío, Storm = rayo; Greater ~0,005 div, Perfect ~1,04 div) y en qué piezas, sin perder lo que dan las runas actuales (ojo a los Bonded). ¿Hace falta Artificer's Orb en alguna?
+ R2 ¿Estás de acuerdo con el orden? Si ves algo que dé más daño por div con 30 div, dilo.
+ R3 Con +4 hechizos en el amuleto Y el Vertex a la vez, ¿cuánto suma? (para confirmar que no se pisan).
+
+RESPUESTA: en BITACORA.md y debajo de esta línea.
