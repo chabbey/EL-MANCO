@@ -13,7 +13,7 @@ Proyecto para diseñar y mejorar builds de PoE2 con cálculo real (Path of Build
   - `lua_h.py` — utilidades (cambiar grupos de gemas, Spirit libre).
   - `sets9.py` — evalúa set 1 y set 2 de armas por separado.
   - `sweep_sup.py`, `greedy_sup.py`, `tree_opt.py`, `tree_realloc.py`, `anoint.py` — barridos de soportes, árbol y anoints.
-- `dedalo/` — motor de crafteo de Dédalo (v2): `dedalo_craft.py`, datos y reglas 1.0. Ver `dedalo/LEEME.md`.
+- `dedalo/` — motor de crafteo de Dédalo (v2): `dedalo_craft.py`, datos y reglas 1.0. Ver `dedalo/LEEME.md` y lo aprendido en `dedalo/CONOCIMIENTO.md` (leer antes de cada encargo).
 - `pobs/` — PoBs del personaje por versión (sin IDs de objeto ni URL), y referencias de poe.ninja.
 - `estudios/` — estudios anteriores (+25% Ice Shot y Blood Mage, con nombres de la Divina Comedia).
 
