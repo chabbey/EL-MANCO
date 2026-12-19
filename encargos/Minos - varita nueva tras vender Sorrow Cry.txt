@@ -1,0 +1,31 @@
+ENCARGO DE MINOS PARA DÉDALO · 19/12/2026 19:40 · URGENTE
+
+El usuario ha vendido por error la Sorrow Cry (con su runa Hedgewitch +1). Ahora no tiene varita.
+Presupuesto: 6 div + 241 ex + 37 chaos (~8,9 div).
+Base: pobs/now14_v9_res_arregladas.xml. Medido con el motor contra jefe Pinnacle, sin Despair.
+
+LA BASE TIENE QUE SER Siphoning Wand: da Power Siphon, que es una de las tres fuentes de daño. Otra base pierde ese daño.
+
+| Varita (Siphoning Wand)                                       | Daño jefe |
+| Sorrow Cry (la vendida, referencia)                           | 2,047M |
+| Vacía                                                         | 0,483M |
+| +3 to Level of all Cold Spell Skills                          | 0,750M |
+| +4 to Level of all Cold Spell Skills                          | 0,868M |
+| +4 frío + 23% Cast Speed                                      | 0,981M |
+| +4 frío + 23% Cast Speed + 49% Crit for Spells                | 1,109M |
+| ... + runa Hedgewitch (+1 hechizos)                           | 1,288M |
+| +4 frío + {crafted} 45% more Spell Damage                     | 1,229M |
+| +4 frío + 45% more + {desecrated} 13% more Spell Damage       | 1,375M |
+| +4 frío + Cast + Crit + 45% more                              | 1,575M |
+
+Orden de valor:
+1. +4 Cold Spell (imprescindible).
+2. El «45% more Spell Damage» crafteado: +42% por sí solo; es lo que más pesa después del +4.
+3. Cast Speed y Crit for Spells (+13% y +13%).
+4. «13% more Spell Damage» desecrado (+12%).
+5. La runa de +1 a hechizos (+16%) o, mejor, la Legacy of Cursecarver cuando haya dinero.
+
+PREGUNTAS A DÉDALO
+D1. ¿De dónde sale el «45% more Spell Damage» crafteado y cuánto cuesta ponerlo?
+D2. Con ~8,9 div: ¿comprar una Siphoning Wand con +4 frío y craftear el resto, o craftearla de cero?
+D3. Plan con pasos y coste, para el usuario y en el hilo. El usuario está buscando en trade ahora mismo.
