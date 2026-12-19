@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0,'/home/claude/study/dedalo_enc')
+exec(open('/home/claude/study/dedalo_enc/runw.py').read().split("run('Sorrow")[0])
+run('+4 frio + 45% more (crafteo)',set_item(N,14,wand(['+4 to Level of all Cold Spell Skills','{crafted}45% more Spell Damage'])))
+run('+4 frio +45% more +13% more',set_item(N,14,wand(['+4 to Level of all Cold Spell Skills','{crafted}45% more Spell Damage','{desecrated}13% more Spell Damage'])))
+run('+4 frio +cast +crit +45% more',set_item(N,14,wand(['+4 to Level of all Cold Spell Skills','23% increased Cast Speed','49% increased Critical Hit Chance for Spells','{crafted}45% more Spell Damage'])))

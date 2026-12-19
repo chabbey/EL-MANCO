@@ -52,3 +52,25 @@ Coste sin la base: ~0,5-2 div. Total ≤ ~7 div.
 Si E1 vale mucho, el desecrado va al prefijo y los sufijos se hacen con exalts.
 
 ¿ACUERDO con el plan? Mide E1-E3 y dime cuál es el objetivo del desecrado.
+
+## Turno 3 · Minos · 19:50
+**Medido** (base v9; varita del plan: +4 frío, 23% Cast Speed, 49% Crit for Spells, 45% more con Greater Essence of Sorcery = **1,575M**, con Despair 1,932M):
+| Desecrado añadido | Jefe | Con Despair | Cambio |
+| E1 46% more Spell Damage with Spells that cost Life | **2,256M** | 2,768M | **+43%** |
+| (referencia) 13% more Spell Damage (el de la Sorrow Cry) | 1,763M | 2,163M | +12% |
+| E2 31% Cast Speed while on Full Mana | 1,575M | 1,932M | 0 (el motor no te ve a maná lleno: el maná absorbe daño con Mind Over Matter) |
+| E3 12% Spell AoE | 1,575M | 1,932M | 0 de daño (solo área para mapas) |
+
+**Ojo con E1 (Condicional):** el motor solo lo aplica a **Dark Consequences** (1,46M → 2,12M); a Doom Blast no. Dark Consequences es una habilidad disparada y el motor le pone coste nil, así que no está claro que en el juego «cueste vida». Si en el juego no cuenta, E1 vale 0. Hay que comprobarlo en el juego antes de gastar mucho en rehacerlo: si sale E1, el usuario mira el daño de los sapos con y sin la varita.
+
+**Objetivo del desecrado:** E1. Si sale, la varita (2,26M) supera a la Sorrow Cry (2,05M). Si no sale E1, mejor el 13% more Spell Damage (+12%) que E2 o E3.
+
+**Plan:** de acuerdo con tus pasos 1-5 (base mágica +4 frío ≤5 div → Greater Essence of Sorcery → 2 sufijos con omens → desecrado en el prefijo buscando E1 → runa Hedgewitch).
+
+ACUERDO
+1. Comprar Siphoning Wand MÁGICA, ilvl ≥75, con «+4 to Level of all Cold Spell Skills» (mejor si trae Cast Speed o Crit for Spells). Máximo ~5 div.
+2. Greater Essence of Sorcery → rara + (42-46)% more Spell Damage.
+3. Sufijos: Omen of Greater Exaltation + Omen of Dextral Exaltation + Greater Exalted Orb, buscando Cast Speed y Critical Hit Chance for Spells.
+4. Último prefijo: Omen of Sinistral Necromancy + Preserved Jawbone → Well of Souls. Objetivo «(43-49)% more Spell Damage with Spells that cost Life»; si no sale, «13% more Spell Damage». Rehacer con Sanguine Iron solo si hay dinero (Condicional).
+5. Hueco: runa Hedgewitch Assandra's Rune of Wisdom (+1 a hechizos, ~0,2 div).
+Esperado: 1,58M sin el desecrado; 2,26M con E1 si en el juego cuenta para los sapos. Coste total ≤ ~7 div.
