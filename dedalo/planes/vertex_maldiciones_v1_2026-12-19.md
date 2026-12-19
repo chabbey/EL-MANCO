@@ -19,3 +19,9 @@ Para: Blood Mage (Despair + Elemental Weakness). Presupuesto del usuario: 30 div
 2. Vaal Cultivation Orb, de uno en uno. Parar en cuanto salga +(3-5) a maldiciones (si Minos dice que faltan atributos, parar solo si queda alguna ayuda de atributos).
 3. Comparar antes con uno ya cultivado con maldiciones en trade (Pendiente: trade pide verificación anti-bots, mirar el usuario).
 Coste esperado: 6,5 + 3-4 orbes (~3,5-4,5 div) ≈ 10-11 div; malo (p90) ≈ 15 div.
+
+## Revisión 19/12 tarde (búsqueda de pesos)
+- GGG no publica pesos ni probabilidades del Vaal Cultivation Orb. poe2db y poe2wiki tampoco tienen pesos de los cultivados.
+- CORRECCIÓN: el Vertex tiene 4 cultivados posibles, no 5: +(3-5) maldiciones, (5-10)% atributos, (13-17)% eficiencia de coste de maná, (20-30)% prob. de alterar. «50% reduced Attribute Requirements» es un afijo ORIGINAL (poe2db).
+- poe2wiki: hipótesis de ~20% de cambiar 2 afijos (80% cambia 1). Algunas únicas tienen afijos que el orbe no puede cambiar (bug reportado en Plaguefinger, foro GGG).
+- Nueva simulación (Rango): 20% dos cambios y pesos iguales → 2,54 orbes de media, p90 5, coste ~9,4 div; si la maldición pesa la mitad → 3,36 orbes, p90 6, ~10,4 div. P(más de 8 orbes) 0,2-1,6%.

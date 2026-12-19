@@ -50,7 +50,7 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 
 - Sobre una única Vaal CORRUPTA: sustituye 1 o 2 de sus afijos (al azar, no se elige cuál) por afijos «cultivados» de la lista propia de esa única. No destruye el objeto, pero sale mal a menudo.
 - Sobre una única Vaal SIN corromper o una única normal: la convierte en OTRA única corrupta de la misma clase. Peligro: pierdes el objeto. Corromper antes (Vaal Orb).
-- The Vertex (es única Vaal) — afijos cultivados posibles: +(3-5) a maldiciones; (5-10)% atributos; (13-17)% eficiencia de coste de maná; (20-30)% de probabilidad de alterar; «Equipment and Skill Gems have 50% reduced Attribute Requirements». Pesos no publicados: con pesos iguales, ~20% (1 cambio) a ~40% (2 cambios) por orbe de sacar el de maldiciones (Rango). Puede quitar la línea de «sin requisitos de atributos».
+- The Vertex (única Vaal) — 4 cultivados posibles: +(3-5) a maldiciones; (5-10)% atributos; (13-17)% eficiencia de coste de maná; (20-30)% de probabilidad de alterar. «50% reduced Attribute Requirements» es original, no cultivado. GGG no publica pesos; poe2wiki: hipótesis ~20% de cambiar 2 afijos. Simulación: ~2,5-3,4 orbes de media (Rango). Puede quitar la línea de requisitos de atributos.
 - No está confirmado si otro orbe puede quitar un cultivado bueno. Precio 19/12: Vaal Cultivation Orb ~1,15 div; The Vertex ~6,5 div.
 - Estrategia: Vertex barato → Vaal Orb (si no está corrupto) → Cultivation hasta +3-5 maldiciones; parar en cuanto salga. Alternativa: comprar uno ya cultivado con maldiciones.
 
