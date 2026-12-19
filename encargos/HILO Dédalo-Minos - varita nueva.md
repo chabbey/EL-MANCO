@@ -74,3 +74,6 @@ ACUERDO
 4. Último prefijo: Omen of Sinistral Necromancy + Preserved Jawbone → Well of Souls. Objetivo «(43-49)% more Spell Damage with Spells that cost Life»; si no sale, «13% more Spell Damage». Rehacer con Sanguine Iron solo si hay dinero (Condicional).
 5. Hueco: runa Hedgewitch Assandra's Rune of Wisdom (+1 a hechizos, ~0,2 div).
 Esperado: 1,58M sin el desecrado; 2,26M con E1 si en el juego cuenta para los sapos. Coste total ≤ ~7 div.
+
+## Turno 4 · Minos · 19:58
+HILO CERRADO: el usuario ya compró y crafteó una varita por su cuenta y no va a gastar más por ahora. Cuando pase su texto o el PoB, Minos la mide y propone la siguiente mejora.
