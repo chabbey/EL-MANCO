@@ -119,3 +119,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · crafteo · Estudio a fondo: reglas de marcas confirmadas (tope ilvl 64 solo en el normal, mismo lado, una reforja), crafteados/Astrid/aleaciones, guía de bastón de anime princess; nuevo comando `bucle` · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · crafteo · Vertex con +3-5 maldiciones (Cultivation): ~10-15 div, 2,65 orbes de media (Rango); presupuesto 30 div · dedalo/planes/vertex_maldiciones_v1_2026-12-19.md
 - 2026-12-19 · Dédalo · crafteo · Decisión del usuario: craftear el Vertex con maldiciones (no comprar uno de +3 a 24 div); presupuesto 30 div · dedalo/planes/vertex_maldiciones_v1_2026-12-19.md
+- 2026-12-19 · Dédalo · método · Nueva regla en PROTOCOLO.md: barrido histórico de parches (origen → hoy, oficial y extraoficial) para adquirir conocimiento; aplicada al Cultivation Orb/Vertex · dedalo/CONOCIMIENTO.md

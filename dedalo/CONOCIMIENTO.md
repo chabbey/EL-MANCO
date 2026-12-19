@@ -98,3 +98,16 @@ Coste según comentario: >20 div. Último vídeo del canal a 19/12: el del amule
   - Algunas únicas tienen afijos que el orbe nunca toca (Kechori, Atziri's Disfavour, Plaguefinger); el Vertex no, tras 0.4.0b.
   - Fuentes gratis: en el Templo de Atziri, sala Sacrificial Chamber de nivel 3+ (Apex of Oblation) se puede coger el orbe o usar su mesa con el mismo efecto; también cae del Royal Trove tras Atziri (poe2wiki).
   - Nadie publica pesos ni el reparto 1/2 cambios; la wiki solo da la hipótesis ~20% de 2 cambios.
+
+## Cronología: Vaal Cultivation Orb y The Vertex (barrido 0.4.0 → 1.0.0c, 19/12/2026)
+| Versión · fecha | Cambio | Fuente |
+|---|---|---|
+| 0.4.0 · 12/12/2025 (liga Fate of the Vaal, Templo de Atziri) | Nace el Vaal Cultivation Orb (cambia hasta 2 afijos de únicas Vaal corruptas). El Vertex deja de tener «Equipment and Skill Gems have 50% reduced Attribute Requirements»: ahora sale con «Equipment has no Attribute Requirements» o «Skill Gems have no Attribute Requirements», y sin requisitos propios (no afecta a los antiguos). Cultivado del Vertex entonces: +(2-4) a todas las habilidades. | Notas 0.4.0 (poe2db) |
+| 0.4.0b · 16/12/2025 | Arreglado: los afijos de requisitos de atributos del Vertex no se podían cambiar con el orbe. Más opciones y valores para cultivados de algunas armas y pechos. | Foro GGG / game8 |
+| 0.4.0c-e · dic 2025-feb 2026 | Solo arreglos del templo; nada del orbe. | game8, foro GGG |
+| 0.5.0 · 29/05/2026 | El templo pasa a contenido base (Lira Vaal). Cultivados revisados: el Vertex pierde +(2-4) a todas las habilidades y gana +(3-5) a maldiciones. | Notas 0.5.0 (poe2db) |
+| 0.5.1-0.5.5 · 2026 | Ajustes del atlas del templo; 0.5.4 añade 4 Orbs of Sacrifice (bóveda de Atziri: mejoran encantamientos corruptos y quitan un afijo al azar). Nada del Vertex. | Notas 0.5.x (poe2db) |
+| 1.0.0 · 11/12/2026 | Cambios en el pool de cultivados de otras únicas (Rathpith Globe, Redflare Conduit, Doryani's Prototype…); Ligurium Talisman pasa a ser única Vaal. Nada del Vertex. | Notas 1.0.0 (poe2db) |
+| 1.0.0c · dic 2026 | Las únicas Vaal y Ezomyte muestran en el texto que admiten Vaal Cultivation Orb / Aldur's Legacy. | Notas 1.0.0c |
+Extraoficial: hipótesis ~20% de cambiar 2 afijos (poe2wiki, sin muestra publicada); pruebas 0.4 de koni_pu3 (~40 objetos: funciona en doble corruptos, Architect's Orb después, algunas únicas con afijos inmunes); vídeo corto 0.5 «Easy +4 Curse Skills Vertex» (Vaal Orb + Cultivation). Nadie publica pesos.
+Estado hoy (1.0.0c): 4 originales cambiables, 4 cultivados posibles (maldiciones +3-5, atributos, eficiencia de maná, alteraciones). poe2db aún muestra el texto original antiguo de los requisitos de atributos (anterior a 0.4.0).

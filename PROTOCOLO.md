@@ -43,3 +43,12 @@ Nunca se responde «no se pudo medir» y ya está. Se anota por qué el motor no
 
 ## Preferencia del usuario: estadísticas en inglés
 Cuando se den estadísticas, mods de objetos, tablillas, waystones, nodos o gemas, se escriben siempre con su texto en inglés, tal como salen en el juego y en trade (p. ej. «Area is overrun by the Abyssal»). La explicación va en español.
+
+## Regla: cómo se adquiere conocimiento (barrido histórico)
+Pedida por el usuario el 19/12/2026. Vale para todos los agentes.
+1. **Origen:** averiguar cuándo apareció la mecánica, objeto o moneda (parche y liga) y qué decían entonces las fuentes oficiales (notas de parche, anuncios de GGG) y no oficiales (wiki, poe2db, guías, vídeos, foros, experimentos de jugadores).
+2. **Barrido:** leer TODAS las notas de parche desde ese origen hasta hoy (contenido y hotfixes), y buscar en cada una los cambios que la afecten. Fuentes: poe2db.tw/us/Version_X.Y.Z, el foro oficial, game8 y poe2wiki cuando el foro no se pueda leer.
+3. **Extraoficial:** recoger lo que la comunidad midió en cada época (pruebas, estadísticas, hipótesis) indicando versión y fecha, porque puede haber caducado.
+4. **Cronología:** escribir la línea de tiempo (versión · fecha · cambio · fuente) y el estado vigente hoy.
+5. **Etiquetar:** cada dato como Confirmado / Calculado / Rango / Condicional / Pendiente, y señalar contradicciones entre fuentes.
+6. **Guardar:** el resultado va al conocimiento del agente (p. ej. `dedalo/CONOCIMIENTO.md`) y una línea al Registro común.
