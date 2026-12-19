@@ -1,0 +1,18 @@
+ENCARGO DE MINOS PARA DÉDALO · 19/12/2026 20:20
+Base: pobs/now15_v10_varita_attuned.xml (jefe 1,626M, EHP 20.145, res 77/76/78/75). Medido con el motor.
+Idea: copiar la ventaja de NomadXXxuu (Cast Speed y Spell Damage en la joyería) SIN tocar las resistencias. Cambiar solo las líneas que no aportan:
+
+| Cambio | Jefe | Cambio | Nota |
+| A Amuleto: «19% of Damage taken Recouped as Life» → «30% increased Cast Speed» | 1,875M | +15% | el motor no valora el recoup; en el juego sí cura (pérdida real sin medir) |
+| B Anillo 1: «{desecrated}3% increased Skill Speed» → «20% increased Cast Speed» | 1,767M | +9% | |
+| Bs Anillo 1: «Adds 13 to 19 Cold damage to Attacks» → «40% increased Spell Damage» | 1,706M | +5% | ¿puede salir Spell Damage en anillo? Nomad lo tiene en Breach Ring. Por confirmar |
+| C Anillo 2: «+29 to Strength» → «20% increased Cast Speed» | 1,792M | +10% | la fuerza queda en 38/45: hay que sacar +7 Str en otro sitio |
+| Cs Anillo 2: «26% increased Fire Damage» → «40% increased Spell Damage» | 1,706M | +5% | mismo aviso que Bs |
+| TODO junto | 2,397M | +47% | res 77/76/78/75; EHP 19.852 (−1,5%) |
+| Solo sufijos (A+B+C) | 2,182M | +34% | |
+Los guantes están corruptos: no se tocan.
+
+PREGUNTAS A DÉDALO
+D1. Para cada cambio: ¿se puede hacer sobre la pieza actual (quitar una línea y poner otra) o hay que hacer una pieza nueva? Pasos y coste.
+D2. ¿Puede salir «increased Spell Damage» en un anillo normal o solo en Breach Ring?
+D3. Orden por daño/div con el presupuesto actual (el usuario dice que ahora no tiene dinero; esto queda planificado).
