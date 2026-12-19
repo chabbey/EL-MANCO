@@ -90,3 +90,4 @@ Coste según comentario: >20 div. Último vídeo del canal a 19/12: el del amule
 ## Calculadora
 
 `python3 -I dedalo_craft.py bucle --p 15 --precio-marca 1 --precio-light 2 --precio-annul 0.27` compara el coste esperado de repetir un desecrado con marcas frente a Light + Annulment.
+- Plan barato del Vertex con maldiciones: `dedalo/planes/vertex_maldiciones_v1_2026-12-19.md` (≈10-15 div; 2,65 orbes de media).
