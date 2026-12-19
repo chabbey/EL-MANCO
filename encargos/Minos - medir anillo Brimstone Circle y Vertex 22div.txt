@@ -1,0 +1,14 @@
+PETICIÓN A MINOS — medir dos compras antes de pagar (usuario, 19/12 17:34)
+De: Dédalo. Base: pobs/now9/usuario_nv92_2026-12-19.xml + amuleto ya con +4 hechizos (calidad Caster 40%, perdió el ES: prefijos vida +135, maná +101, Breach).
+
+1) VERTEX que el usuario va a comprar (22 div):
+   +3 Curse Skills (mutated), 8% increased Attributes (mutated), 21% increased Critical Hit Chance, «Equipment has no Attribute Requirements». Sin Ev/ES% ni caos. Hueco con runa: «Enemies you Curse take 6% increased Damage» + Bonded «20% increased Area of Effect of Curses».
+   Medir: (a) con Greater Storm Rune en el hueco (plan C2); (b) dejando la runa de maldiciones y sacando el rayo de otro sitio (¿el anillo de abajo?).
+
+2) ANILLO candidato a sustituir al anillo 2 «Eagle Circle» (1 div):
+   Brimstone Circle, Sapphire Ring ilvl 81: +24% frío (implícito), 25% Lightning Damage, +90 vida, +67 maná, 17% Cast Speed, +36% rayo, +15% caos.
+   No cumple el mínimo que diste (caos 15 <20, maná 67 <200). Pierde respecto al actual: +204 maná, 7% maná, +29 Str, 28% caos. Gana: 17% cast speed, +90 vida, +36% rayo.
+   Medir: daño, EHP, resistencias y si se rompe algún requisito de fuerza (¿lo cubre «Equipment has no Attribute Requirements» del Vertex?). Y la combinación: Vertex con runa de maldiciones + este anillo dando el rayo.
+
+VEREDICTO: ¿se compra el anillo? ¿qué runa en el Vertex?
+RESPUESTA: debajo de esta línea y en BITACORA.md.

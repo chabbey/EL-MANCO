@@ -138,3 +138,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · corrección · Vaal Cultivation Orb: un solo uso por objeto (ya con afijo Vaal no admite más). Cambia la ruta del Vertex · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · decisión · Vertex: comprar ya cultivado con maldiciones (~24 div) en vez de craftear (~27 de media, un orbe por casco y bases sin cultivar a ~7 div) · dedalo/planes/presupuesto_30div_2026-12-19.md
 - 2026-12-19 · Dédalo · método · Nueva regla en PROTOCOLO.md: no dar nada por hecho (mecánicas confirmadas en la versión actual y precios del día antes de gastar) · PROTOCOLO.md
+- 2026-12-19 · Dédalo · encargo · A Minos: medir anillo Brimstone Circle (1 div) y runa de maldiciones del Vertex de 22 div antes de pagar · encargos/Minos - medir anillo Brimstone Circle y Vertex 22div.txt
