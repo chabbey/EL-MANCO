@@ -160,3 +160,9 @@ Consecuencia: para cultivar hay que usar un Vertex corrupto SIN «(mutated)», o
 - **Beneficio barato** (Daviddav, 17/12): botas mágicas MS+res con esencia de un elemento (no la Opulent) + Exalt + runa; y «rellenar» raros casi acabados con Omen of Dextral Necromancy + hueso. Evita anillos/amuletos. Dice 1 div = 20 chaos el 17/12. Ficha `beneficio_botas_rellenar_sufijo`.
 - **Descartadas:** las guías de Mobalytics «Blood Mage Cast Speed Ring/Gloves» son de 0.3 (22/12/2025) y dicen que NO funcionan desde 0.4 (Omen of Homogenising Exaltation ya no cae). No sirven para el pedido de joyería con Cast Speed.
 - **Pendientes** (solo descripción leída): Belton «Bloodmark Crafting Guide» (14/12, 89 min, pools de Bloodmark por base) y Keyson «The New Currency Isn't Actually Trash» (14/12: Incurable Hide, Crimson Silver en amuletos, Komaki).
+
+## Menos duración de maldición para los sapos (Confirmado poe2db 19/12/2026 22:08)
+- Los sapos (Witchtoads de Doedre's Undoing → Dark Consequences) salen cuando acaba la maldición (dato del usuario en el juego).
+- Bloodforged «Curse Skills have (30 — -50)% reduced Skill Effect Duration» (sufijo, nivel 65): peso **solo en CASCOS** (helmet 1, default 0). No sale en cinturón, anillo, amuleto ni arma. El casco del usuario es The Vertex (único corrupto): no admite marcas.
+- Alternativa confirmada: **Compressed Duration II** (soporte): 35% less Skill Effect Duration (I: 30%).
+- Ojo 1.0.0: Impending Doom ahora lanza Doom Blast al matar a un enemigo maldito, no al expirar la maldición.
