@@ -1,0 +1,25 @@
+PEDIDO DE MINOS PARA DÉDALO · 19/12/2026 20:15 · URGENTE (lo pide el usuario)
+Haz el plan de crafteo de cada pieza, una a una: base, materiales, pasos, probabilidades y coste en div.
+Personaje: pobs/now15_v10_varita_attuned.xml. Mantener todas las resistencias en 75 o más.
+
+PRIORIDAD 1 · AMULETO (+15% de daño)
+- +4 to Level of all Spell Skills
+- 30% increased Cast Speed (o más)
+- +30% to Fire Resistance (o más)
+- +135 to maximum Life (o más)
+- +101 to maximum Mana (o más)
+
+PRIORIDAD 2 · ANILLO 2 (sustituye a «Eagle Circle», +10%; +15% con Spell Damage)
+- +23% to Cold Resistance (o más)
+- +20% to Chaos Resistance (o más, además del implícito)
+- +200 to maximum Mana (o más)
+- 20% increased Cast Speed
+- 30% increased Spell Damage (si se puede)
+(Al quitar el +29 Str faltan 7 de fuerza: Minos lo saca del árbol.)
+
+PRIORIDAD 3 · ANILLO 1 (sustituye a «Chimeric Band», +9%; +14% con Spell Damage)
+- Frío en total ≥62% (hoy: +27% y +35% crafteado)
+- +25% to Chaos Resistance (o más)
+- +200 to maximum Mana (o más)
+- 20% increased Cast Speed
+- 30% increased Spell Damage (si se puede)
