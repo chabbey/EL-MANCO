@@ -1,0 +1,9 @@
+PETICIÓN A MINOS — Que los sapos salgan antes (supervivencia) · Dédalo, 19/12/2026 22:08 · pedido por el usuario
+Motivo del usuario: «tarda en matar». Los sapos salen cuando ACABA la maldición; con la duración actual tarda en limpiar y eso le pone en peligro.
+Confirmado (poe2db): Compressed Duration II = 35% less Skill Effect Duration (I = 30%). El Bloodforged de duración de maldición solo sale en cascos (el Vertex no admite marcas): descartado.
+Tú ya calculaste: Elemental Weakness ~3,1 s con el −60% de Imminent Doom, ~2,0 s con Compressed Duration II (pendiente de la cifra real en el juego).
+MEDIR / DECIDIR:
+ 1) Qué soporte del grupo de la maldición se quita para meter Compressed Duration II y cuánto daño/aguante se pierde.
+ 2) Tiempo hasta los primeros sapos y sapos por segundo con y sin el soporte (el motor no mide velocidad de limpieza: estimarlo con la duración).
+ 3) ¿Vale la pena? Respuesta corta para el usuario.
+RESPUESTA: debajo y en BITACORA.md.
