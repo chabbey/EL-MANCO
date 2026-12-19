@@ -25,3 +25,13 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 - **PENDIENTE de verificar en el juego**: bugfree.gg y u4gm dicen que los Forgemarks tienen nivel de objeto máximo 64 y los Bloodvials nivel de modificador mínimo 65. poe2db no lo muestra. Si es cierto, no hay Forgemark en objetos de nivel 82.
 - Un objeto solo se reforja una vez; tras reforjar queda con fracturados y no admite más Forgemark.
 - Reddit bloquea el navegador de Claude: usar fuentes que lo citen.
+
+## Lo más demandado en raros (19/12/2026, top 100 de poe.ninja, todas las clases)
+
+- Anillos (129 raros en 100 personajes): vida, físico plano a ataques, todas las resistencias, rareza, maná, elemental a ataques.
+- Botas (79): velocidad de movimiento (68/79), resistencias, vida o ES, umbral de aturdimiento.
+- Guantes (87): vida, físico/fuego/frío plano a ataques, resistencias, ES, velocidad de ataque.
+- Amuleto (74): ES, Spirit, calidad máx., rareza, vida, todas las resistencias, +proyectiles.
+- Casco (55): % ES + ES plano, vida, resistencias, rareza.
+- Receta tipo (botas): mágicas ilvl 82 con MS ≥30% + una resistencia → Greater Essence (resistencia o Body para vida) → desecrar con omen del lado libre (Echoes opcional, Light para repetir) → Greater Exalted + Omen of Greater Exaltation. Motor v2: Perfect Exalted de sufijo da resistencia T1-3 un 38%; de prefijo, vida T1-3 un 17%.
+- Anillos: el motor no tiene pesos completos de Craft of Exile para anillos (Pendiente).
