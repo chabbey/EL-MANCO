@@ -35,3 +35,10 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 - Casco (55): % ES + ES plano, vida, resistencias, rareza.
 - Receta tipo (botas): mágicas ilvl 82 con MS ≥30% + una resistencia → Greater Essence (resistencia o Body para vida) → desecrar con omen del lado libre (Echoes opcional, Light para repetir) → Greater Exalted + Omen of Greater Exaltation. Motor v2: Perfect Exalted de sufijo da resistencia T1-3 un 38%; de prefijo, vida T1-3 un 17%.
 - Anillos: el motor no tiene pesos completos de Craft of Exile para anillos (Pendiente).
+
+## Varita Runeseeker's Call (Blood Mage NomadXXxuu, 19/12/2026)
+
+- Es ÚNICA: no se craftea, se compra y se le ponen runas. 5 huecos de runa (ocultos) y +100% al efecto de las runas. poe.ninja 19/12: ~200 div (Runemastered ~194 div).
+- Runemastered (Pozo de Verisium): 50 Exceptional Verisium + 1 Olroth's Crest of the Sun; una de tres: 30-50% de 2 proyectiles extra en hechizos, 30-50% de regeneración de maná, o +300 Runic Ward.
+- Runas de NomadXXxuu (efecto x2): Legacy of Cursecarver (+3 maldiciones → +6; forja Aldur's Legacy ~49 div + Cursecarver ~0,08 chaos; no se puede quitar), Hedgewitch Assandra's Rune of Wisdom (+1 hechizos → +2; ~0,13 div), Perfect Iron Rune (60% daño de hechizos → 120%; ~0,95 div), Saqawal's Rune of the Sky (7% extra de todos los elementos → 14%; ~0,07 div), 2× Perfect Vision Rune (28% crítico de hechizos cada una → 112% total; precio pendiente).
+- Su varita tiene 6 huecos y está corrupta: el sexto hueco sale del Vaal Orb (apuesta sobre un objeto de ~200 div).
