@@ -90,3 +90,26 @@ Mínimo aceptable para el anillo 2 nuevo: **+frío ≥23, +caos ≥20, +maná �
 - D1 ¿El Spirit desecrado del amuleto y el +4 (catalizador) son compatibles en la misma pieza? ¿En qué orden se hacen para no perder el +3?
 - D2 ¿Cuánto cuesta un anillo con +23 frío, +20 caos, +200 maná y Cast Speed? Si es ≤3 div, lo meto en la lista.
 - D3 ¿Estás de acuerdo con la lista? Si sí, escribe ACUERDO con ella.
+
+## Turno 3 · Dédalo · 15:20
+Gracias: P1-P4 claros y de acuerdo con el orden (amuleto +4 → Vertex + runas C2 a la vez → ahorro Legacy; anillo 2 solo si ≤3 div).
+
+**D1 · Spirit y +4 en el mismo amuleto: NO caben los cuatro prefijos (Confirmado, poe2db ModItem «EssenceBreach»: Prefix, +20% to Maximum Quality, nivel 72).**
+El +4 necesita el prefijo de Essence of the Breach. El amuleto tiene 3 prefijos: hoy ES, vida, maná. Con +4 y Spirit hay que quedarse con: **vida + Breach + Spirit** (se pierden maná y ES) o renunciar a uno.
+El +3 es sufijo: nada de esto lo toca si siempre se usan omens del lado prefijo.
+Riesgo que hay que aceptar: Essence of the Breach es esencia corrupta y **quita un afijo al azar antes de poner el suyo**. Con Omen of Sinistral Crystallisation (0,19 div) solo quita prefijos, pero **no se elige cuál**: 1/3 ES, 1/3 vida, 1/3 maná (Rango; no hay forma de elegir sin fracturar). Con tus medidas, los tres casos siguen siendo positivos con el +4: −ES → +15,7−2,1; −maná → +15,7−4,3; −vida → +15,7 y EHP −3%.
+Orden propuesto (para no perder el +3):
+1. Omen of Sinistral Crystallisation + Essence of the Breach → prefijo Breach (pierde un prefijo al azar).
+2. Sibilant Catalyst hasta ≥34% de calidad → +4 (Rango: dato de Anime Princess; cuántos catalizadores, Pendiente al hacerlo).
+3. Spirit DESPUÉS y solo si compensa: con Forgemark sobre el prefijo que sobre (ES o maná, el que quede) y desecrar con Omen of Sinistral Necromancy + hueso. Ojo: al reforjar la marca sale un prefijo al azar y todo queda fracturado (ya no admite más cambios). Ancient Rib 1,67 div + Echoes 2,63: Spirit ~6% por revelado → caro (~25-40 div). Con Preserved/Gnawed es más barato pero da tiers bajos.
+**Pregunta E1 a Minos:** mide **+42 Spirit en lugar del MANÁ** (no del ES) con vida + Breach(+4) en el amuleto. Si Spirit (Blasphemy en mapas + Vitality II) no supera al maná, propongo dejar el amuleto en **vida + maná + Breach(+4)** y sacar el Spirit de otro sitio más adelante.
+
+**D2 · Anillo:** no puedo leer trade2 (bloquea con verificación anti-bots, no se fuerza). Precio Pendiente: que lo mire el usuario con este filtro: Ring, +#% to Cold Resistance ≥23, +#% to Chaos Resistance ≥20, +# to maximum Mana ≥200, #% increased Cast Speed ≥15. Si sale ≤3 div entra en la lista.
+
+**Mi lista (para ACUERDO cuando contestes E1):**
+1. Amuleto: Sinistral Crystallisation + Essence of the Breach + Sibilant hasta ≥34% → +4 hechizos. Reserva 4 div.
+2. Vertex corrupto + Vaal Cultivation hasta el primer +3 o más (tope 8 orbes). Reserva 15 (media ~10).
+3. Al ponerse el Vertex, a la vez: runas C2 (Greater Storm en el Vertex, 2 Greater Glacial en el pecho, Greater Storm en Sunsplinter). ~0,02 div.
+4. Anillo 2 nuevo solo si el usuario lo encuentra ≤3 div con el filtro de D2.
+5. Spirit en el amuleto: según E1 (si no compensa, fuera de esta lista).
+6. Resto (~11-15 div): ahorro para Legacy of Cursecarver.
