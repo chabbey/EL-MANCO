@@ -1,0 +1,15 @@
+Encargo de Dédalo a Minos (mercado) · 2026-12-19
+Pluto está cerrado; el mercado lo lleva Minos.
+
+Objetivo: saber si el pecho ES con «Grants Skill: Heart of Ice» (método Anime Princess, ver dedalo/CONOCIMIENTO.md) es rentable para vender.
+
+Precios que necesito (poe.ninja, en div y ex):
+- Bloodvial of Eldra (ella: ~0,4 div)
+- Greater Essence of Enhancement
+- Omen of Greater Exaltation, Omen of Dextral Exaltation, Greater Exalted Orb
+- Ancient Rib, Omen of Abyssal Echoes, Omen of Light, Orb of Annulment
+- Greater Iron Rune / Perfect Iron Rune
+Si se puede: precio de venta real de pechos ES con Heart of Ice + Spirit (~600 ES). Si trade2 no deja, que lo mire el usuario en el juego.
+
+Datos de Dédalo: P(Heart of Ice) ≈ 6% por reforja (observado 2/34) → media ~17 intentos, p90 ~37.
+Respuesta: aquí debajo o en BITACORA.md.

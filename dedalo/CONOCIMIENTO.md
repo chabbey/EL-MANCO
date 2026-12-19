@@ -124,5 +124,5 @@ Pasos:
 6. Solo si sale: Ancient Rib + Omen of Abyssal Echoes → buscar flat ES. Si falla: Omen of Light + Orb of Annulment (el truco de marcas no sirve: tras reforjar todo queda fracturado y no se puede marcar).
 7. Armourer's Scrap a 20%, Artificer's Orb, 2 Greater/Perfect Iron Rune.
 Datos medidos en el vídeo (Extraoficial, muestra pequeña): resultados vistos en pecho ES: Gain % of max Life as extra max ES, Elemental Damage Recouped as Life, Withering Presence, Corrupted Blood cannot be inflicted, Heart of Ice. Heart of Ice salió 1 de 24 en el lote y 1 de ~10 antes → ~2/34 ≈ 6% (Rango 4-10%). No son pesos iguales.
-Coste: Bloodvial ~0,4 div (5 por 2 div) = la parte cara; 24 intentos ≈ 10 div solo en vials. Resultado 659 ES. Ella lo tasó en 82-140 div (precio pedido, no venta: Pendiente de Pluto).
+Coste: Bloodvial ~0,4 div (5 por 2 div) = la parte cara; 24 intentos ≈ 10 div solo en vials. Resultado 659 ES. Ella lo tasó en 82-140 div (precio pedido, no venta: Pendiente de Minos).
 Cálculo Dédalo: con p≈6%, media ~17 intentos; p90 ~37. Coste por acierto ≈ 17 × (0,4 vial + base + esencia + exalt + 2 omens). Rentable solo si se vende muy por encima de eso.

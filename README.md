@@ -21,7 +21,7 @@ Proyecto para diseñar y mejorar builds de PoE2 con cálculo real (Path of Build
 
 - **Minos**: motor de cálculo.
 - **Dédalo**: crafteo.
-- **Pluto**: mercado (solo fuentes públicas; nunca compra ni vende).
+- **Pluto**: cerrado el 2026-12-18 (trade2 inaccesible). El mercado lo lleva **Minos** (poe.ninja); los precios de raros los pasa el usuario.
 - **Dante**: líder y auditor.
 
 ## Reglas

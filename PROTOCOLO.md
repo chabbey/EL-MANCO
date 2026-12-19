@@ -1,6 +1,6 @@
 # Protocolo de bitácoras — EL MANCO
 
-Todo el equipo (Minos, Dédalo, Pluto, Dante) guarda su memoria en este repositorio: así ningún agente depende de su memoria de chat y cada liga empieza desde lo aprendido.
+Todo el equipo (Minos, Dédalo, Dante; Pluto cerrado el 2026-12-18, su mercado lo lleva Minos) guarda su memoria en este repositorio: así ningún agente depende de su memoria de chat y cada liga empieza desde lo aprendido.
 
 ## Dónde escribe cada uno
 

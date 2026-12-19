@@ -121,3 +121,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · crafteo · Decisión del usuario: craftear el Vertex con maldiciones (no comprar uno de +3 a 24 div); presupuesto 30 div · dedalo/planes/vertex_maldiciones_v1_2026-12-19.md
 - 2026-12-19 · Dédalo · método · Nueva regla en PROTOCOLO.md: barrido histórico de parches (origen → hoy, oficial y extraoficial) para adquirir conocimiento; aplicada al Cultivation Orb/Vertex · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · estudio · Pecho ES Heart of Ice (Anime Princess): método y probabilidad observada ~6% · dedalo/CONOCIMIENTO.md
+- 2026-12-19 · Dédalo · encargo · Precios del pecho Heart of Ice pedidos a Minos (Pluto cerrado) · encargos/Minos - precios pecho Heart of Ice.txt
