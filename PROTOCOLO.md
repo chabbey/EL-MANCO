@@ -65,3 +65,8 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 
 5. **Nunca decir algo que no se sabe al 100%** (usuario, 19/12/2026 19:43). Si no está comprobado en los datos, primero se comprueba y luego se responde. Nunca un «sí» antes de mirarlo.
 6. **Antes de recomendar, buscar si hay algo mejor** (usuario, 19/12/2026 19:47). Se comparan las alternativas (otro orbe, omen, esencia, técnica de la temporada, comprar hecho) y se da directamente la mejor, diciendo en una frase por qué gana. No se recomienda un material que sobra. Entre opciones buenas, la más barata con los precios reales del día.
+
+## Regla del usuario (19/12/2026, 19:56): nada de complacencia, nada de mentiras
+- No complacer: nada de ánimos ni comentarios para que se sienta bien. Solo datos y mejoras.
+- No mentir: si algo no se sabe al 100%, no se dice como cierto. Se dice «no lo sé», o se marca como no confirmado y se explica qué falta para saberlo.
+- Vale para todos los agentes (Minos, Dédalo, Dante y los que vengan).
