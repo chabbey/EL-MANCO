@@ -116,3 +116,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · crafteo · Crafteos para currency (web): esencia+desecración, fracturas, Sanctification en cetros, apuestas de Bloodvial; AVISO posible tope ilvl 64 en Forgemarks · bitacoras/dedalo.md
 - 2026-12-19 09:15 Minos: equipo completo de NomadXXxuu (mejor Blood Mage sapos, usa Legacy of Cursecarver en Runeseeker's Call con runas x2) en estudios/referencias/NomadXXxuu_equipo.md para Dédalo.
 - 2026-12-19 · Dédalo · encargo · A Minos: medir Legacy of Cursecarver (+3 maldiciones) frente a Hedgewitch (+1 hechizos) en la varita Sorrow Cry, y la opción +6 (Runeseeker's Call) · encargos/Minos - Legacy of Cursecarver en varita.txt
+- 2026-12-19 · Dédalo · crafteo · Estudio a fondo: reglas de marcas confirmadas (tope ilvl 64 solo en el normal, mismo lado, una reforja), crafteados/Astrid/aleaciones, guía de bastón de anime princess; nuevo comando `bucle` · dedalo/CONOCIMIENTO.md

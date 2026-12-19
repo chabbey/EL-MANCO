@@ -26,7 +26,7 @@ Versión 2 · 18/12/2026 · Dédalo (agente de crafteo de EL MANCO). La versión
 ## Lo que NO está confirmado (el programa lo marca como CONDICIONAL)
 
 - **Pesos**: el juego no los publica. Los de Craft of Exile son estimaciones.
-- **Forgemark**: no está publicado si el afijo nuevo conserva el lado (prefijo/sufijo). Por defecto se supone que sí (`--lado-forja igual`); con `--lado-forja libre` se calcula la otra hipótesis.
+- **Forgemark**: confirmado (19/12) que el afijo nuevo conserva el lado; `--lado-forja libre` queda solo como comprobación.
 - **Bloodforged**: sin pesos; se supone igual probabilidad.
 - **Desecración**: no está publicado de dónde salen las 3 opciones ni con qué peso. Escenario A: solo afijos exclusivos de facción. Escenario B: afijos normales (pesos de Craft of Exile) + exclusivos.
 - **Empates del Omen of Whittling**: no está verificado cuál quita.
@@ -49,6 +49,7 @@ python3 -I dedalo_craft.py forja --item objeto.txt --marcar 4 --material perfect
 python3 -I dedalo_craft.py forja --item objeto.txt --marcar "Strength,Mana" --material greater --objetivo "Spirit"
 python3 -I dedalo_craft.py sangre --item objeto.txt --objetivo "Spellslinger"
 python3 -I dedalo_craft.py desecrar --item objeto.txt --hueso ancient --omen dextral --echoes --objetivo "Level of all Skills"
+python3 -I dedalo_craft.py bucle --p 15 --precio-marca 1 --precio-light 2 --precio-annul 0.27
 python3 -I dedalo_craft.py bases --clase Boots --defensa energyshield
 ```
 `objeto.txt` = el texto del objeto copiado en el juego con Ctrl+Alt+C. En `forja`, `--marcar` acepta los números de línea que imprime el programa o un texto.

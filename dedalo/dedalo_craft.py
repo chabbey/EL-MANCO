@@ -462,7 +462,7 @@ def cmd_forja(db, a):
     pat = re.compile(a.objetivo, re.I) if a.objetivo else None
     print('\nForgemark %s en %d afijo(s): %s' % (a.material, len(marks), ' | '.join(m['text'] for m in marks)))
     print('Nivel mínimo del modificador nuevo: %d. Cada nuevo afijo queda FRACTURADO.' % minl)
-    print('Lado del afijo nuevo: %s (CONDICIONAL: poe2db no dice si conserva el lado; ver LEEME).' %
+    print('Lado del afijo nuevo: %s (poe2crafting.com 15/12: conserva el lado).' %
           ('el mismo que el marcado' if a.lado_forja == 'igual' else 'cualquier lado con hueco'))
     if len(marks) == 1 and a.lado_forja == 'igual':
         ent = pool(db, base, sides[0], minl)
@@ -584,10 +584,36 @@ def cmd_desecrar(db, a):
     print('\n  El desecrado NO se puede fracturar. Omen of Light: el siguiente Annulment solo quita desecrados (para repetir).')
 
 
+def cmd_bucle(db, a):
+    """Repetir un desecrado: tapar el malo con una marca (Lolcohol, 18/12) frente a Omen of Light + Annulment."""
+    ph = a.p / 100.0
+    if not 0 < ph <= 1:
+        raise SystemExit('--p es la probabilidad (en %) de que el afijo buscado salga entre las opciones de UN revelado.')
+    base = a.precio_hueso + a.precio_omen          # hueso + Omen de Necromancy por revelado
+    marca = base + a.precio_marca                  # cada repetición: marca encima del malo + nuevo hueso/omen
+    luz = base + a.precio_light + a.precio_annul   # cada repetición: Light + Annulment + nuevo hueso/omen
+    n = 1 / ph
+    print('Probabilidad por revelado: %.1f%% -> revelados esperados: %.1f' % (100 * ph, n))
+    for k in (1, 3, 5, 10):
+        print('  P(acertar en %2d revelados): %.0f%%' % (k, 100 * (1 - (1 - ph) ** k)))
+    print('\nCoste esperado (en la moneda que uses para los precios):')
+    print('  Con marcas (Komaki/Sanguine encima del malo): %.2f' % (base + (n - 1) * marca))
+    print('  Con Omen of Light + Annulment:               %.2f' % (base + (n - 1) * luz))
+    print('\nReglas (CONOCIMIENTO.md): las marcas ocupan el hueco; con el objeto lleno, el hueso quita un afijo al azar')
+    print('del lado de la Necromancy (CONDICIONAL; puede llevarse una marca o un afijo bueno). Las marcas que queden se revelan')
+    print('FRACTURADAS en la mesa (Bloodforged con Bloodvial; afijo normal de nivel 35+/50+ con Greater/Perfect).')
+    print('El desecrado no se puede fracturar. Una sola reforja por objeto: después ya no admite marcas.')
+
+
 def main():
     ap = argparse.ArgumentParser(description='Dédalo — motor de crafteo PoE2 1.0')
     sp = ap.add_subparsers(dest='cmd', required=True)
     b = sp.add_parser('bases'); b.add_argument('--clase'); b.add_argument('--defensa'); b.add_argument('--top', type=int, default=15)
+    pb = sp.add_parser('bucle')
+    pb.add_argument('--p', type=float, required=True, help='%% de que salga lo buscado en un revelado (ver «desecrar»)')
+    pb.add_argument('--precio-marca', type=float, default=1.0); pb.add_argument('--precio-hueso', type=float, default=0.2)
+    pb.add_argument('--precio-omen', type=float, default=0.3); pb.add_argument('--precio-light', type=float, default=2.0)
+    pb.add_argument('--precio-annul', type=float, default=0.27)
     for name in ('pool', 'paso', 'ruta', 'forja', 'sangre', 'desecrar'):
         p = sp.add_parser(name)
         p.add_argument('--item', help='archivo con el texto del objeto copiado del juego')
@@ -619,7 +645,7 @@ def main():
     a = ap.parse_args()
     db = DB()
     {'bases': cmd_bases, 'pool': cmd_pool, 'paso': cmd_paso, 'ruta': cmd_ruta, 'forja': cmd_forja,
-     'sangre': cmd_sangre, 'desecrar': cmd_desecrar}[a.cmd](db, a)
+     'sangre': cmd_sangre, 'desecrar': cmd_desecrar, 'bucle': cmd_bucle}[a.cmd](db, a)
 
 
 if __name__ == '__main__':

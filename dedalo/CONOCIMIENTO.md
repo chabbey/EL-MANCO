@@ -22,7 +22,8 @@ Leer antes de cualquier encargo de crafteo. Cada línea lleva su fuente y fecha.
 
 ## Reglas a vigilar
 
-- Tope de nivel de los Forgemarks: bugfree.gg cita el tooltip del Vermilion Gold (Forgemark NORMAL) con nivel de objeto máximo 64. Lolcohol (vídeo 18/12) usa Sanguine Iron (GREATER) en una daga de endgame (~480 pDPS): el tope parece solo del normal. Pendiente de confirmar en el juego para Greater/Perfect.
+- Tope de nivel de los Forgemarks (CONFIRMADO, poe2wiki + varias guías 1.0): solo el normal (Crimson Iron, Scarlet Hide, Vermilion Gold) tiene nivel de objeto máximo 64. Greater y Perfect no tienen tope: el objeto necesita el nivel del modificador (35/50). Upgrading (Sanguar): ilvl ≤ 35.
+- El afijo reforjado sale en el MISMO lado que el marcado (confirmado). Forgemarks ilimitados + 1 Bloodmark; una sola reforja; todo queda fracturado; el desecrado no se puede fracturar.
 - Un objeto solo se reforja una vez; tras reforjar queda con fracturados y no admite más Forgemark.
 - Reddit bloquea el navegador de Claude: usar fuentes que lo citen.
 
@@ -66,3 +67,26 @@ Idea: un desecrado malo no se quita con Omen of Light + Annulment (caro) ni se r
 8. Extras: runa Masa (+2%), Divine para subir tiradas.
 Resultado del vídeo: ~480-500 pDPS, anunciado entre 35 y 85 div (precios de anuncios, «no sé si vale tanto»). Vender los fallos.
 Lección: un objeto puede llevar varias marcas a la vez (Forgemarks + 1 Bloodmark) y se reforja todo junto; las marcas sirven para «borrar» un afijo malo por ~1 div.
+
+## Afijos crafteados, esencias Perfect y aleaciones (19/12/2026)
+
+- Un objeto solo admite 1 afijo CRAFTEADO. Los de esencia y aleación cuentan como crafteados (la varita Sorrow Cry ya lleva uno: «45% more Spell Damage»).
+- Astrid's Creativity (runa de Expedition, socket-bound en 1.0, ~2,2 div) permite 1 crafteado más. Ocupa un hueco de runa.
+- Esencias Lesser/normal/Greater: mágico → raro + afijo garantizado. Perfect/Corrupted y las 13 aleaciones: en raros, QUITAN un afijo al azar y añaden el suyo. Proteger con Omen of Sinistral/Dextral Crystallisation o llenando el lado que puede perder.
+- Transcendent Alloy: bastón (39-47)% vel. lanzamiento + (11-16)% elemental como frío extra; varita/foco (26-31)% + (7-11)%; arma marcial (15-20)% físico + (7-10) atributos.
+- Greater Essence of Sorcery: bastón (67-76)% more Spell Damage, varita (42-46)%. Perfect Essence of Sorcery: bastón +3, varita +2 (quita un afijo).
+
+## Bastón de lanzador (anime princess, guía 17/12/2026; vídeo 16/12) — sirve para el encargo ArcNova
+
+1. Bastón mágico sin corromper con +4 a hechizos (si solo tiene 1 afijo: Perfect Orb of Augmentation para un sufijo).
+2. Greater Essence of Sorcery → raro + (67-76)% more Spell Damage.
+3. Omen of Dextral Exaltation + Omen of Greater Exaltation + Perfect Exalted → 2 sufijos.
+4. Si no salió vel. lanzamiento: 2 huecos (Artificer's) → Astrid's Creativity → con los 3 sufijos llenos, Transcendent Alloy (quita un sufijo al azar, nunca un prefijo) → (39-47)% vel. lanzamiento + frío extra.
+5. Preserved Jawbone en el último prefijo (buscar daño extra de fuego/frío/rayo o más daño + maná; evitar extra de caos si se va a Elemental Archon). Echoes opcional.
+6. Opcional: Sanguine Iron sobre un sufijo malo y reforjar (mejor que Bloodvial, según la autora).
+7. Runas: Hedgewitch Assandra's Rune of Wisdom (+1 hechizos) o Perfect Desert Rune (extra fuego).
+Coste según comentario: >20 div. Último vídeo del canal a 19/12: el del amuleto +4 (18/12), ya estudiado arriba.
+
+## Calculadora
+
+`python3 -I dedalo_craft.py bucle --p 15 --precio-marca 1 --precio-light 2 --precio-annul 0.27` compara el coste esperado de repetir un desecrado con marcas frente a Light + Annulment.
