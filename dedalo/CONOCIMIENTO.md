@@ -91,3 +91,10 @@ Coste según comentario: >20 div. Último vídeo del canal a 19/12: el del amule
 
 `python3 -I dedalo_craft.py bucle --p 15 --precio-marca 1 --precio-light 2 --precio-annul 0.27` compara el coste esperado de repetir un desecrado con marcas frente a Light + Annulment.
 - Plan barato del Vertex con maldiciones: `dedalo/planes/vertex_maldiciones_v1_2026-12-19.md` (≈10-15 div; 2,65 orbes de media).
+- Cultivation, más datos (19/12; liga Fate of the Vaal 0.4, el Templo de Atziri es contenido base desde 0.5):
+  - Notas oficiales 0.4.0b (foro GGG): se arregló que los afijos de requisitos de atributos del Vertex NO se podían cambiar con el orbe → hoy los 4 originales son cambiables.
+  - En 0.5 el cultivado del Vertex pasó de +(2-4) a todas las habilidades a +(3-5) a maldiciones.
+  - Funciona en objetos doble corruptos; el Architect's Orb se puede usar después (koni_pu3, 0.4, ~40 objetos probados; sin estadística de 1 vs 2 cambios).
+  - Algunas únicas tienen afijos que el orbe nunca toca (Kechori, Atziri's Disfavour, Plaguefinger); el Vertex no, tras 0.4.0b.
+  - Fuentes gratis: en el Templo de Atziri, sala Sacrificial Chamber de nivel 3+ (Apex of Oblation) se puede coger el orbe o usar su mesa con el mismo efecto; también cae del Royal Trove tras Atziri (poe2wiki).
+  - Nadie publica pesos ni el reparto 1/2 cambios; la wiki solo da la hipótesis ~20% de 2 cambios.
