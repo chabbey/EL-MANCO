@@ -185,3 +185,6 @@ CONSECUENCIA para el pedido de Minos: en un Breach Ring hay que ELEGIR el tipo d
 ## CORRECCIÓN reforja de Forgemark (Confirmado en el juego, guantes del usuario 20/12/2026 10:06)
 Al reforjar solo queda FRACTURADO el afijo que salió de la marca; el resto (normales, desecrado, crafteado) NO se fractura. El objeto pasa a «Fractured Item» y ya no admite más marcas. (Antes se decía «todo queda fracturado»: falso.)
 Guantes Golem Palm (Barbed Bracers): Sinistral Crystallisation + Swift Alloy quitó el maná (+105) y puso 9% Cast Speed crafteado; Greater Exalted → Adds Fire to Attacks; Incurable Hide sobre la evasión + reforja → {fractured} +70 maximum Mana.
+
+## CONFIRMADO en el juego (usuario, 20/12/2026 13:14): Essence of the Breach SÍ funciona en un Fractured Item
+Honour Medallion (Crimson Amulet, ya «Fractured Item» con 8% maná fracturado) + Omen of Sinistral Crystallisation + Essence of the Breach → quitó «7% increased maximum Life» (no tocó el fracturado) y puso {crafted}{fractured} +20% Maximum Quality. Con Sibilant: +3 → +4 hechizos; 18% → 25% Cast Speed (desecrado). Los fracturados no se quitan con la esencia.
