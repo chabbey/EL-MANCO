@@ -60,3 +60,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 2 fichas nuevas (amuleto_4_hechizos_spirit_cast, anillo_minion_genesis_bloodvial), 4 observaciones, 9 URLs en fuentes.csv. 1.0.0c (17/12) confirma Sanguar Resin/Thread/Oil; hasta 1.0.0c Hotfix 5 nada de crafteo.
 - Estado: acierto (datos de muestra mínima: Rango).
 - Lección: YouTube sí se lee con el navegador integrado (panel de transcripción); el WebFetch lo bloquea.
+
+### 2026-12-20 — Barrido de la red (noche, automático)
+- Contexto: barrido programado de crafteos nuevos desde la última fila de fuentes.csv.
+- Resultado: 1 ficha nueva (guantes_fisicos_eldra_undying_hide, Pendiente, sin cifras); cambio de 1.0.0c apuntado (Bloodmark Opening Blow 30%); 9 URLs nuevas en fuentes.csv; bastón +6 de Sleepy Cat queda pendiente (subtítulos no cargan).
+- Estado: hecho; sin recetas que cambien.
+- Lección: los subtítulos de YouTube no se pintan con el panel oculto; probar otra técnica (fotogramas) la próxima vez.

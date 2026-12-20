@@ -1,0 +1,28 @@
+{
+  "id": "guantes_fisicos_eldra_undying_hide",
+  "nombre": "Guantes de ataque: quitar Accuracy y Mana per kill con Undying Hide + Bloodvial of Eldra y reforjar",
+  "fuente": {
+    "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-gloves/",
+    "autor": "RankedBoost (sin firma)",
+    "fecha": "2026-12-12",
+    "version": "1.0.0",
+    "tipo": "guia"
+  },
+  "barrido": "Forgemarks, Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe2db Version_1.0.0C, leído 20/12/2026): 1.0.0c renombra Crimson Copper/Leather/Silver a Sanguar Resin/Thread/Oil y sube a 30% (antes 1%) el mod Bloodmark de «Physical Attack Damage Leeched as Life on Opening Blow»; nada más toca marcas, Bloodvials ni la reforja. La receta sigue vigente. Ojo: la parte de la liga del artículo se leyó en resumen (el texto pasaba de 40k caracteres): Condicional.",
+  "uso": "Guantes de ataque físico (beneficio o builds de ataque). No es pieza del usuario (Blood Mage de hechizos).",
+  "base": {
+    "tipo": "Barbed Bracers (u otra base de guantes de ataque)",
+    "ilvl_min": 75,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {"n": 1, "accion": "Orb of Transmutation + Orb of Augmentation + Regal Orb + Exalted Orb", "materiales": ["Orb of Transmutation", "Orb of Augmentation", "Regal Orb", "Exalted Orb"], "busca": "Adds # to # Physical Damage to Attacks y Attack Speed", "si_falla": "vender o empezar otra base", "suerte": true, "mecanica": "exalt_guantes_ataque"},
+    {"n": 2, "accion": "En la mesa de reforja: Undying Hide (Perfect) sobre el prefijo de Accuracy y Bloodvial of Eldra sobre el sufijo de Mana per enemy killed; reforjar", "materiales": ["Undying Hide", "Bloodvial of Eldra"], "busca": "que las marcas se conviertan en mods útiles (fracturados); el Bloodvial da un mod Bloodforged de armadura", "si_falla": "el objeto ya no admite más marcas: venderlo", "suerte": true, "mecanica": "forja_hide_eldra:guantes_ataque"},
+    {"n": 3, "accion": "Exalted Orb en el hueco libre", "materiales": ["Exalted Orb"], "busca": "afijo útil", "si_falla": "", "suerte": true, "mecanica": "exalt_guantes_ataque"}
+  ],
+  "resultado": {"prefijos": ["Adds # to # Physical Damage to Attacks"], "sufijos": ["# increased Attack Speed"], "otros": ["1 afijo fracturado de la marca + 1 Bloodforged"]},
+  "valor_declarado_div": null,
+  "estado": "Pendiente",
+  "notas": "Sin intentos ni aciertos publicados: solo cuenta líneas del pool (Transmutation 7 de 26 líneas, Exalted 5 de 23). Coste de la ruta barata ~7,26 ex / 0,07 div por intento (precios 13/12). Receta genérica: útil como plantilla, no como dato de probabilidad."
+}
