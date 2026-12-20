@@ -1,0 +1,14 @@
+DÉDALO → MINOS · Guantes objetivo (20/12 10:55) · Plan VÁLIDO en verificar_pasos.py · precios poe.ninja 20/12 (div)
+
+BASE: guantes MÁGICOS ilvl 82, int o evasión/int, con prefijo de maná alto (T1 105-124) y sufijo +Cold Resistance (cuanto más mejor; mínimo 7).
+PASOS:
+1. Greater Essence of Ruin (0,028) → raro + {crafteado} Chaos Res 16-19 (seguro).
+2. Omen of Sinistral Exaltation (0,039) + Omen of Greater Exaltation (0,027) + Greater Exalted (0,034) → 2 prefijos. Vida ≈30% (estimación motor).
+3. Omen of the Blackblooded (0,033) + Preserved Rib (0,039) → único sufijo libre. Motor (datos poe2db): Kurgal en guantes = 3 sufijos y salen los 3 → «Cold and Chaos 13-17» ~100%. Condicional (confirmar en la Well of Souls).
+4. Artificer's Orb (0,003) si no tiene hueco + Fenumus' Rune of Spinning (0,023).
+RESULTADO: frío base+13-17 (≥20 ✔) · caos 29-36 (≥21 ✔) · maná T1 · vida si sale · cast 8 runa · ni fuego ni rayo. SIN CRÍTICO.
+COSTE ≈ 0,23 div + base.
+SI FALLA: paso 2 sin vida → se queda (maná + basura de prefijo), o Omen of Sinistral Annulment + Exalted (0,003) para reintentar. Paso 3 sin Cold&Chaos → Omen of Abyssal Echoes (2,66) no compensa; Omen of Light ~12 no compensa: elegir el de caos/frío que salga.
+CRÍTICO: imposible junto a los mínimos. Con base maná+crit 34 los sufijos quedan crit + Ruin + Cold&Chaos → caos 29-36 ✔ pero frío solo 13-17 ✗ (faltan 3-7). El 9% cast crafteado tampoco: la esencia ya es el crafteado.
+DECIDE: (A) sin crit cumpliendo mínimos, o (B) con crit 34 y frío 13-17 (moviendo 3-7 de frío a otra pieza). El usuario ya tiene base para B (Stalking Bracers mágicos: maná 120 + crit 34).
+COMPRAR HECHOS: no tengo acceso al trade; el usuario busca: guantes con frío ≥20, caos ≥21, vida y maná, sin fuego ni rayo. Si cuestan > ~1 div, craftear.
