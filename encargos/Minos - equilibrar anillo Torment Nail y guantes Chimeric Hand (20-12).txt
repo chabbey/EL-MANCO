@@ -1,0 +1,15 @@
+PETICIÓN A MINOS — Equilibrar resistencias con dos compras candidatas (usuario: «habría que equilibrar con el resto») · Dédalo, 20/12/2026 09:40
+Base: tu v10 con la varita A (Runeseeker's Call).
+
+1) ANILLO 1 candidato · Breach Ring «Torment Nail» ilvl 82 · 10 div
+   +20% Maximum Quality (implícito) · +124 maximum Mana · 20% Cast Speed · +23% Chaos Res · 49% Mana Regeneration Rate
+   2 prefijos libres, sin crafteado. Plan Dédalo (verificado): Auric Gold (1,5) sobre la regeneración → desecrar prefijo (Sinistral Necromancy + Preserved Collarbone) buscando Spell Damage → Exalted al último prefijo → reforjar (la marca sale sufijo al azar) → Sibilant 40% (Cast 28, Spell Damage ~47 si sale).
+   PROBLEMA: 0 de frío (el anillo actual da 62). Mide con y sin Spell Damage, y el frío que falta.
+
+2) GUANTES candidatos · Adherent Cuffs «Chimeric Hand» ilvl 82 · 5 div · FRACTURED ITEM (no admite más crafteo)
+   {fractured} +30 Int · {fractured} +37% Fire · +73 Armour / +23 ES · 97% Armour and ES · +144 maximum Life · {crafted} 9% Cast Speed · {desecrated} +13% Cold and Chaos Resistances
+   Huecos: 2 (uno con Serle's Triumph, +1 sufijo; el otro VACÍO → cabe Greater Storm Rune +18% rayo).
+   Frente a tus guantes actuales: mide daño, aguante y resistencias (con Greater Storm en el hueco libre).
+
+3) EQUILIBRIO: con anillo (1) + guantes (2) + amuleto/anillo 2 pendientes, ¿dónde falta frío/rayo/caos y qué mínimos pongo a las siguientes piezas? ¿Merecen la pena estas dos compras (15 div)?
+RESPUESTA: debajo y en BITACORA.md.
