@@ -22,3 +22,12 @@ Precios poe.ninja hoy (div): Mageblood 417 · Kalandra's Touch 44 · The Vertex 
 - Infernalist (11): Vertex + Reverie + Windscream casi siempre (núcleo < 10 div); Mageblood 6/11.
 - Deadeye (4): 2× Greentusk + Doomfletch + Lethal Draw + Morior + Leopold's (núcleo < 7 div); Mageblood 2/4.
 Lectura: lo caro y diferencial en casi todos es Mageblood (+ Kalandra en Blood Mage). El resto de únicos es barato; el daño sale de raros.
+
+## Motor: Blood Mage 12M (绿苍蝇搓头) frente a v16 · 20/12 23:10
+Mismas gemas en EW (solo cambia Efficiency II por Compressed Duration II). Detonación (Dark Consequences): 13,4M frente a 3,07M (×4,4).
+Golpe 1.214.092 frente a 305.811 (×4,0): daño «more» ×2,42 frente a ×1,15 (×2,1) y crítico 51,5%/×6,78 frente a 33,5%/×4,14 (×1,9). Velocidad 2,76 frente a 2,51/s. Maná 5.354 frente a 2.358.
+Origen: arma Spirit Goad (46% + 19% more Spell Damage, 73% crit de hechizos, +4 frío, runa +1 hechizos +3 maldiciones), mano izquierda Gloom Pith (20% more Spell Damage, 52% crit, 22% CS), Vertex mutado +5 maldiciones, amuleto +4 hechizos, Prism of Belief +2 EW, Mageblood, Kalandra.
+Defensa (motor): vida 3.047, maná 5.354, EHP 19.804 (nosotros 18.871); res 71/75/64/75.
+Infernalist Hnaod: Despair 14,7M (Hexblast 0,62M aparte); ES 3.810, EHP 10.518.
+NO SÉ: cómo se obtiene «% more Spell Damage» en un arma rara ni su precio → pregunta a Dédalo.
+Presentación: https://claude.ai/artifact/XA7sA89djNPUYzG9PS5AZ5
