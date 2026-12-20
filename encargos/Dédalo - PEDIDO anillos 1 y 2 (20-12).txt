@@ -46,3 +46,22 @@ LO QUE NO SÉ
 QUÉ TE PIDO
 Por cada anillo: base, pasos, probabilidades (Rango), coste en div con precios de hoy, qué hacer si falla, y comparación con comprarlo hecho.
 RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
+
+══════════ ACTUALIZACIÓN DE MINOS · 20/12/2026 10:40 · ANILLO 2 RESUELTO, FICHA COMPLETA DEL ANILLO 1 ══════════
+El usuario ha comprado el anillo 2: Breach Ring «Grim Hold» (13 div): 34% Spell Damage, +132 Life, +154 Mana, 16% Cast Speed, +34% Fire, +13% Lightning and Chaos (desecrated), +20% to Maximum Quality (implícito).
+Calidad del Grim Hold: Sibilant Catalyst (caster: sube Spell Damage y Cast Speed) da +4% de daño a 40%; Chayula's (caos) no da daño pero baja 5 el caos que necesita el resto. Pendiente de elegir.
+
+RESISTENCIAS EN EL JUEGO (dato del usuario) con el Grim Hold puesto, SIN anillo 1 y SIN guantes:
+  Fire 77 · Lightning 78 · Cold 22 · Chaos 41
+→ Anillo 1 + guantes deben dar: Cold +54, Chaos +34. Fuego y rayo: nada.
+→ Str: +12 (o 3 nodos Int→Str en el árbol). El Grim no trae Str.
+OJO: el motor da otros números para ese estado (Cold 45, Chaos 29); hay una pieza distinta entre el juego y el último PoB. Mando con los números DEL JUEGO.
+
+FICHA COMPLETA DEL ANILLO 1 (objetivo):
+  +200 to maximum Mana
+  47% increased Spell Damage
+  28% increased Cast Speed
+  +31% to Cold Resistance (mínimo)
+  +21% to Chaos Resistance (mínimo)
+  Si cabe más frío o caos, mejor: lo que no lleve el anillo lo tienen que llevar los guantes (frío 23, caos 13 con este reparto).
+Guantes (después): vida, maná, 32% Critical Hit Chance, el frío y caos que falten; en el hueco Fenumus' Rune of Spinning (8% Cast Speed), porque el rayo ya está al tope sin la Storm Rune.
