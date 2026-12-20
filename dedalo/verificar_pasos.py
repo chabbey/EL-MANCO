@@ -104,7 +104,10 @@ def paso(o, p):
         o.vaal = True
     elif op == "annul":
         if o.pre + o.suf == 0: raise ValueError("no hay afijos")
-        aviso.append("quita uno AL AZAR (del lado del omen si lo hay)")
+        lado = t[1] if len(t) > 1 else ("suf" if o.suf > o.pre else "pre")
+        if getattr(o, lado) == 0: raise ValueError(f"no hay {'prefijos' if lado=='pre' else 'sufijos'} que quitar")
+        setattr(o, lado, getattr(o, lado) - 1)
+        aviso.append("quita uno AL AZAR (del lado del omen si lo hay); puede quitar uno que quieres")
     else:
         raise ValueError(f"paso desconocido: {op}")
     return aviso
