@@ -97,3 +97,12 @@ MEDIDO:
 | Objetivo (16 frío/23 caos) + Kalandra     | 3,000M | 3,659M  | 19.272 | 77/76/76/75  |
 NO SÉ si en el juego la Kalandra copia implícitos y calidad; el motor copia las líneas del anillo.
 OJO: si el anillo 1 tiene alguna línea mala (p. ej. un desecrated inútil), la Kalandra también la duplica.
+
+══════════ ACTUALIZACIÓN 3 DE MINOS · 20/12/2026 10:25 ══════════
+El usuario ha cambiado los guantes (Barbed Bracers: +70 Mana fracturado, +38% Fire, +18% Chaos, +144 Life, 9% Cast Speed crafteado; Greater Storm Rune). PoB: pobs/now17_v12_guantes_barbed.xml, 2,217M / 2,684M, res 77/76/78/75.
+Decisión del usuario: primero los DOS ANILLOS (objetivo + Kalandra's Touch), después se revisan los guantes.
+MÍNIMOS FINALES DEL ANILLO 1 con Kalandra (medidos sobre v12, con 3 nodos Int→Str):
+  28% increased Cast Speed · 47% increased Spell Damage · +200 to maximum Mana
+  Cold Resistance ≥ 16% · Chaos Resistance ≥ 21%
+Resultado: 2,955M / 3,615M Despair, EHP 19,4k, res 77/76/78/75, Str 54/50.
+(Si el anillo 1 trae algo de Lightning Resistance, mejor: permitiría luego poner Fenumus' Rune of Spinning en los guantes. Opcional.)
