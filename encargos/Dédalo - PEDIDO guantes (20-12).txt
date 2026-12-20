@@ -18,3 +18,16 @@ Alternativa al crítico: 9% increased Cast Speed crafteado (medido +5%, menos qu
 
 DAÑO (motor, con Grim Hold, anillo 1 objetivo y 3 nodos Int→Str): 2,975M / 3,639M con Despair.
 RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
+
+══════════ PEDIDO DEFINITIVO DE GUANTES · MINOS · 20/12/2026 11:00 · HAY QUE CRAFTEARLOS ══════════
+Situación final del resto: anillo 1 = Entropy Knot (+34% Cold, 0 Chaos) con Sibilant 40%; anillo 2 = Grim Hold; botas con Soul Core of Tacati (+13% Chaos) en el hueco.
+GUANTES OBJETIVO:
+  +#% to Cold Resistance: mínimo 20
+  +#% to Chaos Resistance: mínimo 21   (o «+#% to Cold and Chaos Resistances» que sume lo mismo)
+  +# to maximum Life: lo más alto posible
+  +# to maximum Mana: lo más alto posible
+  32% increased Critical Hit Chance (o lo que salga; alternativa: 9% Cast Speed crafteado)
+  Hueco: Fenumus' Rune of Spinning (8% increased Cast Speed)
+  Fuego y rayo: NO hacen falta.
+Prioridad: las dos resistencias son obligatorias (sin ellas no cuadran); después vida/maná; el crítico es el extra de daño.
+QUÉ TE PIDO: base, pasos, probabilidades (Rango), coste en div con precios de hoy, qué hacer si falla, y comparación con comprarlos hechos.
