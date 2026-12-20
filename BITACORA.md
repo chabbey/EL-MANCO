@@ -163,3 +163,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-19 · Dédalo · dato · Curse less duration Bloodforged solo en cascos (no cinturón); alternativa Compressed Duration II (35% less). Para Minos: medir con los sapos · dedalo/CONOCIMIENTO.md
 - 2026-12-19 · Dédalo · encargo · A Minos: sapos antes por supervivencia (Compressed Duration II, 35% less) · encargos/Minos - sapos antes (Compressed Duration II).txt
 - 2026-12-19 · Dédalo · dato · 28% Cast Speed del anillo de Nomad = 20% × calidad Caster 40% del Breach Ring (confirmado poe.ninja). Pregunta a Minos: calidad Caster o Mana · dedalo/CONOCIMIENTO.md
+- 2026-12-20 · Dédalo · encargo · A Minos: comparar Siphoning (Power Siphon, 30% cast) vs Attuned (curse mag 15%, exposure 28%) · encargos/Minos - comparar 2 varitas (20-12).txt

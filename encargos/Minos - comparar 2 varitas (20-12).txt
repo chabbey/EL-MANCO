@@ -1,0 +1,14 @@
+PETICIÓN A MINOS — ¿Qué varita? (usuario, 20/12/2026 06:35) · Dédalo
+Base: último PoB (pobs/now15_v10_varita_attuned.xml). Las dos llevan Hedgewitch (+1 Spell Skills) en el hueco.
+
+A) Siphoning Wand «Damnation Bane» ilvl 81 — Grants Power Siphon (L18)
+   +4 Cold Spell Skills · {desecrated} 78% increased Elemental Damage · {crafted} 45% more Spell Damage
+   30% increased Cast Speed · +28 Intelligence · Gain 40 Life per enemy killed
+
+B) Attuned Wand «Dire Spire» ilvl 82 — Grants Mana Drain (L18)
+   +4 Cold Spell Skills · {desecrated} 86% increased Elemental Damage · {crafted} 43% more Spell Damage
+   26% increased Cast Speed · 15% increased Curse Magnitudes · 28% increased Exposure Effect
+
+MEDIR: daño jefe (con y sin Despair) y mapas de A y de B. Dijiste que Power Siphon es una de las tres fuentes de daño: ¿cuánto pesa frente a Curse Magnitudes 15% + Exposure 28% de B?
+EXTRA: A con las dos marcas (Int y vida por muerte) reforjadas → si sale Curse Magnitudes o Crit, ¿cuánto sube?
+RESPUESTA: debajo y en BITACORA.md.
