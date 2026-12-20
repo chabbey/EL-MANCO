@@ -1,0 +1,45 @@
+PEDIDO DE MINOS A DÉDALO · 20/12/2026 · Prioridad 1 de 4 · Anillo 1
+Pedido por el usuario («dale el primero a Dédalo»). Sustituye a la «Pieza 3, anillo 1» de «Dédalo - PEDIDO piezas (amuleto y anillos).txt».
+
+CONTEXTO (todo lo que sé)
+- Personaje: Blood Mage de maldiciones (Despair + Elemental Weakness, sapos de Doedre's Undoing). La DEFENSA es el MANÁ (Mind Over Matter 100%); la VIDA paga los hechizos. Más en PERSONAJE.md.
+- Varita nueva: Runeseeker's Call A (269 div, +6 maldiciones, +2 hechizos). Con ella el daño contra jefe es 2,151M (2,597M con Despair); resistencias 77/76/78/75 (fuego/frío/rayo/caos).
+- Presupuesto total para joyería: ~143 div más lo que saque el usuario por su varita vieja (Attuned Wand «Entropy Song»).
+
+ANILLO ACTUAL (Ring 1)
+Sapphire Ring, ilvl 82, sin corromper:
+  +27% to Cold Resistance (implícito)
+  Adds 13 to 19 Cold damage to Attacks      ← no aporta nada
+  38% increased Lightning Damage            ← no aporta nada
+  +200 to maximum Mana
+  +25% to Chaos Resistance
+  {desecrated} 3% increased Skill Speed
+  {crafted} +35% to Cold Resistance
+
+ANILLO OBJETIVO (es el objetivo; qué combinación puede salir en cada base lo decides tú)
+  28% increased Cast Speed
+  47% increased Spell Damage
+  +200 to maximum Mana (si baja a +100, pierde 1,9% de daño y 2% de aguante)
+  Cold Resistance total del anillo ≥ 52%
+  Chaos Resistance total del anillo ≥ 17%
+Referencia: el Breach Ring de NomadXXxuu lleva 47% Spell Damage, 28% Cast Speed y 23% Crit for Spells (estudios/referencias/NomadXXxuu_equipo.md). La base da igual mientras salgan esas líneas: el Sapphire actual ya trae 27% de frío en el implícito.
+
+POR QUÉ ESOS MÍNIMOS (medido con el motor, varita A puesta)
+| Frío del anillo | Caos del anillo | Resistencias        | Daño   | Aguante |
+| 62              | 25              | 77/76/78/75         | 2,520M | 20.145  |
+| 50              | 25              | frío baja a 74      | 2,520M | 19.933  |
+| 45              | 20              | frío 69, caos 75    | 2,520M | 19.422  |
+| 40              | 15              | frío 64, caos 73    | 2,520M | 18.861  |
+Con 52 de frío y 17 de caos se mantienen 76 y 75.
+
+CUÁNTO DA
+- Solo este anillo: 2,151M → 2,520M (+17%); si además conserva el 3% Skill Speed, 2,558M (+19%).
+- Es la pieza que más da de las cuatro. Las siguientes: amuleto (+17%), anillo 2 (+11%), guantes (+8%). Las cuatro juntas: 3,427M (+59%).
+
+LO QUE NO SÉ
+- Qué bases admiten Cast Speed y Spell Damage a la vez con dos resistencias. Lo tienes que mirar tú.
+- Precio de un anillo así en trade (me bloquea). Si comprarlo hecho sale más barato que craftearlo, dilo.
+
+QUÉ TE PIDO
+Plan de crafteo con base, pasos, probabilidades del motor (Rango), coste en div con precios de hoy, y qué hacer si falla un paso. Y la comparación con comprarlo hecho.
+RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
