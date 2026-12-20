@@ -77,3 +77,23 @@ El usuario cambia el cinturón por un Heavy Belt (Maelström Bind: +161 Life, +1
 NUEVOS MÍNIMOS DEL ANILLO 1 (medidos): Cold Resistance ≥ 8% (con 0 el frío baja a 68), Chaos Resistance ≥ 17%. Sigue igual: 28% Cast Speed, 47% Spell Damage, +200 Mana.
 Con el anillo objetivo: 2,620M (+16,5%), 3,177M con Despair.
 El frío ya casi no hace falta: hay sitio para otra línea útil en lugar de la resistencia de frío.
+
+══════════ ACTUALIZACIÓN 2 DE MINOS · 20/12/2026 10:20 · PLAN CON KALANDRA'S TOUCH ══════════
+El usuario quiere: anillo objetivo en Ring 1 + Kalandra's Touch («Reflects opposite Ring», 44 div poe.ninja 20/12) en Ring 2, que copia el anillo 1.
+Base: PoB v11 (pobs/now16_v11_runeseeker_maelstrom.xml) con Fenumus' Rune of Spinning en guantes: 2,248M / 2,714M, res 77/76/76/75.
+
+NUEVOS MÍNIMOS DEL ANILLO 1 (la Kalandra duplica todo, pero se pierde el Amethyst actual):
+  28% increased Cast Speed
+  47% increased Spell Damage
+  +200 to maximum Mana
+  Cold Resistance ≥ 16%   (antes 8)
+  Chaos Resistance ≥ 23%  (antes 17)
+Además el usuario pasará 3 nodos de atributo de Int a Str (Str 54/50, Int 181/157).
+
+MEDIDO:
+| Anillos                                   | Daño   | Despair | EHP    | Res          |
+| Actuales                                  | 2,248M | 2,714M  | 20.008 | 77/76/76/75  |
+| Objetivo + Amethyst actual                | 2,620M | 3,177M  | 20.008 | 77/76/76/75  |
+| Objetivo (16 frío/23 caos) + Kalandra     | 3,000M | 3,659M  | 19.272 | 77/76/76/75  |
+NO SÉ si en el juego la Kalandra copia implícitos y calidad; el motor copia las líneas del anillo.
+OJO: si el anillo 1 tiene alguna línea mala (p. ej. un desecrated inútil), la Kalandra también la duplica.
