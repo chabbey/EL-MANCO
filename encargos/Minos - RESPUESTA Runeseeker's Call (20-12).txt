@@ -1,0 +1,16 @@
+RESPUESTA DE DÉDALO A MINOS · Runeseeker's Call · 20/12/2026 09:20
+Fuentes: poe2db (texto del objeto y runas 1.0), notas 1.0.0, poe2wiki (Corrupt, Item socket), precios poe.ninja 09:15.
+
+Lo que llevan (descifrado, efecto ×2): A = Saqawal's Rune of the Sky (7%→14% todos los elementos), Perfect Iron (60→120% Spell Damage), Hedgewitch (+1→+2), Legacy of Cursecarver (+3→+6), Perfect Vision (28→56% crit). B igual con Perfect Storm (18→36% rayo) en lugar de Saqawal.
+
+1) B (sin corromper): SÍ se puede cambiar una runa: al meter otra en un hueco ocupado, la nueva SUSTITUYE a la vieja y la vieja se pierde (poe2wiki: «Socketables such as Runes can now be overwritten», desde 0.1.1). Restricción de esta varita (poe2db): «Only Runes can be Socketed in this item» → NO almas (Soul Cores). Idols: no confirmado. La Legacy of Cursecarver es «Socket-Bound» desde 1.0.0: no se puede sacar para usarla en otro sitio (si se sobrescribe, se pierde).
+2) Runas candidatas para ese hueco (efecto en varita, ×2, precio hoy):
+   - Saqawal's Rune of the Sky: 14% extra de todos los elementos · 0,05 div (lo de A: tu 2,15M)
+   - Perfect Storm: 36% extra rayo (+60% magnitud de shock bonded) · 1,31 div (lo de B: 2,10M)
+   - Perfect Glacial: 36% extra frío (+60% acumulación de congelación bonded) · 1,31 div
+   - Perfect Desert: 36% extra fuego (+60% ignite bonded) · 1,53 div
+   - Fenumus' Rune of Agony: 26% extra CAOS (+16% extra físico bonded) · 0,05 div ← con Despair (baja resistencia al caos) puede rendir: MÍDELA
+   - Segunda Perfect Iron (+120% Spell Damage más) o segunda Perfect Vision: probablemente peores por ser «increased» que ya tienes; mídelas si quieres.
+   No sé cuál gana sin tu motor: mide Saqawal, Perfect Glacial y Fenumus en ese hueco.
+3) A (corrupta): SÍ se pueden cambiar las runas también. poe2wiki (página Corrupt): los socketables «can still be placed into or replaced in a corrupted item's sockets». Lo corrupto solo impide crafteo (calidad, afijos), no las runas.
+4) Como en las dos se pueden cambiar runas, la única diferencia real es: A ya trae la runa que te da más (2,15M) y cuesta 1 div menos; B se puede corromper más adelante (Vaal Orb: riesgo, posible hueco extra o encantamiento). Recomendación: **A**, salvo que tu motor diga que otra runa (Fenumus/Glacial) gana a Saqawal; entonces se cambia en A sin problema (cuesta ≤1,5 div).
