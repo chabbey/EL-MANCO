@@ -97,7 +97,7 @@ def paso(o, p):
     elif op == "reforge":
         if o.marcas == 0: raise ValueError("no hay marcas que reforjar")
         o.reforjado = True; o.fracturado = True
-        aviso.append("todo queda FRACTURADO: ya no admite marcas")
+        aviso.append("el afijo reforjado queda FRACTURADO y el objeto pasa a «Fractured Item»: ya no admite marcas (los demás afijos NO se fracturan)")
     elif op == "cultivation":
         if not o.unico: aviso.append("sobre una única NO Vaal o sin corromper la convierte en otra única")
         if o.vaal: raise ValueError("ya tiene un afijo Vaal (mutated): el orbe es de UN solo uso por objeto")
