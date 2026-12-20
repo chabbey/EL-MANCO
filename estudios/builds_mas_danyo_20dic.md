@@ -14,3 +14,11 @@ Conclusión: el daño más alto lo dan las builds de MALDICIONES (Despair/EW) co
 - 艾特里奥 (18/12): Deadeye arco de fuego, bueno en barato y caro.
 - 海外游戏汇 (12/12): trampero Shadow 1,5M DPS, mata a Divinity de un golpe pero limpia mal.
 - Master at Arms: torbellino / 风切剔骨 (varios).
+
+## Estudio del equipo (top 30 por DPS, únicos equipados) · 20/12 19:25
+Precios poe.ninja hoy (div): Mageblood 417 · Kalandra's Touch 44 · The Vertex 8,94 (Runemastered 16) · Runeseeker's Call 240 · Temporalis 1.581 · Morior Invictus 5 · Tabula Rasa 0,40 · Reverie 0,09 · Windscream 0,04 · Greentusk 0,04 · Doomfletch 0,31 · Leopold's Applause 0,31 · Doedre's Tenure 0,003.
+- The Vertex: 22 de 30. Mageblood: 18 de 30. Windscream: 14. Reverie: 9. Kalandra's Touch: 9. Morior Invictus: 6 (Deadeye y Acolyte).
+- Blood Mage (7): 7/7 Mageblood + Vertex; Kalandra 4/7; Windscream 2; Runeseeker 1 (NomadXXxuu); Temporalis 1 (BURIM_); Idle Hands 1. Resto (amuleto, anillo 1, guantes, botas, pecho) RAROS.
+- Infernalist (11): Vertex + Reverie + Windscream casi siempre (núcleo < 10 div); Mageblood 6/11.
+- Deadeye (4): 2× Greentusk + Doomfletch + Lethal Draw + Morior + Leopold's (núcleo < 7 div); Mageblood 2/4.
+Lectura: lo caro y diferencial en casi todos es Mageblood (+ Kalandra en Blood Mage). El resto de únicos es barato; el daño sale de raros.
