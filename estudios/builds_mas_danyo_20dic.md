@@ -31,3 +31,8 @@ Defensa (motor): vida 3.047, maná 5.354, EHP 19.804 (nosotros 18.871); res 71/7
 Infernalist Hnaod: Despair 14,7M (Hexblast 0,62M aparte); ES 3.810, EHP 10.518.
 NO SÉ: cómo se obtiene «% more Spell Damage» en un arma rara ni su precio → pregunta a Dédalo.
 Presentación: https://claude.ai/artifact/XA7sA89djNPUYzG9PS5AZ5
+
+## Infernalist Hnaod: qué lleva (motor) · 20/12 23:22
+Despair: golpe 1.118.124, 3,29/s, SIN crítico, daño «more» total ×6,52 (nosotros ×1,15), curse effect +97%.
+Bastón Onslaught Post (Rending Staff, dos manos): 96% more + 33% more Spell Damage, +5 Chaos Spell Skills, +1 hechizos, +1 maldiciones, 25% Curse Magnitudes, 47% CS, runa 60% Spell Damage.
+Amuleto Foe Clasp: +4 hechizos, 63% Spell Damage, 26% CS. Vertex mutado +5 maldiciones. Prism of Belief +2 Despair. Anillos: 40%/29% Spell Damage, ~45% CS, Curse Magnitudes 10%/16%. Windscream (maldiciones sin retardo). Reverie, Sirenscale con ES. Cinturón 49% Spell Damage con frasco.
