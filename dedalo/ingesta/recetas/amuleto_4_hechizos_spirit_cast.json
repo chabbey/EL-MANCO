@@ -1,0 +1,120 @@
+{
+  "id": "amuleto_4_hechizos_spirit_cast",
+  "nombre": "Amuleto +4 hechizos con Spirit y Cast Speed (Anime Princess)",
+  "fuente": {
+    "url": "https://mobalytics.gg/poe-2/guides/4-spells-spirit-amulet-crafting-guide",
+    "autor": "Anime Princess",
+    "fecha": "2026-12-18",
+    "version": "1.0.0b",
+    "tipo": "guia"
+  },
+  "barrido": "Desecración desde 0.3.0; Essence of the Breach y Omen of Catalysing Exaltation anteriores a 1.0 (estado en 1.0: la esencia queda fracturada, Confirmado en el amuleto del usuario 19/12). Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault, actualizado 19/12 01:26) y notas de 1.0.0c (17/12, mein-mmo): ninguno toca esencias, omens, catalizadores, marcas, Bloodvials ni huesos (1.0.0c solo renombra Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil y arregla un desecrado de penalización de velocidad). Fracturing Orb en 1.0 pide 4 modificadores fracturables (timesaver 18/12).",
+  "uso": "Amuleto de caster (Spark/Comet Stormweaver en la fuente). Técnica útil para el usuario: Cast Speed dirigido con Skittering Catalyst + Omen of Catalysing Exaltation (prioridad 2 de Minos: amuleto 19% Recouped → 30% Cast Speed).",
+  "base": {
+    "tipo": "Amuleto ilvl 75+ (Lunar para ES, Solar para más Spirit)",
+    "ilvl_min": 75,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "+3 to Level of all Spell Skills (fracturado, o 4 mods exactos y Fracturing Orb)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Base con +3 to Level of all Spell Skills fracturado (comprar o Fracturing Orb sobre exactamente 4 mods)",
+      "materiales": [
+        "Fracturing Orb"
+      ],
+      "busca": "que fracture el +3",
+      "si_falla": "vender el amuleto (~1 div según la autora)",
+      "suerte": true,
+      "mecanica": "fracturing:amuleto_4mods"
+    },
+    {
+      "n": 2,
+      "accion": "Essence of the Breach (quita un mod al azar, pone +20% to Maximum Quality fracturado); Exalted antes si no hay mod quitable; Annulment hasta dejar un solo mod no fracturado",
+      "materiales": [
+        "Essence of the Breach",
+        "Orb of Annulment"
+      ],
+      "busca": "quedar con +3 y +20% fracturados y 1 mod libre",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 3,
+      "accion": "Chaos Orb hasta Spirit T3 o mejor",
+      "materiales": [
+        "Chaos Orb ×~200 (media según la autora)"
+      ],
+      "busca": "+# to Spirit T1-T2 (T3 vale si el pecho da el resto)",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "chaos:amuleto_spirit"
+    },
+    {
+      "n": 4,
+      "accion": "Skittering Catalyst a 40% (calidad Speed) + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Omen of Greater Exaltation + Perfect Exalted Orb",
+      "materiales": [
+        "Skittering Catalyst ×~40",
+        "Omen of Catalysing Exaltation",
+        "Omen of Dextral Exaltation",
+        "Omen of Greater Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "increased Cast Speed en uno de los 2 sufijos",
+      "si_falla": "no publicado (sesga, no garantiza)",
+      "suerte": true,
+      "mecanica": "catalysing_speed_dextral_greater:amuleto_cast_speed"
+    },
+    {
+      "n": 5,
+      "accion": "Sibilant Catalyst a 40% (calidad Caster): +3 → +4",
+      "materiales": [
+        "Sibilant Catalyst"
+      ],
+      "busca": "≥34% Caster",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 6,
+      "accion": "Desecrar el último prefijo con Preserved Collarbone (+ Omen of Abyssal Echoes) y elegir en la Well of Souls",
+      "materiales": [
+        "Preserved Collarbone",
+        "Omen of Abyssal Echoes"
+      ],
+      "busca": "increased maximum Energy Shield, flat ES, Spell Damage o Rarity",
+      "si_falla": "Omen of Light + Orb of Annulment",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_echoes:amuleto_caster"
+    },
+    {
+      "n": 7,
+      "accion": "Anoint",
+      "materiales": [
+        "Distilled Emotions"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+# to Spirit",
+      "% increased maximum Energy Shield (desecrado)",
+      "+20% to Maximum Quality (fracturado)"
+    ],
+    "sufijos": [
+      "+4 to Level of all Spell Skills (+3 ×1,4)",
+      "% increased Cast Speed"
+    ],
+    "otros": [
+      "Caster quality 40%"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Coste declarado 20-30 div con suerte (fractura al primer intento). Ojo al orden: Catalysing Exaltation BORRA toda la calidad; por eso Speed primero y Caster al final. La autora estima ~37% (26/70 de peso) de prefijo bueno por revelado. Contradicción: en el vídeo fracturaron 3 de 4 mods con un Fracturing Orb y ella dice que lo normal es 1: Pendiente de comprobar. Cuánto sesga Catalysing Exaltation: no publicado (Pendiente). Para el amuleto del usuario: ya tiene Essence of the Breach fracturada y calidad Caster; usar Catalysing con Skittering obligaría a perder la calidad Caster y volver a ponerla después (coste de catalizadores Pendiente de Minos)."
+}

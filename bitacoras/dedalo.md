@@ -54,3 +54,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 3 recetas nuevas (botas ES doble fractura, cetro +4 minions con Spirit, beneficio barato de botas/relleno), 5 observaciones, 11 fuentes en fuentes.csv. Parches: nada nuevo que afecte al crafteo; 1.0.0c renombra Forgemarks de mejora (Condicional).
 - Estado: Belton y Keyson pendientes de transcripción. Guías de anillo/guantes Cast Speed Blood Mage descartadas (0.3).
 - Lección: los subtítulos de YouTube se leen abriendo «Mostrar transcripción» en el navegador integrado; timedtext devuelve vacío.
+
+### 2026-12-20 — Barrido de la red (tarea programada, mañana)
+- Contexto: barrido de crafteos nuevos desde el 19/12.
+- Resultado: 2 fichas nuevas (amuleto_4_hechizos_spirit_cast, anillo_minion_genesis_bloodvial), 4 observaciones, 9 URLs en fuentes.csv. 1.0.0c (17/12) confirma Sanguar Resin/Thread/Oil; hasta 1.0.0c Hotfix 5 nada de crafteo.
+- Estado: acierto (datos de muestra mínima: Rango).
+- Lección: YouTube sí se lee con el navegador integrado (panel de transcripción); el WebFetch lo bloquea.
