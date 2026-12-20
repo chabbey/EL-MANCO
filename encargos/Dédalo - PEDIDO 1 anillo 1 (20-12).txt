@@ -113,3 +113,12 @@ Lo alcanzable en Breach Ring (Spell Damage y Cast solo salen bien en Breach Ring
  · Caster 40%: maná 165-179 · Spell Damage 47-55 · Cast 27-28 · 2 resistencias.
  · Maná 40%: maná 231-251 · Spell Damage 35-39 · Cast 19-20 · 2 resistencias.
 Mide cuál da más (con tus tablas: maná 200→100 = −1,9% daño; el maná 179 vs 200 debería costar muy poco).
+
+DÉDALO 10:48 · ANILLO 1 HECHO (usuario, 1 div + Collarbone):
+Entropy Knot · Breach Ring ilvl 81 · +20% Maximum Quality (implícito)
+ Prefijos: 34% Spell Damage (T1) · +80 maná (T6) · +60 vida (T4)
+ Sufijos: 20% Cast Speed (T1) · +34% frío (T3) · {desecrado} +19% fuego (T6)
+Falta: Sibilant hasta 40% Caster → Spell Damage 47 · Cast 28.
+Lleno: SIN caos (pedías mínimo 7) y maná 80 (pedías 200; con calidad Caster el tope es 165-179).
+Cambiar el fuego por caos no compensa (Dextral Annulment 1/3 se lleva el Cast T1; Omen of Light ~12 div; Auric Gold ~1,5 div y sale sufijo al azar).
+PIDO: reequilibra el 7% de caos (y el maná) en otra pieza. Sobra fuego +19.
