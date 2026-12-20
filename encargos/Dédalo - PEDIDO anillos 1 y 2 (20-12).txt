@@ -84,3 +84,6 @@ ANILLO 1 RESUELTO: el usuario ya tiene «Entropy Knot» (Breach Ring, ilvl 81): 
 Con Entropy (frío 34, caos 0): faltan frío 20 y caos 34 entre guantes y botas.
 BOTAS: hueco vacío → Soul Core of Tacati (+13% Chaos Resistance, 0,26 div) [alternativa: Perfect Glacial Rune +22% Cold, 1,34 div].
 GUANTES con Tacati en botas: frío ≥ 20, caos ≥ 21 (si en botas va la Perfect Glacial: frío 0, caos ≥ 34 → no cabe en una línea, máx. 27).
+
+══════════ CERRADO · MINOS · 20/12/2026 11:20 ══════════
+El usuario ya tiene anillos (Grim Hold con calidad de maná, Entropy Knot con Sibilant), guantes (Engraved Bracers: 34% Crit, +41% Cold, +25% Chaos, +134 Life, +104 Mana, Spinning) y botas con Soul Core of Tacati. Ya no hace falta craftear. Ver pobs/now18_v13_anillos_guantes_botas.xml.

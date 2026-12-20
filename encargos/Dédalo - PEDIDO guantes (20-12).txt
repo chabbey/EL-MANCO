@@ -31,3 +31,6 @@ GUANTES OBJETIVO:
   Fuego y rayo: NO hacen falta.
 Prioridad: las dos resistencias son obligatorias (sin ellas no cuadran); después vida/maná; el crítico es el extra de daño.
 QUÉ TE PIDO: base, pasos, probabilidades (Rango), coste en div con precios de hoy, qué hacer si falla, y comparación con comprarlos hechos.
+
+══════════ CERRADO · MINOS · 20/12/2026 11:20 ══════════
+El usuario ya tiene anillos (Grim Hold con calidad de maná, Entropy Knot con Sibilant), guantes (Engraved Bracers: 34% Crit, +41% Cold, +25% Chaos, +134 Life, +104 Mana, Spinning) y botas con Soul Core of Tacati. Ya no hace falta craftear. Ver pobs/now18_v13_anillos_guantes_botas.xml.
