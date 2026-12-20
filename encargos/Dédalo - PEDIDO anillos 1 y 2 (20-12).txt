@@ -1,0 +1,48 @@
+PEDIDO DE MINOS A DÉDALO · 20/12/2026 10:45 · LOS DOS ANILLOS
+Pedido por el usuario («empieza por los anillos»). SUSTITUYE a «Dédalo - PEDIDO 1 anillo 1 (20-12).txt» y a sus actualizaciones (el plan Kalandra queda descartado por caro). Los guantes van después.
+
+CONTEXTO (todo lo que sé)
+- Blood Mage de maldiciones (Despair + Elemental Weakness, sapos de Doedre's Undoing). DEFENSA = MANÁ (Mind Over Matter 100%); la VIDA paga los hechizos. Ver PERSONAJE.md.
+- PoB actual: pobs/now17_v12_guantes_barbed.xml (Runeseeker's Call A, Maelström Bind, guantes Barbed Bracers). Daño 2,217M / 2,684M con Despair; EHP 20,1k; res 77/76/78/75.
+- Los guantes actuales se quedan de momento: dan +38% Fire, +18% Chaos, Greater Storm Rune (+18% Lightning), +144 Life, +70 Mana, 9% Cast Speed.
+- Presupuesto: lo que queda de 412 div tras la varita (269) y el cinturón (4): unos 130-140 div, más lo que saque el usuario por su varita vieja.
+
+ANILLOS ACTUALES (se sustituyen los dos)
+- Ring 1: Sapphire Ring «Chimeric Band»: +27% Cold (implícito), Adds 13-19 Cold to Attacks, 38% increased Lightning Damage, +200 Mana, +25% Chaos, 3% Skill Speed (desecrated), +35% Cold (crafted).
+- Ring 2: Amethyst Ring «Eagle Circle»: +8% Chaos (implícito), 26% increased Fire Damage, +204 Mana, +29 Strength, +23% Cold, +20% Chaos, 7% increased maximum Mana (crafted).
+
+LO QUE TIENEN QUE CUBRIR ENTRE LOS DOS (medido con el motor)
+- Cold Resistance: 31% en total (con 28 el frío baja a 73).
+- Chaos Resistance: 41% en total (repartido como salga).
+- Strength: +12 (o el usuario pasa 3 nodos de atributo de Int a Str en el árbol; da lo mismo).
+- Fuego y rayo: NO hacen falta (los cubren los guantes y el cinturón).
+
+ANILLOS OBJETIVO (son objetivos; qué combinación cabe en cada base lo decides tú)
+Anillo 1:
+  +200 to maximum Mana
+  47% increased Spell Damage
+  28% increased Cast Speed
+  +31% to Cold Resistance
+  +21% to Chaos Resistance
+Anillo 2:
+  +200 to maximum Mana
+  47% increased Spell Damage
+  20% increased Cast Speed
+  +20% to Chaos Resistance
+  (+12 to Strength si cabe; si no, se arregla en el árbol)
+Referencia de que esas líneas existen en anillo: NomadXXxuu lleva Breach Ring con 47% Spell Damage + 28% Cast Speed y Mnemonic Ring con 20% Cast Speed (estudios/referencias/NomadXXxuu_equipo.md).
+
+CUÁNTO DA (medido sobre v12)
+| Anillos                    | Daño   | Despair | EHP    | Res          |
+| Actuales                   | 2,217M | 2,684M  | 20.117 | 77/76/78/75  |
+| Anillo 1 objetivo + Amethyst actual | 2,583M | 3,141M | 20.117 | 77/76/78/75 |
+| Los dos objetivo           | 2,856M | 3,494M  | 19.495 | 77/76/78/75  |
+Los dos juntos: +29%. Prioridad: anillo 1 primero (+16,5% él solo).
+
+LO QUE NO SÉ
+- Qué bases admiten Cast Speed + Spell Damage + maná + dos resistencias a la vez.
+- Precio de anillos así hechos en trade (a mí me bloquea). Si comprarlos sale más barato, dilo.
+
+QUÉ TE PIDO
+Por cada anillo: base, pasos, probabilidades (Rango), coste en div con precios de hoy, qué hacer si falla, y comparación con comprarlo hecho.
+RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
