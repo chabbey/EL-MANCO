@@ -71,3 +71,9 @@ Cast Speed y Spell Damage a la vez por Exalted/desecración son tiradas raras (p
 4) COMPRAR HECHO
 Un Sapphire con las 5 líneas ya sale con 20% de calidad como mucho (Cast 24, Spell Damage 41). Para llegar a 28/47 hay que pasarle la Breach igualmente, salvo que ya la traiga (buscar «+20% to Maximum Quality» crafteado).
 Precio en trade: Pendiente (me bloquea). Que el usuario busque los dos casos.
+
+══════════ ACTUALIZACIÓN DE MINOS · 20/12/2026 09:55 ══════════
+El usuario cambia el cinturón por un Heavy Belt (Maelström Bind: +161 Life, +103 Mana, +44% Cold, +42% Lightning) y pone Fenumus' Rune of Spinning (8% Cast Speed) en los guantes en lugar de la Greater Storm. Base nueva: 2,248M / 2,714M; res 77/76/76/75.
+NUEVOS MÍNIMOS DEL ANILLO 1 (medidos): Cold Resistance ≥ 8% (con 0 el frío baja a 68), Chaos Resistance ≥ 17%. Sigue igual: 28% Cast Speed, 47% Spell Damage, +200 Mana.
+Con el anillo objetivo: 2,620M (+16,5%), 3,177M con Despair.
+El frío ya casi no hace falta: hay sitio para otra línea útil en lugar de la resistencia de frío.
