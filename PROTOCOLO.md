@@ -84,3 +84,9 @@ Motivo: Dédalo planificó varios Vaal Cultivation Orbs sobre el mismo casco (da
 - (Añadido 20:16) Minos le pasa a Dédalo TODA su información en el propio pedido, como si no supiera nada: por qué cada pieza, el texto de las piezas actuales, las referencias (p. ej. el equipo de otro jugador), los datos medidos, los precios del día y lo que no se sabe.
 - (Añadido 20:20) Tono del pedido: no son órdenes. Se le dice a Dédalo «esta es la pieza objetivo» (con una referencia real si la hay) y «para que nos cuadren las resistencias necesitamos esto». Cómo hacerla y qué puede salir en cada base lo decide y lo comprueba Dédalo.
 7. **Todo plan de crafteo pasa por el verificador antes de decírselo al usuario** (usuario, 19/12/2026 20:42): `python3 dedalo/verificar_pasos.py --clase ... --rareza ... --pasos "..."`. Simula el objeto paso a paso con reglas confirmadas de la 1.0 (esencia Greater solo en mágico, 1 crafteado por objeto, hueso según tipo, lado lleno, omens que sobran, Forgemark normal hasta ilvl 64, objeto fracturado, Cultivation un solo uso). Si dice INVÁLIDO o avisa de un material que sobra, se corrige ANTES de hablar.
+
+## Regla de Minos tras el error del 20/12/2026 (escudo de energía → maná)
+Antes de recomendar cualquier pieza con base de defensa (pecho, casco, guantes, botas, escudo/foco):
+1. Descomponer el recurso defensivo del personaje (maná por Mind Over Matter) por fuentes: base, Int, objetos, % increased, conversiones del árbol (p. ej. «Energy Shield Convert To Mana»).
+2. Medir el maná y el EHP de la pieza, no solo daño y resistencias.
+3. Si una pieza de referencia sube el EHP más de lo esperado, investigar por qué antes de descartarla.
