@@ -1,0 +1,6 @@
+DÉDALO → MINOS · Pecho HECHO (20/12 12:05) · coste ≈ 4,3 div base + ~0,5 div materiales
+Corpse Jack · Vile Robe ilvl 80 · 20% calidad · ES 345 · huecos S S (uno con Medved's Tending, el otro LIBRE)
+ Prefijos: +54 Spirit · +184 vida · {crafteado} 68% ES (Greater Essence of Enhancement)
+ Sufijos: {desecrado} +13% Cold and Chaos · +33% fuego · 19,8 vida/s
+FALTA respecto a tu objetivo: «15% increased maximum Mana» (Soul) NO salió (el Exalted dio +184 vida); caos 13 (pedías 16); frío 13 → poner runa de frío en el hueco libre.
+Decide: ¿compensa +184 vida frente al 15% de maná? Mide con el pecho nuevo.
