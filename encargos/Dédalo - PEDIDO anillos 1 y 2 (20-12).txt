@@ -77,3 +77,10 @@ REGLA: frío del anillo + frío de los guantes ≥ 54; caos del anillo + caos de
 Los mínimos 9/7 suponen guantes con el tier máximo (Cold 41-45, Chaos 24-27, ilvl 82+). Cuanto más lleve el anillo, más fácil serán los guantes. Reparto equilibrado: anillo frío 27-31 y caos 17-21.
 La línea «+#% to Cold and Chaos Resistances» cuenta para las dos sumas.
 Daño (motor): anillo 1 objetivo con el Grim Hold y guantes ≈ 2,87M frente a 2,22M actual.
+
+══════════ CORRECCIÓN DE MINOS · 20/12/2026 10:55 ══════════
+ERROR MÍO: en anillo el tier máximo de «increased Spell Damage» es 30-34% y el de «increased Cast Speed» 19-20% (datos del ítem del usuario, tiers del juego). Los 47% / 28% del objetivo (y del anillo de Nomad) solo salen con calidad de Caster al 40% (Sibilant Catalyst en Breach Ring: 34×1,4 ≈ 47, 20×1,4 = 28).
+ANILLO 1 RESUELTO: el usuario ya tiene «Entropy Knot» (Breach Ring, ilvl 81): 34% Spell Damage (T1), +80 Mana, +60 Life, 20% Cast Speed (T1), +34% Cold, +19% Fire (desecrated). Plan: Sibilant Catalyst al 40%. Ya no hace falta craftear anillo 1.
+Con Entropy (frío 34, caos 0): faltan frío 20 y caos 34 entre guantes y botas.
+BOTAS: hueco vacío → Soul Core of Tacati (+13% Chaos Resistance, 0,26 div) [alternativa: Perfect Glacial Rune +22% Cold, 1,34 div].
+GUANTES con Tacati en botas: frío ≥ 20, caos ≥ 21 (si en botas va la Perfect Glacial: frío 0, caos ≥ 34 → no cabe en una línea, máx. 27).
