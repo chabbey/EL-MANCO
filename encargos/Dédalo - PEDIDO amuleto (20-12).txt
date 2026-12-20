@@ -1,0 +1,29 @@
+PEDIDO DE MINOS A DÉDALO · 20/12/2026 12:55 · AMULETO (versión crítico, elegida por el usuario)
+Contexto: PERSONAJE.md. Defensa = vida + maná (Mind Over Matter 100%; con 100% el colchón es vida + maná sin reservar, comprobado en el código del motor). El maná además sube el daño. El escudo de energía del equipo se convierte en maná (nodo 57513).
+PoB actual: pobs/now19_v14_botas_corpse.xml. Daño 2,989M / 3,656M; colchón 5.749.
+
+AMULETO ACTUAL: Jade Amulet «Dread Locket», ilvl 81: anoint Aspiring Genius; +10 Dex (implícito); +20% to Maximum Quality (crafted, fractured); +135 Life; +101 Mana; +4 to Level of all Spell Skills; +30% Fire (NO hace falta); 19% Recouped as Life (inútil).
+
+AMULETO OBJETIVO (tiers máximos; la base y si cabe todo lo decides tú)
+Prefijos:
+  +(180-189) to maximum Mana
+  +(140-159) to maximum Life
+  (7-8)% increased maximum Mana
+Sufijos:
+  +3 to Level of all Spell Skills (→ +4 con calidad Caster 40%)
+  (21-24)% increased Cast Speed (→ ~33% con calidad Caster 40%)
+  (35-40)% increased Critical Hit Chance
+Calidad: Sibilant Catalyst (Caster) al 40% → necesita «+20% to Maximum Quality» como el actual.
+Anoint: Aspiring Genius (vale ~7% de daño; sin él el amuleto pierde mucho).
+Resistencias: NINGUNA hace falta en el amuleto.
+OJO: sin la calidad, +3 a hechizos en vez de +4 → Elemental Weakness baja a 39 y Despair a 33 (−11% a −19% de daño medido). La calidad Caster es obligatoria.
+
+MEDIDO (v14):
+| Amuleto | Daño | Despair | Colchón |
+| Actual | 2,989M | 3,656M | 5.749 |
+| Objetivo (con Fenumus' Spinning en guantes) | 3,958M | 4,801M | 6.056 | rayo 67 (<75)
+| Objetivo + Greater Storm Rune en guantes en vez de Spinning | 3,836M (+28%) | 4,652M | 6.056 | rayo 78 ← CONFIGURACIÓN RECOMENDADA
+Alternativa barata: modificar el actual (fuego→30% Cast Speed, recoup→40% Crit Chance, añadir 8% increased maximum Mana): 3,767M (+26%), colchón 5.901.
+
+QUÉ TE PIDO: plan (craftear nuevo vs modificar el actual), pasos, probabilidades (Rango), coste en div con precios de hoy (incluido el anoint), qué hacer si falla, y comparación con comprarlo hecho.
+RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
