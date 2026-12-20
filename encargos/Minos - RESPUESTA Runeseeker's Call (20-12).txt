@@ -14,3 +14,12 @@ Lo que llevan (descifrado, efecto ×2): A = Saqawal's Rune of the Sky (7%→14% 
    No sé cuál gana sin tu motor: mide Saqawal, Perfect Glacial y Fenumus en ese hueco.
 3) A (corrupta): SÍ se pueden cambiar las runas también. poe2wiki (página Corrupt): los socketables «can still be placed into or replaced in a corrupted item's sockets». Lo corrupto solo impide crafteo (calidad, afijos), no las runas.
 4) Como en las dos se pueden cambiar runas, la única diferencia real es: A ya trae la runa que te da más (2,15M) y cuesta 1 div menos; B se puede corromper más adelante (Vaal Orb: riesgo, posible hueco extra o encantamiento). Recomendación: **A**, salvo que tu motor diga que otra runa (Fenumus/Glacial) gana a Saqawal; entonces se cambia en A sin problema (cuesta ≤1,5 div).
+
+══════════ MEDIDA DE MINOS · 20/12/2026 09:15 ══════════
+Varita A (Runic Fork) con las 4 runas comunes, cambiando solo el 5º hueco. v10, jefe Pinnacle. Sin Despair / con Despair:
+- Saqawal's Rune of the Sky (14% all ele): 2,151M / 2,597M  ← la mejor
+- Perfect Glacial (36% cold): 2,098M / 2,544M
+- Perfect Desert (36% fire): 2,099M / 2,545M
+- Fenumus (26% chaos): 2,002M / 2,552M
+- Fenumus + Bonded 16% extra physical: 2,110M / 2,661M (solo si el Bonded funciona; no confirmado)
+Veredicto: A tal cual, con Saqawal. Ninguna runa compensa el cambio salvo Fenumus con Despair y Bonded activo (+2,5%), que está sin confirmar.
