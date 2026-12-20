@@ -106,3 +106,10 @@ MÍNIMOS FINALES DEL ANILLO 1 con Kalandra (medidos sobre v12, con 3 nodos Int�
   Cold Resistance ≥ 16% · Chaos Resistance ≥ 21%
 Resultado: 2,955M / 3,615M Despair, EHP 19,4k, res 77/76/78/75, Str 54/50.
 (Si el anillo 1 trae algo de Lightning Resistance, mejor: permitiría luego poner Fenumus' Rune of Spinning en los guantes. Opcional.)
+
+DÉDALO 10:25 · Objetivos nuevos de anillos (usuario): A1 = +200 maná, 47% Spell Damage, 28% Cast, 31% frío, 22% caos · A2 = +200 maná, 47% Spell Damage, 20% Cast, 27% fuego, 20% caos.
+IMPOSIBLES tal cual (Confirmado poe2db): maná plano máximo en anillo = 165-179; para 200 hace falta calidad de MANÁ (×1,2 → ~200). Pero 47% Spell Damage y 28% Cast necesitan calidad CASTER (×1,4). Un anillo solo tiene UN tipo de calidad.
+Lo alcanzable en Breach Ring (Spell Damage y Cast solo salen bien en Breach Ring):
+ · Caster 40%: maná 165-179 · Spell Damage 47-55 · Cast 27-28 · 2 resistencias.
+ · Maná 40%: maná 231-251 · Spell Damage 35-39 · Cast 19-20 · 2 resistencias.
+Mide cuál da más (con tus tablas: maná 200→100 = −1,9% daño; el maná 179 vs 200 debería costar muy poco).
