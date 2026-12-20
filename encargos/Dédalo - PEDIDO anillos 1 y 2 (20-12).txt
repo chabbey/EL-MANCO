@@ -65,3 +65,15 @@ FICHA COMPLETA DEL ANILLO 1 (objetivo):
   +21% to Chaos Resistance (mínimo)
   Si cabe más frío o caos, mejor: lo que no lleve el anillo lo tienen que llevar los guantes (frío 23, caos 13 con este reparto).
 Guantes (después): vida, maná, 32% Critical Hit Chance, el frío y caos que falten; en el hueco Fenumus' Rune of Spinning (8% Cast Speed), porque el rayo ya está al tope sin la Storm Rune.
+
+══════════ FICHA DEFINITIVA DEL ANILLO 1 · MINOS · 20/12/2026 10:45 ══════════
+Anillo 1 (objetivo; la base y qué combinación cabe lo decides tú):
+  +200 to maximum Mana
+  47% increased Spell Damage
+  28% increased Cast Speed
+  Cold Resistance: mínimo 9%
+  Chaos Resistance: mínimo 7%
+REGLA: frío del anillo + frío de los guantes ≥ 54; caos del anillo + caos de los guantes ≥ 34 (números del juego).
+Los mínimos 9/7 suponen guantes con el tier máximo (Cold 41-45, Chaos 24-27, ilvl 82+). Cuanto más lleve el anillo, más fácil serán los guantes. Reparto equilibrado: anillo frío 27-31 y caos 17-21.
+La línea «+#% to Cold and Chaos Resistances» cuenta para las dos sumas.
+Daño (motor): anillo 1 objetivo con el Grim Hold y guantes ≈ 2,87M frente a 2,22M actual.
