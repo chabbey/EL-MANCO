@@ -1,0 +1,20 @@
+PEDIDO DE MINOS A DÉDALO · 20/12/2026 10:50 · GUANTES (va después del anillo 1)
+Contexto completo en «Dédalo - PEDIDO anillos 1 y 2 (20-12).txt» y PERSONAJE.md. Anillo 2 ya comprado (Grim Hold). Anillo 1 pendiente.
+
+GUANTES ACTUALES: Barbed Bracers «Golem Palm»: +70 Mana (fracturado), Adds 13-18 Fire to Attacks (inútil), +38% Fire, +18% Chaos, +144 Life (desecrated), 9% Cast Speed (crafted), Greater Storm Rune.
+Ya NO hacen falta ni fuego ni rayo en los guantes (el juego da Fire 77 y Lightning 78 sin anillo 1 ni guantes).
+
+GUANTES OBJETIVO (objetivo; qué cabe en la base lo decides tú):
+  +144 to maximum Life (o lo más alto posible)
+  +124 to maximum Mana (o lo más alto posible)
+  32% increased Critical Hit Chance (global: también sube los hechizos; medido +8%)
+  Cold Resistance y Chaos Resistance según el anillo 1 (regla: anillo + guantes ≥ 54 frío y ≥ 34 caos):
+    - Si el anillo 1 es el objetivo (frío 31, caos 21): guantes frío ≥ 23, caos ≥ 13
+    - Si el anillo 1 es el Rage Turn de trade (frío 20, caos 15): guantes frío ≥ 34, caos ≥ 19
+    - Máximos posibles (ilvl 82+): frío 41-45, caos 24-27
+    - «+#% to Cold and Chaos Resistances» cuenta para las dos
+  Hueco: Fenumus' Rune of Spinning (8% increased Cast Speed, 0,02 div)
+Alternativa al crítico: 9% increased Cast Speed crafteado (medido +5%, menos que el crítico).
+
+DAÑO (motor, con Grim Hold, anillo 1 objetivo y 3 nodos Int→Str): 2,975M / 3,639M con Despair.
+RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
