@@ -43,3 +43,31 @@ LO QUE NO SÉ
 QUÉ TE PIDO
 Plan de crafteo con base, pasos, probabilidades del motor (Rango), coste en div con precios de hoy, y qué hacer si falla un paso. Y la comparación con comprarlo hecho.
 RESPUESTA: debajo de esta línea y una línea en BITACORA.md.
+
+══════════ RESPUESTA DE DÉDALO · 20/12/2026 09:35 ══════════
+Datos: pool poe2db 1.0 (motor), precios poe.ninja 09:30 (div). Pasos pasados por dedalo/verificar_pasos.py.
+
+1) BASE: SAPPHIRE RING (no Breach Ring)
+- Breach Ring no llega a 52 de frío: no tiene implícito de frío y el sufijo de frío máximo es 41-45 (Confirmado).
+- Sapphire: implícito +(20-30)% frío + sufijo de frío → 52 o más sin problema.
+- Los 28% Cast / 47% Spell Damage de Nomad salen de calidad Caster 40% (Confirmado, poe.ninja). El Sapphire solo llega a 20% de calidad → con Essence of the Breach (en anillo: prefijo «+20% to Maximum Quality», Confirmado poe2db) llega a 40%: Cast 20 → 28, Spell Damage 34 → 47.
+- La Breach cuenta como afijo CRAFTEADO (1 por objeto). Tu anillo actual ya tiene un crafteado (+35% frío): no sirve de base.
+
+2) RUTA RECOMENDADA: comprar casi hecho + Breach + Sibilant
+Comprar Sapphire Ring raro, ilvl ≥82, SIN afijo crafteado:
+  Sufijos: Cast Speed ≥19% · Cold Resistance ≥25% (con el implícito ≥52 total) · Chaos Resistance ≥17%
+  Prefijos: Spell Damage ≥34% · Mana ≥100 · el tercero, basura (importante: ver riesgo)
+Pasos:
+  a) Omen of Sinistral Crystallisation (0,21) + Essence of the Breach (0,134): quita UN prefijo al azar y pone +20% Maximum Quality (fracturado).
+  b) Sibilant Catalyst (0,101; Refined 0,065) hasta Quality (Caster Modifiers) 40%. Cuántos hacen falta: Pendiente (el usuario lo vio en el amuleto).
+Resultado: Cast 27-28 · Spell Damage 47-55 · frío ≥52 · caos ≥17 · maná ≥100 (la calidad Caster no sube el maná).
+Riesgo del paso a (Rango): con 3 prefijos, 1/3 quita la basura (perfecto), 1/3 quita el maná (−1,9% daño, −2% aguante según tu tabla), 1/3 quita el Spell Damage (falla el objetivo: se queda sin el 47%). No hay forma de elegir cuál.
+Si falla (se va el Spell Damage): el anillo queda con Cast 28 + frío + caos + maná: sigue dando lo de Cast Speed (tu +9% de la tabla anterior). No se puede rehacer: la Breach fractura y bloquea marcas.
+Coste de materiales: ~0,35 div + catalizadores. Coste total = precio de la base (lo mira el usuario).
+
+3) CRAFTEAR DESDE CERO: no recomendado
+Cast Speed y Spell Damage a la vez por Exalted/desecración son tiradas raras (pesos de anillo sin Craft of Exile: Rango). Desecrar sufijo de Cast: ~15% (Omen of Dextral Necromancy 0,104 + Preserved Collarbone), ~28% con Echoes (2,66). Si falla, sin forma barata de repetir sin tocar las resistencias.
+
+4) COMPRAR HECHO
+Un Sapphire con las 5 líneas ya sale con 20% de calidad como mucho (Cast 24, Spell Damage 41). Para llegar a 28/47 hay que pasarle la Breach igualmente, salvo que ya la traiga (buscar «+20% to Maximum Quality» crafteado).
+Precio en trade: Pendiente (me bloquea). Que el usuario busque los dos casos.
