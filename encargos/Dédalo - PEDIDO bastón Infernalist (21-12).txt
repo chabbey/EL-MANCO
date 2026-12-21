@@ -1,0 +1,24 @@
+PEDIDO DE MINOS A DÉDALO · 21/12/2026 05:35 · bastón para Infernalist de Despair
+
+CONTEXTO
+Pasamos a Infernalist de maldiciones (Despair + Doedre's Undoing), defensa por escudo de energía. Medido en el motor sobre la build de referencia (Hnaod_Infernalist, árbol suyo, Vertex +3): el bastón es el 90% del daño.
+Bastón de referencia (Onslaught Post, Rending Staff, ilvl 82): 96% more Spell Damage; desecrado 33% more Spell Damage; fracturado 47% increased Cast Speed; +5 to Level of all Chaos Spell Skills; 25% increased Curse Magnitudes; 29% increased Withered Magnitude; desecrado +82 maximum Mana. Runas: 60% increased Spell Damage, +1 Spell Skills, +1 Curse Skills.
+
+PREGUNTA
+El usuario ha encontrado este bastón y lo ve como BASE DE CRAFTEO:
+Fate Call · Rending Staff · ilvl 82 · 2 huecos
+- Prefijo "Apocalyptic" (T1): +5 to Level of all Chaos Spell Skills
+- Prefijo desecrado "Amanamu's" (T1): Gain 46% of Damage as Extra Chaos Damage
+- Prefijo "Chalybeous" (T3): +215 to maximum Mana
+- Sufijo "of Vanquishing" (T4): Gain 36 Life per enemy killed
+- Sufijo "of Rot" (T2): 37% increased Decay inflicted
+- Sufijo crafteado "of Legerdemain" (T3): 35% increased Cast Speed
+Medido tal cual con las runas de la referencia: 4,74M frente a 10,83M (−56%), porque no tiene «% more Spell Damage».
+
+Necesito:
+1. ¿«X% more Spell Damage» es prefijo o sufijo en bastón? Tiers y pesos en 1.0. ¿Puede salir desecrado (como el 33% de la referencia)?
+2. ¿Se puede llegar desde Fate Call a: +5 Chaos Spell Skills + «% more Spell Damage» (uno o dos) + Cast Speed + Curse Magnitudes? Qué hay que quitar (¿el maná T3?) y con qué pasos.
+3. Probabilidades (rango), materiales y coste en div. Precio de la base lo pone el usuario.
+4. Riesgos: qué se puede perder en cada paso.
+
+Minos
