@@ -22,3 +22,15 @@ Necesito:
 4. Riesgos: qué se puede perder en cada paso.
 
 Minos
+
+AÑADIDO 05:40 · segunda base que ofrece el usuario:
+Fate Call · Rending Staff · ilvl 82 · 2 huecos · Fractured Item
+- Prefijo FRACTURADO "Vorpal" (T3): Gain 44% of Damage as Extra Lightning Damage
+- Prefijo "Apocalyptic" (T1): +5 to Level of all Chaos Spell Skills
+- Prefijo desecrado "Amanamu's" (T1): Gain 46% of Damage as Extra Chaos Damage
+- Sufijo FRACTURADO "of Affliction" (T2): 18% increased Curse Magnitudes
+- Sufijo FRACTURADO "of the Philosopher" (T4): +24 to Intelligence
+- Sufijo crafteado "of Legerdemain" (T3): 35% increased Cast Speed
+Motor con las runas de la referencia: 5,05M (la base 1: 4,74M; referencia: 10,83M).
+Ojo: 3 líneas fracturadas no se pueden quitar; los 6 huecos están llenos. Para meter «% more Spell Damage» habría que quitar el +5 caos, el caos desecrado o el Cast Speed crafteado, según sea prefijo o sufijo.
+Pregunta: ¿cuál de las dos bases es mejor para llegar al objetivo?
