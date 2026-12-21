@@ -1,0 +1,84 @@
+{
+  "id": "casco_es_minion_undying_hide_eldra",
+  "nombre": "Casco ES +2 minions con Undying Hide + Bloodvial of Eldra (receta Conquerors de RankedBoost)",
+  "fuente": {
+    "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-helmets/",
+    "autor": "RankedBoost",
+    "fecha": "2026-12-12",
+    "version": "1.0.0",
+    "tipo": "guia"
+  },
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault, leído 21/12; sin 1.0.0d): ningún hotfix toca marcas ni Bloodvials. 1.0.0c renombró las Forgemarks de mejora (Sanguar Resin/Thread/Oil); no afecta a Eternal Gold/Undying Hide ni a Rithva/Eldra. Tiers 1.0 de amuleto que cita la guía (Life T1 140-159, Spell Damage T1 39-45%, Cast Speed T1 21-24%) coinciden con el motor (pool Solar Amulet ilvl 82). Regla 1.0 confirmada en el juego: todas las marcas se reforjan juntas en una sola reforja y luego el objeto no admite más marcas.",
+  "uso": "Casco ES de minions (ninguna build del usuario es de minions): solo beneficio.",
+  "base": {
+    "tipo": "Ancestral Tiara",
+    "ilvl_min": 82,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Orb of Transmutation",
+      "materiales": [
+        "Orb of Transmutation"
+      ],
+      "busca": "+2 to Level of all Minion Skills (1 de 20 líneas según la guía)",
+      "si_falla": "base nueva",
+      "suerte": true,
+      "mecanica": "transmute:casco_minion_level"
+    },
+    {
+      "n": 2,
+      "accion": "Orb of Augmentation + Regal Orb + Exalted Orb",
+      "materiales": [
+        "Orb of Augmentation",
+        "Regal Orb",
+        "Exalted Orb"
+      ],
+      "busca": "relleno (ejemplo: +290 Accuracy Rating, 30% reduced Attribute Requirements)",
+      "si_falla": "sin la línea de minions, empezar de nuevo guardando la marca y el vial",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Undying Hide sobre el prefijo basura + Bloodvial of Eldra sobre el sufijo basura → una sola reforja",
+      "materiales": [
+        "Undying Hide",
+        "Bloodvial of Eldra"
+      ],
+      "busca": "% increased Energy Shield fracturado + sufijo especial de Eldra",
+      "si_falla": "queda lo que salga",
+      "suerte": true,
+      "mecanica": "forgemark_undying_hide:casco_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Exalted Orb final",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "+# to maximum Energy Shield",
+      "si_falla": "parar",
+      "suerte": true,
+      "mecanica": "exalt:casco_relleno"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "{fractured} 85% increased Energy Shield",
+      "+54 to maximum Energy Shield"
+    ],
+    "sufijos": [
+      "+2 to Level of all Minion Skills",
+      "{fractured} 17% of Elemental Damage taken Recouped as Life"
+    ],
+    "otros": [
+      "Dusk Veil Ancestral Tiara, 302 ES"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Sin cifras de intentos/aciertos. Coste de la guía ~376 ex / 3,02 div (precios 14/12, viejos). Mismo esquema que la ficha de guantes guantes_fisicos_eldra_undying_hide."
+}

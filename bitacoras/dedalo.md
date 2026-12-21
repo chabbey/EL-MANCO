@@ -66,3 +66,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 1 ficha nueva (guantes_fisicos_eldra_undying_hide, Pendiente, sin cifras); cambio de 1.0.0c apuntado (Bloodmark Opening Blow 30%); 9 URLs nuevas en fuentes.csv; bastón +6 de Sleepy Cat queda pendiente (subtítulos no cargan).
 - Estado: hecho; sin recetas que cambien.
 - Lección: los subtítulos de YouTube no se pintan con el panel oculto; probar otra técnica (fotogramas) la próxima vez.
+
+## 2026-12-21 · Barrido de la red (programado, mañana)
+- Contexto: barrido automático de crafteos nuevos.
+- Resultado: 2 fichas nuevas (amuleto_hechizos_eternal_gold_rithva, casco_es_minion_undying_hide_eldra), 4 observaciones de 1 intento, 13 fuentes en fuentes.csv. Sin parche nuevo.
+- Estado: vídeos del 20/12 pendientes (YouTube no legible sin navegador).
+- Lección: las guías de RankedBoost dan «líneas posibles» (1 de 34), no intentos: no van a observaciones.

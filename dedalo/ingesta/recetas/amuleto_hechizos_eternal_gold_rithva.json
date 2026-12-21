@@ -1,0 +1,105 @@
+{
+  "id": "amuleto_hechizos_eternal_gold_rithva",
+  "nombre": "Amuleto de hechizos con Eternal Gold + Bloodvial of Rithva (receta Conquerors de RankedBoost)",
+  "fuente": {
+    "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-amulets/",
+    "autor": "RankedBoost",
+    "fecha": "2026-12-12",
+    "version": "1.0.0",
+    "tipo": "guia"
+  },
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault, leído 21/12; sin 1.0.0d): ningún hotfix toca marcas ni Bloodvials. 1.0.0c renombró las Forgemarks de mejora (Sanguar Resin/Thread/Oil); no afecta a Eternal Gold/Undying Hide ni a Rithva/Eldra. Tiers 1.0 de amuleto que cita la guía (Life T1 140-159, Spell Damage T1 39-45%, Cast Speed T1 21-24%) coinciden con el motor (pool Solar Amulet ilvl 82). Regla 1.0 confirmada en el juego: todas las marcas se reforjan juntas en una sola reforja y luego el objeto no admite más marcas.",
+  "uso": "Amuleto de caster (Blood Mage o Infernalist): +nivel a hechizos con Spell Damage fracturado. También beneficio.",
+  "base": {
+    "tipo": "Solar Amulet",
+    "ilvl_min": 75,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Orb of Transmutation",
+      "materiales": [
+        "Orb of Transmutation"
+      ],
+      "busca": "+# to Level of all Spell Skills (la guía da 1 de 34 líneas)",
+      "si_falla": "seguir con Augmentation solo si salió; si no, base nueva",
+      "suerte": true,
+      "mecanica": "transmute:amuleto_spell_level"
+    },
+    {
+      "n": 2,
+      "accion": "Orb of Augmentation",
+      "materiales": [
+        "Orb of Augmentation"
+      ],
+      "busca": "relleno (en el ejemplo 35% increased Armour, luego marcado)",
+      "si_falla": "da igual: es la línea que se marcará",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Regal Orb",
+      "materiales": [
+        "Regal Orb"
+      ],
+      "busca": "cualquier cosa; comprobar que sigue el +nivel a hechizos",
+      "si_falla": "sin la línea de hechizos, empezar de nuevo",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 4,
+      "accion": "Exalted Orb",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "vida o Spell Damage (ejemplo: +130 maximum Life)",
+      "si_falla": "la basura se marca en el paso 5",
+      "suerte": true,
+      "mecanica": "exalt:amuleto_relleno"
+    },
+    {
+      "n": 5,
+      "accion": "Eternal Gold sobre el prefijo basura (Armour) + Bloodvial of Rithva sobre el sufijo basura (Strength) → una sola reforja",
+      "materiales": [
+        "Eternal Gold",
+        "Bloodvial of Rithva"
+      ],
+      "busca": "prefijo útil fracturado (salió 35% increased Spell Damage) y sufijo especial de Rithva (salió Grants Skill: Sigil of Power)",
+      "si_falla": "queda fracturado lo que salga; ya no admite marcas",
+      "suerte": true,
+      "mecanica": "forgemark_eternal_gold:amuleto_prefijo"
+    },
+    {
+      "n": 6,
+      "accion": "Exalted Orb final",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "Cast Speed (ejemplo: 19% increased Cast Speed)",
+      "si_falla": "parar",
+      "suerte": true,
+      "mecanica": "exalt:amuleto_relleno"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+130 to maximum Life",
+      "{fractured} 35% increased Spell Damage"
+    ],
+    "sufijos": [
+      "+2 to Level of all Spell Skills",
+      "{fractured} Grants Skill: Sigil of Power",
+      "19% increased Cast Speed"
+    ],
+    "otros": [
+      "Gale Talisman (ejemplo de la guía)"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Sin cifras de intentos/aciertos: es UN ejemplo por paso. Coste de la guía ~309 ex / 2,94 div (precios 13/12, «pocas ventas»: viejos; casi todo es Eternal Gold + Rithva). Si se quiere añadir Essence of the Breach, va DESPUÉS de la reforja (lección 21/12). La guía llama «Perfect Forgemark» a Eternal Gold (nivel de mod ≥50). Rithva da mods de un pool propio (Sigil of Power aquí; Reservation Efficiency según PlayerA/SaVeQ)."
+}

@@ -201,3 +201,11 @@ Rending Staff (Infernalist, otro personaje): Sanguine Iron sobre maná 215 (pref
 
 ## ORDEN (error de Dédalo, 21/12/2026): en joyería, Forgemarks (Auric/Eternal Gold) y su reforja SIEMPRE antes de Essence of the Breach
 La Breach deja el objeto como «Fractured Item» y ya no admite marcas. Caso: Apocalypse Braid (Solar Amulet) — se puso la Breach primero y la Dexterity basura ya no se pudo marcar.
+
+## Barrido de la red 21/12/2026 (mañana): 2 recetas Conquerors, sin parche nuevo
+- **Parches:** sin 1.0.0d ni hotfix nuevo desde 1.0.0c Hotfix 5 (poe-vault leído 21/12; poe2db no se pudo leer). Ninguna receta cambia.
+- **Amuleto de hechizos** (RankedBoost, 12/12, ficha `amuleto_hechizos_eternal_gold_rithva`): Solar Amulet ilvl 75 → Transmute (+nivel a hechizos) → Aug → Regal → Exalt → Eternal Gold en el prefijo basura + Bloodvial of Rithva en el sufijo basura → una reforja → Exalt. Ejemplo: {fractured} 35% increased Spell Damage y {fractured} Grants Skill: Sigil of Power. Sin intentos/aciertos (Rango). Sirve de modelo para los amuletos del usuario; la Breach, si se usa, DESPUÉS.
+- **Tiers de amuleto en 1.0** (RankedBoost; Calculado con el motor, coinciden): Life T1 +(140-159), Spell Damage T1 (39-45)%, Cast Speed T1 (21-24)% (bajó de 25-28), +3 a hechizos desde L75.
+- **Casco ES +2 minions** (RankedBoost, 12/12, ficha `casco_es_minion_undying_hide_eldra`): mismo esquema con Undying Hide + Bloodvial of Eldra; salió 85% increased Energy Shield y 17% Elemental Damage Recouped as Life. Solo beneficio.
+- **Desecración 1.0** (ConquestCapped 12/12): ya no salen mods de sangrado/Incision; el prefijo de varita de sangrado pasa a «(74-89)% increased Damage over Time»; Amanamu en guantes ya no da Daze. Una sola desecración por hueso por objeto (Heart of the Well, Grip of Kulemak y Omen of Putrefaction permiten más). Condicional (una fuente).
+- Pendientes (YouTube no se pudo leer por WebFetch y no se usó navegador): StarGazr44 espada 90→130 div, Daviddav armaduras, Mattjestic «Divine Making» (20/12). Descartadas: Maxroll (mesa de 2024), u4gm (pre-lanzamiento), guides-factory (datos 0.5). junhots bloqueado por robots.txt.
