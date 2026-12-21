@@ -94,3 +94,6 @@ Antes de recomendar cualquier pieza con base de defensa (pecho, casco, guantes, 
 
 ## Regla del 21/12 (usuario): «aplica todas las variables al medir»
 Al medir una pieza o build no basta daño y EHP: también el RECURSO (coste de maná/vida por lanzamiento × lanzamientos por segundo frente a regeneración, reserva y fuentes de recuperación), atributos, espíritu y resistencias. Si el motor no modela una fuente (p. ej. Mana Remnants), se dice explícitamente y el daño se da como «si se sostiene el coste».
+
+## Regla 8 (usuario, 21/12/2026): stats SIEMPRE en inglés
+Todo nombre de afijo, stat, base, omen, esencia y moneda se escribe en inglés, tal como sale en el juego y en el trade (ej. «#% increased Cast Speed»). El resto de la respuesta, en español.
