@@ -195,3 +195,6 @@ Honour Medallion (Crimson Amulet, ya «Fractured Item» con 8% maná fracturado)
 - **Guantes de ataque** (RankedBoost, 12/12): Transmute/Aug/Regal/Exalt → Undying Hide sobre Accuracy + Bloodvial of Eldra sobre «Mana per enemy killed» → reforjar → Exalt. Sin cifras de intentos. Solo beneficio. Ficha `guantes_fisicos_eldra_undying_hide`.
 - **Pendiente útil para el encargo del bastón ArcNova:** Sleepy Cat «How I Crafted My +6 Spell Staff» (18/12). La descripción avisa: en la versión cara la primera Alloy es 50/50 y puede hacer falta quitar a mano el sufijo de crit de la esencia. Subtítulos no cargaron en el navegador integrado: reintentar.
 - Vistos sin ingerir (no tocan las builds del usuario): Lolcohol daga física con Forgemarks, Fubgun arco físico, ronarray espada Cyclone, Mordarim «Gearing Made EASY», LilBotQ guía básica de Forgemark/Bloodmark (19/12).
+
+## CONFIRMADO en el juego (usuario, 21/12/2026 05:28): tres Forgemarks reforjadas a la vez
+Rending Staff (Infernalist, otro personaje): Sanguine Iron sobre maná 215 (prefijo), vida al matar y Decay (sufijos) → una sola reforja → {fractured} 44% Extra Lightning, 18% Curse Magnitudes, +24 Int. Las tres marcas se reforjan juntas; solo esos tres quedan fracturados.
