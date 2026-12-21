@@ -1,0 +1,121 @@
+{
+  "id": "guantes_proyectil_kolr_fracturing_chaos",
+  "nombre": "Guantes +2 Projectile Skills: Kolr's Hunt + Fracturing Orb + Chaos (Anime Princess)",
+  "fuente": {
+    "url": "https://mobalytics.gg/poe-2/profile/animeprincess/guides/2-projectile-gloves-crafting-guide-spark-ice-shot-and-lightning-arrow-poe-2-1-0",
+    "autor": "Anime Princess",
+    "fecha": "2026-12-21",
+    "version": "1.0.0c",
+    "tipo": "guia+video (aeFtq-HEZyE)"
+  },
+  "barrido": "Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault leído 21/12; mmos 18/12 y u4gm 14/12 sin cambios de crafteo; único fix cercano: 1.0.0 Hotfix 7, 13/12, tiers altos de Prospero's Coins). No hay 1.0.0d (poe2db no se pudo leer). Ninguno toca Bloodvials, marcas, huesos, omens ni Fracturing Orb. Fracturing Orb en 1.0 pide 4 mods (timesaver 18/12). Kolr's Hunt (runa) desbloquea los mods Marksman: sin ella no sale +2 Projectile (según la autora; Condicional).",
+  "uso": "Beneficio (Spark Stormweaver, Ice Shot, Lightning Arrow). No sirve a las builds del usuario.",
+  "base": {
+    "tipo": "Guantes de 2 huecos ES (Spark) o Evasion/ES (arco), ilvl 65 mínimo, 75+ para T1 de Projectile Speed/Damage, crit y daño elemental plano",
+    "ilvl_min": 65,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Engastar Kolr's Hunt",
+      "materiales": [
+        "Kolr's Hunt"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Perfect Transmutation → Perfect Augmentation → Perfect Regal → Exalted; si no sale, Chaos Orb hasta +2",
+      "materiales": [
+        "Perfect Orb of Transmutation",
+        "Perfect Orb of Augmentation",
+        "Perfect Regal Orb",
+        "Exalted Orb",
+        "Chaos Orb"
+      ],
+      "busca": "+2 to Level of all Projectile Skills (raro)",
+      "si_falla": "seguir con Chaos",
+      "suerte": true,
+      "mecanica": "chaos:guantes_proyectil_+2"
+    },
+    {
+      "n": 3,
+      "accion": "Fracturing Orb con 4 mods",
+      "materiales": [
+        "Fracturing Orb"
+      ],
+      "busca": "fracturar +2 Projectile (1 de 4 según la autora)",
+      "si_falla": "mirar precio del fracturado que salió; o comprar base ya fracturada",
+      "suerte": true,
+      "mecanica": "fracturing_orb:guantes_4mods"
+    },
+    {
+      "n": 4,
+      "accion": "Chaos Orb hasta 4 mods buenos (Omen of Whittling si casi)",
+      "materiales": [
+        "Chaos Orb (miles, alta varianza)",
+        "Omen of Whittling"
+      ],
+      "busca": "Spark: Projectile Speed/Damage, crit, ES, res · Arco: Attack Speed, cold/lightning plano, Projectile, Rarity",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "chaos:guantes_proyectil_combo"
+    },
+    {
+      "n": 5,
+      "accion": "Perfect/Greater Exalted dirigido; último hueco: Ancient Rib + Omen of Abyssal Echoes; si falla Omen of Light + Annulment",
+      "materiales": [
+        "Perfect Exalted Orb",
+        "Omen of Greater Exaltation",
+        "Ancient Rib",
+        "Omen of Abyssal Echoes",
+        "Omen of Light",
+        "Orb of Annulment"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "desecrar_echoes:guantes_rib"
+    },
+    {
+      "n": 6,
+      "accion": "Opcional Spark: Omen of Dextral Crystallisation + Swift Alloy → 9-12% Cast Speed (determinista si solo hay un sufijo quitable)",
+      "materiales": [
+        "Omen of Dextral Crystallisation",
+        "Swift Alloy"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 7,
+      "accion": "Calidad 20%, Divine si vale, Jiquani's Thesis (Spark)",
+      "materiales": [
+        "Armourer's Scrap",
+        "Divine Orb",
+        "Jiquani's Thesis"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "ES / Projectile Damage / flat elemental"
+    ],
+    "sufijos": [
+      "+2 to Level of all Projectile Skills (fracturado)",
+      "Projectile Speed / crit / Attack Speed / res"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Sin cifras de intentos/aciertos. La autora avisa: «miles de Chaos», muy alta varianza; venta a cientos de div (listados, no ventas). Fracturing Orb 1/4: dato de la autora (Calculado si cada mod pesa igual); en otro vídeo suyo fracturó 3 de 4 (contradicción Pendiente, ver CONOCIMIENTO 20/12).",
+  "valor_declarado_div": null
+}

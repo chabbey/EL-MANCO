@@ -1,0 +1,91 @@
+{
+  "id": "cinturon_minion_sevira_collarbone",
+  "nombre": "Cinturones «splash» de minions: Bloodvial of Sevira + Altered Collarbone (beneficio, SaVeQ)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=1f372lsqgX0",
+    "autor": "SaVeQ",
+    "fecha": "2026-12-21",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "barrido": "Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault leído 21/12; mmos 18/12 y u4gm 14/12 sin cambios de crafteo; único fix cercano: 1.0.0 Hotfix 7, 13/12, tiers altos de Prospero's Coins). No hay 1.0.0d (poe2db no se pudo leer). Ninguno toca Bloodvials, marcas, huesos, omens ni Fracturing Orb. Pool de Sevira en cinturón según ConquestCapped (13/12): +1 Charm Slot, 15-20% bonuses from left/right Equipped Ring, Grants Skill: Purity of Fire/Ice/Lightning, Trigger Blood Nova when you use a Life Flask, un mod de Utility Flask. ConquestCapped NO lista mods «Legacy of …» (Mage's Legacy); SaVeQ dice que sí salen (~1/50): contradicción, Condicional.",
+  "uso": "Beneficio: cinturones de minions (con el sufijo de minions que el autor llama «splash»). No sirve a las builds del usuario.",
+  "base": {
+    "tipo": "Cinturón raro con el sufijo de minions («splash») comprado a ~1 div o impreso en la Genesis Tree",
+    "ilvl_min": null,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "sufijo de minions «splash» (texto exacto Pendiente)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Llenar los sufijos si falta alguno (Exalted). La Bloodvial necesita un sufijo que no sea el de minions",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Bloodvial of Sevira sobre el sufijo que NO es el de minions",
+      "materiales": [
+        "Bloodvial of Sevira (~8-9 chaos según el autor, 21/12)"
+      ],
+      "busca": "Legacy of … (Mage's Legacy), Purity of Fire/Ice/Lightning, +1 Charm Slot, bonuses from Equipped Ring",
+      "si_falla": "queda otro mod de Sevira (casi todos suben algo el precio)",
+      "suerte": true,
+      "mecanica": "bloodvial_sevira:cinturon"
+    },
+    {
+      "n": 3,
+      "accion": "Si hay sufijo libre: Omen of Dextral Necromancy + Altered Collarbone → Well of Souls",
+      "materiales": [
+        "Omen of Dextral Necromancy",
+        "Altered Collarbone (~0,5 div)"
+      ],
+      "busca": "increased Reservation Efficiency of Minion Skills (el mejor); si no, resistencias o Strength",
+      "si_falla": "elegir la mejor resistencia/atributo",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo_collarbone:cinturon"
+    },
+    {
+      "n": 4,
+      "accion": "Exalted al prefijo libre buscando vida alta",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "+# to maximum Life (más de 100 = mucho valor)",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "exalt:cinturon_vida"
+    },
+    {
+      "n": 5,
+      "accion": "Forgemaster's Bench: reforjar (fractura el mod de Sevira)",
+      "materiales": [
+        "coste de reforja"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+# to maximum Life"
+    ],
+    "sufijos": [
+      "minions «splash»",
+      "mod de Sevira (fracturado)",
+      "desecrado: Reservation Efficiency of Minion Skills / resistencias"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor: ~100 cinturones → 2 Legacy; su amigo Tarlo ~100 → 2 (≈1/50, aprox). En el vídeo: 24 Bloodvials, 0 Legacy (≈7 Purity of Lightning, 6 anillo, 4 flask, 3 Purity of Fire, 2 Purity of Ice, 2 Charm Slot). ~20 Collarbones, 0 Reservation Efficiency. Coste ~2 div por cinturón; precios que pide 3-25 div y ventas anunciadas (180 div +2 minions, 70 div Legacy of Silver): pedidos/historial del autor, no verificados. Ojo: el autor aplica la desecración ANTES de reforjar; el objeto aún no es Fractured Item. Precios: a Minos si interesa.",
+  "valor_declarado_div": 5
+}

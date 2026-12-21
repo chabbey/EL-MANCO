@@ -105,3 +105,6 @@ Cuándo: al empezar cada sesión de Dédalo, al salir un parche o hotfix, y cuan
 
 ## Vídeos de bilibili sin subtítulos aparte
 Casi todos llevan los subtítulos quemados en la imagen. Técnica: en el navegador integrado, saltar el vídeo cada 2,5 s, copiar a un canvas la franja de abajo (subtítulo) de cada fotograma, apilarlas con su segundo y hacer zoom a la imagen. Comentarios con `api.bilibili.com/x/v2/reply/main?type=1&oid=<aid>`. Sin sesión el vídeo sale a 360p: los textos de los objetos no se leen, solo los subtítulos.
+
+## Subtítulos de YouTube (navegador integrado, 21/12/2026)
+El enlace `captionTracks[].baseUrl` de la página devuelve vacío sin el token del reproductor. Lo que funciona: `performance.clearResourceTimings()`, reproducir en silencio, saltar el anuncio (esperar a que no haya `.ad-showing`), pulsar `.ytp-subtitles-button` (apagar y encender), esperar 5 s, coger de `performance.getEntriesByType('resource')` la URL `timedtext?v=<id>` que pidió el propio reproductor, cambiar `fmt=json3`, quitar `tlang` y hacer `fetch`. Ojo: si sale texto de un anuncio, la URL era de otro `v=`.

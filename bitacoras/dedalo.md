@@ -72,3 +72,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 2 fichas nuevas (amuleto_hechizos_eternal_gold_rithva, casco_es_minion_undying_hide_eldra), 4 observaciones de 1 intento, 13 fuentes en fuentes.csv. Sin parche nuevo.
 - Estado: vídeos del 20/12 pendientes (YouTube no legible sin navegador).
 - Lección: las guías de RankedBoost dan «líneas posibles» (1 de 34), no intentos: no van a observaciones.
+
+## 2026-12-21 (noche) · Barrido de la red (tarea programada)
+- Contexto: barrido automático dos veces al día.
+- Resultado: 3 fichas nuevas (cinturon_minion_sevira_collarbone, guantes_proyectil_kolr_fracturing_chaos, daga_fisica_komaki_jawbone), 12 observaciones, 15 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5).
+- Estado: hecho. Pendientes de leer: StarGazr44 espada, Mattjestic, SaVeQ «How to farm minion belts», guía escrita de daga de Lolcohol.
+- Lección: los subtítulos de YouTube sí se leen desde el navegador integrado cogiendo la URL timedtext que pide el reproductor (METODO.md).

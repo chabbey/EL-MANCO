@@ -1,0 +1,95 @@
+{
+  "id": "daga_fisica_komaki_jawbone",
+  "nombre": "Daga física: Greater Essence of Abrasion + bucle Jawbone/Bloodvial of Komaki/Sanguine Iron (Lolcohol, original)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=zAFe1QGcxr0",
+    "autor": "Lolcohol",
+    "fecha": "2026-12-18",
+    "version": "1.0.0c",
+    "tipo": "video (guía escrita: mobalytics lolcohol mid-tier-dagger-crafting-guide)"
+  },
+  "barrido": "Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault leído 21/12; mmos 18/12 y u4gm 14/12 sin cambios de crafteo; único fix cercano: 1.0.0 Hotfix 7, 13/12, tiers altos de Prospero's Coins). No hay 1.0.0d (poe2db no se pudo leer). Ninguno toca Bloodvials, marcas, huesos, omens ni Fracturing Orb. Es el original del truco ya guardado en arma_bucle_marcas_sufijos (variante china).",
+  "uso": "Beneficio (dagas físicas, Whirling Blades). No sirve a las builds del usuario. La técnica de bucle vale para cualquier arma.",
+  "base": {
+    "tipo": "Daga mágica (Plate Piercer o Storm Dagger) con % físico T2 y buen sufijo",
+    "ilvl_min": null,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "% increased Physical Damage T2"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Greater Essence of Abrasion (T3 físico plano)",
+      "materiales": [
+        "Greater Essence of Abrasion"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Dextral Necromancy + Preserved Jawbone → Well of Souls",
+      "materiales": [
+        "Omen of Dextral Necromancy",
+        "Preserved Jawbone"
+      ],
+      "busca": "Attack Speed > crit > maximum Impales",
+      "si_falla": "Bloodvial of Komaki sobre ese sufijo (1 vez; Bloodmark), luego Sanguine Iron (~19 chaos) encima del desecrado malo y repetir",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo_jawbone:daga"
+    },
+    {
+      "n": 3,
+      "accion": "Perfect (o Greater) Exalted al último prefijo; si sale mal, Sanguine Iron encima",
+      "materiales": [
+        "Perfect Exalted Orb",
+        "Sanguine Iron"
+      ],
+      "busca": "hybrid physical",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "exalt_perfecto:daga_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Reforjar una vez (revela Greater Forgemarks y la Bloodmark de Komaki, fracturadas)",
+      "materiales": [
+        "coste de reforja"
+      ],
+      "busca": "Trigger Engulfing Darkness (1 de 4 opciones de Komaki según el autor)",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "bloodvial_komaki:daga"
+    },
+    {
+      "n": 5,
+      "accion": "Masterwork rune, calidad, Divine Orb",
+      "materiales": [
+        "Divine Orb"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "% físico",
+      "físico plano",
+      "hybrid physical"
+    ],
+    "sufijos": [
+      "Attack Speed (desecrado)",
+      "maximum Impales"
+    ],
+    "otros": [
+      "Trigger Engulfing Darkness (Komaki)"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Más barato que Omen of Abyssal Echoes (55 chaos) / Omen of Light según el autor. Resultado del vídeo: ~500 pDPS, listados comparables 35-85 div (no ventas). Una Bloodmark por objeto: la de Komaki se perdió al tapar otro mod y hubo que poner otra.",
+  "valor_declarado_div": 35
+}
