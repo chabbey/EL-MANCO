@@ -17,3 +17,18 @@ Aporte medido en el motor quitando cada pieza suya (pieza blanca en su lugar). D
 | — | Pale Sovereign's Demand | 0% en el motor | 0% | el motor no cuenta las afinidades: NO comprar sin confirmar | ~15 div |
 Sin la gema Doedre's Undoing el daño de Despair es 0.
 Pendiente: precios de raros (trade bloqueado → usuario/Dédalo); resistencias del conjunto.
+
+## Estadísticas completas de cada pieza de Hnaod (datos del juego vía poe.ninja, 21/12 05:15), por prioridad
+Bonded = solo Shaman (no cuenta para nosotros).
+1 Bastón Onslaught Post (Rending Staff, ilvl 82): runas 60% increased Spell Damage, +1 Spell Skills, +1 Curse Skills; fract 47% increased Cast Speed; 96% more Spell Damage; +5 to Level of all Chaos Spell Skills; 25% increased Curse Magnitudes; 29% increased Withered Magnitude; desecr 33% more Spell Damage; desecr +82 to maximum Mana. Runas: Hedgewitch Assandra's Rune of Wisdom, Jiquani's Soul Core of Malediction, Perfect Iron Rune.
+2 Amuleto Foe Clasp (Solar Amulet, ilvl 79): impl +15 Spirit; fract 26% increased Cast Speed; +70 maximum ES; +4 to Level of all Spell Skills; +40% Fire Res; desecr 63% increased Spell Damage.
+3 Casco The Vertex (tenemos +3): 128% increased Evasion and ES; +14% Chaos Res; Equipment has no Attribute Requirements; runa Idol of Egrin: Enemies you Curse take 6% increased Damage.
+4 Botas Windscream (Feathered Sandals, corrupta): 23% MS; 71% increased ES; +15 Int; Curse Skills have 17% increased Cast Speed; Curses have no Activation Delay; da el keystone Whispers of Doom. Runas: Farrul's Rune of the Chase (5% MS), Tecrod's Gaze.
+5 Joya Prism of Belief: +2 to Level of all Despair Skills (corrupta).
+6 Anillo Behemoth Loop (Pearl Ring): impl 12% CS; 40% increased Spell Damage; 21% CS; +39% Fire; +37% Lightning; 10% increased Curse Magnitudes; desecr +195 Evasion.
+7 Guantes Onslaught Clutches (Sirenscale Gloves): fract 34% increased Withered Magnitude; +53 maximum ES; 97% increased ES; +155 maximum Life; desecr +40% Cold; craft 12% CS; runa Fenumus' Rune of Spinning 8% CS.
+8 Anillo Rift Turn (Breach Ring): impl +20% Max Quality; 29% increased Spell Damage; 26% CS; +20% Chaos; 16% increased Curse Magnitudes; 21% increased Mana Cost Efficiency of Spells; desecr +13% all Elemental Res.
+9 Joya Heart of the Well: 10% damage as extra Lightning; 12% damage as extra Chaos; 2% CS; 4% of max ES to Ailment Threshold.
+10 Cinturón Grim Lash (Invoking Belt): impl 10% CS, 1 charm; fract +37% Fire; +38 ES; +45% Lightning; 13% of Damage taken from Mana before Life; 49% increased Spell Damage during any Flask Effect; desecr +38% Cold.
+11 Pecho Reverie: 138% increased Armour and ES; −10% Fire; +21% Chaos; frascos de vida constantes. Runas: Perfect Storm (+22% Lightning), Perfect Glacial (+22% Cold), Soul Core of Tacati (+13% Chaos).
+Arma 2 (cambio): Damnation Gnarl (Chiming Staff): 40% more Spell Damage, +261 Mana, 16% CS, +30 Int.
