@@ -198,3 +198,6 @@ Honour Medallion (Crimson Amulet, ya «Fractured Item» con 8% maná fracturado)
 
 ## CONFIRMADO en el juego (usuario, 21/12/2026 05:28): tres Forgemarks reforjadas a la vez
 Rending Staff (Infernalist, otro personaje): Sanguine Iron sobre maná 215 (prefijo), vida al matar y Decay (sufijos) → una sola reforja → {fractured} 44% Extra Lightning, 18% Curse Magnitudes, +24 Int. Las tres marcas se reforjan juntas; solo esos tres quedan fracturados.
+
+## ORDEN (error de Dédalo, 21/12/2026): en joyería, Forgemarks (Auric/Eternal Gold) y su reforja SIEMPRE antes de Essence of the Breach
+La Breach deja el objeto como «Fractured Item» y ya no admite marcas. Caso: Apocalypse Braid (Solar Amulet) — se puso la Breach primero y la Dexterity basura ya no se pudo marcar.
