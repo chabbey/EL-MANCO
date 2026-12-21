@@ -97,3 +97,6 @@ Al medir una pieza o build no basta daño y EHP: también el RECURSO (coste de m
 
 ## Regla 8 (usuario, 21/12/2026): stats SIEMPRE en inglés
 Todo nombre de afijo, stat, base, omen, esencia y moneda se escribe en inglés, tal como sale en el juego y en el trade (ej. «#% increased Cast Speed»). El resto de la respuesta, en español.
+
+## Regla 9 (usuario, 21/12/2026): «no puede volver a pasar» — orden marcas/Breach
+Toda Forgemark y su reforja va ANTES de Essence of the Breach (o cualquier fractura). verificar_pasos.py tiene el paso «breach» y da ERROR si se marca después. Todo plan de joyería con Breach se pasa por el verificador con el paso «breach» explícito.

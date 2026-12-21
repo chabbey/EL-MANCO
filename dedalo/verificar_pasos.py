@@ -10,6 +10,7 @@ Uso:
 Pasos (lado = pre|suf|cualquiera):
   greater_essence:LADO        Greater Essence (solo mágico → raro; afijo crafteado)
   perfect_essence:LADO        Perfect/Corrupted Essence (raro; quita 1 al azar; crafteado)
+  breach                      Essence of the Breach (joyería; quita 1 al azar; deja Fractured Item: marcas ANTES)
   regal                       mágico → raro con 1 afijo
   exalt[:LADO]                Exalted (raro, añade 1). LADO = omen Sinistral/Dextral
   greater_exaltation_exalt    Omen of Greater Exaltation + Exalted (añade 2)
@@ -65,6 +66,12 @@ def paso(o, p):
         if o.crafteado: raise ValueError("ya tiene afijo crafteado (solo 1 por objeto)")
         aviso.append("quita un afijo AL AZAR antes de poner el suyo (usa Omen of Crystallisation para elegir lado)")
         o.crafteado = True
+    elif op == "breach":
+        # Essence of the Breach (joyería): quita 1 al azar, pone +20% Maximum Quality FRACTURADO -> Fractured Item
+        if o.rareza != "rare": raise ValueError("Essence of the Breach solo sobre RARO")
+        if o.crafteado: raise ValueError("ya tiene afijo crafteado (solo 1 por objeto)")
+        aviso.append("quita un prefijo AL AZAR (Omen of Sinistral Crystallisation); deja el objeto como Fractured Item: YA NO ADMITE MARCAS. Haz antes todas las Forgemarks y su reforja.")
+        o.crafteado = True; o.fracturado = True
     elif op == "regal":
         if o.rareza != "magic": raise ValueError("Regal solo sobre mágico")
         o.rareza = "rare"; poner(o, "cualquiera")
