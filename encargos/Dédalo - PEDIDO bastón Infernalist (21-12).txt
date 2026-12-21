@@ -34,3 +34,14 @@ Fate Call · Rending Staff · ilvl 82 · 2 huecos · Fractured Item
 Motor con las runas de la referencia: 5,05M (la base 1: 4,74M; referencia: 10,83M).
 Ojo: 3 líneas fracturadas no se pueden quitar; los 6 huecos están llenos. Para meter «% more Spell Damage» habría que quitar el +5 caos, el caos desecrado o el Cast Speed crafteado, según sea prefijo o sufijo.
 Pregunta: ¿cuál de las dos bases es mejor para llegar al objetivo?
+
+AÑADIDO 05:45 · tercera base (la mejor hasta ahora):
+Empyrean Chant · Rending Staff · ilvl 82 · calidad 14 · 2 huecos · Fractured Item
+- Prefijo "Apocalyptic" (T1): +5 to Level of all Chaos Spell Skills
+- Prefijo desecrado "Amanamu's" (T1): Gain 41% of Damage as Extra Chaos Damage
+- Prefijo CRAFTEADO "Incanter's" (T3): 74% (67-76) more Spell Damage
+- Sufijo FRACTURADO "of Prestidigitation" (T2): 39% increased Cast Speed
+- Sufijo FRACTURADO "of Glory" (T2): Gain 55 Life per enemy killed
+- Sufijo FRACTURADO "of Assimilation" (T1): Gain 42 Mana per enemy killed
+DATO: «% more Spell Damage» es PREFIJO y se puede CRAFTEAR (Incanter's, T3 = 67-76%). ¿Qué tiers hay por encima y cómo se consiguen?
+Motor con las runas de la referencia: 8,13M (sin runas 5,70M); referencia 10,83M.
