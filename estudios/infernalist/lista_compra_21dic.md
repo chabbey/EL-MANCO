@@ -37,3 +37,15 @@ Arma 2 (cambio): Damnation Gnarl (Chiming Staff): 40% more Spell Damage, +261 Ma
 Despair: 277 de maná por lanzamiento, 4,94 lanzamientos/s → 1.369 maná/s. Hexblast 240 × 2,30/s = 276/s. Maná 771, regeneración 54/s. El motor da el daño como si el coste se pagara siempre.
 Fuentes que el motor NO cuenta: Mana Remnants (restos al matar enemigos con ailment elemental / críticos), frasco Uhtred's Chalice (overflow), Atmospheric Mana. Contra un jefe, sin muertes, no sé cuánto sostiene.
 Fate Call: maná 898 (+127), regeneración 62,9/s; no cambia el problema de fondo.
+
+## Condiciones de configuración que el motor da por cumplidas (config de Hnaod) · 21/12 06:30
+Tu caso (bastón Empyrean, amuleto propio, Vertex +3, Windscream, Heart, pecho Reverie): 5,21M.
+| Condición | Si no se cumple |
+|---|---|
+| 10 acumulaciones de Withered en el enemigo | −43% |
+| Demon Form activa | −29% |
+| Frascos activos (Reverie los hace constantes; cinturón 49% Spell Damage con frasco) | −11% |
+| Crítico reciente | −5% |
+| Ignite/Chill/Bleed en el enemigo, golpeado recientemente, llamas, maná actual | 0% |
+Peor caso (sin frascos, Demon Form, Withered ni ailments): 1,86M (−64%).
+Sin frascos: Silks 4,70M frente a Reverie 5,21M.
