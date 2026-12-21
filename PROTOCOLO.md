@@ -91,3 +91,6 @@ Antes de recomendar cualquier pieza con base de defensa (pecho, casco, guantes, 
 2. Medir el maná y el EHP de la pieza, no solo daño y resistencias.
 3. Si una pieza de referencia sube el EHP más de lo esperado, investigar por qué antes de descartarla.
 4. (Usuario, 20/12) Siempre se parte de la BUILD entera: árbol, ascendencia, gemas y mecánicas que convierten o escalan recursos. El equipo se elige después, sabiendo qué escala la build. Nada de estudiar piezas sueltas sin ese marco.
+
+## Regla del 21/12 (usuario): «aplica todas las variables al medir»
+Al medir una pieza o build no basta daño y EHP: también el RECURSO (coste de maná/vida por lanzamiento × lanzamientos por segundo frente a regeneración, reserva y fuentes de recuperación), atributos, espíritu y resistencias. Si el motor no modela una fuente (p. ej. Mana Remnants), se dice explícitamente y el daño se da como «si se sostiene el coste».

@@ -32,3 +32,8 @@ Bonded = solo Shaman (no cuenta para nosotros).
 10 Cinturón Grim Lash (Invoking Belt): impl 10% CS, 1 charm; fract +37% Fire; +38 ES; +45% Lightning; 13% of Damage taken from Mana before Life; 49% increased Spell Damage during any Flask Effect; desecr +38% Cold.
 11 Pecho Reverie: 138% increased Armour and ES; −10% Fire; +21% Chaos; frascos de vida constantes. Runas: Perfect Storm (+22% Lightning), Perfect Glacial (+22% Cold), Soul Core of Tacati (+13% Chaos).
 Arma 2 (cambio): Damnation Gnarl (Chiming Staff): 40% more Spell Damage, +261 Mana, 16% CS, +30 Int.
+
+## Recurso (maná) en la build de Hnaod, motor · 21/12 05:30
+Despair: 277 de maná por lanzamiento, 4,94 lanzamientos/s → 1.369 maná/s. Hexblast 240 × 2,30/s = 276/s. Maná 771, regeneración 54/s. El motor da el daño como si el coste se pagara siempre.
+Fuentes que el motor NO cuenta: Mana Remnants (restos al matar enemigos con ailment elemental / críticos), frasco Uhtred's Chalice (overflow), Atmospheric Mana. Contra un jefe, sin muertes, no sé cuánto sostiene.
+Fate Call: maná 898 (+127), regeneración 62,9/s; no cambia el problema de fondo.
