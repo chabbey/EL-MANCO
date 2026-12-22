@@ -232,3 +232,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-22 · Minos · farmeo · Estudio vídeo "Juiced Atlas Rushing" (anime princess): tablillas effectiveness, Grand Mirror, fragmentos dobles, hideouts · estudios/farmeo_juiced_atlas_rushing_22dic.md
 - 2026-12-22 20:55 · Dédalo · barrido de la red (noche) · 1 receta nueva de beneficio: pechos ES en masa ilvl 81 (Arnaut; 8 de 24 vendibles); Fubgun equipo de rareza sin datos; sin parche nuevo · dedalo/CONOCIMIENTO.md, dedalo/ingesta/recetas/pecho_es_masivo_arnaut.json
 - 2026-12-22 · Minos · bastón · trade2 vía Chrome: mejor Sanctified 80d (+20,7%, +40,7% con runa Curse); Roaring 55d +17,5% · estudios/infernalist/bastones_trade_22dic.md
+- 2026-12-22 · Dédalo · PoB del Infernalist nv92 (con el Brimstone Chant Sanctified) en pobs/infernalist/infernalist_nv92_2026-12-22.xml
