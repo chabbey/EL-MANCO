@@ -234,3 +234,6 @@ La Breach deja el objeto como «Fractured Item» y ya no admite marcas. Caso: Ap
 - **Fubgun equipo de rareza** (21/12): Fracturing Orb (1 de 4) + Perfect Exalted Orb + desecrar/unveil con Omen of Light/Abyssal Echoes; dice que «whittle» de prefijo con 2 omens cuesta ~8 div por intento (precio de él, sin confirmar). Apuestas sin intentos contados: no va a observaciones.
 - **Contradicción anotada:** u4gm (07/12) dice que solo hay 3 Bloodvials (Komaki/Eldra/Rithva) y que piden mod nivel 65; Mythras (15/12) y nuestras fichas usan también Sevira y drop level 75. Seguimos con lo confirmado (Sevira existe en 1.0, SaVeQ 21/12).
 - Pendientes (armas fuera de las builds): Fubgun arco físico (Omen of the Liege), Diztoh espada 1M +4, ronarray espada. Descartadas: LilBotQ, Medieval Marty, Mordarim (básicas), guías Mobalytics anteriores a 1.0.
+
+## Bloodvial of Komaki en bastón/varita (vhpg.com, leído 22/12/2026) — Rango
+Pool Bloodforged de Staff/Wand (sin valores ni pesos publicados): «Drenching enemies triggers Accelerated Growth» · «Physical spell hits apply bleeding» · «Consuming Ignite triggers Elemental Discharge». Requisitos: arma rara, ilvl 65+, no fracturada. Precio ~215 Exalted (19/12). No dice nada de Sanctified/corrupto. Para bastones de caos/maldiciones: no sirve; usar Sanguine Iron.
