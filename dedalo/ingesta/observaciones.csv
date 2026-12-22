@@ -35,3 +35,10 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-21,desecrar_sufijo_collarbone:cinturon,cinturón minions,increased Reservation Efficiency of Minion Skills,20,0,1,1.0.0c,SaVeQ https://www.youtube.com/watch?v=1f372lsqgX0
 2026-12-18,desecrar_sufijo_jawbone:daga,daga física,% increased Attack Speed,5,1,1,1.0.0c,Lolcohol https://www.youtube.com/watch?v=zAFe1QGcxr0
 2026-12-18,bloodvial_komaki:daga,daga física,Trigger Engulfing Darkness,1,1,0,1.0.0c,Lolcohol https://www.youtube.com/watch?v=zAFe1QGcxr0
+2026-12-21,desecrar_prefijo_collarbone:amuleto_spirit,amuleto +3 proj (2 prefijos fracturados),+# to Spirit T1,5,1,1,1.0.0c,XTheFarmerX https://www.youtube.com/watch?v=laE4-h21Fg4
+2026-12-21,desecrar_prefijo_collarbone:amuleto_spirit,"amuleto +3 melee (2 prefijos fracturados, con Echoes)",+# to Spirit (T3+),8,1,1,1.0.0c,Diztoh https://www.youtube.com/watch?v=dMXYtfgida8
+2026-12-21,fracturing:amuleto_mas3,amuleto +3 Spell (prefijo desecrado sin revelar),{fractured} +3 to Level of all Spell Skills,3,1,0,1.0.0c,DivLite https://www.youtube.com/watch?v=evCZMQpcaAI
+2026-12-21,desecrar_prefijo_collarbone:amuleto_spirit,amuleto fallido tras Fracturing (sin Echoes),+# to Spirit,2,1,1,1.0.0c,DivLite https://www.youtube.com/watch?v=evCZMQpcaAI
+2026-12-18,perfect_transmute_aug:baston_mas4,bastón (Perfect Transmute/Aug),+4 to Level of all Spell Skills,40,1,1,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE
+2026-12-18,desecrar_prefijo_jawbone:baston,"bastón +4 (Preserved Jawbone, Echoes no usado)",Gain #% of Damage as Extra Lightning,1,1,0,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE
+2026-12-18,desecrar_prefijo_jawbone:baston,bastón +5 (Ancient Jawbone),% more Spell Damage,1,1,0,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE

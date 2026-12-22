@@ -1,0 +1,110 @@
+{
+  "id": "amuleto_4_hechizos_fracturing_chaos_spirit",
+  "nombre": "Amuleto +4 hechizos con Spirit: Fracturing Orb sobre el +3, Chaos a Spirit, Breach para +20% calidad (DivLite)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=evCZMQpcaAI",
+    "autor": "DivLite",
+    "fecha": "2026-12-21",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Beneficio (dice coste ≤30 div, anuncios 65-180 div) y modelo para amuleto de hechizos con Spirit del usuario.",
+  "base": {
+    "tipo": "Gold o Solar Amulet con +3 to Level of all Spell Skills, 4 mods mejor, sin corromper ni fracturar (~4-5 div según el autor)",
+    "ilvl_min": 79,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "+3 to Level of all Spell Skills"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Omen of Sinistral Necromancy + Preserved Collarbone (prefijo desecrado sin revelar: no se puede fracturar) → Fracturing Orb",
+      "materiales": [
+        "Omen of Sinistral Necromancy",
+        "Preserved Collarbone",
+        "Fracturing Orb"
+      ],
+      "busca": "{fractured} +3 to Level of all Spell Skills",
+      "si_falla": "revelar el desecrado buscando Spirit y revender",
+      "suerte": true,
+      "mecanica": "fracturing:amuleto_mas3"
+    },
+    {
+      "n": 2,
+      "accion": "Annul hasta dejar el fracturado + 1 mod; Chaos Orb spam",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb (5-10 div según el autor)"
+      ],
+      "busca": "+# to Spirit T1 (T2 aceptable)",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "chaos:amuleto_spirit"
+    },
+    {
+      "n": 3,
+      "accion": "Omen of Sinistral Exaltation + Greater Exalted → prefijo; Omen of Dextral Exaltation + Greater Exalted ×2 → sufijos",
+      "materiales": [
+        "Greater Exalted Orb ×3",
+        "Omens Sinistral/Dextral Exaltation"
+      ],
+      "busca": "maná, Cast Speed, all Elemental Resistances",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "exalt:amuleto"
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Dextral Crystallisation + Essence of the Breach → quita un sufijo y pone +20% Maximum Quality",
+      "materiales": [
+        "Omen of Dextral Crystallisation",
+        "Essence of the Breach"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 5,
+      "accion": "Veiled Chaos/hueso de sufijo + Omen of Abyssal Echoes (+ Omen of the Black Blooded para +quality a skills)",
+      "materiales": [
+        "Omen of Abyssal Echoes",
+        "Omen of the Black Blooded"
+      ],
+      "busca": "+#% to Quality of all Skills",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo:amuleto_black_blooded"
+    },
+    {
+      "n": 6,
+      "accion": "Catalizador Caster (Sibilant) hasta 34% de calidad → +4",
+      "materiales": [
+        "~32 Sibilant Catalyst"
+      ],
+      "busca": "+4",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Spirit",
+      "maná"
+    ],
+    "sufijos": [
+      "{fractured} +3→+4 Spell Skills",
+      "Cast Speed",
+      "+5% Quality of all Skills (desecrado)"
+    ],
+    "otros": [
+      "{crafted} +20% Maximum Quality"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Vídeo: Fracturing 3 intentos → 1 +3 fracturado (exacto). Amuletos fallidos revelados: 1 de 2 dio Spirit (aprox). Ojo con el ORDEN: la Breach deja el objeto «Fractured Item» (ya lo es aquí por el Fracturing Orb): sin Forgemarks en esta receta. Omen of the Black Blooded para +quality: Pendiente comprobar el texto en poe2db. Valores de venta = anuncios, no ventas. Precio Fracturing/Chaos: Minos.",
+  "valor_declarado_div": 65,
+  "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
+}

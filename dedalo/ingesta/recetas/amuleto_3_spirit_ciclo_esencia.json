@@ -1,0 +1,80 @@
+{
+  "id": "amuleto_3_spirit_ciclo_esencia",
+  "nombre": "Amuleto +3 con Spirit: doble fractura de prefijos + ciclo de esencia/alloy sobre el desecrado (XTheFarmerX, Diztoh)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=laE4-h21Fg4",
+    "autor": "XTheFarmerX (+ Diztoh dMXYtfgida8)",
+    "fecha": "2026-12-21",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Beneficio (anuncios 30-45 div, del autor) y modelo para amuletos del usuario con Spirit (encargo amuleto ArcNova). NO sirve para +4 (la calidad +20% de la Breach es un crafteado y el ciclo necesita el hueco crafteado).",
+  "base": {
+    "tipo": "Gold/Solar Amulet (o cualquiera) con +3 a nivel de habilidades (Spell/Projectile/Melee) y 2 sufijos buenos; sin fracturar, sin corromper, sin crafteado ni desecrado",
+    "ilvl_min": 78,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "+3 to Level of all ... Skills (sufijo)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Auric Gold (Forgemark de joyería) sobre 2 de los 3 prefijos; dejar libre uno (ideal: maná, que bloquea maná en la reforja). Reforjar en el Forgemaster's Bench",
+      "materiales": [
+        "2× Auric Gold (~1,7 div c/u según el autor, 21/12)"
+      ],
+      "busca": "2 prefijos fracturados (salen al azar; da igual cuáles)",
+      "si_falla": "prefijos malos fracturados: el amuleto sigue valiendo para el ciclo",
+      "suerte": true,
+      "mecanica": "reforja_auric_gold:amuleto_prefijo"
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Sinistral Necromancy + Preserved Collarbone → Well of Souls (Echoes opcional, caro)",
+      "materiales": [
+        "Omen of Sinistral Necromancy (~7 chaos)",
+        "Preserved Collarbone (~5 chaos)"
+      ],
+      "busca": "+# to Spirit (T2 45+ o T1)",
+      "si_falla": "paso 3",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_collarbone:amuleto_spirit"
+    },
+    {
+      "n": 3,
+      "accion": "Si no salió Spirit: Perfect Essence of Enhancement o una Alloy de prefijo (Runic...). Como los otros 2 prefijos están fracturados, la esencia/alloy SOLO puede quitar el desecrado. Repetir paso 2",
+      "materiales": [
+        "Perfect Essence of Enhancement o Alloy de prefijo (~3 exalted la alloy, según el autor)"
+      ],
+      "busca": "quitar el desecrado sin Omen of Light (17 div)",
+      "si_falla": "si el desecrado elegido es «increased Armour, Evasion and Energy Shield» la Essence of Enhancement no entra (mismo grupo): no elegir esa opción",
+      "suerte": false
+    },
+    {
+      "n": 4,
+      "accion": "Opcional: Attribute catalyst al final (sube implícito y atributos)",
+      "materiales": [
+        "catalizador de atributos"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "{fractured} 2 al azar",
+      "{desecrated} +# to Spirit"
+    ],
+    "sufijos": [
+      "+3 to Level of all ... Skills",
+      "2 sufijos comprados"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Dos fuentes independientes (21/12) con la misma técnica. XTheFarmerX: T1 Spirit en ~5 ciclos (aprox); su cálculo «a ojo» 1/20-1/25 para Spirit T2+ por desecración (~0,5 div por ciclo, ~10 div de media). Diztoh: base +3 melee gold ~12-13 div; ~8 desecraciones con Echoes hasta 40 Spirit T3 (aprox). Motor Dédalo (amuleto_spirit_bucle_marcas): Spirit ~5,9% de los revelados de prefijo (11,9% con Echoes). No usar Essence of the Breach con la calidad ya fracturada. Contradicción con la regla «una desecración por objeto»: aquí no hay contradicción, la esencia sustituye al desecrado y el objeto queda sin desecrado. Mecánica de que la esencia quite SOLO el único prefijo libre: Confirmado en 1.0 por las dos fuentes en vídeo (Condicional hasta verlo en el juego).",
+  "valor_declarado_div": 35,
+  "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
+}

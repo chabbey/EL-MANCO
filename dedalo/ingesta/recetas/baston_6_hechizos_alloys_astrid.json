@@ -1,0 +1,111 @@
+{
+  "id": "baston_6_hechizos_alloys_astrid",
+  "nombre": "Bastón +5/+6 hechizos: Essence of Sorcery, Astrid's Creativity y dos Alloys (Sleepy Cat)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=WRiDxHv7tQE",
+    "autor": "Sleepy Cat",
+    "fecha": "2026-12-18",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Modelo para el bastón del usuario (encargo bastón ArcNova / Infernalist): las Alloys y Astrid's sirven en cualquier bastón de hechizos. Versión barata ~11-14 div, cara ~19 div + 2,4 div de Echoes (precios del 18/12, del autor).",
+  "base": {
+    "tipo": "Bastón elemental mágico con +4 to Level of all Spell Skills (~8-10 div; caos da Wither, inútil para elemental)",
+    "ilvl_min": null,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "+4 to Level of all Spell Skills"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "(Barata) Essence of Sorcery → raro + % more Spell Damage",
+      "materiales": [
+        "Essence of Sorcery"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Greater Exaltation + Omen of Dextral Exaltation + Perfect Exalted → 2 sufijos. ANTES de Astrid's: si sale Cast Speed, la Transcendent Alloy ya no entra",
+      "materiales": [
+        "Perfect Exalted Orb (~1,6 div)",
+        "Omen of Greater Exaltation",
+        "Omen of Dextral Exaltation"
+      ],
+      "busca": "spell crit; NO Cast Speed",
+      "si_falla": "si sale Cast Speed: vender así",
+      "suerte": true,
+      "mecanica": "exalt:baston_sufijos"
+    },
+    {
+      "n": 3,
+      "accion": "Astrid's Creativity en un hueco de runa + Transcendent Alloy (sufijo: quita un sufijo, nunca prefijo)",
+      "materiales": [
+        "Astrid's Creativity",
+        "Transcendent Alloy"
+      ],
+      "busca": "(39-47)% Cast Speed + (11-16)% elemental como frío extra",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "alloy_transcendent:baston_quita_sufijo"
+    },
+    {
+      "n": 4,
+      "accion": "Preserved Jawbone (cae en prefijo) → Well of Souls (Echoes opcional)",
+      "materiales": [
+        "Preserved Jawbone",
+        "Omen of Abyssal Echoes (opcional, 2,4 div)"
+      ],
+      "busca": "Gain #% of Damage as Extra ... / more Spell Damage con maná",
+      "si_falla": "Omen of Light (~10 div) o vender",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_jawbone:baston"
+    },
+    {
+      "n": 5,
+      "accion": "Hedgewitch Assandra's Rune of Wisdom (+1 a hechizos)",
+      "materiales": [
+        "Hedgewitch Assandra's Rune of Wisdom (~3 chaos)"
+      ],
+      "busca": "+5",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 6,
+      "accion": "(Cara) Essence of Seeking → raro; Astrid's; Omen of Dextral Crystallisation + Celestial Alloy (prefijo +1 hechizos, se come un sufijo) → Omen of Dextral Crystallisation + Transcendent Alloy → Omen of Sinistral Necromancy + Ancient Jawbone → Greater Exaltation + Perfect Exalted (sufijos)",
+      "materiales": [
+        "Essence of Seeking",
+        "Celestial Alloy",
+        "Transcendent Alloy",
+        "2× Omen of Dextral Crystallisation",
+        "Ancient Jawbone (~5 div)"
+      ],
+      "busca": "% more Spell Damage desecrado",
+      "si_falla": "la Celestial Alloy deja la crit de la esencia el 50% de las veces: Omen of Dextral Annulment (~4 div) y repetir",
+      "suerte": true,
+      "mecanica": "alloy_celestial:baston_quita_sufijo_esencia"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+4 (+1 Celestial) Spell Skills",
+      "% more Spell Damage",
+      "Gain % as Extra ..."
+    ],
+    "sufijos": [
+      "Cast Speed + extra cold (Transcendent)"
+    ],
+    "otros": [
+      "Hedgewitch rune +1"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor: ~40 bastones con Perfect Transmute/Aug antes de 1 con +4 (aprox). Celestial Alloy quita el sufijo de la esencia el 50% de las veces (dicho por la autora, sin intentos contados). Resultado del vídeo: barata +5 con Cast Speed y 48% Extra Lightning (anuncios 50-80 div); cara +6 con 69% more Spell Damage T3 y sufijos malos. Astrid's permite un 2.º crafteado (ya en CONOCIMIENTO). Para el Infernalist (caos): el bastón de caos da Wither en vez de exposure; las Alloys elementales (frío extra) no le sirven igual — Condicional, preguntar a Minos.",
+  "valor_declarado_div": 50,
+  "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
+}

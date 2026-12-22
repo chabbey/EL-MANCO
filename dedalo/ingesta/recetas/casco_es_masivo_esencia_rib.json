@@ -1,0 +1,81 @@
+{
+  "id": "casco_es_masivo_esencia_rib",
+  "nombre": "Cascos ES en masa (50 Ancestral Tiara): Transmute/Aug, esencias, Greater Exalted, Rib/Hide, Vaal (Elucidous)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=frTsVVc98G8",
+    "autor": "Elucidous",
+    "fecha": "2026-12-19",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Solo beneficio, y POCO: el autor gastó ~22 div y vendió ~38 div (no los 63 que anunciaba). Aviso de que las monedas nuevas bajan el valor de estos objetos.",
+  "base": {
+    "tipo": "Ancestral Tiara normal",
+    "ilvl_min": 80,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Transmute + Aug; las malas, 3 a 1",
+      "materiales": [
+        "Orb of Transmutation",
+        "Orb of Augmentation"
+      ],
+      "busca": "ES alto, rarity, resistencias",
+      "si_falla": "3 a 1",
+      "suerte": true,
+      "mecanica": "transmute_aug:casco_es"
+    },
+    {
+      "n": 2,
+      "accion": "Esencias (rarity / resistencias / Essence of Ruin) → Greater Exalted",
+      "materiales": [
+        "esencias",
+        "Greater Exalted Orb"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "exalt:casco_es"
+    },
+    {
+      "n": 3,
+      "accion": "Preserved Rib a las buenas (el autor lo hizo a todas: error); Hide sobre la vida (12 Hides ≈ 5 div)",
+      "materiales": [
+        "Preserved Rib",
+        "Hide (Forgemark de armadura)"
+      ],
+      "busca": "flat ES",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "reforja_hide:casco_es"
+    },
+    {
+      "n": 4,
+      "accion": "Iron runes (cuentan en el filtro de trade aunque no tengan calidad) y Vaal a las de ~1 div",
+      "materiales": [
+        "Iron Rune",
+        "Vaal Orb"
+      ],
+      "busca": "2.º socket",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "vaal:casco_es"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "ES"
+    ],
+    "sufijos": [
+      "resistencias"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Beneficio real del autor ~16 div por 50 cascos (aprox). Lección: no gastar Rib en las malas y evitar las de vida si son para Subterfuge Mask/ES. Truco de venta (XTheFarmerX 21/12): poner la runa pero no hace falta calidad; el trade filtra con calidad máxima automática.",
+  "valor_declarado_div": null,
+  "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
+}

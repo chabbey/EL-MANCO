@@ -1,0 +1,69 @@
+{
+  "id": "anillo_ataque_plano_res_collarbone",
+  "nombre": "Anillo de ataque: daño plano + resistencias con Greater Exalted y Ancient Collarbone (Fre drik)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=jxR1-YrligI",
+    "autor": "Fre drik",
+    "fecha": "2026-12-20",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Solo beneficio (anillos de ataque); el autor dice ~1.000 div en una semana (no verificado). No toca las builds del usuario.",
+  "base": {
+    "tipo": "Prismatic Ring o Gold Ring mágico con 2 mods buenos: prefijo de daño plano T3+ y sufijo T1 rarity o resistencia T3+",
+    "ilvl_min": 75,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "Adds # to # ... Damage to Attacks (T3+)",
+      "resistencia T3+ o rarity T1"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Esencia de resistencia u Essence of Opulence → raro",
+      "materiales": [
+        "Essence de resistencia / Essence of Opulence"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Greater Exalted (Omen of Dextral Exaltation según haga falta) → 1 prefijo y 1 sufijo",
+      "materiales": [
+        "Greater Exalted Orb ×2"
+      ],
+      "busca": "prefijo: daño plano o rarity; sufijo: resistencias (all res el mejor)",
+      "si_falla": "tirar o seguir exaltando (baratos)",
+      "suerte": true,
+      "mecanica": "exalt:anillo_ataque"
+    },
+    {
+      "n": 3,
+      "accion": "Ancient Collarbone al último prefijo (sin Echoes salvo anillo muy bueno)",
+      "materiales": [
+        "Ancient Collarbone"
+      ],
+      "busca": "daño plano",
+      "si_falla": "si hay 1 solo mod malo: Auric Gold sobre él y reforjar",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_collarbone:anillo_ataque"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "daño plano ×2",
+      "rarity"
+    ],
+    "sufijos": [
+      "resistencias"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Sin cifras claras de intentos (unos 8-10 anillos en el vídeo, ~3 vendibles, aprox; no se registra). En los subtítulos «orb gold»/«Orichalcum» = Auric Gold según XTheFarmerX (otra fuente del mismo día). Omen of Light caro: el autor prefiere jugársela con Auric Gold. Precios: Minos.",
+  "valor_declarado_div": null,
+  "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
+}

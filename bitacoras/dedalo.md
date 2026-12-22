@@ -78,3 +78,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 3 fichas nuevas (cinturon_minion_sevira_collarbone, guantes_proyectil_kolr_fracturing_chaos, daga_fisica_komaki_jawbone), 12 observaciones, 15 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5).
 - Estado: hecho. Pendientes de leer: StarGazr44 espada, Mattjestic, SaVeQ «How to farm minion belts», guía escrita de daga de Lolcohol.
 - Lección: los subtítulos de YouTube sí se leen desde el navegador integrado cogiendo la URL timedtext que pide el reproductor (METODO.md).
+
+## 2026-12-22 (mañana) · Barrido de la red (tarea programada)
+- Contexto: barrido automático dos veces al día.
+- Resultado: 5 fichas nuevas (amuleto_3_spirit_ciclo_esencia, amuleto_4_hechizos_fracturing_chaos_spirit, baston_6_hechizos_alloys_astrid, anillo_ataque_plano_res_collarbone, casco_es_masivo_esencia_rib), 7 observaciones, 16 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5, 18/12).
+- Estado: hecho. Pendiente: ElektroPOE día 1, Rogue Monk anillo 4 res (qMvqF29v_Do), Arkk anillo (210JJ3-qUIE), MinionCasualMaster amuleto +4 minions. Aplicar el ciclo de esencia al encargo del amuleto ArcNova.
+- Lección: el navegador integrado recarga la página en cada navigate (las funciones guardadas en window se pierden); los scripts largos van en segundo plano y se recoge el resultado después.
