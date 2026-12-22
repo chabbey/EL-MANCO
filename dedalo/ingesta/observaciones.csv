@@ -42,3 +42,5 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-18,perfect_transmute_aug:baston_mas4,bastón (Perfect Transmute/Aug),+4 to Level of all Spell Skills,40,1,1,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE
 2026-12-18,desecrar_prefijo_jawbone:baston,"bastón +4 (Preserved Jawbone, Echoes no usado)",Gain #% of Damage as Extra Lightning,1,1,0,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE
 2026-12-18,desecrar_prefijo_jawbone:baston,bastón +5 (Ancient Jawbone),% more Spell Damage,1,1,0,1.0.0c,Sleepy Cat https://www.youtube.com/watch?v=WRiDxHv7tQE
+2026-12-20,lote_completo:pecho_es_ilvl81,pecho ES (24 bases),pecho vendible tras todos los pasos,24,8,0,1.0.0c,Arnaut https://www.youtube.com/watch?v=WFF_LFMm-yg
+2026-12-20,perfect_transmute:pecho_es_prefijo_bueno,pecho ES ilvl 81,sobrevive al Transmute+Aug (prefijo bueno),2,1,1,1.0.0c,Arnaut https://www.youtube.com/watch?v=WFF_LFMm-yg ('normalmente pierdes la mitad')

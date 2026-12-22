@@ -1,0 +1,109 @@
+{
+  "id": "pecho_es_masivo_arnaut",
+  "nombre": "Pechos ES/armadura en masa (ilvl 81) para vender",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=WFF_LFMm-yg",
+    "autor": "Arnaut POE2",
+    "fecha": "2026-12-20",
+    "version": "1.0.0c",
+    "tipo": "video (subtítulos automáticos leídos en el navegador integrado)"
+  },
+  "barrido": "Perfect Orb of Transmutation/Augmentation, Greater Essences, Omen of Greater Exaltation, huesos y Omen of Sinistral Necromancy: sin cambios en 1.0.0b/1.0.0c ni hotfixes hasta 1.0.0c Hotfix 5 (tracker poe-vault, 22/12). Forgemarks nacen en 1.0.0.",
+  "uso": "Beneficio (no es para las builds del usuario) · body armour ES (también armadura/evasión)",
+  "base": {
+    "tipo": "base ES de pecho (también Abyssal Cuirass para armadura, Sleek/Strider Vest para evasión)",
+    "ilvl_min": 79,
+    "ilvl_recomendado": 81,
+    "rareza": "normal",
+    "nota": "ilvl 81 en vez de 82: misma calidad de prefijos (el más alto pide 79) y la base cuesta ~1/3; solo se pierde T1 de resistencias"
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Perfect Orb of Transmutation (nivel mínimo de mod 70)",
+      "materiales": [
+        "Perfect Orb of Transmutation"
+      ],
+      "busca": "prefijo bueno: % increased Energy Shield, +# to maximum Energy Shield, o híbrido puro sin vida",
+      "si_falla": "si sale vida, daño o basura: no gastar más, tirar la base",
+      "suerte": true,
+      "mecanica": "perfect_transmute:pecho_es_prefijo_bueno"
+    },
+    {
+      "n": 2,
+      "accion": "Perfect Orb of Augmentation solo si el prefijo es bueno",
+      "materiales": [
+        "Perfect Orb of Augmentation (~1/17 div)"
+      ],
+      "busca": "segundo mod útil (resistencia, Spirit en ES, recarga)",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "perfect_aug:pecho_es"
+    },
+    {
+      "n": 3,
+      "accion": "Greater Essence de resistencia (más barata que Perfect Regal)",
+      "materiales": [
+        "Greater Essence of (Fire/Cold/Lightning) resistance"
+      ],
+      "busca": "resistencia T3 garantizada y objeto rare",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Greater Exaltation + Greater Exalted Orb (2 mods de una vez)",
+      "materiales": [
+        "Omen of Greater Exaltation",
+        "Greater Exalted Orb"
+      ],
+      "busca": "sin vida ni daño",
+      "si_falla": "si tiene buenos sufijos y un prefijo malo: rellenar prefijos y Omen of Sinistral Necromancy + hueso (1 de 3 de quitar el malo); Forgemarks para arreglar (~0,5 div cada una, nombre exacto no legible: Pendiente)",
+      "suerte": true,
+      "mecanica": "greater_exalt_omen:pecho_es_sin_vida"
+    },
+    {
+      "n": 5,
+      "accion": "Preserved Rib (desecrar el último prefijo) y revelar",
+      "materiales": [
+        "Preserved Rib",
+        "Omen of Sinistral Necromancy si hace falta"
+      ],
+      "busca": "+# to maximum Energy Shield o defensa",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_rib:pecho_es"
+    },
+    {
+      "n": 6,
+      "accion": "Iron Runes (30-40 por div); calidad solo si el objeto vale >20 div (Divine Orb para subir rolls en los caros)",
+      "materiales": [
+        "Iron Rune"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "% increased Energy Shield",
+      "+# to maximum Energy Shield",
+      "desecrado"
+    ],
+    "sufijos": [
+      "resistencias",
+      "Spirit/recarga"
+    ],
+    "otros": [
+      "Ventas pedidas en el vídeo: 1-25 div por pieza; algunas 30-45 div"
+    ]
+  },
+  "coste_declarado": "~15 div por pestaña de 24 bases (precios 19/12; bases ilvl 81 ~1 chaos, Abyssal Cuirass más cara)",
+  "valor_declarado_div": [
+    1,
+    25
+  ],
+  "estado": "Rango",
+  "notas": "Valores = precios pedidos por el autor, no ventas: Pendiente de Minos. Nombres de materiales leídos de subtítulos automáticos ('preserved drip' = Preserved Rib; 'omen of sin necromancy' = Omen of Sinistral Necromancy)."
+}

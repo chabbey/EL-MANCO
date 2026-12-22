@@ -84,3 +84,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 5 fichas nuevas (amuleto_3_spirit_ciclo_esencia, amuleto_4_hechizos_fracturing_chaos_spirit, baston_6_hechizos_alloys_astrid, anillo_ataque_plano_res_collarbone, casco_es_masivo_esencia_rib), 7 observaciones, 16 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5, 18/12).
 - Estado: hecho. Pendiente: ElektroPOE día 1, Rogue Monk anillo 4 res (qMvqF29v_Do), Arkk anillo (210JJ3-qUIE), MinionCasualMaster amuleto +4 minions. Aplicar el ciclo de esencia al encargo del amuleto ArcNova.
 - Lección: el navegador integrado recarga la página en cada navigate (las funciones guardadas en window se pierden); los scripts largos van en segundo plano y se recoge el resultado después.
+
+## 2026-12-22 (noche) · Barrido de la red (tarea programada)
+- Contexto: barrido automático dos veces al día.
+- Resultado: 1 ficha nueva (pecho_es_masivo_arnaut), 2 observaciones, 14 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5).
+- Estado: hecho. Pendientes: Fubgun arco, Diztoh espada, ronarray espada; siguen los del barrido de la mañana.
+- Lección: el botón «Mostrar transcripción» del navegador integrado da los subtítulos completos cuando la URL timedtext vuelve vacía.
