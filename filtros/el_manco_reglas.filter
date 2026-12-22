@@ -1,0 +1,155 @@
+#===============================================================================================================
+# EL MANCO · Reglas propias · Infernalist (Despair) + planes de crafteo de Dédalo · 22/12/2026
+# Van ANTES del filtro de NeverSink: lo que encaje aquí se muestra siempre, con estilo morado/rosa.
+# Base: NeverSink's filter 2 - 4-VERY-STRICT (1.0.1a)
+#===============================================================================================================
+
+#------------------------------------
+# 1. Únicos de la build (Prism of Belief, Heart of the Well, Pale Sovereign's Demand = Diamond;
+#    The Vertex = Tribal Mask; Windscream = Feathered Sandals; Reverie = Shaman Mantle;
+#    Kalandra's Touch = Ring; Mageblood = Utility Belt)
+#------------------------------------
+Show # EL MANCO - unicos de la build
+	Rarity Unique
+	BaseType == "Diamond" "Tribal Mask" "Feathered Sandals" "Shaman Mantle" "Ring" "Utility Belt"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 120 0 90 255
+	PlayAlertSound 6 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+#------------------------------------
+# 2. Materiales de los planes de Dédalo y de la build
+#------------------------------------
+Show # EL MANCO - omens de los planes de Dedalo
+	BaseType == "Omen of Sinistral Crystallisation" "Omen of Sinistral Necromancy" "Omen of Abyssal Echoes" "Omen of Sinistral Exaltation" "Omen of Greater Exaltation" "Omen of Light" "Omen of Sinistral Annulment" "Omen of Dextral Annulment" "Omen of Sinistral Erasure" "Omen of Chance" "Omen of the Ancients"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 120 0 90 255
+	PlayAlertSound 6 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+Show # EL MANCO - esencias de los planes
+	BaseType == "Essence of the Breach" "Greater Essence of Ruin" "Greater Essence of the Body" "Perfect Essence of Ruin" "Perfect Essence of the Body" "Perfect Essence of Sorcery" "Perfect Essence of Haste" "Perfect Essence of Alacrity" "Perfect Essence of the Infinite" "Perfect Essence of the Mind" "Perfect Essence of Opulence" "Perfect Essence of Command" "Perfect Essence of Battle" "Perfect Essence of Enhancement" "Perfect Essence of Abrasion" "Perfect Essence of Electricity" "Perfect Essence of Thawing" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Seeking"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - huesos abisales (desecrar)
+	BaseType == "Preserved Collarbone" "Preserved Rib" "Preserved Jawbone" "Preserved Cranium" "Ancient Collarbone" "Ancient Rib" "Ancient Jawbone" "Altered Collarbone"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - catalizadores (calidad de caster 40% en amuleto y anillos)
+	BaseType == "Sibilant Catalyst" "Refined Sibilant Catalyst" "Neural Catalyst" "Refined Neural Catalyst"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - corromper y fracturar (Despair nivel 21, piezas)
+	BaseType == "Vaal Orb" "Fracturing Orb" "Architect's Orb" "Crystallised Corruption" "Hinekora's Lock" "Vaal Cultivation Orb" "Vaal Siphoner"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 120 0 90 255
+	PlayAlertSound 6 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+Show # EL MANCO - runas y nucleos de la build
+	BaseType == "Hedgewitch Assandra's Rune of Wisdom" "Jiquani's Soul Core of Malediction" "Soul Core of Tacati" "Tacati's Soul Core of Affliction" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Storm Rune" "Perfect Iron Rune"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+#------------------------------------
+# 3. Farmeo: Grand Expedition, jefes y comandantes
+#------------------------------------
+Show # EL MANCO - Expedition (logbooks y verisium)
+	BaseType == "Expedition Logbook" "Liquid Verisium" "Exceptional Verisium"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - fragmentos de Crisis (jefes)
+	BaseType == "Ancient Crisis Fragment" "Faded Crisis Fragment" "Weathered Crisis Fragment"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - waystones T13+ (tuyos T15, comandantes el resto)
+	Class == "Waystones"
+	WaystoneTier >= 13
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	PlayAlertSound 2 300
+	MinimapIcon 1 Pink Square
+
+#------------------------------------
+# 4. Bases de la build para mejorar o craftear (Dédalo)
+#------------------------------------
+Show # EL MANCO - raros de nuestras bases ilvl 81+
+	Rarity Rare
+	ItemLevel >= 81
+	BaseType == "Rending Staff" "Solar Amulet" "Pearl Ring" "Breach Ring" "Amethyst Ring" "Invoking Belt" "Sirenscale Gloves"
+	SetFontSize 40
+	SetTextColor 255 255 120 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 40 0 35 255
+	MinimapIcon 2 Pink Diamond
+
+Show # EL MANCO - bases blancas o magicas ilvl 82 para craftear
+	Rarity Normal Magic
+	ItemLevel >= 82
+	BaseType == "Rending Staff" "Solar Amulet" "Pearl Ring" "Breach Ring" "Amethyst Ring" "Invoking Belt" "Sirenscale Gloves"
+	SetFontSize 36
+	SetTextColor 200 200 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 25 0 25 255
+	MinimapIcon 2 Pink Diamond
+
+Show # EL MANCO - botas magicas ilvl 82 con Movement Speed alto (plan de venta de Dedalo)
+	Class == "Boots"
+	Rarity Magic
+	ItemLevel >= 82
+	HasExplicitMod >=1 "Hellion's"
+	SetFontSize 38
+	SetTextColor 200 200 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 25 0 25 255
+	MinimapIcon 2 Pink Diamond
+
+#===============================================================================================================
+# FIN de las reglas de EL MANCO. Debajo va el filtro de NeverSink sin cambios.
+#===============================================================================================================
+
