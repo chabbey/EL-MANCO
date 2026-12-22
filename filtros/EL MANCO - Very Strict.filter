@@ -5,6 +5,29 @@
 #===============================================================================================================
 
 #------------------------------------
+# 0. Lo que vale 3 div o más (poe.ninja, Conquerors of Wraeclast, 22/12/2026 05:20) + lista del usuario
+#------------------------------------
+Show # EL MANCO - vale 3 div o mas (poe.ninja 22/12)
+	BaseType == "Hinekora's Lock" "Mirror of Kalandra" "Azmeri Reliquary Key" "Breachlord Sac" "Raven's Reflection" "Simulacrum" "The Trialmaster's Reliquary Key" "Zarokh's Reliquary Key: Against the Darkness" "Tangmazu's Reliquary Key" "The Arbiter's Reliquary Key" "Xesht's Reliquary Key" "Aldur's Legacy" "Emergent Possibility" "Emergent Vigour" "Greater Rune of Alacrity" "Jiquani's Soul Core of Quaking" "Guatelitzi's Thesis" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Severing" "Jiquani's Thesis" "Opiloti's Soul Core of Assault" "Raven-Touched Shard" "Perfect Flux" "Omen of Chance" "Omen of Dextral Annulment" "Omen of Dextral Erasure" "Omen of Light" "Omen of Sinistral Annulment" "Omen of Chaotic Quantity" "Omen of Secret Compartments" "Omen of the Hunt" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Rarity" "Omen of Sinistral Erasure" "Omen of Whittling" "Concentrated Liquid Isolation" "Carved Majesty" "Uncut Skill Gem (Level 20)" "Uncut Spirit Gem (Level 20)" "Atalui's Bloodletting" "Breachlord's Rift" "Medved's Felling" "Rakiata's Flow" "Rigwald's Ferocity" "Sevira's Devotion" "Uhtred's Exodus" "Xoph's Pyre" "Zerphi's Infamy" "Dialla's Desire" "Atziri's Communion" "Seraph's Heart" "Uul-Netol's Embrace" "Esh's Radiance" "Her Declaration" "Khatal's Rejuvenation" "Silas' Hunger" "Tul's Stillness" "Uhtred's Augury" "Uhtred's Omen" "Vorana's Siege" "Amanamu's Gaze" "Ancient Jawbone" "Tecrod's Gaze" "Ulaman's Gaze" "Divine Orb" "Perfect Exalted Orb"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # EL MANCO - lista del usuario (runas, flux, sagas, lineage)
+	BaseType == "Perfect Flux" "Serle's Triumph" "Uhtred's Sidereus" "Uhtred's Saga" "Uhtred's Rite" "Uhtred's Augury" "Uhtred's Constellation" "Uhtred's Omen" "Uhtred's Exodus" "Medved's Tending" "Medved's Saga" "Medved's Felling" "Kolr's Hunt" "Thrud's Might" "Katla's Gloom" "Vorana's Carnage" "Vorana's Saga" "Vorana's Siege" "Cadigan's Epiphany" "Betrayal of Aldur"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 120 0 90 255
+	PlayAlertSound 6 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Star
+
+#------------------------------------
 # 1. Únicos de la build (Prism of Belief, Heart of the Well, Pale Sovereign's Demand = Diamond;
 #    The Vertex = Tribal Mask; Windscream = Feathered Sandals; Reverie = Shaman Mantle;
 #    Kalandra's Touch = Ring; Mageblood = Utility Belt)
