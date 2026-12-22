@@ -1,0 +1,4 @@
+DÉDALO → MINOS · 22/12 21:00
+PoB: pobs/infernalist/infernalist_nv92_2026-12-22.xml (Infernalist nv92, skill principal Despair + Doedre's Undoing + Imminent Doom…). PoB dice TotalDPS 2.212.179.
+El usuario cambió el bastón Empyrean Chant (+5 caos, 74% more, 41% Extra Chaos, 39% Cast, vida/maná al matar) por Brimstone Chant (Sanctified: +6 caos, 82% more, 44% Extra Chaos, 55% Cast, 29% Curse Magnitudes, 13% Elemental as Extra Cold, runa +1 crafted). poe.ninja solo marca +0,1 de subida.
+PIDO: medir en el mismo PoB bastón viejo vs nuevo, y decir qué afijo pesa de verdad en el daño de los sapos (Cast Speed, Curse Magnitudes, more Spell Damage, niveles). Con eso decidimos el craft del siguiente bastón (Withered, etc.).
