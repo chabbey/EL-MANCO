@@ -1,0 +1,62 @@
+{
+  "id": "gemas_2_sockets_vaal_beneficio",
+  "nombre": "Gemas de habilidad de 2 sockets con +1 nivel por Vaal Orb (Mattjestic Life)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=7UXU-WAddgg",
+    "autor": "Mattjestic Life",
+    "fecha": "2026-12-22",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Solo beneficio (gemas para builds que no necesitan sockets, p. ej. Squire: Molten Forge, Thunder...).",
+  "base": {
+    "tipo": "Uncut Skill Gem barata de nivel 17 (~1 exalted; nunca de nivel 20)",
+    "ilvl_min": 0,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Tallar la gema (con el arma que pide), Gemcutter's Prism a calidad 20",
+      "materiales": [
+        "Uncut Skill Gem nv17",
+        "Gemcutter's Prism"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 2,
+      "accion": "Vaal Orb a cada gema",
+      "materiales": [
+        "Vaal Orb"
+      ],
+      "busca": "+1 nivel (o calidad 21-23)",
+      "si_falla": "tirar la gema",
+      "suerte": true,
+      "mecanica": "vaal_gema:+1_nivel"
+    },
+    {
+      "n": 3,
+      "accion": "Las buenas: subir a 20 con una Uncut Skill Gem de nivel 20 (~2-3 div) y vender",
+      "materiales": [
+        "Uncut Skill Gem nv20"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [],
+    "sufijos": [],
+    "otros": [
+      "gema 21/20 corrupta, 2 sockets"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Sin intentos contados (solo dice «muchos aciertos»). Precios del autor (22/12, no nuestros): Molten Forge +1 de 8 a 20 div, otras 5-6 div; coste por éxito ~3 div. Precios: Minos si interesa.",
+  "barrido": "Vaal Orb en gemas desde 0.1; sin cambios en parches 1.0.0 → 1.0.0c Hotfix 5."
+}

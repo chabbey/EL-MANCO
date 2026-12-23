@@ -3,7 +3,7 @@
   "nombre": "Amuleto +3 con Spirit: doble fractura de prefijos + ciclo de esencia/alloy sobre el desecrado (XTheFarmerX, Diztoh)",
   "fuente": {
     "url": "https://www.youtube.com/watch?v=laE4-h21Fg4",
-    "autor": "XTheFarmerX (+ Diztoh dMXYtfgida8)",
+    "autor": "XTheFarmerX (+ Diztoh dMXYtfgida8) + SaVeQ 76zbAAsFcRI (22/12)",
     "fecha": "2026-12-21",
     "version": "1.0.0c",
     "tipo": "video"
@@ -74,7 +74,7 @@
     "otros": []
   },
   "estado": "Rango",
-  "notas": "Dos fuentes independientes (21/12) con la misma técnica. XTheFarmerX: T1 Spirit en ~5 ciclos (aprox); su cálculo «a ojo» 1/20-1/25 para Spirit T2+ por desecración (~0,5 div por ciclo, ~10 div de media). Diztoh: base +3 melee gold ~12-13 div; ~8 desecraciones con Echoes hasta 40 Spirit T3 (aprox). Motor Dédalo (amuleto_spirit_bucle_marcas): Spirit ~5,9% de los revelados de prefijo (11,9% con Echoes). No usar Essence of the Breach con la calidad ya fracturada. Contradicción con la regla «una desecración por objeto»: aquí no hay contradicción, la esencia sustituye al desecrado y el objeto queda sin desecrado. Mecánica de que la esencia quite SOLO el único prefijo libre: Confirmado en 1.0 por las dos fuentes en vídeo (Condicional hasta verlo en el juego).",
+  "notas": "Dos fuentes independientes (21/12) con la misma técnica. XTheFarmerX: T1 Spirit en ~5 ciclos (aprox); su cálculo «a ojo» 1/20-1/25 para Spirit T2+ por desecración (~0,5 div por ciclo, ~10 div de media). Diztoh: base +3 melee gold ~12-13 div; ~8 desecraciones con Echoes hasta 40 Spirit T3 (aprox). Motor Dédalo (amuleto_spirit_bucle_marcas): Spirit ~5,9% de los revelados de prefijo (11,9% con Echoes). No usar Essence of the Breach con la calidad ya fracturada. Contradicción con la regla «una desecración por objeto»: aquí no hay contradicción, la esencia sustituye al desecrado y el objeto queda sin desecrado. Mecánica de que la esencia quite SOLO el único prefijo libre: Confirmado en 1.0 por las dos fuentes en vídeo (Condicional hasta verlo en el juego). SaVeQ (22/12, tercera fuente, amuletos +3 Projectile): igual, con Auric Gold en 2 prefijos y el ciclo con Runic Alloy, Sovereign Alloy o Perfect Essence of Enhancement (la más barata). Truco: dejar SIN marcar el prefijo peor (p. ej. maná o spell damage) para que la reforja no pueda sacar ese grupo. Bases: no fracturadas y sin sufijo de esencia (Rarity de esencia lo bloquea). Si el desecrado sale «global defences», quitarlo con Runic Alloy. Spirit ~8 de ~30 desecraciones en el vídeo (aprox, conteo nuestro de lo que dice en voz alta). Ventas del autor: 20-45 div por amuleto, ~500 div en 50-60 amuletos (Rango, sin comprobar).",
   "valor_declarado_div": 35,
   "barrido": "Forgemark/Bloodmark/Alloys nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; esencias Perfect desde 0.3. Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost leído 21/12 y poe-vault 22/12): ningún hotfix posterior al 17/12 toca crafteo; no hay 1.0.0d. 1.0.0 (08/12): Fracturing Orb necesita 4 mods fracturables y los desecrados no se fracturan; 1.0.0c (17/12): Crimson reforging currencies pasan a llamarse Sanguar."
 }

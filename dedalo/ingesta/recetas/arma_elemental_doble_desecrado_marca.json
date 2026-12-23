@@ -1,0 +1,84 @@
+{
+  "id": "arma_elemental_doble_desecrado_marca",
+  "nombre": "Arma marcial elemental: Greater Essence of Haste + sufijos, y prefijos con desecrado repetido marcando el desecrado (KingPinUwU)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=rA08humMt0Y",
+    "autor": "KingPinUwU",
+    "fecha": "2026-12-22",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Beneficio (armas de ataque). No es para las builds del usuario, pero la técnica (Forgemark sobre el desecrado permite desecrar otra vez sin Omen of Light) vale para cualquier objeto.",
+  "base": {
+    "tipo": "daga (o cualquier arma marcial) ilvl alto con daño plano elemental en prefijo",
+    "ilvl_min": 75,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "Adds # Fire/Cold/Lightning Damage (T2+)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Greater Essence of Haste (Attack Speed) y Greater/Perfect Exalted a sufijos hasta 2 sufijos altos",
+      "materiales": [
+        "Greater Essence of Haste",
+        "Greater Exalted Orb"
+      ],
+      "busca": "2 sufijos de tier alto",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "exalt_sufijo:arma_sufijos_altos"
+    },
+    {
+      "n": 2,
+      "accion": "Preserved Jawbone → Well of Souls (Echoes opcional)",
+      "materiales": [
+        "Preserved Jawbone"
+      ],
+      "busca": "daño plano elemental T1-T5",
+      "si_falla": "paso 4",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_jawbone:arma_elemental"
+    },
+    {
+      "n": 3,
+      "accion": "Si salió bueno: Greater o Perfect Exalted al último prefijo; si sale basura, Sanguine Iron o Sovereign Iron sobre él y reforjar",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Sanguine Iron / Sovereign Iron"
+      ],
+      "busca": "tercer prefijo bueno",
+      "si_falla": "arma terminada o descartada",
+      "suerte": true,
+      "mecanica": "reforja_iron:arma_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Si las 3 opciones del desecrado son basura: Forgemark SOBRE el mod desecrado; el arma vuelve a admitir otra desecración (Jawbone); después reforjar y revelar",
+      "materiales": [
+        "Sanguine Iron / Sovereign Iron",
+        "Preserved Jawbone"
+      ],
+      "busca": "«Omen of Light por ~1 div»",
+      "si_falla": "arma perdida",
+      "suerte": true,
+      "mecanica": "lote_completo:arma_elemental_doble_desecrado"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "daño plano elemental",
+      "daño plano elemental (desecrado o reforjado)",
+      "?"
+    ],
+    "sufijos": [
+      "Attack Speed (esencia)",
+      "sufijo alto"
+    ],
+    "otros": []
+  },
+  "estado": "Condicional",
+  "notas": "Resultado del autor: 8 armas, 3 buenas y 5 rotas, <3 div por intento, dice >100 div de ventas (Rango). Lo nuevo es el paso 4: marcar el mod desecrado con una Forgemark deja volver a desecrar ANTES de reforjar (se ve en el vídeo). Contradice nuestra regla «un objeto con desecrado no se desecra otra vez» solo en apariencia: la marca cuenta como quitar el desecrado. Condicional hasta verlo en el juego del usuario; puede explicar el «1 de cada 3» Pendiente de Daviddav (20/12). Recuerda: después de la reforja el objeto no admite más marcas. También cita Astrid's Creativity (un crafteado más a cambio de un hueco de runa) y Omen of Sinistral/Dextral Crystallisation con Perfect Essence of Battle.",
+  "barrido": "Forgemarks desde 1.0.0 (11/12/2026); desecración desde 0.3.0; Sanguar = renombre de Crimson en 1.0.0c. Parches revisados hasta 1.0.0c Hotfix 5 (18/12): ninguno toca esta interacción."
+}

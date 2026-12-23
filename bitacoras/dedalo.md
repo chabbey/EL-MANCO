@@ -90,3 +90,8 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 1 ficha nueva (pecho_es_masivo_arnaut), 2 observaciones, 14 URLs en fuentes.csv. Sin parche nuevo (último 1.0.0c Hotfix 5).
 - Estado: hecho. Pendientes: Fubgun arco, Diztoh espada, ronarray espada; siguen los del barrido de la mañana.
 - Lección: el botón «Mostrar transcripción» del navegador integrado da los subtítulos completos cuando la URL timedtext vuelve vacía.
+
+## 2026-12-23 · Barrido de la red (mañana, programado)
+- Contexto: barrido programado de crafteos nuevos.
+- Resultado: 3 fichas nuevas (anillo_breach_ataque_catalizador_flux, arma_elemental_doble_desecrado_marca, gemas_2_sockets_vaal_beneficio), 1 ficha ampliada (amuleto_3_spirit_ciclo_esencia, SaVeQ), 2 observaciones, 17 fuentes. Sin parche nuevo (último 1.0.0c Hotfix 5).
+- Estado: hecho. Lección: la marca sobre el mod desecrado permitiría volver a desecrar (Condicional, probar en el juego).

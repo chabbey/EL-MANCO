@@ -1,0 +1,103 @@
+{
+  "id": "anillo_breach_ataque_catalizador_flux",
+  "nombre": "Breach Ring de ataque: daño plano forzado con catalizador + Perfect Exalted, Chaos Resistance con Void Flux (Dang Yo!)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=p-icIMNAf8U",
+    "autor": "Dang Yo! (+ parte 2 GgzPq_vsln4)",
+    "fecha": "2026-12-22",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "uso": "Beneficio y anillos de ataque (no sirve a las builds del usuario: Blood Mage e Infernalist son de hechizos). El truco de Void Flux vale para cualquier objeto mágico/raro con resistencias (anillos, guantes, botas del usuario).",
+  "base": {
+    "tipo": "Breach Ring (catalizador hasta 40%) o Refined Breach Ring (~30 div, no cae mágico); ilvl 82 solo para resistencias T1",
+    "ilvl_min": 75,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "Adds # to # Cold/Physical Damage to Attacks (T1) como único prefijo"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Comprar Breach Ring con T1 de daño plano y un fracturado aceptable (atributo/resistencia) y anular hasta dejar solo ese prefijo; o, en Refined, anular a 1 mod y Chaos Orb hasta T1 plano",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb"
+      ],
+      "busca": "T1 flat Cold o Physical",
+      "si_falla": "seguir con Chaos",
+      "suerte": true,
+      "mecanica": "chaos:anillo_breach_flat_t1"
+    },
+    {
+      "n": 2,
+      "accion": "Catalizador del tipo (Uul-Netol's para físico, el de frío para frío) a calidad máxima → Omen of Sinistral Exaltation + Omen of Catalysing Exaltation + Perfect Exalted Orb",
+      "materiales": [
+        "catalizadores",
+        "Omen of Sinistral Exaltation",
+        "Omen of Catalysing Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "segundo daño plano",
+      "si_falla": "Orb of Annulment (50/50) o aceptar tier bajo",
+      "suerte": true,
+      "mecanica": "catalizador_exalt_prefijo:anillo_flat"
+    },
+    {
+      "n": 3,
+      "accion": "Flesh Catalyst a tope + los mismos omens + Perfect Exalted Orb",
+      "materiales": [
+        "Flesh Catalyst",
+        "Omen of Sinistral Exaltation",
+        "Omen of Catalysing Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "+# to maximum Life T1",
+      "si_falla": "abandonar si no sale (poco invertido)",
+      "suerte": true,
+      "mecanica": "catalizador_exalt_prefijo:anillo_life"
+    },
+    {
+      "n": 4,
+      "accion": "Sufijos: catalizador elemental barato a tope + Omen of Catalysing Exaltation + Perfect Exalted Orb hasta resistencia elemental alta; luego Void Flux la convierte en Chaos Resistance equivalente",
+      "materiales": [
+        "catalizador elemental",
+        "Omen of Catalysing Exaltation",
+        "Perfect Exalted Orb",
+        "Void Flux (~3 chaos según el autor)"
+      ],
+      "busca": "Chaos Resistance alta sin pelear su peso bajo",
+      "si_falla": "Omen of Dextral Annulment si los prefijos son buenos",
+      "suerte": true,
+      "mecanica": "catalizador_exalt_sufijo:anillo_res"
+    },
+    {
+      "n": 5,
+      "accion": "Rellenar sufijos igual (atributos salen casi seguro); Divine Orb; Reaver Catalyst al final",
+      "materiales": [
+        "Divine Orb",
+        "Reaver Catalyst"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Adds # Cold Damage to Attacks T1",
+      "Adds # Physical Damage to Attacks T1-T2",
+      "+# to maximum Life"
+    ],
+    "sufijos": [
+      "+#% Chaos Resistance (vía Void Flux)",
+      "resistencia",
+      "atributo"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Hecho en el simulador del planificador del autor (no en el juego): sin intentos reales. Costes del autor: Breach Ring 491 chaos ≈ 17,5 div y 374 chaos ≈ 13,3 div frente a ~30 div comprado; Refined 2.300 chaos ≈ 83 div (antes 1.200). Life T1 con Flesh Catalyst: 31% según la calculadora (Calculado por el autor, no por nuestro motor). Void Flux (Confirmado poe2db/metabot, cambiado en 1.0.0b): «Transforms a random Fire, Cold or Lightning Resistance modifier on an item to an equivalent Chaos resistance modifier»; solo objetos mágicos o raros; el valor pasa por la tabla de equivalencias (p. ej. 41-45% fuego → 24-27% caos). Si hay varias resistencias elige UNA al azar: usarla con una sola. El autor dice que el drop de Omen of Light bajó (Pendiente: no está en las notas de parche leídas) y que cuesta ~13 div. Truco extra (parte 1): cinturón sin fracturas con Incurable Hide en el prefijo malo + Bloodvial of Sevira en el sufijo malo para jugar a un Mage's Legacy (ver cinturon_minion_sevira_collarbone).",
+  "barrido": "Catalizadores y Omen of Catalysing Exaltation desde 0.2/0.3; Void Flux existe antes de 1.0 y cambia en 1.0.0b (de todas las resistencias a una al azar). Parches revisados hasta 1.0.0c Hotfix 5 (18/12; cfnboost y Fextralife leídos 23/12): nada posterior toca esto."
+}
