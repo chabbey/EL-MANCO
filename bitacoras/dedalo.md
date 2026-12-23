@@ -95,3 +95,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Contexto: barrido programado de crafteos nuevos.
 - Resultado: 3 fichas nuevas (anillo_breach_ataque_catalizador_flux, arma_elemental_doble_desecrado_marca, gemas_2_sockets_vaal_beneficio), 1 ficha ampliada (amuleto_3_spirit_ciclo_esencia, SaVeQ), 2 observaciones, 17 fuentes. Sin parche nuevo (último 1.0.0c Hotfix 5).
 - Estado: hecho. Lección: la marca sobre el mod desecrado permitiría volver a desecrar (Condicional, probar en el juego).
+
+## 2026-12-23 20:45 · Barrido de la red (noche)
+- Contexto: barrido programado.
+- Resultado: 2 recetas nuevas (bastón barato Bigdaddy, cinturones de resistencias Unstoppable); sin parche nuevo (último 1.0.0c Hotfix 5).
+- Estado: hecho. Pendiente leer el vídeo qTQiUhRQ5b0.
+- Lección: los índices (poebuilds.cc) ya no traen vídeos nuevos desde el 22/12; casi todo lo nuevo ya estaba ingerido.

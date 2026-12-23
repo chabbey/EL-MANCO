@@ -1,0 +1,26 @@
+{
+  "id": "baston_hechizos_barato_bigdaddy",
+  "nombre": "Bastón de hechizos barato: Greater Essence of Sorcery + Astrid's + Transcendent Alloy + desecrado de prefijo (Bigdaddy)",
+  "fuente": {
+    "url": "https://sozai.app/transcript/easy-staff-crafting-guide-budget-setups-path-of-exile-2/",
+    "autor": "Bigdaddy (vídeo «Easy Staff Crafting Guide for Budget setups! - Path of Exile 2 1.0»; transcripción automática)",
+    "fecha": "2026-12-17",
+    "version": "1.0",
+    "tipo": "transcripción de vídeo (fecha del vídeo aprox. 17-18/12 según poebuilds.cc)"
+  },
+  "barrido": "Mismo barrido que baston_6_hechizos_alloys_astrid: Alloys y Astrid's nacen en 1.0.0 (11/12); desecración desde 0.3.0; Greater Essences sin cambios. Parches revisados hasta 1.0.0c Hotfix 5 (18/12) el 23/12: nada de crafteo; sin 1.0.0d.",
+  "uso": "Variante barata de baston_6_hechizos_alloys_astrid. Sirve de modelo al bastón del Infernalist solo en parte: la Transcendent Alloy da extra elemental (no caos) — Condicional, preguntar a Minos antes de gastar. También beneficio (el autor dice que un bastón así se vende por 20-30 div).",
+  "base": {"tipo": "Bastón mágico con +# to Level of all Spell Skills y SIN Cast Speed (el sufijo da igual)", "ilvl_min": 78, "ilvl_recomendado": 81, "rareza": "magic"},
+  "pasos": [
+    {"n": 1, "accion": "Poner los huecos de runa; uno queda para Astrid's Creativity", "materiales": [], "busca": "", "si_falla": "", "suerte": false},
+    {"n": 2, "accion": "Greater Essence of Sorcery → raro + % more Spell Damage garantizado", "materiales": ["Greater Essence of Sorcery"], "busca": "", "si_falla": "", "suerte": false},
+    {"n": 3, "accion": "Astrid's Creativity (en 1.0 una sola por personaje en todo el equipo y no se puede quitar, según el autor)", "materiales": ["Astrid's Creativity (~1 div, del autor)"], "busca": "permite un 2.º modificador crafteado", "si_falla": "", "suerte": false},
+    {"n": 4, "accion": "Omen of Dextral Crystallisation + Transcendent Alloy → Cast Speed garantizado (quita un sufijo)", "materiales": ["Omen of Dextral Crystallisation", "Transcendent Alloy"], "busca": "Cast Speed", "si_falla": "", "suerte": false},
+    {"n": 5, "accion": "Omen of Sinistral Necromancy + hueso → desecrado en prefijo (suele ser daño)", "materiales": ["Omen of Sinistral Necromancy", "Jawbone"], "busca": "prefijo de daño", "si_falla": "", "suerte": true, "mecanica": "desecrar_prefijo_jawbone:baston"},
+    {"n": 6, "accion": "Omen of Greater Exaltation + Greater Exalted Orb ANTES de revelar", "materiales": ["Omen of Greater Exaltation", "Greater Exalted Orb"], "busca": "sufijos útiles", "si_falla": "", "suerte": true},
+    {"n": 7, "accion": "Revelar en Well of Souls (Omen of Abyssal Echoes solo si los sufijos ya son buenos)", "materiales": ["Omen of Abyssal Echoes (opcional)"], "busca": "", "si_falla": "vender o arreglar sufijos", "suerte": true}
+  ],
+  "resultado": {"prefijos": ["+4 Spell Skills (o +5 a un elemento)", "% more Spell Damage (esencia)", "desecrado de daño"], "sufijos": ["Cast Speed (Alloy)"], "otros": ["Astrid's Creativity"]},
+  "estado": "Rango",
+  "notas": "Sin intentos ni aciertos (no va a observaciones). Precios del autor (17-18/12): 1 div por Astrid's; bastón equivalente comprado 20-30 div. Diferencia con Sleepy Cat: aquí la Alloy va ANTES de exaltar y la Greater Exaltation se usa antes de revelar el desecrado. Ojo: si la Greater Exaltation saca Cast Speed antes de la Alloy, la Alloy no entra (lección de Sleepy Cat): por eso Bigdaddy pone la Alloy primero."
+}
