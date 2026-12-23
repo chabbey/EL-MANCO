@@ -237,3 +237,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-23 · Minos · PoB 04:11: vuelve Empyrean Chant corrupto (+45% inc Spell Damage enchant) · DC 3,89M, Doom 0,45M; Brimstone daba 4,44M (+14% más). Espíritu sigue −35 (Atmospheric Mana + Her Declaration) · pobs/infernalist/usuario_23dic_0411.xml
 - 2026-12-23 · Minos · filtro · Grand Expedition: waystones T15+ resaltadas (T13-14 aparte, comandantes), Orb of Alchemy/Alchemy Shard, 4 Crests de Expedition (1.0) · filtros/EL MANCO - Very Strict.filter
 - 2026-12-23 · Dédalo · barrido de la red (mañana) · 3 recetas nuevas (anillo Breach con Void Flux, arma con marca sobre el desecrado, gemas 2 sockets) + SaVeQ en el ciclo de Spirit; sin parche nuevo · dedalo/CONOCIMIENTO.md
+- 2026-12-23 · Minos · farmeo · Vídeo CuteDog_ anomaly rush (hideouts, torres, castillos; sin Doryani por reclutamiento) · estudios/farmeo_anomaly_rush_cutedog_23dic.md
