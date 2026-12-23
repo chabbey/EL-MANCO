@@ -1,5 +1,5 @@
 #===============================================================================================================
-# EL MANCO · Reglas propias · Infernalist (Despair) + planes de crafteo de Dédalo · 22/12/2026
+# EL MANCO · Reglas propias · Infernalist (Despair) + planes de crafteo de Dédalo · 23/12/2026
 # Van ANTES del filtro de NeverSink: lo que encaje aquí se muestra siempre, con estilo morado/rosa.
 # Base: NeverSink's filter 2 - 4-VERY-STRICT (1.0.1a)
 #===============================================================================================================
@@ -129,7 +129,36 @@ Show # EL MANCO - fragmentos de Crisis (jefes)
 	PlayEffect Pink
 	MinimapIcon 1 Pink Circle
 
-Show # EL MANCO - waystones T13+ (tuyos T15, comandantes el resto)
+Show # EL MANCO - Grand Expedition: crests (de Remnants rotos, para el Yunque de Verisium)
+	BaseType == "Olroth's Crest of the Sun" "Medved's Crest of the Circle" "Vorana's Crest of the Scythe" "Uhtred's Crest of the Chalice"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 90 0 70 255
+	PlayAlertSound 2 300
+	PlayEffect Pink
+	MinimapIcon 1 Pink Circle
+
+Show # EL MANCO - Alchemy para las waystones T15 (alch & go)
+	BaseType == "Orb of Alchemy" "Alchemy Shard"
+	SetFontSize 40
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 60 0 50 230
+	MinimapIcon 2 Pink Circle
+
+Show # EL MANCO - waystones T15+ (las tuyas para Grand Expedition)
+	Class == "Waystones"
+	WaystoneTier >= 15
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 60 200 255
+	SetBackgroundColor 120 0 90 255
+	PlayAlertSound 1 300
+	PlayEffect Pink
+	MinimapIcon 0 Pink Square
+
+Show # EL MANCO - waystones T13-14 (para los comandantes)
 	Class == "Waystones"
 	WaystoneTier >= 13
 	SetFontSize 42
