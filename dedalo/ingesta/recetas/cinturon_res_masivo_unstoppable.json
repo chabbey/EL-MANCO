@@ -17,13 +17,67 @@
     "nota": "ilvl 71 para T2 de resistencias (según el autor; Pendiente de confirmar en poe2db). Precio pagado 1-2 Exalted por base (del autor, 13/12)."
   },
   "pasos": [
-    {"n": 1, "accion": "Orb of Transmutation a todas las bases, a ciegas", "materiales": ["Orb of Transmutation"], "busca": "una resistencia", "si_falla": "a la Reforging Bench (3 iguales → 1)", "suerte": true, "mecanica": "transmute:cinturon_resistencia"},
-    {"n": 2, "accion": "Buscar «resist» en el alijo; Orb of Augmentation solo si queda libre el otro lado", "materiales": ["Orb of Augmentation"], "busca": "vida o segunda resistencia", "si_falla": "", "suerte": true},
-    {"n": 3, "accion": "Esencia de resistencia (Essence of Insulation fuego, Essence of Thawing frío, Essence of Grounding rayo; el autor prefiere frío/rayo)", "materiales": ["Essence of Thawing / Grounding / Insulation"], "busca": "objeto rare con otra resistencia", "si_falla": "", "suerte": false},
-    {"n": 4, "accion": "Exalted Orb normales a ciegas hasta 6 mods (sin Greater Exalted, sin desecrar, sin omens)", "materiales": ["Exalted Orb ×3"], "busca": "3 resistencias + vida", "si_falla": "vender barato o a la bench si alguna resistencia ≥30", "suerte": true, "mecanica": "exalt:cinturon_3res_vida"},
-    {"n": 5, "accion": "Tasar con overlay y vender en Chaos Orbs", "materiales": [], "busca": "", "si_falla": "", "suerte": false}
+    {
+      "n": 1,
+      "accion": "Orb of Transmutation a todas las bases, a ciegas",
+      "materiales": [
+        "Orb of Transmutation"
+      ],
+      "busca": "una resistencia",
+      "si_falla": "a la Reforging Bench (3 iguales → 1)",
+      "suerte": true,
+      "mecanica": "transmute:cinturon_resistencia"
+    },
+    {
+      "n": 2,
+      "accion": "Buscar «resist» en el alijo; Orb of Augmentation solo si queda libre el otro lado",
+      "materiales": [
+        "Orb of Augmentation"
+      ],
+      "busca": "vida o segunda resistencia",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "aug:cinturon"
+    },
+    {
+      "n": 3,
+      "accion": "Esencia de resistencia (Essence of Insulation fuego, Essence of Thawing frío, Essence of Grounding rayo; el autor prefiere frío/rayo)",
+      "materiales": [
+        "Essence of Thawing / Grounding / Insulation"
+      ],
+      "busca": "objeto rare con otra resistencia",
+      "si_falla": "",
+      "suerte": false
+    },
+    {
+      "n": 4,
+      "accion": "Exalted Orb normales a ciegas hasta 6 mods (sin Greater Exalted, sin desecrar, sin omens)",
+      "materiales": [
+        "Exalted Orb ×3"
+      ],
+      "busca": "3 resistencias + vida",
+      "si_falla": "vender barato o a la bench si alguna resistencia ≥30",
+      "suerte": true,
+      "mecanica": "exalt:cinturon_3res_vida"
+    },
+    {
+      "n": 5,
+      "accion": "Tasar con overlay y vender en Chaos Orbs",
+      "materiales": [],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
   ],
-  "resultado": {"prefijos": ["+# to maximum Life"], "sufijos": ["3 resistencias elementales"], "otros": []},
+  "resultado": {
+    "prefijos": [
+      "+# to maximum Life"
+    ],
+    "sufijos": [
+      "3 resistencias elementales"
+    ],
+    "otros": []
+  },
   "estado": "Rango",
   "notas": "Cifras del autor (13/12, sin intentos contados): 10-15 div/h netos (5-7 al principio); 3 res + vida 2-3 div; 3 res sin vida «un par de div»; 2 res sin vida 3-5 chaos, con vida 10 chaos; lote ~15 div brutos, 10-12 netos. No hay intentos ni aciertos: no va a observaciones. Para la bench, solo si una resistencia es ≥30.",
   "valor_declarado_div": 3
