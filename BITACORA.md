@@ -238,3 +238,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-23 · Minos · filtro · Grand Expedition: waystones T15+ resaltadas (T13-14 aparte, comandantes), Orb of Alchemy/Alchemy Shard, 4 Crests de Expedition (1.0) · filtros/EL MANCO - Very Strict.filter
 - 2026-12-23 · Dédalo · barrido de la red (mañana) · 3 recetas nuevas (anillo Breach con Void Flux, arma con marca sobre el desecrado, gemas 2 sockets) + SaVeQ en el ciclo de Spirit; sin parche nuevo · dedalo/CONOCIMIENTO.md
 - 2026-12-23 · Minos · farmeo · Vídeo CuteDog_ anomaly rush (hideouts, torres, castillos; sin Doryani por reclutamiento) · estudios/farmeo_anomaly_rush_cutedog_23dic.md
+- 2026-12-23 · Minos · arma vs Prism · Brimstone +14,2% (ningún bastón en venta lo supera); Prism por Heart +23,1% (154 div); juntos +40,8% · estudios/infernalist/arma_vs_prism_23dic.md
