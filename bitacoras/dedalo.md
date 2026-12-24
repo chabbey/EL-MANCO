@@ -101,3 +101,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 2 recetas nuevas (bastón barato Bigdaddy, cinturones de resistencias Unstoppable); sin parche nuevo (último 1.0.0c Hotfix 5).
 - Estado: hecho. Pendiente leer el vídeo qTQiUhRQ5b0.
 - Lección: los índices (poebuilds.cc) ya no traen vídeos nuevos desde el 22/12; casi todo lo nuevo ya estaba ingerido.
+
+### 2026-12-24 — Barrido de la red (mañana): parche 1.0.1
+- Contexto: barrido programado. Búsquedas de guías, vídeos y parches desde el 23/12.
+- Resultado: salió el parche 1.0.1 (23/12). Cambia pesos de anillos/amuletos (Cast Speed +25%, daño elemental/caos en anillo +50%, Life Regeneration −20%), valores de Spell Damage de amuleto y daño de anillo (Divine para actualizar), 2 esencias Sanguar nuevas sin texto publicado, Eldra en escudo/foco/broquel, omens Blackblooded/Sovereign/Liege en dagas/espadas. 11 fichas actualizadas; ninguna receta nueva (la guía de amuleto de Anime Princess es duplicada). Encargo a Minos por Sanguimancy y Demon Magus.
+- Estado: pendiente (recargar pesos del motor para anillo/amuleto cuando Craft of Exile/poe2db publiquen los de 1.0.1).
+- Lección: los barridos deben mirar también patchbot.io (fue el primero con 1.0.1).

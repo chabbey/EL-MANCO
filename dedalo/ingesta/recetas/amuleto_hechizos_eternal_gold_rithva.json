@@ -8,7 +8,7 @@
     "version": "1.0.0",
     "tipo": "guia"
   },
-  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault, leído 21/12; sin 1.0.0d): ningún hotfix toca marcas ni Bloodvials. 1.0.0c renombró las Forgemarks de mejora (Sanguar Resin/Thread/Oil); no afecta a Eternal Gold/Undying Hide ni a Rithva/Eldra. Tiers 1.0 de amuleto que cita la guía (Life T1 140-159, Spell Damage T1 39-45%, Cast Speed T1 21-24%) coinciden con el motor (pool Solar Amulet ilvl 82). Regla 1.0 confirmada en el juego: todas las marcas se reforjan juntas en una sola reforja y luego el objeto no admite más marcas.",
+  "barrido": "Forgemark/Bloodmark y la mesa de reforja nacen en 1.0.0 (11/12/2026). Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault, leído 21/12; sin 1.0.0d): ningún hotfix toca marcas ni Bloodvials. 1.0.0c renombró las Forgemarks de mejora (Sanguar Resin/Thread/Oil); no afecta a Eternal Gold/Undying Hide ni a Rithva/Eldra. Tiers 1.0 de amuleto que cita la guía (Life T1 140-159, Spell Damage T1 39-45%, Cast Speed T1 21-24%) coinciden con el motor (pool Solar Amulet ilvl 82). Regla 1.0 confirmada en el juego: todas las marcas se reforjan juntas en una sola reforja y luego el objeto no admite más marcas. 1.0.1 (23/12/2026, patchbot copia de las notas oficiales, leído 24/12): Cast Speed en amuletos +25% de peso, Life Regeneration −20%, Spell Damage de amuleto con valores más altos (Incanter's 42-48% antes 39-45%). Odds del motor desfasadas para amuleto hasta actualizar pesos.",
   "uso": "Amuleto de caster (Blood Mage o Infernalist): +nivel a hechizos con Spell Damage fracturado. También beneficio.",
   "base": {
     "tipo": "Solar Amulet",

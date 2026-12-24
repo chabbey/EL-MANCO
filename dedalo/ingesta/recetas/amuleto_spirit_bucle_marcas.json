@@ -1,5 +1,5 @@
 {
-  "barrido": "Forgemark/Bloodmark y Forgemaster's Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; sin cambios en 1.0.0b/c sobre marcas.",
+  "barrido": "Forgemark/Bloodmark y Forgemaster's Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0; sin cambios en 1.0.0b/c sobre marcas. 1.0.1 (23/12/2026, patchbot copia de las notas oficiales, leído 24/12): Cast Speed en amuletos +25% de peso, Life Regeneration −20%. No toca Spirit ni marcas.",
   "valor_declarado_div": [
     200,
     null

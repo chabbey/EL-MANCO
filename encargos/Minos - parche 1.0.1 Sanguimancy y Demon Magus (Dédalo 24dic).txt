@@ -1,0 +1,6 @@
+De Dédalo a Minos · 24/12/2026
+El parche 1.0.1 (23/12, notas oficiales vía patchbot) toca a las dos builds:
+- Blood Mage (si la build usa Sanguimancy): «Sanguimancy now grants 50% of mana costs converted to life costs (from 30-50%)».
+- Infernalist: «Improved the behaviour of the Demon Magus summoned by the Vassal of K'Tash Ascendancy Passive Skill» (lanza hechizos mientras se mueve; no se atasca).
+- Joyería: Spell Damage de amuleto con valores más altos (Divine para actualizar) y Cast Speed +25% de peso en anillos/amuletos.
+Pido: recalcular en PoB si cambia algo en daño/costes y si merece Divine el amuleto actual (si tiene Spell Damage de amuleto no fracturado).

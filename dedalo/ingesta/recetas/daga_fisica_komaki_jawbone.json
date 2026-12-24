@@ -8,7 +8,7 @@
     "version": "1.0.0c",
     "tipo": "video (guía escrita: mobalytics lolcohol mid-tier-dagger-crafting-guide)"
   },
-  "barrido": "Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault leído 21/12; mmos 18/12 y u4gm 14/12 sin cambios de crafteo; único fix cercano: 1.0.0 Hotfix 7, 13/12, tiers altos de Prospero's Coins). No hay 1.0.0d (poe2db no se pudo leer). Ninguno toca Bloodvials, marcas, huesos, omens ni Fracturing Orb. Es el original del truco ya guardado en arma_bucle_marcas_sufijos (variante china).",
+  "barrido": "Forgemark/Bloodmark nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados hasta 1.0.0c Hotfix 5 (poe-vault leído 21/12; mmos 18/12 y u4gm 14/12 sin cambios de crafteo; único fix cercano: 1.0.0 Hotfix 7, 13/12, tiers altos de Prospero's Coins). No hay 1.0.0d (poe2db no se pudo leer). Ninguno toca Bloodvials, marcas, huesos, omens ni Fracturing Orb. Es el original del truco ya guardado en arma_bucle_marcas_sufijos (variante china). 1.0.1 (23/12/2026, patchbot copia de las notas oficiales, leído 24/12): Arreglado que Omen of the Blackblooded, Sovereign y Liege no funcionaban en dagas, espadas y trampas: ahora sí (la receta no los usa; abre opciones).",
   "uso": "Beneficio (dagas físicas, Whirling Blades). No sirve a las builds del usuario. La técnica de bucle vale para cualquier arma.",
   "base": {
     "tipo": "Daga mágica (Plate Piercer o Storm Dagger) con % físico T2 y buen sufijo",

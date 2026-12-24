@@ -80,5 +80,5 @@
   },
   "estado": "Condicional",
   "notas": "Resultado del autor: 8 armas, 3 buenas y 5 rotas, <3 div por intento, dice >100 div de ventas (Rango). Lo nuevo es el paso 4: marcar el mod desecrado con una Forgemark deja volver a desecrar ANTES de reforjar (se ve en el vídeo). Contradice nuestra regla «un objeto con desecrado no se desecra otra vez» solo en apariencia: la marca cuenta como quitar el desecrado. Condicional hasta verlo en el juego del usuario; puede explicar el «1 de cada 3» Pendiente de Daviddav (20/12). Recuerda: después de la reforja el objeto no admite más marcas. También cita Astrid's Creativity (un crafteado más a cambio de un hueco de runa) y Omen of Sinistral/Dextral Crystallisation con Perfect Essence of Battle.",
-  "barrido": "Forgemarks desde 1.0.0 (11/12/2026); desecración desde 0.3.0; Sanguar = renombre de Crimson en 1.0.0c. Parches revisados hasta 1.0.0c Hotfix 5 (18/12): ninguno toca esta interacción."
+  "barrido": "Forgemarks desde 1.0.0 (11/12/2026); desecración desde 0.3.0; Sanguar = renombre de Crimson en 1.0.0c. Parches revisados hasta 1.0.0c Hotfix 5 (18/12): ninguno toca esta interacción. 1.0.1 (23/12/2026, patchbot copia de las notas oficiales, leído 24/12): Arreglado que Omen of the Blackblooded, Sovereign y Liege no funcionaban en dagas, espadas y trampas (la receta usa daga de ejemplo; ahora esos omens sirven)."
 }
