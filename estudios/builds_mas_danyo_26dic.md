@@ -6,3 +6,11 @@ Común: keystone Giant's Blood; Acolyte añade Withering Disintegration ("Wither
 #1: Eviscerate 22,8/s, 47% crit, 6 m radio → 601M; Engage medio 872k. Joyas: Flesh Crucible, Heart of the Well, Pale Sovereign's Demand, Prism of Belief, Eagle Sliver, Fulgent Drop, Oblivion Cut.
 OJO: el 20/12 el máximo era 13M. No sé qué ha cambiado (¿parche, técnica nueva, o cálculo inflado de poe.ninja?). Pendiente.
 Idea a estudiar: Withering Disintegration para nuestro Infernalist (golpes de caos + Withered). No comprobado si el motor 0.26 la tiene.
+
+## Coste de los 5 (únicos, poe.ninja 26/12, mínimo por variante; raros SIN precio)
+- 듀헐리스트 ~473 div únicos (sin Prism) + 7 raros
+- ArchZero_DPS ~475 + Prism +3 Eviscerate (precio pendiente) + 10 raros
+- poopdogg_ ~480 + Prism +2 Eviscerate (pendiente) + 6 raros
+- Itookleaveforthis ~653 (Rite of Passage 160, Kalandra 50) + Prism +3 (pendiente) + 7 raros
+- Zyletron ~655 (Rite of Passage 160, Kalandra 50) + Prism +2 (pendiente) + 9 raros
+Mageblood 440 div en los 5. Megalomaniac/From Nothing a precio mínimo (su variante puede valer más).
