@@ -74,3 +74,7 @@ Estado: **REFERENCIA**. Todavía no hay diseño propio ni medición con nuestro 
 4. Calcular cuánto pierde sin Mageblood.
 5. Diseño propio y plan de subida de nivel (no copiar).
 6. Pedir a Dédalo el plan de crafteo de los espadones (+5 Melee, phys fracturado, crit desecrado).
+
+## Guía de campaña y plan 150 div (26/12)
+Doc: https://claude.ai/artifact/7N2bgtFcomaURM1Y2QDbaq
+Precios trade 26/12: Prism +3 Evisc 750-800 · +2 290-295 · espadón +4 pDPS600 27-31 · +5 pDPS600 60-68 · +5 pDPS700 109-130 · amuleto +3 ~3, +4 10-14 · guantes +2 ~1 · Greentusk 1-7c.
