@@ -53,3 +53,12 @@ En lugar del Sapphire Carrion Wisdom (socket 28544; se pierde 8-12% Chaos Dmg, 2
 - Spirit −30 (igual; Her Declaration), Str 52/50, Dex 7/5, Int 153/102, res 76/77/72/75, maná 965, EHP 9.143: SIN CAMBIOS
 - + Concentrated Area por Imminent Doom: 10,30M (+72%), sin Doom Blast
 Pendiente usuario: quitar Her Declaration (spirit −30 → 0).
+
+## Mageblood vs Prism (27/12 17:25) — base = usuario + Prism +2 (7,91M)
+Motor: legados fijos (Sulphur 60% inc Damage, Bismuth 45% res elem, Amethyst 45% chaos, Diamond 75% crit chance...), +41% por duplicado.
+- MB como WitchC (Quick, Diam×2, Bism): 7,34M (−7,2%) EHP 9.631
+- MB Sulph×2 + Bism + Amethyst: 8,07M (+2,0%) EHP 9.631
+- MB Sulph×3 + Bism: 8,29M (+4,7%) EHP 9.631
+- MB Sulph×4: 8,49M (+7,4%) pero res 43/52/44 (el cinturón actual da res) EHP 6.181
+Coste: Prism +2 210 div → +32%. Mageblood 465 div (poe.ninja, legados al azar) → −7% a +5%.
+Recomendación: Prism primero; Mageblood no compensa por daño; su valor sería liberar resistencias para meter daño en otras piezas (no medido).
