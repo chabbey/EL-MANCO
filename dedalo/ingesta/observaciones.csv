@@ -47,3 +47,5 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-22,desecrar_prefijo_collarbone:amuleto_spirit,"amuleto +3 Projectile (2 prefijos fracturados, Sinistral Necromancy)",+# to Spirit,30,8,1,1.0.0c,SaVeQ https://www.youtube.com/watch?v=76zbAAsFcRI
 2026-12-22,lote_completo:arma_elemental_doble_desecrado,daga elemental,arma buena (vendible),8,3,0,1.0.0c,KingPinUwU https://www.youtube.com/watch?v=rA08humMt0Y
 2026-12-14,perfect_transmute:anillo_ataque_t1_plano,anillo ilvl 75+ (Perfect/Greater Transmute),T1 Adds # to # Damage to Attacks,70,2,0,1.0.0c,Unstoppable https://unstoppablepoe.com/en/guides/craft-rings/ (antes de 1.0.1)
+2026-12-27,perfect_essence_breach_sinistral:amuleto,Amber Amulet ilvl81,quitó el único prefijo (Armour),1,1,0,1.0.1,usuario (Regal había puesto sufijo)
+2026-12-27,desecrate_collarbone_sinistral_necromancy:amuleto_prefijo,Amber Amulet ilvl81,Life (plana o %),1,1,0,1.0.1,usuario (salió 7% increased maximum Life T1)
