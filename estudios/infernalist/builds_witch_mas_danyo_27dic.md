@@ -43,3 +43,13 @@ Grupo Despair:
 Medido en PoB usuario: Imminent Doom → Concentrated Area: DC 5,98 → 7,79M (+30,2%), pierde Doom Blast (0,69M). Concentrated Area = 50% less área, 30% more daño de área (afecta también al área de la maldición Despair).
 CD → Concentrated Area +7%; CD → Overabundance −17,7%; ID → Overabundance 0%.
 Otros: DrStr Demon Form + Second Wind III; WitchC Demon Form + Reprieve + Helbrym's Hide; WitchC Chayula's Grasp; DrStr Contagion, Chaos Bolt, Skeletal Sniper.
+
+## Vitality en PoB usuario (27/12 17:00)
+Degen Demon Form motor 185/s. Vitality II en WP (por Her Declaration) → regen 35/s, spirit −40. Vit II + Vit I → 52/s, spirit −60. DC igual. Poco y cuesta spirit: descartado por ahora.
+
+## Prism of Belief +2 Despair — chequeo completo (27/12 17:00)
+En lugar del Sapphire Carrion Wisdom (socket 28544; se pierde 8-12% Chaos Dmg, 2-4% Cast Speed, 8-12% Mana Regen, 2-4% Curse Mag):
+- DC 5,98 → 7,91M (+32,2%), nivel DC 37 → 39, Doom 0,69 → 0,91M
+- Spirit −30 (igual; Her Declaration), Str 52/50, Dex 7/5, Int 153/102, res 76/77/72/75, maná 965, EHP 9.143: SIN CAMBIOS
+- + Concentrated Area por Imminent Doom: 10,30M (+72%), sin Doom Blast
+Pendiente usuario: quitar Her Declaration (spirit −30 → 0).

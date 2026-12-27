@@ -253,3 +253,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-27 · Minos · Reverie: el frasco de vida constante NO lo modela el motor; comparación con Morior queda pendiente · estudios/infernalist/builds_witch_mas_danyo_27dic.md
 - 2026-12-27 · Minos · Supports top Infernalist: Imminent Doom→Concentrated Area = +30% DC en PoB usuario (pierde Doom Blast y 50% área) · estudios/infernalist/builds_witch_mas_danyo_27dic.md
 - 2026-12-27 · Minos · Equipo completo WitchCraftHC · estudios/infernalist/witchcrafthc_equipo_27dic.md
+- 2026-12-27 · Minos · Prism +2 Despair chequeo completo: +32% (7,91M), spirit/atributos/res sin cambios; con Concentrated Area 10,30M · estudios/infernalist/builds_witch_mas_danyo_27dic.md
