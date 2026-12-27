@@ -28,3 +28,8 @@ Clave DrStr: build de CRÍTICOS (varita crit chance, foco crit multi, anillo cri
 Mejoran: Tempest Twirl (anillo crit DrStr) +13,9% pero −31% chaos res; Dreamer's Benediction +11% pero res fuego/rayo caen a 29/35; Doom Pole +9,6%; Vertex DrStr +3,5%; Loath Paw +4,3% (res caen).
 Empeoran: Torment Charm sola −27,6%; varita+foco −3,5%; Mageblood −7,2% (pierde cinturón de spell dmg); amuletos de ellos −5,7/−11,4%.
 Morior Invictus (copias de ellos, corrupta 4-5 sockets con runas caras): DC igual, EHP 9,1k → 16,8-18,2k, spirit −30 → −18/−20. Precio poe.ninja: base 4 div, Runemastered 15,1 div. Una de 4 div no tendrá esos sockets/runas: no medida. Se pierde Reverie (Rite of Restoration y frascos de vida constantes).
+
+### Corrección 27/12 14:40 — lo que da Reverie (pecho del usuario)
+Modelado por el motor: 15% daño desde maná antes que vida (runa Greatwolf), +40 vida/+40 maná, 8% vida→ES, +36% frío, Rite of Restoration (gema).
+NO modelado: "Non-Unique Life Flasks apply their Effects constantly". LifeFlaskRecovery 1.104 igual con Reverie y con Morior → el motor no suma el frasco constante.
+El motor marca regeneración de vida −186/s (con Morior −129/s); origen no confirmado (¿Demon Form?). Si el frasco constante es lo que compensa esa pérdida, quitar Reverie puede romper la build. La comparación Morior queda PENDIENTE de prueba en juego.

@@ -250,3 +250,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-27 · Minos · referencia · Hnaod_Infernalist ha abandonado los sapos (semana 1: DC 3,77M, Withering Disintegration) → ahora Comet/Eldritch Battery, maná 4.954, ES 148. Motivo desconocido · estudios/infernalist/evolucion_hnaod_27dic.md
 - 2026-12-27 · Minos · Builds Witch con más daño (poe.ninja): top Infernalist = Dark Consequences 16-21M (escala poe.ninja; Hnaod 3,77M) · estudios/infernalist/builds_witch_mas_danyo_27dic.md
 - 2026-12-27 · Minos · Medidos DrStrenghtStack (13,76M) y WitchCraftHC (10,42M) en motor; su ventaja = crit + DC 39 + tree, no una pieza; Morior Invictus dobla EHP sin perder daño (copias corruptas) · estudios/infernalist/builds_witch_mas_danyo_27dic.md
+- 2026-12-27 · Minos · Reverie: el frasco de vida constante NO lo modela el motor; comparación con Morior queda pendiente · estudios/infernalist/builds_witch_mas_danyo_27dic.md
