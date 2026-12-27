@@ -1,0 +1,126 @@
+{
+  "id": "cinturon_legacy_sevira_mazbro",
+  "nombre": "Cinturón raro con Mage's Legacy (Bloodvial of Sevira) + flask life recovery, vida/maná/armadura T1 y resistencias (MazBro)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=Zmk2sMr8oXc",
+    "autor": "MazBro",
+    "fecha": "2026-12-23",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Bloodvial of Sevira: nueva de 1.0.0 (Conquerors of Wraeclast, 11/12). poe2db (leído 27/12): «Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt», Minimum Modifier Level 65, DropLevel 75. Ninguna nota de 1.0.0b-1.0.1 Hotfix 5 cambia Sevira, Essence of the Abyss / Mark of the Abyssal Lord, Omen of Abyssal Echoes, Omen of Light ni Void Flux (Void Flux cambió en 1.0.0b: una sola resistencia). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12, poe2db leído 27/12 noche: no hay Hotfix 6 ni 1.0.2).",
+  "uso": "Infernalist (el autor lo hace para Bone Cage Infernalist con Reverie; implícito de Rawhide Belt = increased Life Recovery from Flasks). Para el Infernalist del usuario: Condicional (qué Legacy y si compensa frente a Mageblood/Morior → Minos). También beneficio: el autor dice que los acabados se ven a ~1.500 div y un cinturón solo con Legacy a ~120 div (pedidos, no ventas).",
+  "base": {
+    "tipo": "Rawhide Belt (o el implícito que pida la build)",
+    "ilvl_min": 82,
+    "rareza": "rare/magic",
+    "afijos_entrada": [],
+    "nota": "ilvl 82 para T1 de resistencias (autor). Filtro: no corrupto, no santificado, no fracturado."
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Bloodvial of Sevira sobre un sufijo del cinturón y reforjar en el banco",
+      "materiales": [
+        "Bloodvial of Sevira (~9 Chaos según el autor, 23/12)"
+      ],
+      "busca": "Bloodmark de cinturón con Mage's Legacy (Legacy of Diamond/Basalt/Granite/Gold/Quicksilver los mejores según el autor) o +1 Charm Slot",
+      "si_falla": "otro cinturón (o comprar uno con Legacy hecho: el autor lo recomienda)",
+      "suerte": true,
+      "mecanica": "bloodvial_sevira:cinturon"
+    },
+    {
+      "n": 2,
+      "accion": "Chaos Orb hasta tener 1 afijo T1 deseado (el Legacy queda fracturado)",
+      "materiales": [
+        "Chaos Orb",
+        "Orb of Annulment"
+      ],
+      "busca": "T1 flask life recovery, T1 resistencia, T1 vida/maná/armadura",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "sin_datos:cinturon_paso2"
+    },
+    {
+      "n": 3,
+      "accion": "Omen of Sinistral/Dextral Exaltation + Greater Exalted Orb al lado contrario",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Omen of Sinistral Exaltation",
+        "Omen of Dextral Exaltation"
+      ],
+      "busca": "otro T1 deseado",
+      "si_falla": "Omen of Sinistral/Dextral Crystallisation + Essence of the Abyss: quita el mod malo de ese lado y deja Mark of the Abyssal Lord; si no, Orb of Annulment",
+      "suerte": true,
+      "mecanica": "sin_datos:cinturon_paso3"
+    },
+    {
+      "n": 4,
+      "accion": "Repetir exaltar / quitar con Essence of the Abyss o Annul hasta 5 afijos buenos",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Perfect Exalted Orb + Omen of Greater Exaltation (opcional)",
+        "Orb of Annulment"
+      ],
+      "busca": "5 afijos T1",
+      "si_falla": "volver al paso 2",
+      "suerte": true,
+      "mecanica": "perfect_exalt_greater_exaltation:cinturon_prefijo"
+    },
+    {
+      "n": 5,
+      "accion": "Void Flux a la resistencia de fuego (solo una elemental) → Chaos",
+      "materiales": [
+        "Void Flux (38 Exalted, autor)"
+      ],
+      "busca": "Chaos Resistance",
+      "si_falla": "",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 6,
+      "accion": "Desecrar con Ancient Collarbone + Omen of Abyssal Echoes; si sale mal, Omen of Light + Orb of Annulment y repetir",
+      "materiales": [
+        "Ancient Collarbone",
+        "Omen of Abyssal Echoes",
+        "Omen of Light (~12 div, autor)",
+        "Orb of Annulment"
+      ],
+      "busca": "el afijo que falte (el desecrado siempre sustituye al Mark of the Abyssal Lord)",
+      "si_falla": "Omen of Light + Annul",
+      "suerte": true,
+      "mecanica": "desecrar_collarbone_echoes:cinturon"
+    },
+    {
+      "n": 7,
+      "accion": "Divine Orb para valores; Omen of the Blessed + Divine para el implícito (40% flask life)",
+      "materiales": [
+        "Divine Orb",
+        "Omen of the Blessed"
+      ],
+      "busca": "valores altos",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "sin_datos:cinturon_paso7"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "#% increased Flask Life Recovery rate (T1)",
+      "+# to maximum Life (T1) o +# to maximum Mana (T1)",
+      "+# to Armour (T1)"
+    ],
+    "sufijos": [
+      "Mage's Legacy (Bloodmark fracturado)",
+      "+#% to Fire/Cold/Lightning Resistance (T1)",
+      "+#% to Chaos Resistance (Void Flux)"
+    ],
+    "otros": [
+      "implícito Rawhide Belt"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor: Sevira en 80 cinturones → 1 Mage's Legacy (Sapphire, «el malo»); «más bien 1 de 60» y unos 12 Legacies posibles (pesos de Awakened PoE incorrectos según él). Perfect Exalted + Omen of Greater Exaltation con armadura y vida ya puestas: 8,8% calculado por él para T1 flask life (acertó al 1.º). Desecrado final: 2-4 intentos con Echoes. Unas 3 h y ~70+ div en la sesión. Con Legacy of Diamond (+75% crit chance) su DPS pasa de 129 a 156 (+21%, PoB del autor). Ojo: él se equivocó dos veces con «Flask Mana Recovery» en vez de Life. Atención: en 1.0 el Legacy del Bloodmark es UN solo Legacy, no el Mageblood entero.",
+  "valor_declarado_div": 1500
+}

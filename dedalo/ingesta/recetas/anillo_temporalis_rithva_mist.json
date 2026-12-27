@@ -1,0 +1,84 @@
+{
+  "id": "anillo_temporalis_rithva_mist",
+  "nombre": "Anillo de caster (Spell Damage, maná, Cast Speed) + desecrado de cooldown + Bloodmark de Rithva (MistDory)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=2Ky4YnVSPX8",
+    "autor": "MistDory",
+    "fecha": "2026-12-27",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Bloodvial of Rithva (1.0.0, anillo/amuleto). Omen of Sinistral Annulment, Omen of Dextral Necromancy, Omen of Abyssal Echoes: sin cambios. 1.0.1 (23/12) + Hotfix 1-5 (23-24/12, poe2db leído 27/12 noche: no hay Hotfix 6 ni 1.0.2).",
+  "uso": "Build Temporalis (maná). Blood Mage: no (sus hechizos se pagan con vida). Solo referencia.",
+  "base": {
+    "tipo": "Ring con Spell Damage, maximum Mana, Critical Spell Damage Bonus y Cast Speed",
+    "ilvl_min": 0,
+    "rareza": "rare",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Omen of Sinistral Annulment + Orb of Annulment para quitar el prefijo malo (1/3)",
+      "materiales": [
+        "Omen of Sinistral Annulment",
+        "Orb of Annulment"
+      ],
+      "busca": "quitar Adds Cold Damage",
+      "si_falla": "otra base",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso1"
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Dextral Necromancy + hueso (subtítulo automático: nombre del hueso dudoso) y revelar con Omen of Abyssal Echoes",
+      "materiales": [
+        "Omen of Dextral Necromancy",
+        "Collarbone",
+        "Omen of Abyssal Echoes"
+      ],
+      "busca": "cooldown recovery desecrado",
+      "si_falla": "Omen of Light",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso2"
+    },
+    {
+      "n": 3,
+      "accion": "Bloodvial of Rithva sobre el sufijo de Intelligence y reforjar",
+      "materiales": [
+        "Bloodvial of Rithva"
+      ],
+      "busca": "Bloodmark de anillo «enemies in your presence/storm have -#% elemental resistances» (texto exacto Pendiente: subtítulo automático)",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "bloodvial_rithva:anillo"
+    },
+    {
+      "n": 4,
+      "accion": "Divine hasta 12% cooldown y 6% maná; calidad con catalizador de maná",
+      "materiales": [
+        "Divine Orb",
+        "catalizador"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso4"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Spell Damage",
+      "maximum Mana"
+    ],
+    "sufijos": [
+      "Cast Speed",
+      "cooldown (desecrado)",
+      "Bloodmark Rithva"
+    ],
+    "otros": []
+  },
+  "estado": "Pendiente",
+  "notas": "Vídeo doblado (audio original vietnamita); los nombres salen de subtítulos automáticos y no son fiables. ~5 div de acabado según el autor. Sin intentos contados salvo Rithva 1/1. Su amuleto (RL1iP_FJoRs, 24/12): Chaos spam a +3 Spell Skills, desecrado de cooldown con Dextral Necromancy y Echoes, calidad a 35% para +4; dice que una moneda «de fijar mod» dejó de funcionar (no sabe si es bug): sin confirmar.",
+  "valor_declarado_div": null
+}

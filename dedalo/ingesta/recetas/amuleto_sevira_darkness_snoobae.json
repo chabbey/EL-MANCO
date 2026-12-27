@@ -1,0 +1,60 @@
+{
+  "id": "amuleto_sevira_darkness_snoobae",
+  "nombre": "Amuleto mágico con «Gain 1 Darkness on Hit with Chaos Skills» por Bloodvial of Sevira (SnooBAE85)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=HfnC7Rz8-jw",
+    "autor": "SnooBAE85",
+    "fecha": "2026-12-23",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Bloodvial of Sevira (1.0.0, 11/12; poe2db: amuleto o cinturón, sufijo a elección, nivel mínimo de mod 65). El autor confirma que Bloodvial of Rithva (anillo/amuleto) NO da este mod: solo Sevira. Reforge 3-a-1 en el Forgemaster's bench para reciclar. 1.0.1 (23/12) + Hotfix 1-5 (23-24/12, poe2db leído 27/12 noche: no hay Hotfix 6 ni 1.0.2).",
+  "uso": "Solo beneficio (builds de Darkness/Chayula). No sirve al Blood Mage ni al Infernalist del usuario.",
+  "base": {
+    "tipo": "Gold Amulet ilvl 75+ mágico (un sufijo)",
+    "ilvl_min": 75,
+    "rareza": "magic",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Bloodvial of Sevira sobre el sufijo de cada amuleto mágico",
+      "materiales": [
+        "Bloodvial of Sevira (~7 Chaos, autor)"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 2,
+      "accion": "Reforjar en el banco (el Bloodmark se convierte en mod fracturado)",
+      "materiales": [],
+      "busca": "Gain 1 Darkness on Hit with Chaos Skills",
+      "si_falla": "3 amuletos fallidos → 1 nuevo en el Forgemaster's bench (3-a-1) y repetir",
+      "suerte": true,
+      "mecanica": "bloodvial_sevira:amuleto"
+    },
+    {
+      "n": 3,
+      "accion": "Vender mágico (vale más que raro: el comprador lo termina)",
+      "materiales": [],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false,
+      "mecanica": ""
+    }
+  ],
+  "resultado": {
+    "prefijos": [],
+    "sufijos": [
+      "Gain 1 Darkness on Hit with Chaos Skills (fracturado)"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor: 60 amuletos → 3 aciertos; con el reciclaje 3-a-1 hizo 88 en total sin más aciertos (los 3 salieron en los 60 primeros). Antes falló ~30 veces con Rithva (no puede salir). Precio que vio: mínimo 28 div, 151 en venta (23/12; no nuestro). Otros Bloodmarks que cita: dagas «Trigger Envelop in Darkness on Hit with Chaos Skills» (peso parejo según él), cinturón Mage's Legacy / Purity of Fire|Ice|Lightning / +1 Charm Slot. Precios: Minos si interesa.",
+  "valor_declarado_div": 30
+}

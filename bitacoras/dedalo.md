@@ -113,3 +113,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 1.0.1 Hotfix 1-5 (23-24/12) sin cambios de crafteo salvo un arreglo de Runeforging; ninguna receta cambia. Confirmado el texto de Essence of the Sanguar (poe2db: sufijo de bastón/varita, Corrupted Blood con Empowered Spells 20-30%); Bloodbound Essence en Rango (cfnboost). No sirve a las builds. 1 receta nueva de beneficio: anillos de ataque/resistencias de Unstoppable (2 T1 planos de 70 bases). 10 fuentes descartadas o de parche.
 - Estado: hecho. Pendiente: leer las notas oficiales de los hotfixes (posts 24401, 24659, 25208, 25389) cuando haya navegador.
 - Lección: las tiendas (mmoexp, timesaver, cfnboost) salen arriba en buscador; mirar la fecha y la versión antes de leerlas.
+
+## 2026-12-27 (noche) · Barrido de la red (programado)
+- Contexto: barrido automático de crafteos nuevos desde el de la mañana.
+- Resultado: 4 fichas nuevas (cinturón Mage's Legacy por Sevira, amuleto Darkness por Sevira, anillo mana stacking, anillo caster Rithva); 10 observaciones; 27 fuentes en fuentes.csv. Sin parche nuevo (1.0.1 Hotfix 5 sigue siendo el último).
+- Estado: hecho. Pendientes 8 vídeos fuera de las builds.
+- Lección: en pestañas de fondo los subtítulos no se pintan; usar la URL timedtext del reproductor.

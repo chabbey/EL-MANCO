@@ -1,0 +1,128 @@
+{
+  "id": "anillo_mana_stacking_nightbreak",
+  "nombre": "Anillo de mana stacking (maná fracturado, Cast Speed, Mana Regen, Altered Collarbone «Damage taken from Mana before Life») (nightbreakpoe)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=cyyPq0E-uFE",
+    "autor": "nightbreakpoe",
+    "fecha": "2026-12-26",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Fracturing Orb, catalizadores (Skittering/Neural/Tul's), Omen of Catalysing Exaltation, Altered Collarbone (pool Otherworldly/Genesis), Omen of Abyssal Echoes, Omen of Whittling: sin cambios de crafteo en 1.0.0b-1.0.1 Hotfix 5. 1.0.1 sube Cast Speed en anillos un 25% (el autor dice que aún no lo ha medido). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12, poe2db leído 27/12 noche: no hay Hotfix 6 ni 1.0.2).",
+  "uso": "Beneficio (anillos de mana stacking, p. ej. Temporalis). El desecrado «Gain #% of Damage as Extra Fire Damage» con hechizos lo compran Infernalists (autor): para el Infernalist del usuario es Condicional (Minos).",
+  "base": {
+    "tipo": "Ring ilvl 79+ (pseudo máx. 4 mods); el autor compra a <1 div y anula a 1 mod",
+    "ilvl_min": 79,
+    "rareza": "rare",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Annul a 1 mod y Chaos Orb hasta T1 +# to maximum Mana",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb"
+      ],
+      "busca": "T1 maximum Mana (1/160 calculado por el autor)",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "chaos_spam:anillo_t1_mana"
+    },
+    {
+      "n": 2,
+      "accion": "Greater Exalted hasta 4 mods y Fracturing Orb",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Fracturing Orb"
+      ],
+      "busca": "maximum Mana fracturado (1/4)",
+      "si_falla": "vender el anillo con T1 maná (5-10 div, autor) o seguir con sufijo fracturado",
+      "suerte": true,
+      "mecanica": "fracturing:anillo_4mods_mana"
+    },
+    {
+      "n": 3,
+      "accion": "Annul/Chaos hasta un sufijo T1; Skittering Catalyst + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Exalted para Cast Speed; luego Neural Catalyst para Mana Regeneration",
+      "materiales": [
+        "Skittering Catalyst",
+        "Neural Catalyst",
+        "Omen of Catalysing Exaltation",
+        "Omen of Dextral Exaltation",
+        "Perfect/Greater Exalted Orb"
+      ],
+      "busca": "Cast Speed + Mana Regeneration",
+      "si_falla": "Annul y repetir (catalyst cycling)",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso3"
+    },
+    {
+      "n": 4,
+      "accion": "Tul's Catalyst + Exalted al tercer sufijo (resistencia útil)",
+      "materiales": [
+        "Tul's Catalyst",
+        "Exalted Orb"
+      ],
+      "busca": "resistencia/all res",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso4"
+    },
+    {
+      "n": 5,
+      "accion": "Exalted cualquiera al prefijo, Omen of Sinistral Crystallisation + Essence (4-6% increased maximum Mana) para quitarlo",
+      "materiales": [
+        "Exalted Orb",
+        "Omen of Sinistral Crystallisation",
+        "Essence (#% increased maximum Mana)"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 6,
+      "accion": "Altered Collarbone (va al prefijo libre) + Omen of Abyssal Echoes al revelar",
+      "materiales": [
+        "Altered Collarbone",
+        "Omen of Abyssal Echoes",
+        "Omen of Light (opcional)"
+      ],
+      "busca": "Damage taken from Mana before Life (o Gain as Fire with Spells / rarity para conformarse)",
+      "si_falla": "conformarse con un mod vendible u Omen of Light",
+      "suerte": true,
+      "mecanica": "altered_collarbone_echoes:anillo"
+    },
+    {
+      "n": 7,
+      "accion": "Opcional: Omen of Whittling al sufijo malo + Perfect Chaos si nada del ilvl puede bloquear",
+      "materiales": [
+        "Omen of Whittling",
+        "Perfect Chaos Orb"
+      ],
+      "busca": "all res / Int alta / rarity (~1/6 calculado por el autor)",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_paso7"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+# to maximum Mana (fracturado)",
+      "#% increased maximum Mana (esencia)",
+      "desecrado Altered Collarbone"
+    ],
+    "sufijos": [
+      "#% increased Cast Speed",
+      "Mana Regeneration",
+      "resistencia"
+    ],
+    "otros": [
+      "Mana catalyst"
+    ]
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor: fractura ~16 anillos → 1 con maná fracturado y 1 con Cast Speed fracturado; 3 anillos con Altered Collarbone + Echoes → 1 «Damage taken from Mana before Life» (~300 div según él), 1 Gain as Fire (~150), 1 Gain as Cold (~75). Sesión ~200 div; coste medio 40-50 div por anillo. T1 maná por Chaos: 1/160 (Calculado por él con pesos de poe2db).",
+  "valor_declarado_div": 300
+}

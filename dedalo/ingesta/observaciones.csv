@@ -49,3 +49,13 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-14,perfect_transmute:anillo_ataque_t1_plano,anillo ilvl 75+ (Perfect/Greater Transmute),T1 Adds # to # Damage to Attacks,70,2,0,1.0.0c,Unstoppable https://unstoppablepoe.com/en/guides/craft-rings/ (antes de 1.0.1)
 2026-12-27,perfect_essence_breach_sinistral:amuleto,Amber Amulet ilvl81,quitó el único prefijo (Armour),1,1,0,1.0.1,usuario (Regal había puesto sufijo)
 2026-12-27,desecrate_collarbone_sinistral_necromancy:amuleto_prefijo,Amber Amulet ilvl81,Life (plana o %),1,1,0,1.0.1,usuario (salió 7% increased maximum Life T1)
+2026-12-23,bloodvial_sevira:cinturon,Rawhide/otros Belt ilvl82,Legacy of … (Mage's Legacy),80,1,0,1.0.1,MazBro https://www.youtube.com/watch?v=Zmk2sMr8oXc
+2026-12-23,perfect_exalt_greater_exaltation:cinturon_prefijo,Belt con armadura+vida,T1 Flask Life Recovery rate,1,1,0,1.0.1,"MazBro https://www.youtube.com/watch?v=Zmk2sMr8oXc (8,8% calculado por él)"
+2026-12-23,desecrar_collarbone_echoes:cinturon,"Belt, prefijo libre",T1 Flask Life Recovery rate,2,1,0,1.0.1,MazBro https://www.youtube.com/watch?v=Zmk2sMr8oXc
+2026-12-23,bloodvial_sevira:amuleto,Gold Amulet ilvl75 mágico,Gain 1 Darkness on Hit with Chaos Skills,88,3,1,1.0.1,SnooBAE85 https://www.youtube.com/watch?v=HfnC7Rz8-jw (60 + 28 reciclados 3-a-1)
+2026-12-23,bloodvial_rithva:amuleto,amuleto a medio hacer,Gain 1 Darkness on Hit with Chaos Skills (no está en el pool de Rithva),30,0,1,1.0.1,SnooBAE85 https://www.youtube.com/watch?v=HfnC7Rz8-jw
+2026-12-26,fracturing:anillo_4mods_mana,Ring 4 mods con maná,maximum Mana fracturado,16,1,1,1.0.1,nightbreakpoe https://www.youtube.com/watch?v=cyyPq0E-uFE (otro fracturó Cast Speed)
+2026-12-26,chaos_spam:anillo_t1_mana,Ring ilvl79,T1 +# to maximum Mana,50,3,1,1.0.1,nightbreakpoe https://www.youtube.com/watch?v=cyyPq0E-uFE («3 T1 en unos 50 chaos»; él calcula 1/160)
+2026-12-26,altered_collarbone_echoes:anillo,"Ring mana stacking, prefijo libre",Damage taken from Mana before Life,3,1,0,1.0.1,"nightbreakpoe https://www.youtube.com/watch?v=cyyPq0E-uFE (otros: Gain as Fire, Gain as Cold)"
+2026-12-27,bloodvial_rithva:anillo,Ring caster,Bloodmark -#% elemental resistances a enemigos (texto Pendiente),1,1,0,1.0.1,MistDory https://www.youtube.com/watch?v=2Ky4YnVSPX8
+2026-12-26,crystallised_corruption:gema,gema de espíritu 23% corrupta,gema destruida,1,1,0,1.0.1,Mattjestic Life https://www.youtube.com/watch?v=CkPiqm51FpU (dice 50% destruye)
