@@ -1,0 +1,107 @@
+{
+  "id": "anillo_ataque_res_unstoppable",
+  "nombre": "Anillos de ataque (daño plano T1) y de resistencias en masa con Perfect Transmutation, Flesh Catalyst, Collarbone, Auric Gold y Sovereign Alloy (Unstoppable)",
+  "fuente": {
+    "url": "https://unstoppablepoe.com/en/guides/craft-rings/",
+    "autor": "Unstoppable (versión escrita de su vídeo)",
+    "fecha": "2026-12-14",
+    "version": "1.0",
+    "tipo": "guía escrita"
+  },
+  "barrido": "Perfect Orb of Transmutation/Augmentation, catalizadores, Omen of Catalysing/Sinistral Exaltation, Preserved Collarbone y Sovereign Alloy sin cambios de crafteo en 1.0.0b-1.0.0c Hotfix 5 ni en 1.0.1 + Hotfix 1-5 (23-24/12; gamerfuzion, iggm, fragmansaul leídos 27/12). 1.0.1 SÍ cambia los anillos: increased Fire/Cold/Lightning/Chaos Damage ~50% más frecuente, Cast Speed +25%, Life Regeneration -20%, y suben los 4 tiers bajos de daño elemental/caos. El daño PLANO de ataque (Adds # to #) no aparece en las notas: sus pesos no cambian, pero al haber más mods de daño % en el pool, la proporción de T1 plano por Transmute baja algo (Condicional). La cifra 2/70 es de antes de 1.0.1.",
+  "uso": "Solo beneficio (anillos de ataque y de resistencias). No toca las builds del usuario (Blood Mage e Infernalist son de hechizos).",
+  "base": {
+    "tipo": "Ring blanco con implícito de resistencia (Prismatic/Topaz/Sapphire...)",
+    "ilvl_min": 75,
+    "rareza": "normal",
+    "nota": "ilvl 75+ para poder sacar T1 de daño plano de ataque (según el autor; 65-74 llega a T2). Perfect Orb of Transmutation solo funciona en ilvl 70+ (autor). Bases a ~2 Chaos (autor, 14/12)."
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Perfect Orb of Transmutation (o Greater) sobre anillos blancos ilvl 75+",
+      "materiales": [
+        "Perfect Orb of Transmutation"
+      ],
+      "busca": "T1 Adds # to # Damage to Attacks",
+      "si_falla": "anillo a la ruta de resistencias (paso 5) o a basura (paso 6)",
+      "suerte": true,
+      "mecanica": "perfect_transmute:anillo_ataque_t1_plano"
+    },
+    {
+      "n": 2,
+      "accion": "Perfect Orb of Augmentation; luego esencia de resistencia (no Regal)",
+      "materiales": [
+        "Perfect Orb of Augmentation",
+        "esencia de resistencia (nombre no dado)"
+      ],
+      "busca": "2.º mod bueno + resistencia",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "perfect_aug_esencia:anillo_ataque"
+    },
+    {
+      "n": 3,
+      "accion": "Calidad a tope con Flesh Catalyst; activar Omen of Catalysing Exaltation + Omen of Sinistral Exaltation; Greater Exalted Orb",
+      "materiales": [
+        "Flesh Catalyst",
+        "Omen of Catalysing Exaltation",
+        "Omen of Sinistral Exaltation",
+        "Greater Exalted Orb"
+      ],
+      "busca": "prefijo de daño/vida",
+      "si_falla": "",
+      "suerte": true,
+      "mecanica": "catalizador_exalt_prefijo:anillo_flat"
+    },
+    {
+      "n": 4,
+      "accion": "Exalted Orb normal al sufijo; Preserved Collarbone y revelar en el Well of Souls (3.er mod de daño)",
+      "materiales": [
+        "Exalted Orb",
+        "Preserved Collarbone"
+      ],
+      "busca": "tercer mod de daño",
+      "si_falla": "si hay 1 mod malo: Auric Gold (Greater Forgemark, hasta 6 mods marcados, una sola reforja); Omen of Whittling + Chaos Orb como alternativa",
+      "suerte": true,
+      "mecanica": "desecrar_collarbone:anillo_ataque"
+    },
+    {
+      "n": 5,
+      "accion": "Ruta de resistencias: Greater Regal Orb SIN esencia, Exalted hasta 6 mods; si hay 3 resistencias, Sovereign Alloy (+30 resistencias)",
+      "materiales": [
+        "Greater Regal Orb",
+        "Exalted Orb",
+        "Sovereign Alloy"
+      ],
+      "busca": "3 resistencias + vida",
+      "si_falla": "",
+      "suerte": true,
+      "nota": "Condiciones del autor: sin esencias (una sola modificación crafteada por objeto) y exactamente 6 mods. Ejemplo: 162 resistencias y 136 vida.",
+      "mecanica": "exalt_relleno:anillo_res_3res"
+    },
+    {
+      "n": 6,
+      "accion": "Basura: Greater Orb of Augmentation y Forgemaster's Bench (3 bases → 1)",
+      "materiales": [
+        "Greater Orb of Augmentation"
+      ],
+      "busca": "",
+      "si_falla": "",
+      "suerte": false
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Adds # to # Damage to Attacks ×2-3",
+      "o vida"
+    ],
+    "sufijos": [
+      "resistencias"
+    ],
+    "otros": []
+  },
+  "estado": "Rango",
+  "notas": "Cifras del autor (14/12, antes de 1.0.1): «Out of 70 bases I only got two T1 damage rolls»; Perfect Orb of Transmutation 9 Exalted; Auric Gold ~230 Exalted (2,3 div); Omen of Whittling 1,7 div; Omen of Sinistral Necromancy ~60 Exalted; omens de intento extra en el Well of Souls 3 div; calidad con Flesh Catalyst ~2 div por anillo; sesión 60-70 div. Precios viejos: pedir a Minos antes de gastar. Parecida a anillo_ataque_plano_res_collarbone (Fre drik) y anillo_breach_ataque_catalizador_flux (Dang Yo!); lo nuevo es la ruta de resistencias con Sovereign Alloy y el dato 2/70.",
+  "valor_declarado_div": null
+}

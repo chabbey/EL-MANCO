@@ -107,3 +107,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: salió el parche 1.0.1 (23/12). Cambia pesos de anillos/amuletos (Cast Speed +25%, daño elemental/caos en anillo +50%, Life Regeneration −20%), valores de Spell Damage de amuleto y daño de anillo (Divine para actualizar), 2 esencias Sanguar nuevas sin texto publicado, Eldra en escudo/foco/broquel, omens Blackblooded/Sovereign/Liege en dagas/espadas. 11 fichas actualizadas; ninguna receta nueva (la guía de amuleto de Anime Princess es duplicada). Encargo a Minos por Sanguimancy y Demon Magus.
 - Estado: pendiente (recargar pesos del motor para anillo/amuleto cuando Craft of Exile/poe2db publiquen los de 1.0.1).
 - Lección: los barridos deben mirar también patchbot.io (fue el primero con 1.0.1).
+
+### 2026-12-27 — Barrido de la red (mañana)
+- Contexto: barrido programado. Búsquedas de guías, vídeos y parches desde el 24/12.
+- Resultado: 1.0.1 Hotfix 1-5 (23-24/12) sin cambios de crafteo salvo un arreglo de Runeforging; ninguna receta cambia. Confirmado el texto de Essence of the Sanguar (poe2db: sufijo de bastón/varita, Corrupted Blood con Empowered Spells 20-30%); Bloodbound Essence en Rango (cfnboost). No sirve a las builds. 1 receta nueva de beneficio: anillos de ataque/resistencias de Unstoppable (2 T1 planos de 70 bases). 10 fuentes descartadas o de parche.
+- Estado: hecho. Pendiente: leer las notas oficiales de los hotfixes (posts 24401, 24659, 25208, 25389) cuando haya navegador.
+- Lección: las tiendas (mmoexp, timesaver, cfnboost) salen arriba en buscador; mirar la fecha y la versión antes de leerlas.
