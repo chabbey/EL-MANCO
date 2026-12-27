@@ -33,3 +33,13 @@ Morior Invictus (copias de ellos, corrupta 4-5 sockets con runas caras): DC igua
 Modelado por el motor: 15% daño desde maná antes que vida (runa Greatwolf), +40 vida/+40 maná, 8% vida→ES, +36% frío, Rite of Restoration (gema).
 NO modelado: "Non-Unique Life Flasks apply their Effects constantly". LifeFlaskRecovery 1.104 igual con Reverie y con Morior → el motor no suma el frasco constante.
 El motor marca regeneración de vida −186/s (con Morior −129/s); origen no confirmado (¿Demon Form?). Si el frasco constante es lo que compensa esa pérdida, quitar Reverie puede romper la build. La comparación Morior queda PENDIENTE de prueba en juego.
+
+## Supports (27/12 16:50)
+Grupo Despair:
+- Usuario: Doedre's Undoing, Imminent Doom, Spell Cascade, Execute III, Controlled Destruction
+- DrStrenghtStack: Doedre's, Imminent Doom, Execute III, Spell Cascade, Overabundance II (sin Controlled Destruction: build de crit)
+- WitchCraftHC: Doedre's, Concentrated Area, Overabundance II, Spell Cascade, Execute III (sin Imminent Doom ni CD)
+- Hnaod: igual que el usuario
+Medido en PoB usuario: Imminent Doom → Concentrated Area: DC 5,98 → 7,79M (+30,2%), pierde Doom Blast (0,69M). Concentrated Area = 50% less área, 30% more daño de área (afecta también al área de la maldición Despair).
+CD → Concentrated Area +7%; CD → Overabundance −17,7%; ID → Overabundance 0%.
+Otros: DrStr Demon Form + Second Wind III; WitchC Demon Form + Reprieve + Helbrym's Hide; WitchC Chayula's Grasp; DrStr Contagion, Chaos Bolt, Skeletal Sniper.
