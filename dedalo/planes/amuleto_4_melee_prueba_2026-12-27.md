@@ -14,3 +14,7 @@ Coste ≈ 1 div base + ~1 div materiales + catalizadores ≈ 3-4 div.
 Carrion Clasp (Amber Amulet ilvl81): F/C +20% Max Quality · D 7% increased maximum Life (T1) · +117 Mana · +3 Melee (×1,39 → +4) · 13,8 Life Regen · +15 all Attributes · Quality (Attack Modifiers) 39%.
 Coste real ≈ 1 base + Regal + Sinistral Cryst + Breach + Sinistral Necromancy + Collarbone + Greater Exaltation + Reaver ≈ 3 div.
 Comparables trade2 13:45 (+4 Melee, 4 anuncios): 20 div (2 min) · 24 (12 min) · 30 (15 h) · 120 con 133 Life (2 días, parado). Precio de venta propuesto: ~25 div.
+
+## CORRECCIÓN 28/12 (usuario): los Reaver Catalyst cuestan ~10 div por amuleto
+Error de Dédalo: supuse ~10 catalizadores a 0,1-0,3. Dato real del usuario: solo los catalizadores ≈ 10 div (Reaver ~0,28 div/u en poe.ninja; hacen falta ~35-40 para llegar al 34-40%).
+Coste real ≈ base 1 + materiales ~1 + catalizadores ~10 ≈ 12 div. Anuncios +4 Melee 28/12: 15-80 div (pedidos, sin ventas confirmadas). Margen fino o nulo: NO es buena receta para sacar currency.
