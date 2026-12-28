@@ -1,0 +1,109 @@
+{
+  "id": "botas_venta_regal_hysteria_exilebrief",
+  "nombre": "Botas de armadura para vender con 35% MS: Perfect Transmute/Aug, Essence of Hysteria si no salió velocidad, Preserved Rib, Farrul's Rune of the Chase (exilebrief)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=LTt3asDj6jc",
+    "autor": "exilebrief",
+    "fecha": "2026-12-28",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Perfect Transmutation/Augmentation, Greater Essences, Greater Regal, Omen of Sinistral Crystallisation + Essence of Hysteria, Omen of Dextral Exaltation, Preserved Rib (desecrar prefijo), Incurable Hide + Reforging Bench (1.0). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 noche (hasta Hotfix 5) y Version_1.0.2 da 404: ninguna mecánica de esta receta cambió después de la fuente.",
+  "uso": "Beneficio (botas de vida/armadura con 35% MS). Precios del autor 28/12: ~23 chaos = 1 div.",
+  "base": {
+    "tipo": "Botas de armadura Exceptional blancas (2 sockets)",
+    "ilvl_min": 75,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Perfect Orb of Transmutation + Perfect Orb of Augmentation (~6 chaos)",
+      "materiales": [
+        "Perfect Orb of Transmutation",
+        "Perfect Orb of Augmentation"
+      ],
+      "busca": "#% increased Movement Speed T1 (30%)",
+      "si_falla": "seguir por la rama sin velocidad",
+      "suerte": true,
+      "mecanica": "perfect_transmute_aug:botas_ms"
+    },
+    {
+      "n": 2,
+      "accion": "Con velocidad: Greater Essence de la resistencia que falte. Sin velocidad: Greater Regal Orb, Omen of Sinistral Crystallisation + Essence of Hysteria (~14 chaos)",
+      "materiales": [
+        "Greater Essence",
+        "Greater Regal Orb",
+        "Omen of Sinistral Crystallisation",
+        "Essence of Hysteria"
+      ],
+      "busca": "Movement Speed garantizada por la esencia",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Omen of Dextral Exaltation + Greater Exalted Orb hasta llenar sufijos (~1 chaos cada uno)",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Greater Exalted Orb"
+      ],
+      "busca": "resistencias / sufijo útil (algo menos de 1/2 según su cálculo)",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "dextral_exalt:botas_sufijo"
+    },
+    {
+      "n": 4,
+      "accion": "Preserved Rib (~0,4 chaos), revelar en Well of Souls",
+      "materiales": [
+        "Preserved Rib"
+      ],
+      "busca": "vida o armadura",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_rib:botas_armadura"
+    },
+    {
+      "n": 5,
+      "accion": "Greater Exalted Orb al último prefijo; Farrul's Rune of the Chase (35%) y runa de vida/resistencia",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Farrul's Rune of the Chase"
+      ],
+      "busca": "prefijo útil",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "exalt:botas_prefijo"
+    },
+    {
+      "n": 6,
+      "accion": "Si queda una línea mala: Incurable Hide (~7 chaos) + Reforging Bench",
+      "materiales": [
+        "Incurable Hide"
+      ],
+      "busca": "cambiar esa línea",
+      "si_falla": "vender igual",
+      "suerte": true,
+      "mecanica": "incurable_hide_reforja:botas"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Movement Speed",
+      "vida/armadura (desecrado)",
+      "prefijo"
+    ],
+    "sufijos": [
+      "resistencias"
+    ],
+    "otros": [
+      "Farrul's Rune of the Chase → 35%"
+    ]
+  },
+  "valor_declarado_div": "«lo que compran 16 div» (sin precio de venta concreto en la descripción)",
+  "estado": "Rango",
+  "notas": "Odds del autor (cálculo con pesos de poe2db, botas de armadura ilvl 81): Movement Speed con Transmute/Aug 1/6; sufijo útil algo menos de 1/2. Son cálculos, no intentos: no van a observaciones. Solo leída la descripción."
+}

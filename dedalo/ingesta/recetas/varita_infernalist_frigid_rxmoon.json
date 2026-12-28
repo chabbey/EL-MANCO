@@ -1,0 +1,113 @@
+{
+  "id": "varita_infernalist_frigid_rxmoon",
+  "nombre": "Varita Frigid Wand de Infernalist «0 botones» (~50 div): base fracturada Trigger Elemental Discharge + +4 Cold, Greater Essence of Sorcery, Astrid's + Celestial Alloy, Omen of the Liege (rxmoon)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=qfDjUg7ufMM",
+    "autor": "rxmoon",
+    "fecha": "2026-12-24",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Greater Essence of Sorcery, Omen of Dextral Exaltation, Astrid's Creativity (runa que da sockets/alloys), Celestial Alloy, Omen of the Liege + Preserved Jawbone, Perfect Flux. 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 noche (hasta Hotfix 5) y Version_1.0.2 da 404: ninguna mecánica de esta receta cambió después de la fuente.",
+  "uso": "Infernalist de varita con Elemental Discharge (no el de bastón caos del usuario). Para el usuario: Condicional (otra build); como plantilla de Astrid's + Celestial Alloy sirve igual que varita_curse_alloys_astrid_chiba.",
+  "base": {
+    "tipo": "Frigid Wand mágica ilvl 80",
+    "ilvl_min": 80,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "{fractured} Trigger Elemental Discharge when you Consume Ignite",
+      "+4 to Level of all Cold Spell Skills"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Greater Essence of Sorcery",
+      "materiales": [
+        "Greater Essence of Sorcery"
+      ],
+      "busca": "Spell Damage (mod crafteado)",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Dextral Exaltation + Greater Exalted Orb (sufijo cebo)",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Greater Exalted Orb"
+      ],
+      "busca": "cualquier sufijo",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "sin_datos:sufijo_cebo"
+    },
+    {
+      "n": 3,
+      "accion": "Astrid's Creativity; Omen of Dextral Crystallisation + Celestial Alloy (quita un sufijo, el cebo)",
+      "materiales": [
+        "Astrid's Creativity",
+        "Omen of Dextral Crystallisation",
+        "Celestial Alloy"
+      ],
+      "busca": "+# to maximum Mana, +# to Level of all Spell Skills",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "alloy_quita_sufijo:varita_celestial"
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Dextral Exaltation + Perfect Exalted Orb",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "sufijo útil",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "dextral_exalt_perfect:varita"
+    },
+    {
+      "n": 5,
+      "accion": "Omen of the Liege (obligatorio) + Preserved Jawbone; revelar",
+      "materiales": [
+        "Omen of the Liege",
+        "Preserved Jawbone"
+      ],
+      "busca": "Enemies Hindered by you take increased Elemental Damage o Spell Skills have increased Area of Effect",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "desecrar_liege_jawbone:varita"
+    },
+    {
+      "n": 6,
+      "accion": "Hedgewitch Assandra's Rune of Wisdom; Divine Orbs (4); Perfect Flux al final (26 div)",
+      "materiales": [
+        "Hedgewitch Assandra's Rune of Wisdom",
+        "Divine Orb",
+        "Perfect Flux"
+      ],
+      "busca": "valores",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "divine_flux:varita"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Spell Damage (esencia)",
+      "+4 Cold Spell Skills",
+      "desecrado Liege"
+    ],
+    "sufijos": [
+      "{fractured} Trigger Elemental Discharge",
+      "Celestial Alloy",
+      "Perfect Exalted"
+    ],
+    "otros": []
+  },
+  "valor_declarado_div": "~50 div de coste (base 10, Perfect Flux 26, resto ~14; precios del autor 24/12)",
+  "estado": "Condicional",
+  "notas": "Pasos copiados de la descripción del vídeo (tiene diagrama en jellyxsaw.github.io/jelly-craft-flow). Sin intentos contados. Qué hace exactamente el Perfect Flux en varita: Pendiente (no leído en poe2db). Contradice nada guardado: confirma el orden Astrid's → Omen of Dextral Crystallisation + Celestial Alloy de ChibaTTV."
+}

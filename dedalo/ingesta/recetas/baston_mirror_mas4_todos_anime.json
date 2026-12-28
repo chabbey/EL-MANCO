@@ -1,0 +1,130 @@
+{
+  "id": "baston_mirror_mas4_todos_anime",
+  "nombre": "Bastón de hechizos «mirror tier»: More Spell Damage fracturado + +4 to Level of all Spell Skills por Chaos + desecrado Extra Cold/Fire + Transcendent Alloy (Anime Princess)",
+  "fuente": {
+    "url": "https://mobalytics.gg/poe-2/profile/animeprincess/guides/1-0-mirror-tier-caster-staff-crafting-guide-5-all-spells",
+    "autor": "Anime Princess",
+    "fecha": "2026-12-28",
+    "version": "1.0.1",
+    "tipo": "guia"
+  },
+  "barrido": "Fracturing Orb (necesita 4 mods; 1/4), Chaos/Annul, Omen of Sinistral Necromancy + Ancient Jawbone + Omen of Abyssal Echoes, Omen of Light, Omen of Whittling/Dextral Erasure/Dextral Annulment con Perfect Chaos, Transcendent Alloy (1.0). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 noche (hasta Hotfix 5) y Version_1.0.2 da 404: ninguna mecánica de esta receta cambió después de la fuente.",
+  "uso": "Beneficio de presupuesto muy alto / Stormweaver Spark Comet. Para el Infernalist del usuario: Condicional (la versión caos sería +5 Chaos Spell Skills en Chiming Staff; qué gana lo mide Minos).",
+  "base": {
+    "tipo": "Bastón ilvl 80+ con 3 sockets (Gelid Staff mejor para frío; Chiming Staff genérico) con T1 % more Spell Damage (88-99%)",
+    "ilvl_min": 80,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "T1 #% more Spell Damage"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Exalted/Annul hasta exactamente 4 mods; Divine hasta 99% more Spell Damage; Fracturing Orb",
+      "materiales": [
+        "Exalted Orb",
+        "Orb of Annulment",
+        "Divine Orb",
+        "Fracturing Orb"
+      ],
+      "busca": "{fractured} #% more Spell Damage",
+      "si_falla": "otra base (o comprar la base ya fracturada)",
+      "suerte": true,
+      "mecanica": "fracturing:baston_4mods_more_spell"
+    },
+    {
+      "n": 2,
+      "accion": "Annul hasta 2 mods (fracturado + 1); Chaos Orb normal en bucle",
+      "materiales": [
+        "Chaos Orb",
+        "Orb of Annulment"
+      ],
+      "busca": "+4 to Level of all Spell Skills (L78)",
+      "si_falla": "seguir; con el +4 puesto no usar más Chaos/Annul sin omen",
+      "suerte": true,
+      "mecanica": "chaos:baston_mas4_todos"
+    },
+    {
+      "n": 3,
+      "accion": "Omen of Sinistral Necromancy + Ancient Jawbone; Omen of Abyssal Echoes; revelar en Well of Souls",
+      "materiales": [
+        "Omen of Sinistral Necromancy",
+        "Ancient Jawbone",
+        "Omen of Abyssal Echoes"
+      ],
+      "busca": "T1 Gain #% of Damage as Extra Cold Damage o Extra Fire Damage",
+      "si_falla": "coger cualquiera, Omen of Light + Orb of Annulment y repetir",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_jawbone:baston"
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Greater Exaltation + Perfect Exalted Orb; llenar sufijos con Perfect Exalted",
+      "materiales": [
+        "Omen of Greater Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "2 de: Critical Hit Chance for Spells T1, Freeze Buildup T1, Critical Damage Bonus T1",
+      "si_falla": "paso 5",
+      "suerte": true,
+      "mecanica": "perfect_exalt_greater:baston_sufijo"
+    },
+    {
+      "n": 5,
+      "accion": "Rehacer sufijos: Omen of Whittling + Perfect Chaos (quita el mod de nivel más bajo: mirar niveles, +4 es L78 y Mana Regen T1 es más alto), Omen of Dextral Erasure + Perfect Chaos, u Omen of Dextral Annulment + Annul + Perfect Exalted",
+      "materiales": [
+        "Omen of Whittling",
+        "Omen of Dextral Erasure",
+        "Omen of Dextral Annulment",
+        "Perfect Chaos Orb"
+      ],
+      "busca": "2 sufijos buenos + 1 de sobra",
+      "si_falla": "repetir",
+      "suerte": true,
+      "mecanica": "rehacer_sufijo_whittling_erasure:baston"
+    },
+    {
+      "n": 6,
+      "accion": "Transcendent Alloy con 3 sufijos llenos y sin Cast Speed",
+      "materiales": [
+        "Transcendent Alloy"
+      ],
+      "busca": "(39-47)% increased Cast Speed + Gain (11-16)% of Elemental Damage as Extra Cold Damage, quitando el sufijo malo (1/3)",
+      "si_falla": "volver al paso 5",
+      "suerte": true,
+      "mecanica": "alloy_quita_sufijo:baston_3suf"
+    },
+    {
+      "n": 7,
+      "accion": "Divine Orb; runas (Hedgewitch Assandra's Rune of Wisdom, Saqawal's Rune of the Sky, Perfect Desert Rune). Opcional: Serle's Grit + Hinekora's Lock para 4.º sufijo",
+      "materiales": [
+        "Divine Orb",
+        "Hedgewitch Assandra's Rune of Wisdom",
+        "Hinekora's Lock"
+      ],
+      "busca": "valores altos",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "{fractured} T1 % more Spell Damage",
+      "+4 to Level of all Spell Skills",
+      "T1 Gain % of Damage as Extra Cold/Fire (desecrado)"
+    ],
+    "sufijos": [
+      "Critical Hit Chance for Spells",
+      "Freeze Buildup o Critical Damage Bonus",
+      "Cast Speed + Extra Cold (Transcendent Alloy)"
+    ],
+    "otros": [
+      "+1 Spell Skills por runa → +5"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "La autora calcula +4 all Spell Skills por Chaos: 1/2076 en Chiming Staff y 1/1658 en Gelid Staff (cifras suyas, Rango). Ella gastó ~5.000 Chaos en 2 bases (1 acierto). Motor (CoE 16/12, ilvl 82): familia +# all Spell Skills 1,57% en Gelid y 1,19% en Chiming (todos los tiers). Chiming Staff tiene +5 Chaos Spell Skills (familia 6,17%). Fracturing Orb 1/4 con 4 mods (Calculado). Coste: miles de Chaos; no es para el presupuesto del usuario."
+}

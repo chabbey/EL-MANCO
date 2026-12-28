@@ -1,0 +1,88 @@
+{
+  "id": "botas_es_horror_roguemonk",
+  "nombre": "Botas ES 423 con 35% MS y Essence of Horror (+60% efecto de runas) sin riesgo para prefijos (Rogue Monk)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=hO-EnoVSEQE",
+    "autor": "Rogue Monk",
+    "fecha": "2026-12-22",
+    "version": "1.0.0c",
+    "tipo": "video"
+  },
+  "barrido": "Perfect Regal, Omen of Sinistral Necromancy + Rib, Essence of Horror (Perfect/especial: quita un mod), Omen of Dextral Crystallisation, Bloodvial of Eldra + Omen of Whittling (trampa). 1.0.1 (23/12) cambió joyería, no botas; Hotfix 1-5 sin crafteo de botas: vigente. Version_1.0.2 404.",
+  "uso": "Beneficio (botas ES de alta gama). Para el usuario: Condicional (Blood Mage/Infernalist con ES y resistencias que falten).",
+  "base": {
+    "tipo": "Sandsworn Sandals (o Sekhema) Exceptional 2 sockets sin fracturar",
+    "ilvl_min": 82,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "ES",
+      "Movement Speed"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Bucle mágico + Perfect Regal Orb (nunca Greater Essence: bloquea Essence of Horror)",
+      "materiales": [
+        "Perfect Regal Orb"
+      ],
+      "busca": "prefijos de ES",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "perfect_regal:botas_es"
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Sinistral Necromancy + Rib, revelar",
+      "materiales": [
+        "Omen of Sinistral Necromancy",
+        "Rib"
+      ],
+      "busca": "T1 35% increased Movement Speed (desecrado)",
+      "si_falla": "Omen of Light + Annul",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_rib:botas_ms"
+    },
+    {
+      "n": 3,
+      "accion": "Con 3 prefijos llenos: Omen of Dextral Crystallisation + Essence of Horror (con 2 sufijos; 0% riesgo para prefijos)",
+      "materiales": [
+        "Omen of Dextral Crystallisation",
+        "Essence of Horror"
+      ],
+      "busca": "+60% increased effect of Socketed Augment Items",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 4,
+      "accion": "Exalted (Greater o Perfect) a la última resistencia; calidad y runas",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "resistencia",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "exalt:botas_resistencia"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "ES",
+      "ES",
+      "35% MS"
+    ],
+    "sufijos": [
+      "2 resistencias",
+      "Essence of Horror"
+    ],
+    "otros": [
+      "423 ES con runas"
+    ]
+  },
+  "valor_declarado_div": "~10 div de coste (base y materiales, precios de él día 5)",
+  "estado": "Rango",
+  "notas": "Aviso del autor: Bloodmarked by Eldra + Omen of Whittling casi le rompe las botas (no explicado en la descripción: Pendiente). Nombre y tipo exacto de la Essence of Horror (Perfect/Corrupted): Pendiente de poe2db. Solo leída la descripción."
+}
