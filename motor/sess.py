@@ -5,6 +5,8 @@ LUA_S = r'''
 local dkjson = require "dkjson"
 S = {}
 local function refresh() build.buildFlag = true; runCallback("OnFrame") end
+function s_afin(text) local cs=build.configTab.configSets[build.configTab.activeConfigSetId]
+  table.insert(cs.customModsList,{title="Afinidad",enabled=true,text=text}); build.configTab:BuildModList(); refresh() end
 function s_load(xmlText, questsJson, allFull)
   if GlobalCache and GlobalCache.cachedData then wipeGlobalCache() end
   loadBuildFromXML(xmlText, "s"); __poe2_force_load_tree(build)
@@ -60,7 +62,14 @@ function s_save() return build:SaveDB("x") end
 '''
 class Sess:
     def __init__(s): eng.rt.execute(LUA_S); s.G = eng.rt.globals()
-    def load(s, x, allfull=True): return s.G.s_load(x, json.dumps(QUESTS), allfull)
+    def load(s, x, allfull=True):
+        r=s.G.s_load(x, json.dumps(QUESTS), allfull)
+        try:
+            import afinidades
+            l,rep=afinidades.lineas(x); s.afin_rep=rep
+            if l: s.G.s_afin('\n'.join(l))
+        except Exception as e: s.afin_rep=['ERROR afinidades: %s'%e]
+        return r
     def calc(s, main=''): return json.loads(s.G.s_calc(main))
     def groups(s): return json.loads(s.G.s_groups())
     def setgem(s, gi, ji, name): return s.G.s_setgem(gi, ji, name)
