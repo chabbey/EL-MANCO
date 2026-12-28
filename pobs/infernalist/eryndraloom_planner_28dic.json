@@ -1,0 +1,579 @@
+{
+  "name": "Eryndraloom",
+  "author": "poe.ninja",
+  "ascendancy": "Witch1",
+  "passives": [
+    {
+      "id": "energy_shield11"
+    },
+    {
+      "id": "chaos13"
+    },
+    {
+      "id": "chaos34__"
+    },
+    {
+      "id": "witch_sorceress_notable2"
+    },
+    {
+      "id": "mana_regeneration45"
+    },
+    {
+      "id": "cast_speed30"
+    },
+    {
+      "id": "intelligence43"
+    },
+    {
+      "id": "attributes2"
+    },
+    {
+      "id": "energy_shield35"
+    },
+    {
+      "id": "attributes1"
+    },
+    {
+      "id": "chaos36"
+    },
+    {
+      "id": "triggers18"
+    },
+    {
+      "id": "attributes23"
+    },
+    {
+      "id": "chaos9"
+    },
+    {
+      "id": "chaos25"
+    },
+    {
+      "id": "chaos26"
+    },
+    {
+      "id": "energy_shield29"
+    },
+    {
+      "id": "AscendancyWitch1Small4"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo3"
+    },
+    {
+      "id": "area_spells28"
+    },
+    {
+      "id": "curses8"
+    },
+    {
+      "id": "intelligence79"
+    },
+    {
+      "id": "intelligence6"
+    },
+    {
+      "id": "AscendancyWitch1Small3"
+    },
+    {
+      "id": "mana_flasks33"
+    },
+    {
+      "id": "energy_shield37"
+    },
+    {
+      "id": "QuestFlagRewardPassiveNavaliCorpseActivated"
+    },
+    {
+      "id": "intelligence60"
+    },
+    {
+      "id": "attributes24"
+    },
+    {
+      "id": "intelligence84"
+    },
+    {
+      "id": "attributes78"
+    },
+    {
+      "id": "area_spells12"
+    },
+    {
+      "id": "chaos3"
+    },
+    {
+      "id": "chaos12"
+    },
+    {
+      "id": "triggers1"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught2Used"
+    },
+    {
+      "id": "area_spells13_"
+    },
+    {
+      "id": "intelligence68"
+    },
+    {
+      "id": "attributes57"
+    },
+    {
+      "id": "energy_shield10_"
+    },
+    {
+      "id": "cast_speed18"
+    },
+    {
+      "id": "energy_shield27"
+    },
+    {
+      "id": "intelligence47"
+    },
+    {
+      "id": "cast_speed38"
+    },
+    {
+      "id": "mana_regeneration50_"
+    },
+    {
+      "id": "area_spells7"
+    },
+    {
+      "id": "QuestFlagRewardPassiveManorGargoyleUsed"
+    },
+    {
+      "id": "AscendancyWitch1Notable4"
+    },
+    {
+      "id": "chaos2"
+    },
+    {
+      "id": "chaos18_"
+    },
+    {
+      "id": "spells33"
+    },
+    {
+      "id": "chaos10"
+    },
+    {
+      "id": "cast_speed13"
+    },
+    {
+      "id": "triggers6"
+    },
+    {
+      "id": "elemental14"
+    },
+    {
+      "id": "QuestFlagRewardPassiveMedallion"
+    },
+    {
+      "id": "AscendancyWitch1Notable2"
+    },
+    {
+      "id": "AscendancyWitch1Notable5"
+    },
+    {
+      "id": "intelligence62"
+    },
+    {
+      "id": "chaos29"
+    },
+    {
+      "id": "energy_shield38"
+    },
+    {
+      "id": "mana_flasks35"
+    },
+    {
+      "id": "curses7"
+    },
+    {
+      "id": "jewel_slot2006"
+    },
+    {
+      "id": "cast_speed10"
+    },
+    {
+      "id": "energy_shield14"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo1_"
+    },
+    {
+      "id": "chaos27"
+    },
+    {
+      "id": "AscendancyWitch1Start__"
+    },
+    {
+      "id": "spells3"
+    },
+    {
+      "id": "energy_shield21"
+    },
+    {
+      "id": "QuestFlagRewardPassiveCroneDropUsed"
+    },
+    {
+      "id": "chaos22"
+    },
+    {
+      "id": "jewel_slot2007"
+    },
+    {
+      "id": "cast_speed36_"
+    },
+    {
+      "id": "chaos16"
+    },
+    {
+      "id": "energy_shield41"
+    },
+    {
+      "id": "energy_shield46_"
+    },
+    {
+      "id": "curses21"
+    },
+    {
+      "id": "intelligence44"
+    },
+    {
+      "id": "intelligence17"
+    },
+    {
+      "id": "intelligence101_"
+    },
+    {
+      "id": "chaos1"
+    },
+    {
+      "id": "curses10"
+    },
+    {
+      "id": "attributes68"
+    },
+    {
+      "id": "mana_flasks16"
+    },
+    {
+      "id": "curses19"
+    },
+    {
+      "id": "chaos7"
+    },
+    {
+      "id": "triggers2"
+    },
+    {
+      "id": "chaos38"
+    },
+    {
+      "id": "energy_shield15"
+    },
+    {
+      "id": "curses9"
+    },
+    {
+      "id": "lightning6"
+    },
+    {
+      "id": "AscendancyWitch1Small2"
+    },
+    {
+      "id": "attributes69"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught1Used"
+    },
+    {
+      "id": "intelligence59"
+    },
+    {
+      "id": "chaos17"
+    },
+    {
+      "id": "AscendancyWitch1Notable3"
+    },
+    {
+      "id": "attributes21"
+    },
+    {
+      "id": "jewel_slot1999"
+    },
+    {
+      "id": "intelligence85"
+    },
+    {
+      "id": "cast_speed15_"
+    },
+    {
+      "id": "triggers4"
+    },
+    {
+      "id": "intelligence13"
+    },
+    {
+      "id": "triggers10"
+    },
+    {
+      "id": "energy_shield12"
+    },
+    {
+      "id": "QuestFlagRewardPassiveWaterWheelVial-TitansHeadUsed"
+    },
+    {
+      "id": "attributes86"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSoulCoreConsumableUsed"
+    },
+    {
+      "id": "QuestFlagRewardPassiveKinarhaShrineActivated"
+    },
+    {
+      "id": "intelligence46"
+    },
+    {
+      "id": "curses6"
+    },
+    {
+      "id": "intelligence102"
+    },
+    {
+      "id": "witch_sorceress_notable1"
+    },
+    {
+      "id": "triggers17"
+    },
+    {
+      "id": "curses20"
+    },
+    {
+      "id": "chaos15"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSnakeLadyPotion_"
+    },
+    {
+      "id": "intelligence26"
+    },
+    {
+      "id": "spells1"
+    },
+    {
+      "id": "mana_flasks18"
+    },
+    {
+      "id": "spells12"
+    },
+    {
+      "id": "chaos30"
+    },
+    {
+      "id": "QuestFlagRewardPassiveGemcrustSkullUsed"
+    },
+    {
+      "id": "intelligence63__"
+    },
+    {
+      "id": "chaos37"
+    },
+    {
+      "id": "mana_flasks15"
+    },
+    {
+      "id": "mana_flasks32_"
+    },
+    {
+      "id": "mana_flasks17"
+    },
+    {
+      "id": "intelligence16"
+    },
+    {
+      "id": "chaos19"
+    },
+    {
+      "id": "chaos14"
+    },
+    {
+      "id": "passive_keystone_withering_disintegration"
+    },
+    {
+      "id": "intelligence69"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo2"
+    },
+    {
+      "id": "QuestFlagRewardPassiveAct4Totem"
+    },
+    {
+      "id": "energy_shield33_"
+    },
+    {
+      "id": "energy_shield16"
+    },
+    {
+      "id": "chaos31"
+    },
+    {
+      "id": "chaos11"
+    },
+    {
+      "id": "lightning34"
+    },
+    {
+      "id": "AscendancyWitch1Small5"
+    },
+    {
+      "id": "QuestFlagRewardPassiveJusticeScaleActive"
+    },
+    {
+      "id": "mana_regeneration46"
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gems/SkillGemDespair",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemDoedresUndoing"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemImpendingDoomTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSpellCascade"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemExecuteThree"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemControlledDestruction"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemHexblast",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspirationTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemSpellEcho"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemChaosMastery"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemChaosInfusion"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBlasphemy",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SkillGemTemporalChains"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemRitualisticCurse"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSeraphsHeart"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/items/Gems/SkillGemStaffConsecrate",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSigilOfPower",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemManaRemnants",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemInterludeTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDissipateTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemAdditionalRemnantTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemConvalescence",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemEncumbrance"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspirationTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemWitheringPresence",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemChaosMastery"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPersistenceTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemHerDeclaration"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemAscendancyDemonForm",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemHelbrymsHide"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSigilOfLife"
+    }
+  ]
+}
