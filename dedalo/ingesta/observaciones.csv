@@ -59,3 +59,12 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-26,altered_collarbone_echoes:anillo,"Ring mana stacking, prefijo libre",Damage taken from Mana before Life,3,1,0,1.0.1,"nightbreakpoe https://www.youtube.com/watch?v=cyyPq0E-uFE (otros: Gain as Fire, Gain as Cold)"
 2026-12-27,bloodvial_rithva:anillo,Ring caster,Bloodmark -#% elemental resistances a enemigos (texto Pendiente),1,1,0,1.0.1,MistDory https://www.youtube.com/watch?v=2Ky4YnVSPX8
 2026-12-26,crystallised_corruption:gema,gema de espíritu 23% corrupta,gema destruida,1,1,0,1.0.1,Mattjestic Life https://www.youtube.com/watch?v=CkPiqm51FpU (dice 50% destruye)
+2026-12-23,fracturing:varita_4mods_curse,Wand 4 mods,Curse Magnitudes fracturado,4,1,0,1.0.1,"ChibaTTV https://www.youtube.com/watch?v=Gyu-fHR8u8w (fallos: Cold +, Chaos +4, otro nivel)"
+2026-12-26,bloodvial_eldra:botas,Botas ES 35% MS,Immune to Chill,1,1,0,1.0.1,Hexxat Gaming https://www.youtube.com/watch?v=IZ3XF3kXf20
+2026-12-26,desecrar_prefijo:botas_es,Botas ES raras (3 opciones vida/ES/MS según él),+# to maximum Life,2,1,1,1.0.1,Hexxat Gaming https://www.youtube.com/watch?v=IZ3XF3kXf20 (el fallo dio ES)
+2026-12-26,flux_elemental:botas,Botas con 2 resistencias,convierte la resistencia buscada,2,1,0,1.0.1,Hexxat Gaming https://www.youtube.com/watch?v=IZ3XF3kXf20 (Chilling Flux tocó Lightning; Crackling Flux acertó)
+2026-12-23,chaos:amuleto_spirit,"amuleto +3 proj fracturado, 1 mod",+# to Spirit T2,340,1,1,1.0.1,Byzontt https://www.youtube.com/watch?v=8s5UnaByt2o («unos 340 chaos»)
+2026-12-23,desecrar_prefijo_collarbone:amuleto_spirit,"amuleto +3 proj raro sin fracturar (Collarbone, sin Echoes)",+# to Spirit,1,1,0,1.0.1,Byzontt https://www.youtube.com/watch?v=8s5UnaByt2o
+2026-12-23,catalysing_exalt:amuleto_sufijo,"amuleto, Fire catalyst + Omen of Catalysing Exaltation + exalt doble",+#% to Fire Resistance,1,1,0,1.0.1,Byzontt https://www.youtube.com/watch?v=8s5UnaByt2o
+2026-12-23,catalysing_exalt:amuleto_prefijo,"amuleto, catalizador de defensa + Omen of Catalysing Exaltation + Greater Exalted",mod de defensa,1,0,0,1.0.1,Byzontt https://www.youtube.com/watch?v=8s5UnaByt2o (salió Mana T4)
+2026-12-23,catalysing_exalt:amuleto_sufijo,"amuleto, Lightning catalyst + Omen of Catalysing Exaltation + Greater Exalted",+#% to Lightning Resistance,1,0,0,1.0.1,Byzontt https://www.youtube.com/watch?v=8s5UnaByt2o

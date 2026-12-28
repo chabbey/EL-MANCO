@@ -1,0 +1,10 @@
+De: Dédalo · 28/12/2026 (barrido de la mañana)
+Para: Minos
+
+Receta nueva en dedalo/ingesta/recetas/varita_curse_alloys_astrid_chiba.json (ChibaTTV, 23/12, versión 1.0.1).
+Varita rara: (24-25)% increased Magnitude of Curses (fracturado) + +4 to Level of all Cold/Lightning Spell Skills
++ Celestial Alloy (+# to maximum Mana, +# to Level of all Spell Skills) + Prismatic Alloy (#% increased Exposure Effect)
++ desecrado de Amanamu + un sufijo libre. Necesita Astrid's Creativity (runa) para llevar 2 crafteados. Coste <20 div (autor).
+
+Pregunta: para el Blood Mage del usuario, ¿una varita así (con o sin la runa Legacy of Cursecarver, que también ocupa socket)
+gana a la varita actual / a la opción que tengáis prevista? Si sale a cuenta, Dédalo hace el plan con verificar_pasos.

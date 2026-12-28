@@ -1,0 +1,76 @@
+{
+  "id": "amuleto_proyectil_bucle_esencia_byzontt",
+  "nombre": "Amuleto +3 con todo fracturado por Forgemarks y bucle «esencia + hueso» sobre el único prefijo libre, sin Omen of Light (Byzontt)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=8s5UnaByt2o",
+    "autor": "Byzontt",
+    "fecha": "2026-12-23",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Forgemarks/Auric Gold y reforja (1.0), Essence of the Abyss (deja Mark of the Abyssal Lord, que el hueso convierte en desecrado; 0.3+), Omen of Sinistral Necromancy, Omen of Abyssal Echoes, Omen of Catalysing Exaltation, Omen of Dextral/Sinistral Crystallisation (1.0). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 mañana: no hay Hotfix 6 ni 1.0.2.",
+  "uso": "Beneficio (amuletos +3 proyectiles/hechizos/minions con Spirit). Para el Blood Mage el mismo bucle valdría en un amuleto de hechizos: Condicional (ver amuleto_bloodmage_bucle_v1).",
+  "base": {
+    "tipo": "Amulet mágico con +3 a nivel de gemas (proyectil en el vídeo; vale hechizos/minions)",
+    "ilvl_min": 0,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "+3 to Level of all Projectile Skills"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Perfect Regal/Chaos para raro; catalizadores (los de Breach más baratos) + Omen of Catalysing Exaltation + Exalted con omen de doble mod en sufijos",
+      "materiales": [
+        "Perfect Regal Orb",
+        "catalizadores",
+        "Omen of Catalysing Exaltation",
+        "Perfect Exalted Orb"
+      ],
+      "busca": "sufijos útiles (resistencia, atributos)",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "catalysing_exalt:amuleto_sufijo"
+    },
+    {
+      "n": 2,
+      "accion": "Hueso al prefijo libre SIN revelar; Forgemarks (Auric Gold, ~2 div c/u) sobre todo lo que no quieres; reforjar: todo lo marcado queda fracturado",
+      "materiales": [
+        "Collarbone/Rib",
+        "Auric Gold"
+      ],
+      "busca": "prefijos/sufijos buenos fracturados (él cita «60% de mejorar», sin fuente)",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "forgemark_reforge:amuleto"
+    },
+    {
+      "n": 3,
+      "accion": "Bucle: revelar el desecrado; si no sirve, esencia barata (~1 chaos) que quita un mod al azar — el único no fracturado es el desecrado — y deja su marca; Omen of Sinistral Necromancy + hueso para volver a desecrar; repetir",
+      "materiales": [
+        "esencia que quita un mod (probablemente Essence of the Abyss; él la llama «de defensa global»: Pendiente)",
+        "Omen of Sinistral Necromancy",
+        "Preserved Rib"
+      ],
+      "busca": "Spirit o defensa T1 en el prefijo",
+      "si_falla": "repetir (no toca lo fracturado)",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_bucle_esencia:amuleto"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Spirit (desecrado) o defensa",
+      "fracturados"
+    ],
+    "sufijos": [
+      "+3 Projectile (fracturado)",
+      "atributos/resistencias"
+    ],
+    "otros": []
+  },
+  "valor_declarado_div": "amuleto 1: 70-80 div (coste 4-5 div, suerte enorme); amuleto 2 (fracturado, Spirit T2 por Chaos): coste 40-50 div, puesto a 50-70 div",
+  "estado": "Condicional",
+  "notas": "Variante del bucle de marcas (amuleto_spirit_bucle_marcas) con una mejora: en vez de Omen of Light + Annulment, una esencia que quita un mod al azar sirve porque todo lo demás está fracturado. Nombre exacto de la esencia sin confirmar (Pendiente). Para sufijos usa otra esencia de atributo % (sufijo). También dice que Omen of Abyssal Echoes «da 12 rerolls» (no cuadra con lo confirmado: Echoes da una segunda tanda de 3; no se usa). Segundo método: amuleto con +3 fracturado → Annul a 1 mod → Chaos hasta Spirit T2 (~340 chaos, 1 acierto, aprox)."
+}

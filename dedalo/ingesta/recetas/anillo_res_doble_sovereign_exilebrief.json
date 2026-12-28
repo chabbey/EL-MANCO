@@ -1,0 +1,91 @@
+{
+  "id": "anillo_res_doble_sovereign_exilebrief",
+  "nombre": "Anillo de ataque con 4 resistencias: esencia + Preserved Collarbone con Omen of the Sovereign al sufijo de doble resistencia (exilebrief / Rogue Monk)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=HDui_t707rA",
+    "autor": "exilebrief (explica el crafteo de Rogue Monk)",
+    "fecha": "2026-12-27",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Greater Essence (1.0), Preserved Collarbone + Omen of Dextral Necromancy + omens de facción (Sovereign = Ulaman, Liege = Amanamu, Blackblooded = Kurgal; 0.3 en adelante, rehechos en 1.0), Omen of Catalysing Exaltation, Auric Gold (Forgemark de la liga, 1.0). 1.0.1 sube un ~50% el peso de daño elemental % en anillos (ya incluido por el autor, que usa poe2db actual). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 mañana: no hay Hotfix 6 ni 1.0.2.",
+  "uso": "Beneficio (anillos de ataque con resistencias, muy vendidos). No es pieza del Blood Mage ni del Infernalist.",
+  "base": {
+    "tipo": "Prismatic Ring (o Gold Ring) ilvl 75+",
+    "ilvl_min": 75,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "daño elemental plano a ataques (prefijo bueno)",
+      "una resistencia elemental (no Lightning: se deja hueca para el hueso)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Greater Essence of Thawing (o Greater Essence of Opulence en Gold Ring)",
+      "materiales": [
+        "Greater Essence of Thawing (~0,1 chaos, 27/12)"
+      ],
+      "busca": "+(31-35)% to Cold Resistance garantizado; pasa a raro",
+      "si_falla": "no falla",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Dextral Necromancy + Omen of the Sovereign + Preserved Collarbone; revelar en la Well of Souls",
+      "materiales": [
+        "Preserved Collarbone (~3 chaos)",
+        "Omen of Dextral Necromancy (~5 chaos)",
+        "Omen of the Sovereign (~0,5 Exalted)"
+      ],
+      "busca": "+#% to Lightning and Chaos Resistances (desecrado, sufijo)",
+      "si_falla": "parar y vender/tirar: quitar un desecrado malo cuesta varios div",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo_sovereign:anillo_doble_res"
+    },
+    {
+      "n": 3,
+      "accion": "Catalizadores físicos (6-7% de calidad) + Omen of Catalysing Exaltation + Greater Exalted Orb (los sufijos ya están llenos: cae en prefijo)",
+      "materiales": [
+        "Physical catalysts (~0,3 chaos c/u)",
+        "Omen of Catalysing Exaltation",
+        "Greater Exalted Orb (~7 Exalted)"
+      ],
+      "busca": "daño físico plano a ataques alto",
+      "si_falla": "vender igual si el resto es bueno",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_exalt_prefijo"
+    },
+    {
+      "n": 4,
+      "accion": "Opcional: último prefijo con Greater Exalted (1 en 7 para un tercer daño, según el autor); si queda un mod inútil (p. ej. Accuracy) y 5 buenos, Auric Gold sobre él y reforjar (la línea nueva queda fracturada, buena o mala)",
+      "materiales": [
+        "Greater Exalted Orb",
+        "Auric Gold (Forgemark)"
+      ],
+      "busca": "6 mods útiles",
+      "si_falla": "vender como está",
+      "suerte": true,
+      "mecanica": "sin_datos:anillo_ultimo_prefijo"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "Adds # to # Lightning Damage to Attacks",
+      "Adds # to # Physical Damage to Attacks",
+      "(libre o tercer daño)"
+    ],
+    "sufijos": [
+      "+#% to Fire Resistance",
+      "+#% to Cold Resistance (esencia)",
+      "+#% to Lightning and Chaos Resistances (desecrado)"
+    ],
+    "otros": [
+      "implícito Prismatic +7-10% all Elemental Resistances"
+    ]
+  },
+  "valor_declarado_div": "2-16 div por anillo vendido (lista de ventas de Rogue Monk); coste ~13 chaos tras el anillo mágico",
+  "estado": "Condicional",
+  "notas": "Sin intentos/aciertos en el vídeo (no hay observaciones). Las odds del vídeo son suyas, con pesos iguales: «familia Lightning» 4 sufijos de anillo → 3/4; Fire 3/5; Cold 1/2; Greater Exalted da daño fuerte ~1/9, Perfect algo menos de 1/5 (poe2db según él). Motor Dédalo 28/12 (Prismatic Ring, Preserved, Omen of the Sovereign, pesos iguales): «Resistance» entre las 3 opciones = 59,9% (5 exclusivos de Ulaman). No cuadra con su 3/4 y no está publicado qué facción lleva cada doble resistencia: **Pendiente** confirmar en juego que Sovereign da Lightning and Chaos. Coste por intento fallido ~9 chaos. Precios del autor del 27/12 (1 div ≈ 25 chaos según él), no verificados."
+}

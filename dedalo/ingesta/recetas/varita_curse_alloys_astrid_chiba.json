@@ -1,0 +1,106 @@
+{
+  "id": "varita_curse_alloys_astrid_chiba",
+  "nombre": "Varita de hechizos: Curse Magnitudes fracturado + +4 Cold/Lightning Spells + Celestial y Prismatic Alloy con Astrid's Creativity (ChibaTTV)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=Gyu-fHR8u8w",
+    "autor": "ChibaTTV",
+    "fecha": "2026-12-23",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Fracturing Orb (sin cambios 1.0-1.0.1 Hotfix 5), Alloys (1.0; Celestial Alloy en Staff/Wand: +# to maximum Mana y +# to Level of all Spell Skills; Prismatic Alloy en Focus/Staff/Wand: #% increased Exposure Effect — Confirmado Craft of Exile 16/12), Astrid's Creativity (runa socket-bound, 1 crafteado más; CONOCIMIENTO), Omen of the Liege (Amanamu) + Omen of Sinistral Necromancy. 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 mañana: no hay Hotfix 6 ni 1.0.2.",
+  "uso": "Build de Fubgun (Cold Runeseeker) y venta. Para el Blood Mage del usuario: Curse Magnitudes + niveles de hechizos encaja, pero la Legacy of Cursecarver y Astrid's Creativity son runas (ocupan sockets) y la varita del usuario se decide con Minos: Condicional.",
+  "base": {
+    "tipo": "Wand (p. ej. con implícito Spellslinger) con #% increased Curse Magnitudes 24-25% y solo 4 mods; ilvl 80 opcional",
+    "ilvl_min": 0,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "(24-25)% increased Magnitude of Curses (lo que se quiere fracturar)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Fracturing Orb sobre la varita de 4 mods",
+      "materiales": [
+        "Fracturing Orb",
+        "varitas de 20 chaos a 1 div"
+      ],
+      "busca": "Curse Magnitudes fracturado (1/4)",
+      "si_falla": "comprar otra; la fallida con +4 fracturado se puede vender",
+      "suerte": true,
+      "mecanica": "fracturing:varita_4mods_curse"
+    },
+    {
+      "n": 2,
+      "accion": "2× Orb of Annulment (queda Curse + 1 mod) y Chaos Orb hasta +4 Cold o Lightning Spell Skills",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb"
+      ],
+      "busca": "+4 to Level of all Cold/Lightning Spell Skills",
+      "si_falla": "seguir con Chaos",
+      "suerte": true,
+      "mecanica": "chaos:varita_mas4_elemental"
+    },
+    {
+      "n": 3,
+      "accion": "Socket + Astrid's Creativity (~50 chaos) para poder llevar 2 crafteados",
+      "materiales": [
+        "Artificer's Orb",
+        "Astrid's Creativity"
+      ],
+      "busca": "2.º mod crafteado permitido",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Dextral Exaltation + Exalted (sufijo de relleno) → Omen of Dextral Crystallisation + Celestial Alloy (quita ese sufijo); repetir con Prismatic Alloy",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Omen of Dextral Crystallisation",
+        "Celestial Alloy",
+        "Prismatic Alloy",
+        "Exalted Orb"
+      ],
+      "busca": "+1 all Spell Skills + Mana; #% increased Exposure Effect",
+      "si_falla": "no falla (el omen fija el lado)",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 5,
+      "accion": "Prefijo: Omen of the Liege + Omen of Sinistral Necromancy + hueso; revelar en la Well of Souls. Último sufijo con Greater Exalted",
+      "materiales": [
+        "Omen of the Liege",
+        "Omen of Sinistral Necromancy",
+        "hueso",
+        "Greater Exalted Orb"
+      ],
+      "busca": "daño elemental % o Gain as Lightning (Amanamu)",
+      "si_falla": "elegir la mejor de las 3",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_liege:varita"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+4 Cold Spell Skills",
+      "+1 all Spell Skills/Mana (Celestial Alloy)",
+      "Gain #% as Extra Lightning (desecrado T2)"
+    ],
+    "sufijos": [
+      "Curse Magnitudes (fracturado)",
+      "Exposure Effect (Prismatic Alloy)",
+      "Freeze Buildup"
+    ],
+    "otros": [
+      "runa Astrid's Creativity"
+    ]
+  },
+  "valor_declarado_div": "coste <20 div; comparables ~70-90 div; puestas a 65 div (pedido, 23/12)",
+  "estado": "Rango",
+  "notas": "Vídeo en portugués (subtítulos automáticos): el paso 5 sale traducido como «Harvest»; por el contexto es Omen of the Liege + catalizador/omen de lado + hueso (Pendiente el detalle). Lado (prefijo/sufijo) de Celestial Alloy en varita sin confirmar. Fracturing en 4 mods: 1 acierto en 4 intentos (sus 3 fallos fracturaron Cold +, Chaos +4 y otro nivel de gemas)."
+}

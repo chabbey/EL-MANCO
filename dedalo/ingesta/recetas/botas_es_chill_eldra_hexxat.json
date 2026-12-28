@@ -1,0 +1,102 @@
+{
+  "id": "botas_es_chill_eldra_hexxat",
+  "nombre": "Botas ES endgame con Immune to Chill (Bloodvial of Eldra) y un sufijo extra; desecrado de vida repetido con Omen of Light (Hexxat Gaming)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=IZ3XF3kXf20",
+    "autor": "Hexxat Gaming",
+    "fecha": "2026-12-26",
+    "version": "1.0.1",
+    "tipo": "stream"
+  },
+  "barrido": "Bloodvial of Eldra (1.0, Bloodmark que se reforja), desecración + Omen of Light (0.3+), fluxes elementales (Void Flux cambió en 1.0.0b; los fluxes de elemento: sin cambio leído). 1.0.1 (23/12) + Hotfix 1-5 (23-24/12); poe2db Version_1.0.1 releído 28/12 mañana: no hay Hotfix 6 ni 1.0.2.",
+  "uso": "Beneficio (botas ES con 35% MS, rarity e Immune to Chill; él ve las más baratas a ~75 div). Botas ES sirven al Blood Mage/Infernalist solo si llevan vida/ES y resistencias que falten: Condicional.",
+  "base": {
+    "tipo": "Botas INT (ES) con Movement Speed 35%",
+    "ilvl_min": 0,
+    "rareza": "magic",
+    "afijos_entrada": [
+      "35% increased Movement Speed",
+      "ES"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Bloodvial of Eldra sobre un mod a reemplazar (queda Bloodmark sin revelar)",
+      "materiales": [
+        "Bloodvial of Eldra"
+      ],
+      "busca": "Immune to Chill (una de 3 opciones del pool de botas, según él)",
+      "si_falla": "empezar de nuevo",
+      "suerte": true,
+      "mecanica": "bloodvial_eldra:botas"
+    },
+    {
+      "n": 2,
+      "accion": "Greater Essence of Opulence (rarity) → raro",
+      "materiales": [
+        "Greater Essence of Opulence"
+      ],
+      "busca": "#% increased Rarity of Items found",
+      "si_falla": "no falla",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Revelar/reforjar la marca; luego Perfect Exalted Orb a los huecos (lo dice «YOLO»); un objeto de «+1 sufijo» (nombre no se entiende en el audio) para tener 4 sufijos",
+      "materiales": [
+        "Perfect Exalted Orb",
+        "(objeto de sufijo extra: Pendiente)"
+      ],
+      "busca": "resistencias y ES",
+      "si_falla": "seguir",
+      "suerte": true,
+      "mecanica": "sin_datos:botas_perfect_exalt"
+    },
+    {
+      "n": 4,
+      "accion": "Desecrar el prefijo libre y revelar; si sale mal, Omen of Light + Orb of Annulment (solo quita el desecrado) y repetir",
+      "materiales": [
+        "hueso",
+        "Omen of Light",
+        "Orb of Annulment"
+      ],
+      "busca": "+# to maximum Life",
+      "si_falla": "repetir con Omen of Light",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo:botas_es"
+    },
+    {
+      "n": 5,
+      "accion": "Arreglar resistencias con Flux de elemento (Chilling Flux, Crackling Flux) hasta convertir la resistencia sobrante",
+      "materiales": [
+        "Chilling Flux",
+        "Crackling Flux"
+      ],
+      "busca": "cambiar Fire Resistance por la que falta",
+      "si_falla": "repetir (no rompe nada, según él)",
+      "suerte": true,
+      "mecanica": "flux_elemental:botas"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "ES T1 (100%)",
+      "+# to maximum Life (desecrado)",
+      "+# maximum Energy Shield"
+    ],
+    "sufijos": [
+      "35% increased Movement Speed",
+      "Rarity",
+      "resistencias",
+      "Immune to Chill (Bloodforged)"
+    ],
+    "otros": [
+      "4 sufijos"
+    ]
+  },
+  "valor_declarado_div": "~75 div la más barata comparable (pedido, no venta, 26/12)",
+  "estado": "Rango",
+  "notas": "Stream en inglés con mucha suerte; el audio no deja claro qué objeto da el sufijo extra (Pendiente). Él afirma que Eldra en botas da 3 opciones y una es Immune to Chill (coincide con PlayerA, CONOCIMIENTO). Corromper para un segundo socket: no lo hace."
+}

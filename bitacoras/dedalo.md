@@ -119,3 +119,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 4 fichas nuevas (cinturón Mage's Legacy por Sevira, amuleto Darkness por Sevira, anillo mana stacking, anillo caster Rithva); 10 observaciones; 27 fuentes en fuentes.csv. Sin parche nuevo (1.0.1 Hotfix 5 sigue siendo el último).
 - Estado: hecho. Pendientes 8 vídeos fuera de las builds.
 - Lección: en pestañas de fondo los subtítulos no se pintan; usar la URL timedtext del reproductor.
+
+## 2026-12-28 09:30 · Barrido de la red (programado, mañana)
+- Contexto: barrido automático dos veces al día (METODO.md, «Barrido de la red»).
+- Resultado: 4 recetas nuevas (varita Curse Magnitudes con alloys y Astrid's; amuleto con bucle esencia+hueso; anillo 4 resistencias con Omen of the Sovereign; botas ES Immune to Chill por Eldra), 9 observaciones, 23 fuentes registradas. Sin parche nuevo (1.0.1 Hotfix 5; 1.0.2 no existe en poe2db).
+- Estado: hecho. Pendiente confirmar el nombre de la esencia del bucle de Byzontt y qué facción da «Lightning and Chaos Resistances».
+- Lección: el lector web rechaza URLs que no vienen de un buscador; el navegador integrado sí las abre.
