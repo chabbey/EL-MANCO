@@ -1,0 +1,26 @@
+ENCARGO DE MINOS PARA DÉDALO · 29/12/2026 · Bastón para Infernalist Dark Consequences (Eryndraloom)
+
+Pedido del usuario: plan de crafteo y coste de un bastón mejor que su Brimstone Chant.
+
+Arma actual (Brimstone Chant, Sanctified Staff, ilvl 78, corrupta NO, "Sanctified"):
+ 82% more Spell Damage (crafteado) · +6 Chaos Spell (custom) · Gain 44% of Damage as Extra Chaos (desecrado) · 55% inc Cast Speed (crafteado)
+ 29% inc Curse Magnitudes · Gain 77 Life per kill · runas Assandra (+1 Spell) y Astrid's Creativity (+1 mod crafteado)
+ DC en motor (PoB 29/12 15:16, motor con afinidades y misiones): 8,27M
+
+Medido en el motor (mismo PoB, solo cambia el arma; runas: +1 Spell, +1 Curse, 60% Spell Damage = Perfect Iron Rune):
+ - Bastón real de Hnaod (Rending, q20): 96% more + 33% more DESECRADO, +5 Chaos, 47% CS fracturado, 25% CurMag, 29% Withered Magnitude → 10,28M (+24,3%)
+ - 96% more + 33% more, +6 Chaos, 55% CS, 29% CurMag (sin Withered) → 9,58M (+15,8%)
+ - 96% more + 44% caos extra (desecrado), +6 Chaos, 55% CS, 29% CurMag → 9,56M (+15,6%)
+ Conclusión: el 29% Withered Magnitude y el 2º "more" valen mucho; el +1 Curse de runa no cambia el motor.
+
+OBJETIVO (orden de importancia):
+ 1. ~96% more Spell Damage (T máx bastón)
+ 2. 2º "more" desecrado (~33%) — o, si no es posible, caos extra desecrado (40-50%)
+ 3. +5/+6 Chaos Spell Skills
+ 4. Withered Magnitude (~29%)
+ 5. Cast Speed alto (fracturado sería ideal) y Curse Magnitudes
+ Runas: Perfect Iron Rune (60% Spell Damage) + Assandra (+1 Spell) (+ Jiquani's Soul Core of Malediction si 3 huecos)
+ Base: Rending Staff / Sanctified / Chiming, ilvl 82.
+
+Necesito de Dédalo: pasos, materiales, probabilidades (Rango) y coste en div con precios del día; y si es realista frente a comprar.
+En trade 29/12 NO hay nada así: el mejor (Ashen 170 div) iguala al Brimstone (+0,4%).
