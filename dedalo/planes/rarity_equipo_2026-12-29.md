@@ -19,3 +19,10 @@ Guantes, Ring 2 y Amulet son Fractured Item (sin marcas); quitar un sufijo concr
 Único hueco sin perder nada: cambiar UN Chaos Resistance por Rarity (sobran 37 de caos).
 → Guantes nuevos: Sirenscale mágico [«#% increased Energy Shield» T1] + [«+#% to Lightning Resistance» ≥36] → Greater Essence of Opulence (Rarity 15-18) → Sinistral + Greater Exaltation (flat ES / ES+Life / Mana) → Preserved Rib (Fire Resistance ≥31) → Incurable Hide en basura → reforge → runa actual. verificar_pasos: VÁLIDO.
 Anillos y amuleto: sin hueco (perderían resistencias al tope o daño). Ganancia total ≈ +15-18% Rarity.
+
+## Objetivo del usuario (11:44): ~100% Rarity cambiando anillos, amuleto y guantes, sin perder Cast Speed
+Cast Speed actual en esas piezas: Amulet 19-20 · Ring1 15-16 · Ring2 implícito 7-10 · runa guantes 8.
+Propuesta: mantener el Amulet (Cast + +3) · 2 Pearl Rings nuevos (implícito 7-10% Cast) con Rarity prefijo 16-19 + Greater Essence of Opulence 15-18 → 31-37 cada uno · Guantes nuevos 15-18 (chaos→rarity).
+Total ≈ 77-92%. Para llegar a 100: cambiar un Pearl por Gold Ring (implícito Rarity 6-15, pierde 7-10 Cast) → 83-107%.
+Pérdidas: Spell Damage 34 + Mana/Life (Ring1) y Fire/Cold/Chaos Damage 35-40 (Ring2) → Minos mide el DPS. Cast Speed: de ~31 (anillos) a 14-20.
+Resistencias: Ring A Fire+Lightning, Ring B Cold+Lightning (o L&C desecrado), Guantes Lightning+Fire.
