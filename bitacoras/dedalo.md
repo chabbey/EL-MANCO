@@ -131,3 +131,8 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 4 recetas nuevas (bastón «mirror» +5 hechizos de Anime Princess; varita Infernalist de rxmoon; botas para vender de exilebrief; botas ES con Essence of Horror de Rogue Monk), 1 observación (Chaos a +4 all Spell Skills ~1/5000), 29 fuentes registradas. Sin parche nuevo (1.0.1 Hotfix 5; 1.0.2 404).
 - Estado: hecho. 13 vídeos pendientes (la mayoría fuera de builds o sin descripción).
 - Lección: el `fetch` a /results de YouTube desde la página falla tras ~4 búsquedas seguidas; las descripciones de /watch sí se leen en serie con 1,5 s de pausa.
+
+## 2026-12-29 mañana · Barrido de la red (programado)
+- Contexto: barrido automático. Fuentes: WebSearch, poebuilds.cc, maxdps, YouTube (navegador integrado, filtro esta semana, subtítulos por timedtext).
+- Resultado: 2 fichas nuevas (JustZakTV amuleto +4 hechizos por calidad; ronarray amuleto +4 melee y anillo Vitalic), 7 observaciones, 12 fuentes. Sin parche nuevo (1.0.1 Hotfix 5).
+- Estado: hecho. Lección: el umbral 34% de calidad para +3→+4 lo dan dos creadores; confirmarlo en un objeto antes de recomendarlo.

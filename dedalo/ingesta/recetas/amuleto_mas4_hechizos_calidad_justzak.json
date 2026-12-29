@@ -1,0 +1,37 @@
+{
+  "id": "amuleto_mas4_hechizos_calidad_justzak",
+  "nombre": "Amuleto +4 a hechizos desde un +3: prefijos cerrados, Fracturing Orb, Essence of the Breach (40% de calidad máx.) y Sibilant Catalyst hasta 34% (JustZakTV)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=4NSLQdIV1rQ",
+    "autor": "JustZakTV",
+    "fecha": "2026-12-26",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Fracturing Orb (4 mods, 1.0), Essence of the Breach (crea un mod fracturado de calidad máxima +20%; con Omen of Sinistral/Dextral Crystallisation elige lado), Omen of Sinistral Necromancy + Preserved Collarbone, Omen of Catalysing Exaltation, Omen of Abyssal Echoes, catalizadores de joyería. 1.0.1 (23/12) + Hotfix 1-5; poe2db Version_1.0.1 sin hotfix posterior y sin 1.0.2 a 29/12: nada de esta receta cambió después de la fuente.",
+  "uso": "Para casters (Blood Mage, Infernalist: Condicional, Minos). También beneficio.",
+  "base": {
+    "tipo": "Gold Amulet mágico ilvl 82 (75 si no se buscan resistencias T1)",
+    "ilvl_min": 75,
+    "rareza": "magic",
+    "afijos_entrada": ["+3 to Level of all Spell Skills", "#% increased Spell Damage T1"]
+  },
+  "pasos": [
+    {"n": 1, "accion": "Perfect Regal Orb", "materiales": ["Perfect Regal Orb"], "busca": "sufijo útil (le salió Fire Resistance)", "si_falla": "-", "suerte": true, "mecanica": "regal:amuleto"},
+    {"n": 2, "accion": "Omen of Sinistral Necromancy + Preserved Collarbone (prefijo desecrado sin revelar)", "materiales": ["Omen of Sinistral Necromancy", "Preserved Collarbone"], "busca": "ocupar el 3.er prefijo", "si_falla": "-", "suerte": false, "mecanica": ""},
+    {"n": 3, "accion": "Perfect Exalted Orb hasta 4 mods y Fracturing Orb", "materiales": ["Perfect Exalted Orb", "Fracturing Orb"], "busca": "fracturar +3 Spell Skills o Spell Damage", "si_falla": "si fractura un sufijo, hacer todo al revés con Omen of Dextral Crystallisation", "suerte": true, "mecanica": "fracturing:amuleto_mas3"},
+    {"n": 4, "accion": "Omen of Sinistral Crystallisation + Essence of the Breach (quita un prefijo no fracturado y pone la calidad máxima +20% fracturada)", "materiales": ["Omen of Sinistral Crystallisation", "Essence of the Breach"], "busca": "que no se lleve el +3 (por eso el omen es obligatorio)", "si_falla": "-", "suerte": true, "mecanica": "perfect_essence_breach_sinistral:amuleto_fractured"},
+    {"n": 5, "accion": "Si se llevó el desecrado: otra vez Omen of Sinistral Necromancy + Preserved Collarbone", "materiales": ["Omen of Sinistral Necromancy", "Preserved Collarbone"], "busca": "prefijo desecrado", "si_falla": "-", "suerte": false, "mecanica": ""},
+    {"n": 6, "accion": "Catalizador elemental barato (Esh's) a 40% + Omen of Catalysing Exaltation + Perfect Exalted Orb", "materiales": ["Esh's Catalyst", "Omen of Catalysing Exaltation", "Perfect Exalted Orb"], "busca": "resistencia en el último sufijo", "si_falla": "Omen of Dextral Annulment + Annul", "suerte": true, "mecanica": "catalysing_exalt:amuleto_sufijo"},
+    {"n": 7, "accion": "Omen of Abyssal Echoes ANTES de la primera revelación; revelar en Well of Souls", "materiales": ["Omen of Abyssal Echoes"], "busca": "Spirit (le salió +63 ES en la 2.ª tanda)", "si_falla": "Omen of Light más adelante", "suerte": true, "mecanica": "desecrar_prefijo_echoes:amuleto_caster"},
+    {"n": 8, "accion": "Sibilant Catalyst al final (sustituye la calidad elemental) hasta >=34% (ideal 40%, ~35 catalizadores)", "materiales": ["Sibilant Catalyst"], "busca": "+3 → +4 to Level of all Spell Skills", "si_falla": "-", "suerte": false, "mecanica": ""}
+  ],
+  "resultado": {
+    "prefijos": ["+4 to Level of all Spell Skills (+3 con calidad)", "Spell Damage (fracturado, 46→63%)", "desecrado (ES / Spirit)"],
+    "sufijos": ["calidad máx. +20% (Breach, fracturado)", "Fire Resistance", "Lightning Resistance T3"],
+    "otros": ["40% de calidad de caster"]
+  },
+  "valor_declarado_div": "no da precio",
+  "estado": "Rango",
+  "notas": "Umbral: con >=34% de calidad de caster el +3 redondea a +4 (según el autor; coincide con ronarray para +3→+4 melee con Reaver: Condicional, hay que verlo en el texto del objeto). La calidad de joyería en amuleto normal se topa en 20%; la Breach la sube a 40%. Coste de catalizador: ver CORRECCIÓN 28/12 (~0,25-0,3 div por punto). Echoes solo vale si se activa antes de la primera revelación (autor). Faltan cifras de intentos salvo las registradas."
+}

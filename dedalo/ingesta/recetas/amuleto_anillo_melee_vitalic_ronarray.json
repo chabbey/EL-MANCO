@@ -1,0 +1,133 @@
+{
+  "id": "amuleto_anillo_melee_vitalic_ronarray",
+  "nombre": "Amuleto +4 melee con rareza/Spirit/resistencias y anillo de vida% + daño físico (Vitalic/Talisman) con Fracturing Orb, Essence of the Breach y catalizadores (ronarray)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=gjTAukpKMyc",
+    "autor": "ronarray",
+    "fecha": "2026-12-28",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Mismas mecánicas que amuleto_mas4_hechizos_calidad_justzak (Fracturing Orb, Essence of the Breach con Omen of Dextral Crystallisation, Omen of Catalysing Exaltation, Omen of Dextral Annulment, Ancient Collarbone + Omen of Abyssal Echoes, fluxes de resistencia). 1.0.1 Hotfix 5 es lo último a 29/12: nada cambió después de la fuente.",
+  "uso": "Beneficio (builds de ataque: Cyclone/Eviscerate Duelist). No sirve a las builds del usuario (casters).",
+  "base": {
+    "tipo": "Amuleto con +3 melee fracturado (Gold ~110 div, Solar ~64 div, cualquiera ~26-30 div) / anillo rareza o caos (~2-10 div) o Talisman/Vitalic (~5 div)",
+    "ilvl_min": 76,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "+3 to Level of all Melee Skills (fracturado)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Amuleto: Annul hasta 1 mod + Chaos hasta Spirit T1/T2",
+      "materiales": [
+        "Orb of Annulment",
+        "Chaos Orb"
+      ],
+      "busca": "+# to Spirit T1",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "chaos:amuleto_spirit"
+    },
+    {
+      "n": 2,
+      "accion": "Omen of Dextral Exaltation + Greater Exalted (sufijo cebo) → Omen of Dextral Crystallisation + Essence of the Breach (calidad máx. como prefijo según el vídeo)",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Greater Exalted Orb",
+        "Omen of Dextral Crystallisation",
+        "Essence of the Breach"
+      ],
+      "busca": "calidad máxima +20%",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Omen of Sinistral Necromancy + Ancient Collarbone (sin revelar)",
+      "materiales": [
+        "Omen of Sinistral Necromancy",
+        "Ancient Collarbone"
+      ],
+      "busca": "vida más tarde",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 4,
+      "accion": "Catalizador de resistencia (Tul/Xoph...) + Omen of Catalysing Exaltation + Greater/Perfect Exalted; lo malo fuera con Omen of Dextral Annulment + Annul",
+      "materiales": [
+        "catalizador elemental",
+        "Omen of Catalysing Exaltation",
+        "Greater Exalted Orb",
+        "Omen of Dextral Annulment"
+      ],
+      "busca": "resistencias T1-T2",
+      "si_falla": "repetir",
+      "suerte": true,
+      "mecanica": "catalysing_exalt:amuleto_sufijo"
+    },
+    {
+      "n": 5,
+      "accion": "Omen of Abyssal Echoes + revelar; Divine Orb; Reaver Catalyst hasta 34%",
+      "materiales": [
+        "Omen of Abyssal Echoes",
+        "Divine Orb",
+        "Reaver Catalyst"
+      ],
+      "busca": "vida; +3 → +4 melee a 34%",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "desecrar_collarbone_echoes:amuleto"
+    },
+    {
+      "n": 6,
+      "accion": "Anillo: Chaos hasta vida% T1 → Omen of Catalysing + Omen of Sinistral Exaltation + Greater Exalted → 4 mods → Fracturing Orb (1/4)",
+      "materiales": [
+        "Chaos Orb",
+        "Omen of Sinistral Exaltation",
+        "Greater Exalted Orb",
+        "Fracturing Orb"
+      ],
+      "busca": "vida fracturada",
+      "si_falla": "revender / Forgemaster's bench",
+      "suerte": true,
+      "mecanica": "fracturing:anillo_4mods_vida"
+    },
+    {
+      "n": 7,
+      "accion": "Annul a 1 mod + Chaos hasta daño físico T1/T2 → Dextral Exalt cebo → Omen of Dextral Crystallisation + Essence of the Breach → catalizador + Catalysing + Greater Exalted (Dextral Annul lo malo) → Ancient Collarbone al último sufijo → Flesh catalyst",
+      "materiales": [
+        "Chaos Orb",
+        "Essence of the Breach",
+        "Omen of Catalysing Exaltation",
+        "Ancient Collarbone"
+      ],
+      "busca": "resistencias / rareza",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "catalysing_exalt:anillo_sufijo"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "+4 Melee (con calidad)",
+      "Spirit",
+      "vida (desecrado)"
+    ],
+    "sufijos": [
+      "calidad (Breach)",
+      "2 resistencias"
+    ],
+    "otros": [
+      "anillo: vida% fracturada + daño físico + all ele res + Lightning res"
+    ]
+  },
+  "valor_declarado_div": "amuleto ~260 div (coste ~130-150); anillo Vitalic ~190-230; anillo barato (160 vida) 50-60 div por 20-30 div de coste (pedido, 28/12)",
+  "estado": "Rango",
+  "notas": "El vídeo dice que la Breach pone la calidad 'como prefijo' tras quitar un sufijo con Dextral Crystallisation: contradice que Dextral quite sufijo y la calidad sea sufijo en JustZak (allí ocupa un sufijo). No se usa hasta verlo en el texto del objeto (Pendiente). Umbral 34% para +4 coincide con JustZak."
+}
