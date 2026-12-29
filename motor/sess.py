@@ -7,11 +7,13 @@ S = {}
 local function refresh() build.buildFlag = true; runCallback("OnFrame") end
 function s_afin(text) local cs=build.configTab.configSets[build.configTab.activeConfigSetId]
   table.insert(cs.customModsList,{title="Afinidad",enabled=true,text=text}); build.configTab:BuildModList(); refresh() end
-function s_load(xmlText, questsJson, allFull)
+function s_load(xmlText, questsJson, allFull, choicesJson, respectExport)
   if GlobalCache and GlobalCache.cachedData then wipeGlobalCache() end
   loadBuildFromXML(xmlText, "s"); __poe2_force_load_tree(build)
   if allFull then for _, g in ipairs(build.skillsTab.socketGroupList) do g.includeInFullDPS = true end end
-  for _, q in ipairs(dkjson.decode(questsJson)) do build.configTab.input[q] = true end
+  for _, q in ipairs(dkjson.decode(questsJson)) do
+    if not respectExport or build.configTab.input[q] == nil then build.configTab.input[q] = true end end
+  for k, v in pairs(dkjson.decode(choicesJson or "{}")) do build.configTab.input[k] = v end
   build.configTab.input.enemyIsBoss = "Pinnacle"; build.configTab.input.resistancePenalty = -60
   build.configTab:BuildModList(); refresh()
   return "ok"
@@ -62,17 +64,26 @@ function s_save() return build:SaveDB("x") end
 '''
 class Sess:
     def __init__(s): eng.rt.execute(LUA_S); s.G = eng.rt.globals()
+    # quest_mode: 'usuario' (por defecto: misiones fijas hechas + elecciones de Pablo, quest_usuario.json)
+    #             'export'  (respeta lo que diga el XML; las fijas que no diga = hechas; sin elecciones)
+    #             dict      (elecciones explícitas, p. ej. las ajustadas a poe.ninja)
+    # afin_cuentas: dict de poe.ninja {'fire':4,...} para afinidades exactas; None = recuento heurístico.
     def load(s, x, allfull=True):
-        r=s.G.s_load(x, json.dumps(QUESTS), allfull)
+        import os
+        modo = getattr(s, 'quest_mode', None)
+        if modo is None: modo = 'usuario' if getattr(s, 'usar_quest_usuario', True) else 'export'
+        if isinstance(modo, dict): ch, resp = modo, False
+        elif modo == 'usuario':
+            qf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quest_usuario.json')
+            ch, resp = (json.load(open(qf, encoding='utf-8')) if os.path.exists(qf) else {}), False
+        else: ch, resp = {}, True
+        r = s.G.s_load(x, json.dumps(QUESTS), allfull, json.dumps(ch), resp)
+        s.afin_rep = ['misiones: %s (%d elecciones)' % (modo if isinstance(modo, str) else 'dict', len(ch))]
         try:
             import afinidades
-            l,rep=afinidades.lineas(x); s.afin_rep=rep
-            import os
-            qf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'quest_usuario.txt')
-            if getattr(s,'usar_quest_usuario',True) and os.path.exists(qf):
-                l=l+[q.strip() for q in open(qf) if q.strip()]; s.afin_rep=rep+['misiones usuario: '+str(len(l))]
+            l, rep = afinidades.lineas(x, getattr(s, 'afin_cuentas', None)); s.afin_rep += rep
             if l: s.G.s_afin('\n'.join(l))
-        except Exception as e: s.afin_rep=['ERROR afinidades: %s'%e]
+        except Exception as e: s.afin_rep += ['ERROR afinidades: %s' % e]
         return r
     def calc(s, main=''): return json.loads(s.G.s_calc(main))
     def groups(s): return json.loads(s.G.s_groups())

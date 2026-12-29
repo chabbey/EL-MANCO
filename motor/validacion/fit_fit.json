@@ -1,0 +1,273 @@
+[
+ {
+  "name": "Eryndraloom",
+  "cls": "Infernalist",
+  "e0": 64.96199184614849,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Molten (Fire): 4 piezas[ninja] -> 3/3 bonos",
+   "Moderate Liturgy (Curse): 3 piezas[ninja] -> 3/5 bonos",
+   "Greater Entropy (Chaos): 5 piezas[ninja] -> 5/7 bonos"
+  ]
+ },
+ {
+  "name": "ResurrectEndlessFlame",
+  "cls": "Acolyte of Chayula",
+  "e0": 150.21284065262938,
+  "e": 0.0,
+  "chosen": {
+   "gMolten Shrine": "OFF"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Entropy (Chaos): 0 piezas[ninja] -> 0/3 bonos",
+   "Moderate Static (Lightning): 0 piezas[ninja] -> 0/5 bonos",
+   "Greater Defiance (Resistance): 0 piezas[ninja] -> 0/7 bonos"
+  ]
+ },
+ {
+  "name": "KingPinUwU_Youtube",
+  "cls": "Assassin",
+  "e0": 85.36061212039685,
+  "e": 19.320843091334893,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5 to Dexterity",
+   "Tasalio's Test": "+5 to Intelligence",
+   "Ngamahu's Test": "+5 to Strength"
+  },
+  "diff": {
+   "Spirit": [
+    854,
+    689
+   ]
+  },
+  "afin": []
+ },
+ {
+  "name": "AWkyle_D",
+  "cls": "Knight",
+  "e0": 0.0,
+  "e": 0.0,
+  "chosen": {},
+  "diff": {},
+  "afin": []
+ },
+ {
+  "name": "BABYROSHAN_COM",
+  "cls": "Oracle",
+  "e0": 0.0,
+  "e": 0.0,
+  "chosen": {
+   "gMolten Shrine": "OFF"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Glacial (Cold): 0 piezas[ninja] -> 0/3 bonos",
+   "Moderate Satiety (Mana): 0 piezas[ninja] -> 0/5 bonos",
+   "Greater Fulmination (Lightning): 0 piezas[ninja] -> 0/7 bonos"
+  ]
+ },
+ {
+  "name": "LetsGetDoryaniTonight",
+  "cls": "Stormweaver",
+  "e0": 90.26679263850909,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5 to Dexterity",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5 to Strength"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Entropy (Chaos): 1 piezas[ninja] -> 1/3 bonos",
+   "Moderate Anemia (Ailment): 1 piezas[ninja] -> 1/5 bonos",
+   "Greater Anima (Mana): 6 piezas[ninja] -> 6/7 bonos"
+  ]
+ },
+ {
+  "name": "Lippe_CoW",
+  "cls": "Infernalist",
+  "e0": 25.0,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Defiance (Resistance): 5 piezas[ninja] -> 3/3 bonos",
+   "Moderate Welling (Mana): 6 piezas[ninja] -> 5/5 bonos",
+   "Greater Anima (Mana): 6 piezas[ninja] -> 6/7 bonos"
+  ]
+ },
+ {
+  "name": "嘉哥的三角是只小阿比",
+  "cls": "Lich",
+  "e0": 111.6340594923051,
+  "e": 4.016064257028113,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance",
+   "hSeven Pillars": "+5% to all Elemental R"
+  },
+  "diff": {
+   "Spirit": [
+    249,
+    239
+   ]
+  },
+  "afin": [
+   "Lesser Menace (Critical): 5 piezas[ninja] -> 3/3 bonos",
+   "Moderate Slinger (Caster): 4 piezas[ninja] -> 4/5 bonos",
+   "Greater Arcana (Caster): 4 piezas[ninja] -> 4/7 bonos"
+  ]
+ },
+ {
+  "name": "sotsunakuCoW",
+  "cls": "Master at Arms",
+  "e0": 835.1760113054703,
+  "e": 775.1760113054703,
+  "chosen": {
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance",
+   "hSeven Pillars": "+5% to all Elemental R"
+  },
+  "diff": {
+   "Mana": [
+    922,
+    909
+   ],
+   "Str": [
+    157,
+    152
+   ],
+   "Dex": [
+    91,
+    86
+   ],
+   "Int": [
+    147,
+    141
+   ],
+   "Armour": [
+    18510,
+    22679
+   ],
+   "FireResist": [
+    86,
+    60
+   ],
+   "FireOver": [
+    234,
+    60
+   ],
+   "ColdResist": [
+    82,
+    -9
+   ],
+   "ColdOver": [
+    165,
+    -9
+   ],
+   "LightningResist": [
+    82,
+    -9
+   ],
+   "LightningOver": [
+    165,
+    -9
+   ],
+   "ChaosResist": [
+    75,
+    73
+   ],
+   "ChaosOver": [
+    76,
+    73
+   ]
+  },
+  "afin": [
+   "Lesser Influence (Aura): 3 piezas[ninja] -> 3/3 bonos",
+   "Moderate Morale (Aura): 3 piezas[ninja] -> 3/5 bonos",
+   "Greater Molten (Fire): 5 piezas[ninja] -> 5/7 bonos"
+  ]
+ },
+ {
+  "name": "Bearenruede",
+  "cls": "Titan",
+  "e0": 45.05856808705686,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5 to Dexterity",
+   "Tasalio's Test": "+5 to Intelligence",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": []
+ },
+ {
+  "name": "Gemgineer",
+  "cls": "Gemling Legionnaire",
+  "e0": 43.61284336342705,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": []
+ },
+ {
+  "name": "SKYRAY_CONQUEROR",
+  "cls": "Infernalist",
+  "e0": 53.07692307692308,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Molten (Fire): 2 piezas[ninja] -> 2/3 bonos",
+   "Moderate Anima (Mana): 6 piezas[ninja] -> 5/5 bonos",
+   "Greater Anima (Mana): 6 piezas[ninja] -> 6/7 bonos"
+  ]
+ },
+ {
+  "name": "如星_",
+  "cls": "Blood Mage",
+  "e0": 94.61054519828303,
+  "e": 0.0,
+  "chosen": {
+   "ribal Medicine": "30% increased Global A",
+   "Tawhoa's Test": "+5% to Lightning Resis",
+   "Tasalio's Test": "+5% to Cold Resistance",
+   "Ngamahu's Test": "+5% to Fire Resistance"
+  },
+  "diff": {},
+  "afin": [
+   "Lesser Arcana (Caster): 4 piezas[ninja] -> 3/3 bonos",
+   "Moderate Principle (Caster): 4 piezas[ninja] -> 4/5 bonos",
+   "Greater Arcana (Caster): 4 piezas[ninja] -> 4/7 bonos"
+  ]
+ }
+]
