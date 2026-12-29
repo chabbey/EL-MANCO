@@ -26,3 +26,11 @@ Propuesta: mantener el Amulet (Cast + +3) · 2 Pearl Rings nuevos (implícito 7-
 Total ≈ 77-92%. Para llegar a 100: cambiar un Pearl por Gold Ring (implícito Rarity 6-15, pierde 7-10 Cast) → 83-107%.
 Pérdidas: Spell Damage 34 + Mana/Life (Ring1) y Fire/Cold/Chaos Damage 35-40 (Ring2) → Minos mide el DPS. Cast Speed: de ~31 (anillos) a 14-20.
 Resistencias: Ring A Fire+Lightning, Ring B Cold+Lightning (o L&C desecrado), Guantes Lightning+Fire.
+
+## Bases encontradas (trade2 29/12 12:00)
+Pearl Ring mágico, Rarity prefijo 16-19 + resistencia (14 anuncios; casi todos sin precio → ofertar):
+- 1 exalted: ilvl75 · 10% Cast · 16% Rarity · 36% Lightning
+- sin precio: ilvl80 9% Cast · 19% Rarity · 37% Fire | ilvl81 7% · 19% · 36% Lightning | ilvl82 10% · 17% · 43% Fire | ilvl81 10% · 19% · 35% Fire | ilvl81 10% · 18% · 34% Fire | ilvl83 8% · 16% · 33% Cold
+Sirenscale Gloves mágicos, ES% ≥85 + res: 1 div (92% ES + 36% Lightning, ilvl82) · sin precio (95% ES + 39% Lightning, ilvl82)
+Gold Amulet +3 Spell: mágicos (P0/S1, implícito 18-20) 10-12 div · RARO «Rage Beads» 1 div (5 días): implícito 19 + prefijo 16 Rarity + +3 + 24% Fire + 81 ES + 10 Life (P3/S3) → 35% Rarity ya hecho.
+Amuleto «a la aventura» (+3 con 2 prefijos libres): Rarity prefijo por desecrado ~10% (Echoes ~20%) o Exalted ~4% (motor).
