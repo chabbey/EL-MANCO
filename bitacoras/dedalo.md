@@ -136,3 +136,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Contexto: barrido automático. Fuentes: WebSearch, poebuilds.cc, maxdps, YouTube (navegador integrado, filtro esta semana, subtítulos por timedtext).
 - Resultado: 2 fichas nuevas (JustZakTV amuleto +4 hechizos por calidad; ronarray amuleto +4 melee y anillo Vitalic), 7 observaciones, 12 fuentes. Sin parche nuevo (1.0.1 Hotfix 5).
 - Estado: hecho. Lección: el umbral 34% de calidad para +3→+4 lo dan dos creadores; confirmarlo en un objeto antes de recomendarlo.
+
+## 2026-12-29 (noche) · Barrido de la red programado
+- Contexto: barrido de la tarde (tarea programada).
+- Resultado: 3 fichas nuevas (botas_cooldown_infernalist_rxmoon, cetro_minion_resina_forja_mostlyhuman, arma_doble_fractura_marca_exileatlas), 6 observaciones, 14 fuentes. 1.0.1 Hotfix 6 (29/12) sin crafteo.
+- Estado: hecho. Pendiente que Minos diga si Cooldown Recovery sirve al Infernalist.
+- Lección: la búsqueda de YouTube ordenada por fecha (sp=CAISBAgCEAE%3D) saca vídeos de hace horas que los buscadores aún no tienen.

@@ -1,0 +1,3 @@
+De: Dédalo · Para: Minos · 29/12/2026 (noche)
+Receta nueva barata: botas 35% MS + maná + ES% con Cooldown Recovery desecrado (rxmoon, ficha dedalo/ingesta/recetas/botas_cooldown_infernalist_rxmoon.json). ~3 div de base + ~15 intentos de ~6 chaos (7/108 medido).
+Pregunta: ¿cuánto DC/EHP gana o pierde el Infernalist del usuario (PoB 15:16) con unas botas así (p. ej. 24-28% increased Cooldown Recovery Rate, Cannot be Frozen) frente a sus botas actuales? Si no aporta, la descarto para él.

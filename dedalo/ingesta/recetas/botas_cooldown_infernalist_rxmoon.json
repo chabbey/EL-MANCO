@@ -1,0 +1,100 @@
+{
+  "id": "botas_cooldown_infernalist_rxmoon",
+  "nombre": "Botas ES/maná con Cooldown Recovery para Infernalist «0 botones» desde ~3 div: Uhtred's + Bloodvial of Eldra + Incurable Hide, luego bucle Preserved Rib + Cyclonic Alloy (rxmoon)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=gXnbxQjXuBk",
+    "autor": "rxmoon",
+    "fecha": "2026-12-29",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Forgemarks/Bloodmarks y la Reforging Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados: 1.0.0 hotfixes, 1.0.0b, 1.0.0c (renombra Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil), 1.0.1 (23/12: «Enabled two Puppet Master mods in the core Sceptre mod pool»), 1.0.1 Hotfix 1-5 (23-25/12, sin crafteo salvo Runeforging de únicos) y 1.0.1 Hotfix 6 (29/12, copia pathofexile.gg: solo Ritual en co-op; la nota oficial no se pudo leer). Nada cambia esta receta.",
+  "uso": "Infernalist «0 botones» (build de rxmoon). Para el Infernalist del usuario: Condicional (depende de si Cooldown Recovery le aporta; pregunta para Minos). También beneficio: el autor dice que un par así se lista a ~100 div.",
+  "base": {
+    "tipo": "Botas raras con 3 prefijos: 35% Movement Speed, maná 90+, Energy Shield 68%+; 1 socket libre; nada fracturado, desecrado ni crafteado",
+    "ilvl_min": null,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "35% increased Movement Speed",
+      "+# to maximum Mana",
+      "#% increased Energy Shield"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Comprar la base (búsqueda en la descripción; ~10 chaos-1 exalted). Si no hay 2 sufijos, Exalted Orb",
+      "materiales": [
+        "Exalted Orb"
+      ],
+      "busca": "2 sufijos",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 2,
+      "accion": "Engarzar Uhtred's Sidereus (no se puede quitar). ANTES de reforjar: habilita Cooldown en las botas",
+      "materiales": [
+        "Uhtred's Sidereus"
+      ],
+      "busca": "-",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 3,
+      "accion": "Bloodvial of Eldra en un sufijo + Incurable Hide en otro; reforjar una vez en la Reforging Bench",
+      "materiales": [
+        "Bloodvial of Eldra",
+        "Incurable Hide"
+      ],
+      "busca": "Hide: Cooldown Recovery (28% = premio); Bloodvial: Cannot be Frozen",
+      "si_falla": "seguir al paso 4",
+      "suerte": true,
+      "mecanica": "reforja_incurable_hide:botas_cooldown"
+    },
+    {
+      "n": 4,
+      "accion": "Omen of Dextral Necromancy + Preserved Rib en el sufijo libre; revelar en Well of Souls",
+      "materiales": [
+        "Omen of Dextral Necromancy",
+        "Preserved Rib"
+      ],
+      "busca": "Cooldown Recovery (también vale «11-15% chance to not remove charges», raro, vendible)",
+      "si_falla": "elegir cualquiera MENOS Skill Duration y quitarlo con Cyclonic Alloy (prefijos llenos → solo quita el sufijo malo); repetir 4. Si elegiste Skill Duration: Expansive o Mystic Alloy",
+      "suerte": true,
+      "mecanica": "desecrar_sufijo_rib:botas_cooldown"
+    },
+    {
+      "n": 5,
+      "accion": "Opcional: calidad al máximo + Vaal Orb buscando 2.º socket (Tecrod's Gaze cabe)",
+      "materiales": [
+        "Vaal Orb"
+      ],
+      "busca": "2 sockets",
+      "si_falla": "riesgo: un par perdió la velocidad y el cooldown",
+      "suerte": true,
+      "mecanica": "vaal:botas_socket"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "35% Movement Speed",
+      "maná",
+      "ES%"
+    ],
+    "sufijos": [
+      "{fractured} Eldra",
+      "{fractured} Hide",
+      "desecrado Cooldown Recovery"
+    ],
+    "otros": [
+      "Uhtred's Sidereus"
+    ]
+  },
+  "valor_declarado_div": "~3 div para empezar + ~6 chaos por intento (precios del autor 29/12, 1 div = 17,7 chaos); su par de 24% CDR le costó ~7 div; venta comparable ~100 div (dicho por el autor)",
+  "estado": "Condicional",
+  "notas": "Subtítulos + descripción leídos 29/12. Cooldown desecrado 7/108 (≈1/15) en 8 pares; un par 62 intentos sin acierto; otro 14. Coste por intento ~6 chaos (Rib + omen + alloy). Lo que hace exactamente Uhtred's Sidereus (habilitar Cooldown Recovery en botas): solo lo dice el autor → Condicional."
+}

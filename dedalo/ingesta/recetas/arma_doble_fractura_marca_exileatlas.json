@@ -1,0 +1,66 @@
+{
+  "id": "arma_doble_fractura_marca_exileatlas",
+  "nombre": "Arma de ataque «doble fractura»: Greater/Perfect Forgemark ANTES del Fracturing Orb y reforjar después (ExileAtlas, adaptado de WanziTun)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=YSoJkKCsWF0",
+    "autor": "ExileAtlas (de WanziTun, bilibili BV1SnStzKECb)",
+    "fecha": "2026-12-29",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Forgemarks/Bloodmarks y la Reforging Bench nacen en 1.0.0 (11/12/2026); desecración desde 0.3.0. Parches revisados: 1.0.0 hotfixes, 1.0.0b, 1.0.0c (renombra Crimson Copper/Leather/Silver → Sanguar Resin/Thread/Oil), 1.0.1 (23/12: «Enabled two Puppet Master mods in the core Sceptre mod pool»), 1.0.1 Hotfix 1-5 (23-25/12, sin crafteo salvo Runeforging de únicos) y 1.0.1 Hotfix 6 (29/12, copia pathofexile.gg: solo Ritual en co-op; la nota oficial no se pudo leer). Nada cambia esta receta.",
+  "uso": "Beneficio (armas de ataque +4 melee). No sirve a las builds del usuario; la técnica de orden sí es general.",
+  "base": {
+    "tipo": "Arma rara de 4 mods con +4 to Level of all Melee Skills y 3 sufijos basura (ej. Witchblade Dagger)",
+    "ilvl_min": null,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "+4 to Level of all Melee Skills"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Sanguar Iron (Greater Forgemark) o Sovereign Iron (Perfect) en un sufijo basura",
+      "materiales": [
+        "Sanguar Iron"
+      ],
+      "busca": "-",
+      "si_falla": "-",
+      "suerte": false,
+      "mecanica": ""
+    },
+    {
+      "n": 2,
+      "accion": "Fracturing Orb",
+      "materiales": [
+        "Fracturing Orb"
+      ],
+      "busca": "fractura el +4 (1/4)",
+      "si_falla": "siguiente base",
+      "suerte": true,
+      "mecanica": "fracturing:arma_4mods_mas4_melee"
+    },
+    {
+      "n": 3,
+      "accion": "Reforjar en la Reforging Bench: el marcado sale fracturado → 2 fracturados",
+      "materiales": [],
+      "busca": "Attack Speed / crit",
+      "si_falla": "-",
+      "suerte": true,
+      "mecanica": "reforja_greater_forgemark:arma_sufijo"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "{fractured} +4 Melee"
+    ],
+    "sufijos": [
+      "{fractured} reforjado"
+    ],
+    "otros": []
+  },
+  "valor_declarado_div": "Fracturing Orb ~1,9-2,7 div (poe2db según el autor) → 13 bases ≈ 25-35 div solo en Fracturing",
+  "estado": "Condicional",
+  "notas": "Descripción leída 29/12 (vídeo de 4 min, recopilación). Cifra: 13 bases → 4 fracturas del +4 (aprox. 1/4 esperado). Regla citada «no se puede poner Forgemark en un objeto con mod fracturado» (poe2db según el autor; MostlyHuman dice lo mismo): Condicional, 2 fuentes, falta verla en juego. Truco de la comunidad: Omen of Dextral Necromancy + Omen of Dextral Erasure en vez de Omen of Light para quitar un sufijo desecrado (Pendiente)."
+}
