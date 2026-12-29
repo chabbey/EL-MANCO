@@ -23,3 +23,11 @@ Fuente: FAQ oficial de FilterBlade y la propia web (versión 1.1.7298, 25/12/202
 ## Reglas de agentes
 - Minos no inicia sesión con la cuenta del usuario (OAuth lo hace él). Descargas al PC: solo con permiso.
 - Banner de cookies: no aceptar.
+
+## Búsqueda de alijo para waystones (regex) — Infernalist DC (29/12/2026)
+Generado con poe2.re/waystone (datos parche 1.0.1.2.2), cliente en inglés. Resalta waystones SIN estos mods:
+- Básica: "!tes|f l|ses|% ma|sk"
+  tes = Monster Damage Penetrates #% Elemental Resistances · f l = Players have #% less Recovery Rate of Life and Energy Shield
+  ses = #% less effect of Curses on Monsters · % ma = -#% maximum Player Resistances · sk = Players gain #% reduced Flask Charges
+- Estricta: "!tes|f l|ses|% ma|sk|wn|emp"  (+ wn = less Cooldown Recovery Rate, emp = periodically Cursed with Temporal Chains)
+Sin probar en juego.
