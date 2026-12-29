@@ -1,0 +1,30 @@
+#------------------------------------
+# 4. Bases de crafteo EL MANCO (29/12/2026): ilvl 81+, blancas o mágicas, sin corromper
+#    Infernalist: bastones (Chiming / Rending / Sanctified), amuletos (Solar / Stellar), anillos (Breach / Amethyst)
+#------------------------------------
+Show # EL MANCO - bases de crafteo ilvl 82+
+	BaseType == "Chiming Staff" "Rending Staff" "Sanctified Staff" "Solar Amulet" "Stellar Amulet" "Breach Ring" "Amethyst Ring"
+	ItemLevel >= 82
+	Rarity Normal Magic
+	Corrupted False
+	Mirrored False
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 0 255 255
+	SetBackgroundColor 90 0 110 255
+	PlayAlertSound 2 300
+	PlayEffect Purple
+	MinimapIcon 0 Purple Diamond
+Show # EL MANCO - bases de crafteo ilvl 81
+	BaseType == "Chiming Staff" "Rending Staff" "Sanctified Staff" "Solar Amulet" "Stellar Amulet" "Breach Ring" "Amethyst Ring"
+	ItemLevel >= 81
+	Rarity Normal Magic
+	Corrupted False
+	Mirrored False
+	SetFontSize 40
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 0 255 255
+	SetBackgroundColor 60 0 75 230
+	PlayEffect Purple Temp
+	MinimapIcon 1 Purple Diamond
+
