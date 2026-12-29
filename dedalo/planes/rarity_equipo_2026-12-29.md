@@ -12,3 +12,10 @@ Plan por pieza (base mágica con 1 prefijo bueno + 1 sufijo bueno):
 3. Amulet: Gold Amulet mágico [+3 to Level of all Spell Skills] + [Rarity prefijo] → Greater Essence of Opulence → exaltar prefijos → Collarbone. Queda +3 (la esencia ocupa el crafteado: sin Breach no hay +4). Rarity ≈ 12-20 + 16-19 + 15-18.
 Coste materiales ≈ 0,5-1 div por pieza + bases (pendiente precio trade).
 Coste de oportunidad: los Rings pierden Spell Damage/Cast Speed (solo salen bien en Breach Ring) y el Amulet pierde +1 nivel. Pendiente: Minos mide la pérdida de daño.
+
+## Infernalist nv96 (PoB 29/12 11:44) — dónde cabe la Rarity
+Resistencias sobre el tope: Fire +2 · Cold +12 · Lightning +1 · Chaos +37. DPS 4,08M · ES 2.919.
+Guantes, Ring 2 y Amulet son Fractured Item (sin marcas); quitar un sufijo concreto = Dextral Annulment 6,85 div y 1/3 → NO.
+Único hueco sin perder nada: cambiar UN Chaos Resistance por Rarity (sobran 37 de caos).
+→ Guantes nuevos: Sirenscale mágico [«#% increased Energy Shield» T1] + [«+#% to Lightning Resistance» ≥36] → Greater Essence of Opulence (Rarity 15-18) → Sinistral + Greater Exaltation (flat ES / ES+Life / Mana) → Preserved Rib (Fire Resistance ≥31) → Incurable Hide en basura → reforge → runa actual. verificar_pasos: VÁLIDO.
+Anillos y amuleto: sin hueco (perderían resistencias al tope o daño). Ganancia total ≈ +15-18% Rarity.
