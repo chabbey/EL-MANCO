@@ -67,6 +67,10 @@ class Sess:
         try:
             import afinidades
             l,rep=afinidades.lineas(x); s.afin_rep=rep
+            import os
+            qf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'quest_usuario.txt')
+            if getattr(s,'usar_quest_usuario',True) and os.path.exists(qf):
+                l=l+[q.strip() for q in open(qf) if q.strip()]; s.afin_rep=rep+['misiones usuario: '+str(len(l))]
             if l: s.G.s_afin('\n'.join(l))
         except Exception as e: s.afin_rep=['ERROR afinidades: %s'%e]
         return r
