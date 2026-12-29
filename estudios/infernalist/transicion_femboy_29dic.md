@@ -44,3 +44,44 @@ Hipótesis del usuario: quizá baste con cambiar guantes, pecho y botas, más el
   - Whispers of Doom duplica el retraso de activación de las maldiciones. Windscream lo anulaba («no Activation Delay»).
   - Dynamism no se debe quitar: el motor da 0 porque «Triggered Recently» está apagado.
 - Fallo del motor encontrado: las afinidades se inyectan aunque se quite el engaste del Pale Sovereign's Demand (36130). Hay que corregirlo.
+
+# ESTUDIO CON SU BUILD (Lich, su árbol), motor PoB 0.28, 29/12, 22:45
+Validado: el motor da exacto su daño y su EHP de poe.ninja (DC 10.064.044, EHP 23.999). También los de Eryndraloom (5.737.928 y 9.959).
+Condiciones: config de su export (Pinnacle, −60), igual que poe.ninja.
+
+| Variante | DC | EHP | Resistencias | Rarity del motor |
+|---|---|---|---|---|
+| Pablo hoy | 5,74M | 9.958 | 75/77/76/76 | 91 |
+| Femboy tal cual | 10,06M | 23.999 | 75/75/75/64 | 108 (poe.ninja dice 123) |
+
+Piezas de Pablo en su build, una a una (frente a Femboy tal cual):
+| Pieza | DC | EHP | Notas |
+|---|---|---|---|
+| Brimstone | −5,4% | = | |
+| Vertex +5 Curse | −5,6% | +2.615 | Caos al 77; Int requerida 121 |
+| Amuleto Solar | −9,9% | −332 | Rarity 74; resistencias 67/75/74/71 |
+| Anillo 1 en lugar del Kalandra | −6,0% | −328 | |
+| Anillo 2 en lugar del Gold Ring | −17,2% | −2.175 | Fuego al 52 |
+| Los 2 anillos | −14,5% | −872 | Rarity 123; fuego al 52 |
+| Guantes Opulent | −13,5% | −3.706 | Se pierde el engaste de joya del guante |
+| **Cinturón Invoking** | **+3,3%** | −704 | Resistencias 74/73/72 |
+| Pale Sovereign's Demand propio | −6,3% | −1.219 | Caos al 51 |
+
+Combinaciones:
+| Combinación | DC | EHP | Resistencias |
+|---|---|---|---|
+| Cinturón | 10,39M | 23.294 | 74/73/72/64 |
+| Cinturón + Brimstone | 9,83M | 23.294 | 74/73/72/64 |
+| Cinturón + Vertex | 9,81M | 25.812 | 74/73/72/77 |
+| Cinturón + Vertex + Brimstone | 9,29M | 25.812 | 74/73/72/77 |
+
+Precios del 29/12 que faltaban:
+- Amuleto Solar de Pablo, parecidos: 20–250 (la mayoría 20–75).
+- Zafiros de caos con ES: 16–26 cada uno.
+- Zafiro de Spell Damage, ES y crítico: ~0,3.
+- Guantes con engaste de joya: 0,2–0,4.
+
+Sin modelar o sin confirmar:
+- Kalandra's Touch: el motor no refleja la rarity (108 frente a 123 de poe.ninja). Puede que tampoco refleje otros mods.
+- Femboy pide Str 30 y tiene 25. Con el Vertex de Pablo no hay requisitos de gemas.
+- Oro del cambio de ascendencia y del árbol: no se sabe la cifra.

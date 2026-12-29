@@ -1,0 +1,11 @@
+# Motor PoB2 0.28.0 (29/12/2026)
+- Origen: github.com/PathOfBuildingCommunity/pathofbuilding-poe2, tag v0.28.0, del 24/12/2026.
+- La 0.28 usa extensiones del lenguaje que lupa/LuaJIT no entiende: `x?.y`, `const`, `+=` `-=` `..=`, `continue` y lambdas `|a| -> expr`.
+  - `transp.py` y `transp2.py` las traducen a Lua normal en una copia (`v0.28.0p`).
+  - Todos los .lua del motor compilan; los scripts de Export/ no se usan.
+- Se elige con la variable de entorno `MINOS_ENGINE=/home/claude/skilltest/engine/v0.28.0p`. Sin ella se usa la 0.26.
+- La 0.28 ya trae las afinidades del Pale Sovereign's Demand y las misiones (como nodos del árbol). Con la 0.28, `sess.py` NO inyecta nada.
+- **Validación 29/12, igual que poe.ninja:**
+  - DC de FemboyFutaAsala: 10.064.044. DC de Eryndraloom: 5.737.928. EHP de los dos: 23.999 y 9.959.
+  - Defensas exactas en 10 de 13 personajes. Los 3 que fallan son exports con datos de misiones en el formato antiguo.
+- **Consecuencia:** con la 0.26, Eryndraloom daba 8,27M y en realidad son 5,74M. Los porcentajes medidos antes del 29/12 con la 0.26 hay que volver a comprobarlos.

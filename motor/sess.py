@@ -81,6 +81,8 @@ class Sess:
         s.afin_rep = ['misiones: %s (%d elecciones)' % (modo if isinstance(modo, str) else 'dict', len(ch))]
         try:
             import afinidades
+            if '0.28' in os.environ.get('MINOS_ENGINE', ''):   # PoB 0.28 ya modela afinidades y misiones (en el árbol)
+                s.afin_rep += ['afinidades: nativas PoB 0.28']; return r
             l, rep = afinidades.lineas(x, getattr(s, 'afin_cuentas', None)); s.afin_rep += rep
             if l: s.G.s_afin('\n'.join(l))
         except Exception as e: s.afin_rep += ['ERROR afinidades: %s' % e]
