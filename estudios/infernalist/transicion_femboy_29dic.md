@@ -34,3 +34,13 @@ Venta de lo nuestro (lo que piden por piezas parecidas):
 - Windscream: 0,01–0,5.
 
 Hipótesis del usuario: quizá baste con cambiar guantes, pecho y botas, más el árbol.
+
+## Variante con su pecho y botas en NUESTRO árbol (29/12, 22:00)
+- Cambios en el equipo: su Vile Robe y sus Bound Sandals sustituyen a Reverie y Windscream. Todo lo demás es nuestro (bastón, Vertex, amuleto, anillos, guantes, cinturón y joyas), así que la rarity no cambia.
+- Cambios en el árbol: se coge Whispers of Doom (47759, con el atributo 62677), y se quitan Efficient Casting y Mana Flask Recovery para no gastar puntos de más.
+- Resultado: **DC 8,27M (igual), EHP 8.982 → 20.486, ES 2.906 → 7.863, resistencias 77/77/76/72, spirit 0, Int 128/121, MS 1,24 → 1,90**. Maná: 707, con 38/s de regeneración (antes 737 y 44/s).
+- Riesgos sin medir:
+  - Se pierde el efecto del Reverie (frascos de vida constantes), que el motor no modela, y queda el drenaje de Demon Form (−185/s).
+  - Whispers of Doom duplica el retraso de activación de las maldiciones. Windscream lo anulaba («no Activation Delay»).
+  - Dynamism no se debe quitar: el motor da 0 porque «Triggered Recently» está apagado.
+- Fallo del motor encontrado: las afinidades se inyectan aunque se quite el engaste del Pale Sovereign's Demand (36130). Hay que corregirlo.
