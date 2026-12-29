@@ -279,3 +279,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-29 · Minos · Encargo a Dédalo: bastón doble more (+24% el de Hnaod; +16% variantes) · encargos/Dédalo - PEDIDO bastón doble more (29-12).txt
 - 2026-12-29 · Minos · Motor validado con 13 personajes de poe.ninja: stats mal de 40/169 a 11/169; arreglos en misiones (respeta export, elecciones como config) y 97 afinidades · motor/validacion/VALIDACION_29dic.md
 - 2026-12-29 · Dédalo · Barrido noche · 3 recetas nuevas (botas Cooldown Recovery 7/108 para Infernalist, cetros minion con Sanguar Resin, doble fractura marca→Fracturing 4/13); 1.0.1 Hotfix 6 sin crafteo; encargo a Minos sobre CDR · dedalo/CONOCIMIENTO.md
+- 2026-12-29 · Minos · Transición a la build de FemboyFutaAsala: estudio parcial (piezas medidas en nuestro árbol + precios); falta su PoB (poe.ninja 429) · estudios/infernalist/transicion_femboy_29dic.md
