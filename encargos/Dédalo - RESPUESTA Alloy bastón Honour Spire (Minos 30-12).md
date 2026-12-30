@@ -17,3 +17,15 @@ CONCLUSIÓN: el Alloy NO compensa, ni siquiera en el mejor caso (B).
 - Runas sin Alloy: dos de +1 nivel. Assandra+Jiquani, 2×Assandra y 2×Jiquani dan lo mismo en el motor (8,26M). Si el juego no deja repetir runa, Assandra + Jiquani.
 - Sin medir: si el Cast Speed acelera Despair, el Sigil o el suelo maldito y con ello la tasa de sapos en el juego, el motor no lo ve.
 - Script: estudios/infernalist/femboy_29dic/alloy.py
+
+## Añadido 06:35: ¿qué 2 runas sin Astrid? (Honour Spire sin Alloy, build Lich de Femboy)
+| Runas | DC | Frente a la mejor |
+|---|---|---|
+| **Assandra (+1 Spell) + Jiquani (+1 Curse)** | **8,26M** | — |
+| Assandra + Perfect Iron Rune (60% Spell Damage en bastón) | 7,57M | −8,4% |
+| Jiquani + Perfect Iron | 7,57M | −8,4% |
+| 2 × Perfect Iron | 6,88M | −16,8% |
+| Solo Assandra | 7,11M | −14,0% |
+| Solo Perfect Iron | 6,48M | −21,6% |
+Las runas de +1 nivel valen el doble que la Perfect Iron (~+16% frente a ~+6,5% cada una). La mejor combinación es Assandra + Jiquani.
+Script: estudios/infernalist/femboy_29dic/runas.py
