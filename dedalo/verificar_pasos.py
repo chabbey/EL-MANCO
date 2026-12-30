@@ -12,7 +12,7 @@ Pasos (lado = pre|suf|cualquiera):
   perfect_essence:LADO        Perfect/Corrupted Essence (raro; quita 1 al azar; crafteado)
   breach                      Essence of the Breach (joyería; quita 1 al azar; deja Fractured Item: marcas ANTES)
   astrid                      Astrid's Creativity (+1 crafteado; ocupa hueco de runa)
-  alloy:LADO                  Verisium Alloy (crafteado; con el lado lleno quita 1 al azar de ese lado)
+  alloy:LADO[:omen]           Verisium Alloy (crafteado; QUITA 1 al azar; con :omen = Crystallisation de ese lado)
   regal                       mágico → raro con 1 afijo
   exalt[:LADO]                Exalted (raro, añade 1). LADO = omen Sinistral/Dextral
   greater_exaltation_exalt    Omen of Greater Exaltation + Exalted (añade 2)
@@ -76,14 +76,16 @@ def paso(o, p):
         aviso.append("quita un prefijo AL AZAR (Omen of Sinistral Crystallisation); deja el objeto como Fractured Item: YA NO ADMITE MARCAS. Haz antes todas las Forgemarks y su reforja.")
         o.crafteado = True; o.fracturado = True
     elif op == "alloy":
-        # Verisium Alloy (afijo crafteado). Si su lado está lleno, quita uno AL AZAR de ese lado (nunca del otro).
-        lado = t[1]
+        # Verisium Alloy (crafteado, en RARO): como una Perfect Essence, QUITA UN AFIJO AL AZAR (de cualquier lado)
+        # y pone el suyo. Para proteger el otro lado: Omen of Sinistral/Dextral Crystallisation (alloy:LADO:omen).
+        lado = t[1]; omen = len(t) > 2 and t[2] == "omen"
         if o.rareza != "rare": raise ValueError("Alloy solo sobre RARO")
         if o.n_craft >= (2 if o.astrid else 1): raise ValueError("no caben más crafteados (1 por objeto; 2 con Astrid's Creativity)")
-        if o.libre(lado) == 0:
-            aviso.append(f"lado lleno: quita un {'prefijo' if lado=='pre' else 'sufijo'} AL AZAR antes de poner el suyo")
+        if omen:
+            if getattr(o, lado) == 0: raise ValueError("el omen de Crystallisation necesita un afijo de ese lado que quitar")
+            aviso.append(f"quita un {'prefijo' if lado=='pre' else 'sufijo'} AL AZAR (omen de Crystallisation de ese lado)")
         else:
-            poner(o, lado)
+            aviso.append("SIN OMEN quita un afijo AL AZAR DE CUALQUIER LADO (puede llevarse el crafteado de la esencia u otro bueno). Usa Omen of Sinistral/Dextral Crystallisation → alloy:LADO:omen")
         o.crafteado = True; o.n_craft += 1
     elif op == "astrid":
         # Astrid's Creativity (runa socket-bound): permite 1 afijo crafteado más. Necesita hueco de runa.

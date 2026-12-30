@@ -12,7 +12,7 @@ Precios poe.ninja 29/12 18:20 (1 div = 373 ex). Trade2 18:20.
 ## Plan (verificar_pasos: VÁLIDO)
 1. Omen of Sinistral Necromancy + Omen of the Liege + Omen of Abyssal Echoes + Preserved Jawbone → «Gain (40-50)% of Damage as Extra Chaos Damage» (Amanamu). Motor: 74,9% con Echoes (Rango, pesos iguales).
    Falla → Omen of Light + Orb of Annulment (quita solo el desecrado) y repetir.
-2. Transcendent Alloy (sufijos llenos: quita 1 sufijo al azar, los 3 son basura) → (39-47)% Cast Speed + (11-16)% extra Cold (crafteado).
+2. Omen of Dextral Crystallisation + Transcendent Alloy (quita 1 sufijo al azar; los 3 son basura). SIN omen puede quitar un prefijo (corrección 30/12) → (39-47)% Cast Speed + (11-16)% extra Cold (crafteado).
 3. Runas: Perfect Iron Rune + Hedgewitch Assandra's Rune of Wisdom.
 Coste: ~30,5 div (base 25 + ~3,3 omens/hueso/alloy + 2,1 runas). Si falla el desecrado: +~23 div por reintento.
 Sin Withered ni Curse Magnitudes (lotería, no se planifica).
