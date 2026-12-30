@@ -1,0 +1,50 @@
+ENCARGO DE MINOS PARA DÉDALO · 30/12/2026
+Piezas para pasar a la build Lich de FemboyFutaAsala (poe.ninja, cuenta tubbbao-2539). PoB de referencia: pobs/ref/lich_femboyfutaasala_29dic.xml
+Se queda lo de Pablo: cinturón Invoking, Vertex (+5 Curse), Brimstone, Prism of Belief +2 y Heart of the Well.
+Medido con el motor PoB 0.28, que da exacto el daño y el EHP de poe.ninja. Estudio completo en estudios/infernalist/transicion_femboy_29dic.md.
+
+Necesito de Dédalo, para cada pieza:
+- ¿Craftear o comprar? Si es craftear: pasos, materiales, probabilidades (Rango) y coste en div con precios del día.
+- ¿Qué mods son imprescindibles y cuáles se pueden rebajar sin perder mucho? Minos lo mide si hace falta.
+
+1) ANILLOS (los dos)
+ a. Kalandra's Touch (único, «Reflects opposite Ring»): solo compra. 56 div en poe.ninja (29/12).
+ b. Gold Ring, ilvl 83:
+    Implícito: 14% Rarity of Items found.
+    Explícitos: 48% increased Chaos Damage · +178 to maximum Mana · +16% to all Elemental Resistances · 69% increased Mana Regeneration Rate · 15% Rarity (crafteado).
+    Desecrado: Spells Gain 9% of Damage as extra Chaos Damage.
+    Trade 29/12: solo hay 1 con los cuatro mods clave, a 100 div; con menos mods, de 3 a 30.
+ En su build, cambiar estos dos por los anillos de Pablo cuesta −14,5% de daño y el fuego baja a 52. El motor puede no modelar bien el reflejo del Kalandra.
+
+2) AMULETO — Gold Amulet, ilvl 81
+    Implícito: 16% Rarity.
+    Explícitos: 63% increased Spell Damage · 30% increased Cast Speed · +17% to all Elemental Resistances.
+    Desecrado: 18% Rarity.
+    Fracturados: +4 to Level of all Spell Skills · +20% to Maximum Quality.
+    Anoint: Spaghettification.
+    Trade 29/12: 90–170 div (+4 Spell, SD, CS y resistencias). En su build, el amuleto de Pablo cuesta −9,9%.
+
+3) GUANTES — Sirenscale Gloves, ilvl 82
+    Explícitos: +46 to maximum ES · 99% increased ES · 31% increased Critical Hit Chance.
+    Desecrado: +15% to Fire and Chaos Resistances.
+    Fracturados: 18–24 Physical Damage to Attacks (no sirve) · 16% Rarity.
+    Runa: destruye los engastes de aumento y crea un ENGASTE DE JOYA. Lleva el zafiro Entropy Ruin: 16% Chaos Damage, 30% maximum ES, 8% faster Curse Activation.
+    Trade 29/12: guantes de ES con ese engaste, 0,2–0,4 div. Zafiro de caos con ES, 16–26 div.
+    En su build, los Opulent de Pablo cuestan −13,5% de daño y −3.706 de EHP, sobre todo por el engaste.
+
+4) PECHERA — Vile Robe, ilvl 82
+    Explícitos: +92 to maximum ES · 110% increased ES · +40% Lightning Res · +26% Chaos Res · 27% ES Recharge Rate.
+    Desecrados: +30 to maximum ES · 41% increased ES.
+    Runas: 40% increased Armour, Evasion and ES · +18% Fire Res · Bonded: +60 Life · Bonded: +60 Mana.
+    Trade 29/12, parecidos: 1–5 div.
+
+5) BOTAS — Bound Sandals, ilvl 82
+    Explícitos: 35% Movement Speed · +58 to maximum ES · +43% Cold Res.
+    Desecrado: 94% increased ES.
+    Fracturado: Immune to Chill.
+    Crafteado: 60% increased effect of Socketed Augment Items.
+    Runas: 8% Movement Speed · 16% MS on Low Life · Bonded: 16% Cooldown Recovery.
+    Trade 29/12, parecidos: ~1 div.
+
+Antes de dar cualquier plan, confirma las mecánicas con la versión actual (1.0.1): desecrar, fracturar, la runa de engaste de joya, Bonded…
+Minos no recomienda comprar nada hasta tener tu respuesta.
