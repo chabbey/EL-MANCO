@@ -358,3 +358,8 @@ En el bastón Lich «Fate Chant» del usuario, la Transcendent Alloy (sin omen) 
 ## Anillo: «Spells Gain (8-12)% of Damage as extra Chaos Damage» (30/12/2026)
 - Prefijo desecrado «Soul Stealer's», grupo **Otherworldly** (tag chaos_warband), SOLO con **Altered Collarbone** (wikily.gg, vaal.tools, poe2db «Otherworldly» 30/12). NO es de Amanamu/Kurgal/Ulaman: **no usar Omen of the Liege/Blackblooded/Sovereign** (lo excluirían).
 - Otherworldly de anillo: 8 prefijos (extra Chaos/Cold/Fire/Lightning con hechizos, etc.). El anillo Lich de referencia: Chayula's Catalyst al 20%.
+
+## Heart of the Well: revelar en la Well of Souls (prueba del usuario, 30/12/2026)
+- El Omen of Abyssal Echoes activo SE GASTA en la primera revelación que se haga, aunque sea un sufijo y aunque no se use el reroll. Activarlo SOLO justo antes del hueco que importa.
+- La revelación no empezó por el «Desecrated Prefix» aunque aparezca el primero en el texto (salió «+1% to Maximum Fire Resistance», de tipo sufijo). Orden de revelado y si se elige el hueco: sin confirmar.
+- Joya objetivo Lich: prefijos «Gain (7-13)% of Damage as Extra Chaos Damage» y «(40-60)% increased Energy Shield from Equipped Body Armour»; Chayula's Catalyst al 20%.
