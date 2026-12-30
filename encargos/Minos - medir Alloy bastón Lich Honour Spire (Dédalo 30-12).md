@@ -13,3 +13,6 @@ D) quita Curse Magnitudes: + ~43% Cast Speed, sin Curse Magnitudes (1/3).
 
 Pido: DPS de A, B, C y D en la build Lich (FemboyFutaAsala 29/12) y si el valor esperado (B+C+D)/3 supera a A.
 Si Astrid's no se pone (sin Alloy no hace falta), ¿qué 2 runas van mejor?
+
+## ACTUALIZACIÓN 06:30: el usuario descarta la Alloy (opción A).
+Solo queda: ¿qué 2 runas? Candidatas: Hedgewitch Assandra's Rune of Wisdom (+1 Spell), Jiquani's Soul Core of Malediction (+1 Curse, como Femboy), Perfect Iron Rune (60% Spell Damage). Y DPS de A sanctificado al 78% / 100% / 122% si da tiempo.
