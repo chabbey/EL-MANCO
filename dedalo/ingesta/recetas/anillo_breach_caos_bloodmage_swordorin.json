@@ -1,0 +1,100 @@
+{
+  "id": "anillo_breach_caos_bloodmage_swordorin",
+  "nombre": "Breach Ring de hechizos caos para Blood Mage Chaos Toads: T1 Cast Speed por Perfect Exalted + T1 Chaos Damage por Chaos + Collarbone (Swordorin)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=A6NTKoBv7CA",
+    "autor": "Swordorin (guía escrita exiletr.com/build/493, act. 26/12)",
+    "fecha": "2026-12-26",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Essence of the Breach y Breach Ring: 1.0.0 (Conquerors of Wraeclast). 1.0.1 (23/12) subió los 4 tiers bajos de daño elemental/caos en anillo (Darkened 24-28%) y, según el autor, hizo más común Cast Speed (no confirmado en las notas: Pendiente). 1.0.1 Hotfix 1-8 sin cambios de crafteo (poe2db 30/12). Vigente.",
+  "uso": "Blood Mage de hechizos de caos (Chaos Toads de Swordorin; anillo de 3M de daño según él). Para el Blood Mage del usuario: Condicional (Minos mide). También beneficio.",
+  "base": {
+    "tipo": "Breach Ring ilvl 82 (el autor insiste: ilvl 82 al comprar la base)",
+    "ilvl_min": 82,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "un mod fracturado útil (no se detalla en el vídeo)"
+    ]
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Calidad a 40% con catalizador (no hace falta 20% extra en Breach Ring) y Orb of Annulment para limpiar",
+      "materiales": [
+        "catalizador",
+        "Orb of Annulment"
+      ],
+      "busca": "base limpia con el fracturado",
+      "si_falla": "otra base",
+      "suerte": true,
+      "mecanica": "annul:anillo_breach_limpiar"
+    },
+    {
+      "n": 2,
+      "accion": "Omen (exaltación del lado sufijo, probablemente Omen of Dextral Exaltation) + Perfect Exalted Orb; si sale otro sufijo, Orb of Annulment (con omen de lado) y repetir",
+      "materiales": [
+        "Omen of Dextral Exaltation",
+        "Perfect Exalted Orb",
+        "Orb of Annulment"
+      ],
+      "busca": "#% increased Cast Speed T1",
+      "si_falla": "anular y repetir",
+      "suerte": true,
+      "mecanica": "perfect_exalt_sufijo:anillo_breach_cast_t1"
+    },
+    {
+      "n": 3,
+      "accion": "Chaos Orb con el prefijo libre hasta T1 de daño de caos; si no, quitar el prefijo malo con annul de prefijo y repetir",
+      "materiales": [
+        "Chaos Orb",
+        "Omen of Sinistral Annulment",
+        "Orb of Annulment"
+      ],
+      "busca": "#% increased Chaos Damage T1",
+      "si_falla": "repetir",
+      "suerte": true,
+      "mecanica": "chaos:anillo_breach_chaos_t1"
+    },
+    {
+      "n": 4,
+      "accion": "Preserved Collarbone (prefijo) buscando el mod desecrado de caos extra; repetir revelación si no sale",
+      "materiales": [
+        "Preserved Collarbone",
+        "Omen of Abyssal Echoes (opcional)"
+      ],
+      "busca": "mod desecrado de daño de caos extra (nombre exacto Pendiente)",
+      "si_falla": "Omen of Light + Annul o aceptar",
+      "suerte": true,
+      "mecanica": "desecrar_prefijo_collarbone:anillo_breach_caos"
+    },
+    {
+      "n": 5,
+      "accion": "Divine Orb para subir valores",
+      "materiales": [
+        "Divine Orb"
+      ],
+      "busca": "rolls altos",
+      "si_falla": "repetir",
+      "suerte": true,
+      "mecanica": "divine:anillo"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "#% increased Chaos Damage (T1)",
+      "desecrado de caos extra"
+    ],
+    "sufijos": [
+      "#% increased Cast Speed (T1)",
+      "resistencias"
+    ],
+    "otros": [
+      "Breach Ring 40% calidad"
+    ]
+  },
+  "valor_declarado_div": null,
+  "estado": "Condicional",
+  "notas": "Leído con subtítulos automáticos traducidos (turco→inglés) el 30/12: los nombres de omens y del desecrado no se dicen claro. Perfect Exalted a sufijo: ~7 intentos para 1 T1 Cast Speed (aprox; salieron Chaos Res, Dex x2, T2 Cast Speed, Fire Res). El autor: 'dicen que Cast Speed es más común tras el parche' (no confirmado). Casco del build: The Vertex con curse skills, crit y chaos res; amuleto: Spell Damage arriba y calidad máxima."
+}

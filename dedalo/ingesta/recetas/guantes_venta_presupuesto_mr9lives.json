@@ -1,0 +1,68 @@
+{
+  "id": "guantes_venta_presupuesto_mr9lives",
+  "nombre": "Guantes de ataque baratos en lote: Greater Transmute/Aug → Regal → Exalt → desecrar (Mr9Lives)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=l26iLzKjzdo",
+    "autor": "Mr9Lives",
+    "fecha": "2026-12-30",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Greater Transmute/Augment, Regal, Exalted y huesos: sin cambios en 1.0.1 ni hotfixes 1-8 (poe2db 30/12). Grabado 28-29/12. Vigente.",
+  "uso": "Solo beneficio (guantes de ataque). No sirve a las builds del usuario (hechizos).",
+  "base": {
+    "tipo": "guantes normales ilvl 75-79 (también Exceptional)",
+    "ilvl_min": 75,
+    "rareza": "normal",
+    "afijos_entrada": []
+  },
+  "pasos": [
+    {
+      "n": 1,
+      "accion": "Greater Orb of Transmutation + Greater Orb of Augmentation a todo el lote",
+      "materiales": [
+        "Greater Orb of Transmutation",
+        "Greater Orb of Augmentation"
+      ],
+      "busca": "Adds # to # Physical/elemental Damage to Attacks, #% increased Attack Speed, #% increased Critical Hit Chance, +# to Level of all Melee Skills",
+      "si_falla": "apartar",
+      "suerte": true,
+      "mecanica": "greater_transmute_aug:guantes_ataque"
+    },
+    {
+      "n": 2,
+      "accion": "Ordenar; Regal Orb solo a los buenos, Exalted Orb a los que mejoran",
+      "materiales": [
+        "Regal Orb",
+        "Exalted Orb"
+      ],
+      "busca": "más líneas de ataque",
+      "si_falla": "vender barato",
+      "suerte": true,
+      "mecanica": "regal_exalt:guantes_ataque"
+    },
+    {
+      "n": 3,
+      "accion": "Desecrar los llenos, tasar y listar todo",
+      "materiales": [
+        "hueso de guantes"
+      ],
+      "busca": "mod desecrado de ataque",
+      "si_falla": "listar igual",
+      "suerte": true,
+      "mecanica": "desecrar:guantes_ataque"
+    }
+  ],
+  "resultado": {
+    "prefijos": [
+      "daño añadido a ataques"
+    ],
+    "sufijos": [
+      "Attack Speed / Critical Hit Chance"
+    ],
+    "otros": []
+  },
+  "valor_declarado_div": 16,
+  "estado": "Rango",
+  "notas": "Su lote (sin golpes grandes): ~2,5 div gastados, tasado 15-18 div (pedido, no venta). Dice que los mejores pares se listan a 500+ div (pedido). Sin conteos de intentos."
+}
