@@ -11,6 +11,7 @@ Pasos (lado = pre|suf|cualquiera):
   greater_essence:LADO        Greater Essence (solo mágico → raro; afijo crafteado)
   perfect_essence:LADO        Perfect/Corrupted Essence (raro; quita 1 al azar; crafteado)
   breach                      Essence of the Breach (joyería; quita 1 al azar; deja Fractured Item: marcas ANTES)
+  astrid                      Astrid's Creativity (+1 crafteado; ocupa hueco de runa)
   alloy:LADO                  Verisium Alloy (crafteado; con el lado lleno quita 1 al azar de ese lado)
   regal                       mágico → raro con 1 afijo
   exalt[:LADO]                Exalted (raro, añade 1). LADO = omen Sinistral/Dextral
@@ -34,6 +35,7 @@ class Obj:
         s.clase = CLASE[a.clase]; s.rareza = a.rareza; s.ilvl = a.ilvl
         s.pre = a.pre; s.suf = a.suf; s.crafteado = a.crafteado; s.desecrado = a.desecrado
         s.fracturado = a.fracturado; s.vaal = a.vaal; s.marcas = 0; s.reforjado = False
+        s.astrid = False; s.n_craft = 1 if a.crafteado else 0
         s.unico = a.rareza == "unique"
 
     def max(s):
@@ -61,7 +63,7 @@ def paso(o, p):
     if op == "greater_essence":
         if o.rareza != "magic": raise ValueError("Greater Essence solo sobre objeto MÁGICO (lo pasa a raro)")
         if o.crafteado: raise ValueError("ya tiene afijo crafteado (solo 1 por objeto; esencias cuentan)")
-        o.rareza = "rare"; poner(o, t[1] if len(t) > 1 else "cualquiera"); o.crafteado = True
+        o.rareza = "rare"; poner(o, t[1] if len(t) > 1 else "cualquiera"); o.crafteado = True; o.n_craft += 1
     elif op == "perfect_essence":
         if o.rareza != "rare": raise ValueError("Perfect/Corrupted Essence solo sobre RARO")
         if o.crafteado: raise ValueError("ya tiene afijo crafteado (solo 1 por objeto)")
@@ -77,12 +79,17 @@ def paso(o, p):
         # Verisium Alloy (afijo crafteado). Si su lado está lleno, quita uno AL AZAR de ese lado (nunca del otro).
         lado = t[1]
         if o.rareza != "rare": raise ValueError("Alloy solo sobre RARO")
-        if o.crafteado: raise ValueError("ya tiene afijo crafteado (solo 1 por objeto; Alloys cuentan)")
+        if o.n_craft >= (2 if o.astrid else 1): raise ValueError("no caben más crafteados (1 por objeto; 2 con Astrid's Creativity)")
         if o.libre(lado) == 0:
             aviso.append(f"lado lleno: quita un {'prefijo' if lado=='pre' else 'sufijo'} AL AZAR antes de poner el suyo")
         else:
             poner(o, lado)
-        o.crafteado = True
+        o.crafteado = True; o.n_craft += 1
+    elif op == "astrid":
+        # Astrid's Creativity (runa socket-bound): permite 1 afijo crafteado más. Necesita hueco de runa.
+        if o.astrid: raise ValueError("Astrid's ya puesta (limitada a 1)")
+        o.astrid = True
+        aviso.append("ocupa un hueco de runa (Artificer's Orb si no hay)")
     elif op == "regal":
         if o.rareza != "magic": raise ValueError("Regal solo sobre mágico")
         o.rareza = "rare"; poner(o, "cualquiera")
