@@ -108,3 +108,4 @@ Vale para todos los agentes.
 2. Cada archivo de conocimiento lleva arriba una línea «Versión comprobada: X.Y.Z (fecha)».
 3. **En cada parche nuevo** (también hotfixes), se leen las notas y se revisan todos los archivos de `conocimiento/`: lo que cambie se corrige, lo que no se pueda comprobar se marca «Pendiente de revisar en X.Y.Z». Se apunta la revisión en el Registro común.
 4. Lo que venga de versiones anteriores se marca con su versión y no se da como vigente sin comprobar.
+11. **(Usuario, 30/12) «Hablas sin saber».** Cada paso que gaste currency va marcado **[Confirmado]** (fuente o prueba del usuario) o **[Sin confirmar]**. Si un paso que gasta está sin confirmar, se dice ANTES y se propone la forma de comprobarlo sin gastar (o gastando lo mínimo). Nada de «probablemente» en un paso que gasta.
