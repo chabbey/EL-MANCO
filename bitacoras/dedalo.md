@@ -142,3 +142,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 3 fichas nuevas (botas_cooldown_infernalist_rxmoon, cetro_minion_resina_forja_mostlyhuman, arma_doble_fractura_marca_exileatlas), 6 observaciones, 14 fuentes. 1.0.1 Hotfix 6 (29/12) sin crafteo.
 - Estado: hecho. Pendiente que Minos diga si Cooldown Recovery sirve al Infernalist.
 - Lección: la búsqueda de YouTube ordenada por fecha (sp=CAISBAgCEAE%3D) saca vídeos de hace horas que los buscadores aún no tienen.
+
+### 2026-12-30 09:31 · Barrido de la red (mañana, programado)
+- Contexto: barrido programado. Navegador integrado disponible (YouTube y poe2db); WebFetch limitado por cuota.
+- Resultado: 1.0.1 Hotfix 7 y 8 sin crafteo. 1 fuente con datos nuevos (廃人ゲーマー攻略部: Spirit T2+ 3/104, T1 1/104 en el ciclo de amuleto), 1 resumen (exilebrief), 6 descartes y 1 pendiente. No hay recetas nuevas: se actualiza `amuleto_3_spirit_ciclo_esencia` (omen de Crystallisation por la regla 10).
+- Estado: contradicción Alloy-lado anotada como Condicional, con una prueba barata propuesta.
+- Lección: separar «Spirit de cualquier tier» de «Spirit T2+» en las observaciones.
