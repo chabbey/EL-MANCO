@@ -355,3 +355,6 @@ En el bastón Lich «Fate Chant» del usuario, la Transcendent Alloy (sin omen) 
 - **MmoGah (30/12, 1.0)** repite la receta del anillo de 4 resistencias con Omen of the Sovereign (ficha `anillo_res_doble_sovereign_exilebrief`). Sus 75/60/50% por pareja son estimaciones, no intentos: no se suman.
 - Descartadas por versión vieja o por no ser crafteo: Lightning Arrow (0.3), Expedition crafting (0.5, retirado), varita +7 (0.5), Mageblood (explicación), game8 0.2.1 y lista Vaal.
 - YouTube: 5 vídeos nuevos de guías 1.0 (tZzZnRM63Fc, 6U_ZnZHfQks, DHJ4cakTrwQ, T-y5AQOv1BI, 5FQFzJffOYE) sin leer: límite de peticiones y control anti-bot; no había navegador integrado. Por los títulos parecen guías generales para principiantes. Quedan para el próximo barrido.
+## Anillo: «Spells Gain (8-12)% of Damage as extra Chaos Damage» (30/12/2026)
+- Prefijo desecrado «Soul Stealer's», grupo **Otherworldly** (tag chaos_warband), SOLO con **Altered Collarbone** (wikily.gg, vaal.tools, poe2db «Otherworldly» 30/12). NO es de Amanamu/Kurgal/Ulaman: **no usar Omen of the Liege/Blackblooded/Sovereign** (lo excluirían).
+- Otherworldly de anillo: 8 prefijos (extra Chaos/Cold/Fire/Lightning con hechizos, etc.). El anillo Lich de referencia: Chayula's Catalyst al 20%.
