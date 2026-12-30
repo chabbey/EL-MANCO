@@ -30,4 +30,4 @@ Generado con poe2.re/waystone (datos parche 1.0.1.2.2), cliente en inglés. Resa
   tes = Monster Damage Penetrates #% Elemental Resistances · f l = Players have #% less Recovery Rate of Life and Energy Shield
   ses = #% less effect of Curses on Monsters · % ma = -#% maximum Player Resistances · sk = Players gain #% reduced Flask Charges
 - Estricta: "!tes|f l|ses|% ma|sk|wn|emp"  (+ wn = less Cooldown Recovery Rate, emp = periodically Cursed with Temporal Chains)
-Sin probar en juego.
+Probado en juego por el usuario el 30/12/2026: FUNCIONA (pegar en el buscador del alijo, Ctrl+F, con comillas). Vale también para la Lich.
