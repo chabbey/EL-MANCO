@@ -1,0 +1,116 @@
+{
+ "id": "amuleto_oro_mas3_sufijos_primero_unstoppable",
+ "nombre": "Gold Amulet +3 skills con Spirit fracturado: sufijos primero (Xoph's + Dextral Exalt, desecrado Dextral), prefijos con Breach + Carapace 40% (Unstoppablebtw, adaptado a 1.0 por guides-factory)",
+ "fuente": {
+  "url": "https://guides-factory.com/guides/poe2-amulet-crafting-guide",
+  "autor": "guides-factory (sobre vídeo ruso de Unstoppablebtw, agosto 2026)",
+  "fecha": "2026-12-30",
+  "version": "0.5 (vídeo) adaptado a 1.0.0/1.0.1",
+  "tipo": "guia escrita"
+ },
+ "barrido": "Vídeo de 0.5 (Runes of Aldur). En 1.0.0 (11/12): Essence of the Breach pone el +20% Maximum Quality FRACTURADO (ya en CONOCIMIENTO: no se puede quitar, ocupa un prefijo para siempre); Fracturing Orb pide 4 mods fracturables (no cuentan desecrados); Cast Speed T1 de joyería 21-24% (antes 25-28). 1.0.1 y hotfixes 1-9 sin cambios de crafteo de joyería (poe2db 31/12). El paso de 0.5 «Perfect Chaos + Whittling quita el mod de esencia» YA NO VALE en 1.0.",
+ "uso": "Beneficio (amuletos +3 proyectil/melee/hechizo para vender). Para el Blood Mage solo como referencia (+3 hechizos); no es plan.",
+ "base": {
+  "tipo": "Gold Amulet ilvl 80-81 con +47-50 Spirit fracturado (y mejor ya con +3 de cualquier tipo). Evitar ilvl 82 (res T1 nivel 82 bloquea a Whittling)",
+  "ilvl_min": 80,
+  "rareza": "rara",
+  "afijos_entrada": [
+   "{fractured} +47-50 to Spirit"
+  ]
+ },
+ "pasos": [
+  {
+   "n": 1,
+   "accion": "Si no trae +3: Chaos Orb hasta el primer +3 de cualquier tipo",
+   "materiales": [
+    "Chaos Orb"
+   ],
+   "busca": "+3 to Level of all Projectile/Melee/Spell Skills",
+   "si_falla": "seguir",
+   "suerte": true,
+   "mecanica": "chaos:amuleto_oro_+3_cualquiera"
+  },
+  {
+   "n": 2,
+   "accion": "Xoph's Catalyst a 20% + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Perfect Exalted Orb",
+   "materiales": [
+    "Xoph's Catalyst",
+    "Omen of Catalysing Exaltation",
+    "Omen of Dextral Exaltation",
+    "Perfect Exalted Orb"
+   ],
+   "busca": "+#% to all Elemental Resistances",
+   "si_falla": "Greater Chaos Orb + Omen of Whittling para quitar el sufijo malo (ojo: si es nivel ≥75, Whittling quita el +3)",
+   "suerte": true,
+   "mecanica": "exalt_catalizado:amuleto_allres"
+  },
+  {
+   "n": 3,
+   "accion": "Omen of Dextral Necromancy + Ancient Collarbone → Well of Souls (Omen of Abyssal Echoes para rehacer opciones)",
+   "materiales": [
+    "Omen of Dextral Necromancy",
+    "Ancient Collarbone",
+    "Omen of Abyssal Echoes"
+   ],
+   "busca": "Critical Damage Bonus/Critical Hit Chance/Quality of all Skills/Rarity",
+   "si_falla": "Omen of Light + Orb of Annulment y repetir",
+   "suerte": true,
+   "mecanica": "desecrar:amuleto_sufijo_util"
+  },
+  {
+   "n": 4,
+   "accion": "Omen of Sinistral Crystallisation + Essence of the Breach (prefijo → +20% Maximum Quality fracturado); Carapace Catalyst a 40%",
+   "materiales": [
+    "Omen of Sinistral Crystallisation",
+    "Essence of the Breach",
+    "Carapace Catalyst"
+   ],
+   "busca": "",
+   "si_falla": "",
+   "suerte": false
+  },
+  {
+   "n": 5,
+   "accion": "Último prefijo: % Energy Shield; si sale basura, Omen of Sinistral Crystallisation + Perfect Essence of Enhancement NO es posible tras el Breach (un solo mod crafteado): usar Exalt/Annul",
+   "materiales": [
+    "Exalted Orb",
+    "Orb of Annulment"
+   ],
+   "busca": "#% increased maximum Energy Shield",
+   "si_falla": "",
+   "suerte": true,
+   "mecanica": "exalt:amuleto_prefijo_es"
+  },
+  {
+   "n": 6,
+   "accion": "Divine Orb, Omen of the Blessed, anoint; Divine Orb + Omen of Sanctification al final",
+   "materiales": [
+    "Divine Orb",
+    "Omen of the Blessed",
+    "Omen of Sanctification"
+   ],
+   "busca": "+3 → +4/+5 al santificar",
+   "si_falla": "",
+   "suerte": true,
+   "mecanica": "santificar:amuleto_+3"
+  }
+ ],
+ "resultado": {
+  "prefijos": [
+   "{fractured} Spirit",
+   "{fractured} +20% Maximum Quality",
+   "% Energy Shield"
+  ],
+  "sufijos": [
+   "+3 skills",
+   "all Elemental Resistances",
+   "desecrado útil"
+  ],
+  "otros": [
+   "calidad 40%"
+  ]
+ },
+ "valor_declarado_div": 730,
+ "estado": "Condicional",
+ "notas": "Ventas del creador en 0.5 (no 1.0): +3 proyectil 730 div; melee +3→+5 santificado 1450 div. Presupuesto ~1000 div. Cifras de 0.5: +3 cualquiera 500-700 Chaos de media (dice), específico 1000-1500; en directo 1 en ~60. Desecración útil ~10 intentos a ~14 div cada uno. Ojo: el paso 5 de la guía (Perfect Essence of Enhancement tras el Breach) choca con la regla de un mod crafteado; la propia guía lo admite. Sirve como ruta de venta, no comprobada en 1.0 por nadie con intentos."
+}

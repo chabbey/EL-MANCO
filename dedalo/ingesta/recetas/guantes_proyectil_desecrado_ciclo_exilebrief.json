@@ -1,0 +1,119 @@
+{
+ "id": "guantes_proyectil_desecrado_ciclo_exilebrief",
+ "nombre": "Guantes +2 Projectile Skills: Kolr's Hunt + Fracturing Orb al prefijo de daño + ciclo de desecración (exilebrief / XTheFarmerX)",
+ "fuente": {
+  "url": "https://www.youtube.com/watch?v=DCJAvmsTORw",
+  "autor": "exilebrief (método de XTheFarmerX, vídeo nMAnCiIoKEo)",
+  "fecha": "2026-12-30",
+  "version": "1.0.1",
+  "tipo": "video (descripción con pasos; subtítulos bloqueados el 31/12)"
+ },
+ "barrido": "Kolr's Hunt, Fracturing Orb (4 mods en 1.0), Incurable Hide/Reforging Bench (1.0.0, 11/12), Omen of Dextral Necromancy y Well of Souls (desecración desde 0.3.0). 1.0.1 y hotfixes 1-9 (poe2db 31/12) sin cambios en estos objetos. Vigente. Que +2 to Level of all Projectile Skills salga como sufijo desecrado en guantes lo dicen exilebrief y XTheFarmerX: Condicional hasta verlo en poe2db/juego.",
+ "uso": "Solo beneficio (guantes de proyectiles: Spark, Ice Shot, Lightning Arrow). No sirve a las builds del usuario.",
+ "base": {
+  "tipo": "guantes blancos de 2 sockets, ilvl 75+",
+  "ilvl_min": 75,
+  "rareza": "normal",
+  "afijos_entrada": []
+ },
+ "pasos": [
+  {
+   "n": 1,
+   "accion": "Engastar Kolr's Hunt (~0,5 div)",
+   "materiales": [
+    "Kolr's Hunt"
+   ],
+   "busca": "",
+   "si_falla": "",
+   "suerte": false
+  },
+  {
+   "n": 2,
+   "accion": "Sacar dos líneas buenas: prefijo de daño alto y una resistencia",
+   "materiales": [
+    "Orb of Transmutation",
+    "Orb of Augmentation",
+    "Regal Orb"
+   ],
+   "busca": "prefijo de daño T1-T2 + resistencia",
+   "si_falla": "repetir en otra base",
+   "suerte": true,
+   "mecanica": "basico:guantes_proyectil_2lineas"
+  },
+  {
+   "n": 3,
+   "accion": "Dos sufijos basura y Incurable Hide (~6 chaos) sobre ambos",
+   "materiales": [
+    "Exalted Orb",
+    "Incurable Hide"
+   ],
+   "busca": "4 mods para poder fracturar",
+   "si_falla": "",
+   "suerte": false
+  },
+  {
+   "n": 4,
+   "accion": "Fracturing Orb (~3,7 div): 1 de 4 fractura la línea de daño; luego Reforging Bench",
+   "materiales": [
+    "Fracturing Orb"
+   ],
+   "busca": "daño fracturado",
+   "si_falla": "segunda base (calculan 2 pares por guante terminado)",
+   "suerte": true,
+   "mecanica": "fracturing_orb:guantes_4mods"
+  },
+  {
+   "n": 5,
+   "accion": "Chaos Orb hasta tener los tres prefijos buenos",
+   "materiales": [
+    "Chaos Orb"
+   ],
+   "busca": "3 prefijos de daño",
+   "si_falla": "seguir",
+   "suerte": true,
+   "mecanica": "chaos:guantes_proyectil_prefijos"
+  },
+  {
+   "n": 6,
+   "accion": "Omen of Dextral Necromancy (~3,5 chaos) + Preserved Rib (~0,25 chaos) → Well of Souls",
+   "materiales": [
+    "Omen of Dextral Necromancy",
+    "Preserved Rib"
+   ],
+   "busca": "+2 to Level of all Projectile Skills (desecrado)",
+   "si_falla": "paso 7",
+   "suerte": true,
+   "mecanica": "desecrar:guantes_proyectil_+2"
+  },
+  {
+   "n": 7,
+   "accion": "Sin +2: Perfect Essence of Opulence o Grounding (<0,5 chaos) para quitar un mod y volver al paso 6",
+   "materiales": [
+    "Perfect Essence of Opulence",
+    "Perfect Essence of Grounding"
+   ],
+   "busca": "liberar el hueco desecrado",
+   "si_falla": "",
+   "suerte": true,
+   "mecanica": "perfect_essence:guantes_quitar_mod"
+  }
+ ],
+ "resultado": {
+  "prefijos": [
+   "daño (fracturado)",
+   "daño",
+   "daño"
+  ],
+  "sufijos": [
+   "+2 to Level of all Projectile Skills",
+   "resistencia",
+   "esencia"
+  ],
+  "otros": [
+   "Kolr's Hunt"
+  ]
+ },
+ "valor_declarado_div": 98,
+ "estado": "Condicional",
+ "notas": "Probabilidad de +2 por intento: 1/55 según XTheFarmerX; exilebrief la recalcula con pesos de poe2db en 1/50-1/57 (Calculado por ellos, no son intentos reales). Coste por intento ~4 chaos. Coste estimado ~50 div por par terminado (contando 2 bases por la Fracturing Orb). Venta de 98 div de un par también runeforjado (XTheFarmerX/SaVeQ, 23-25/12). Precios de exilebrief 30/12 (1 div ≈ 14 chaos ≈ 370 ex). Dudas: (a) la Perfect Essence quita un mod al azar; sin Omen of Dextral Crystallisation puede tocar un prefijo; (b) ¿la esencia ocupa el único mod crafteado y entonces el ciclo solo vale una vez? Pendiente de verlo en el vídeo."
+}

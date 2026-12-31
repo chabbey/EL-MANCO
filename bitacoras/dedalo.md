@@ -154,3 +154,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: sin parche nuevo (1.0.1 Hotfix 8, 1.0.2 en 404). 2 fichas nuevas (`anillo_breach_caos_bloodmage_swordorin`, `guantes_venta_presupuesto_mr9lives`), 2 observaciones (Chaos a +2 proj con Kolr's Hunt 1/565; Perfect Exalt a T1 Cast Speed en Breach Ring ~1/7 aprox). 20 fuentes anotadas (4 ingeridas, 1 duplicada, 8 descartadas, 7 pendientes).
 - Estado: el anillo de Swordorin es Condicional para el Blood Mage (omens y desecrado sin confirmar; Minos mide).
 - Lección: `fetch` de /results y /watch desde youtube.com funciona y ahorra navegaciones; tras ~4 seguidos YouTube corta.
+
+### 2026-12-31 09:31 · Barrido de la red (mañana, programado)
+- Contexto: barrido programado. Navegador integrado (poe2db, YouTube, note.com, guides-factory) + WebSearch.
+- Resultado: 1.0.1 Hotfix 9 sin crafteo. 2 fichas nuevas (`guantes_proyectil_desecrado_ciclo_exilebrief`, `amuleto_oro_mas3_sufijos_primero_unstoppable`), 2 observaciones aprox (de 0.5), 17 fuentes anotadas (2 ingeridas, 1 duplicada, 4 pendientes, 9 descartadas, 1 parche).
+- Estado: hecho. Nada nuevo para las builds del usuario.
+- Lección: hoy YouTube devuelve timedtext vacío y get_transcript 400 (FAILED_PRECONDITION); no insistir, anotar como pendiente.

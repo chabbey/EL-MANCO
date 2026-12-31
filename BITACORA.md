@@ -290,3 +290,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-30 · Minos · Regex alijo waystones probado en juego: funciona (también para Lich) · filtros/FILTERBLADE.md
 - 2026-12-30 20:31 · Dédalo · barrido de la red (noche) · sin parche nuevo (1.0.1 Hotfix 8); 2 recetas: Breach Ring de caos para Blood Mage (Swordorin, T1 Cast Speed ~1/7 aprox, Condicional) y guantes de ataque en lote (Mr9Lives, beneficio); +2 proj por Chaos con Kolr's Hunt 1/565 · dedalo/CONOCIMIENTO.md
 - 2026-12-31 · Minos · Estudio Infernalist elemental SleepyCatMEOW (validado exacto vs poe.ninja); no compensa frente a la Lich actual · estudios/infernalist/sleepycat_31dic/ESTUDIO.md
+- 2026-12-31 · Dédalo · barrido de la red (mañana) · 1.0.1 Hotfix 9 sin crafteo; 2 fichas nuevas de beneficio (guantes +2 proj por desecración, Gold Amulet +3 sufijos primero), nada para las builds · dedalo/ingesta/fuentes.csv
