@@ -292,3 +292,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-31 · Minos · Estudio Infernalist elemental SleepyCatMEOW (validado exacto vs poe.ninja); no compensa frente a la Lich actual · estudios/infernalist/sleepycat_31dic/ESTUDIO.md
 - 2026-12-31 · Dédalo · barrido de la red (mañana) · 1.0.1 Hotfix 9 sin crafteo; 2 fichas nuevas de beneficio (guantes +2 proj por desecración, Gold Amulet +3 sufijos primero), nada para las builds · dedalo/ingesta/fuentes.csv
 - 2026-12-31 · Minos · Estudio Lich Eviscerate sin Mageblood (mudabottttt), validado exacto; Atziri's Communion imprescindible (~290 div) · estudios/lich/eviscerate_muda_31dic/ESTUDIO.md
+- 2026-12-31 · Minos · Pedido a Dédalo: crafteo y precio estimado de los raros de la Lich Eviscerate (mudabottttt) · encargos/Dédalo - PEDIDO crafteo piezas Lich Eviscerate (Minos 31-12).md
