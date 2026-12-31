@@ -28,3 +28,13 @@ Motor 0.28 validado exacto contra poe.ninja: Eviscerate 22.206.891, EHP 43.876, 
 ## Raros
 - Guantes con +2 a habilidades melee: baratos (desde 1 exalted).
 - Amuleto (+3 melee, +45 spirit, +100 vida) y peto (+55 spirit): sin anuncios con esos filtros; pendiente.
+
+## Variante Blood Mage (Minos, 31-12)
+Mismo equipo, gemas y árbol de muda; solo cambia la ascendencia (8 puntos). Motor PoB2 0.28.
+| Ascendencia | DPS Eviscerate | EHP |
+|---|---|---|
+| Lich (muda) | 22,21M | 43.876 |
+| Blood Mage: Crimson Power + Whispers of the Flesh + Blood Barbs | 17,55M (−20,9%) | 39.501 |
+| Blood Mage: Sanguine Tides + Whispers + Blood Barbs | 17,55M | 36.512 |
+Sanguimancy hace que Eviscerate cueste 302 de vida por uso (más 214 de maná), con 790 de vida sin reservar (Atziri's Communion reserva vida). El motor no mide si eso se sostiene.
+poe.ninja: 21 Blood Mage con Eviscerate sin Mageblood/Headhunter; el mejor da 5,9M con 24k EHP.

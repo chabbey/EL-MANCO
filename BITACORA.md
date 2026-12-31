@@ -294,3 +294,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-31 · Minos · Estudio Lich Eviscerate sin Mageblood (mudabottttt), validado exacto; Atziri's Communion imprescindible (~290 div) · estudios/lich/eviscerate_muda_31dic/ESTUDIO.md
 - 2026-12-31 · Minos · Pedido a Dédalo: crafteo y precio estimado de los raros de la Lich Eviscerate (mudabottttt) · encargos/Dédalo - PEDIDO crafteo piezas Lich Eviscerate (Minos 31-12).md
 - 2026-12-31 20:31 · Dédalo · barrido de la red (noche) · sin parche nuevo (1.0.1 Hotfix 9); 2 fichas de beneficio: cinturones Sevira en lote (Mattjestic, Legacy 3/22 aprox; acumulado 9/346 = 2,6%) y guantes +2 melee (SaVeQ, fractura 1/6 aprox); nada para las builds · dedalo/CONOCIMIENTO.md
+- 2026-12-31 · Minos · Blood Mage Eviscerate (equipo de muda) · 17,55M/39,5k vs Lich 22,2M/43,9k; coste de vida 302/uso · estudios/lich/eviscerate_muda_31dic/ESTUDIO.md
