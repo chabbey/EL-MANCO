@@ -160,3 +160,8 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: 1.0.1 Hotfix 9 sin crafteo. 2 fichas nuevas (`guantes_proyectil_desecrado_ciclo_exilebrief`, `amuleto_oro_mas3_sufijos_primero_unstoppable`), 2 observaciones aprox (de 0.5), 17 fuentes anotadas (2 ingeridas, 1 duplicada, 4 pendientes, 9 descartadas, 1 parche).
 - Estado: hecho. Nada nuevo para las builds del usuario.
 - Lección: hoy YouTube devuelve timedtext vacío y get_transcript 400 (FAILED_PRECONDITION); no insistir, anotar como pendiente.
+
+## 2026-12-31 noche · Barrido programado
+- Contexto: segundo barrido del día. poe2db en el navegador integrado (WebFetch bloqueado); YouTube por ytInitialData; subtítulos OK con el método del 21/12.
+- Resultado: sin parche nuevo (Hotfix 9). 2 fichas: cinturones Sevira en lote (Mattjestic; Legacy 9/346 acumulado) y guantes +2 melee (SaVeQ). 13 URLs a fuentes.csv.
+- Estado: hecho. Lección: los subtítulos vuelven a funcionar si se pulsa el botón de subtítulos después de saltar el anuncio.

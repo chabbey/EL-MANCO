@@ -1,0 +1,29 @@
+{
+  "id": "cinturon_legacy_sevira_lote_mattjestic",
+  "nombre": "Cinturones baratos en lote con Bloodvial of Sevira (buscar Mage's Legacy) + doble corrupción y Orb of Sacrifice (Mattjestic Life)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=sqLKSn9OUh8",
+    "autor": "Mattjestic Life",
+    "fecha": "2026-12-31",
+    "version": "1.0.1",
+    "tipo": "video (subtítulos automáticos en inglés leídos el 31/12)"
+  },
+  "barrido": "Bloodvial of Sevira: nueva de 1.0.0 (11/12). poe2db 27/12: «Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt», Minimum Modifier Level 65. Leídas en poe2db 31/12 (noche) todas las notas hasta 1.0.1 Hotfix 9: nada cambia Sevira, Bloodmarks, Essence of Insanity ni Orb of Sacrifice. Version_1.0.2 da 404. El banco de reforja (Fortune bench) se desbloquea en el Acto 1 (habitación oculta con palanca; según el autor).",
+  "uso": "Beneficio. Para el Infernalist del usuario: igual que cinturon_legacy_sevira_mazbro (Condicional, Minos). Para el Blood Mage: no aplica salvo que Minos pida un Legacy concreto.",
+  "base": {
+    "tipo": "Belt raro con 2 sufijos buenos y 1 flojo (Strength/vida/armadura + resistencia ≥40 o caos ≥20 en su filtro)",
+    "ilvl_min": 65,
+    "rareza": "rare",
+    "afijos_entrada": [],
+    "nota": "Comprar por debajo de 1 div (él pagó 5-10 chaos o 60-100 exalted por cinturón). Sin corromper y sin Bloodmark ya puesto; un mod crafteado impide la doble corrupción según él."
+  },
+  "pasos": [
+    {"n": 1, "accion": "Bloodvial of Sevira sobre el sufijo flojo de cada cinturón y reforjar todos", "materiales": ["Bloodvial of Sevira (~8-9 chaos, autor 31/12)"], "busca": "Mage's Legacy (Legacy of Bismuth/Ruby/Sapphire/Quicksilver/Granite/Diamond...)", "si_falla": "vender tal cual o pasar al paso 2", "suerte": true, "mecanica": "bloodvial_sevira:cinturon"},
+    {"n": 2, "accion": "Los que no valen: Essence of Insanity para doble corrupción (puede tapar un mod bueno)", "materiales": ["Essence of Insanity (10-15 exalted, autor)"], "busca": "dos encantamientos corruptos (Strength, resistencias, auras «Purity of ...»)", "si_falla": "vender a 1 div", "suerte": true, "mecanica": "sin_datos:essence_insanity_cinturon"},
+    {"n": 3, "accion": "Orb of Sacrifice sobre los doble corruptos: quita un afijo al azar y sube el encantamiento corrupto; se puede repetir", "materiales": ["Orb of Sacrifice (6-7 chaos, autor)"], "busca": "valores corruptos altos sin perder el mod bueno", "si_falla": "vender", "suerte": true, "mecanica": "sin_datos:orb_sacrifice_cinturon"}
+  ],
+  "resultado": {"prefijos": ["los de la base"], "sufijos": ["Mage's Legacy (Bloodmark)", "2 sufijos buenos de la base"], "otros": ["opcional: 2 encantamientos corruptos"]},
+  "estado": "Rango",
+  "notas": "Cifras del autor: ~22 cinturones → 3 Legacy (Bismuth, Ruby, Sapphire); antes «más de 20 → 1 Granite». Coste del lote ~15 div; precios vistos: Bismuth desde 48 div, otros 12-23 div (pedidos). Orb of Sacrifice en 9 cinturones: varias veces quitó el Strength bueno. Los nombres «Essence of Insanity» y «Orb of Sacrifice» salen de subtítulos automáticos: Condicional hasta verlos en poe2db. Que Essence of Insanity dé doble corrupción en 1.0: Condicional (una sola fuente).",
+  "valor_declarado_div": 50
+}
