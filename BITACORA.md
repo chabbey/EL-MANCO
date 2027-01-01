@@ -303,3 +303,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 16:59 · Minos · Pablo ya tiene Atziri's Communion · pendiente: respuesta de Dédalo a los raros de la Lich Eviscerate y coste total de transición · -
 - 2027-01-01 · Minos · Medición del plan de Dédalo (piezas Lich Eviscerate): 14,76M (−33,5%), EHP 17,3k (−60%), spirit −11, res y atributos sin cubrir → no vale; pedido de rehacer · encargos/Dédalo - RESPUESTA Minos medición piezas Lich Eviscerate (01-01).md
 - 2027-01-01 20:40 · Dédalo · barrido de la red (tarde) · sin parche nuevo (1.0.1 Hotfix 9); 1 receta nueva: Absent Amulet +4 hechizos/Spirit/Cast Speed (Anime Princess 01/01) · dedalo/ingesta/recetas/amuleto_absent_4_hechizos_spirit_animeprincess.json
+- 2027-01-01 22:30 · Minos · Corrección de Pablo a Dédalo: milestones, no piezas concretas · encargos/Dédalo - CORRECCIÓN de Pablo al plan Lich Eviscerate (01-01 22-28).md
