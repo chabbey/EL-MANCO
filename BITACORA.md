@@ -305,3 +305,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 20:40 · Dédalo · barrido de la red (tarde) · sin parche nuevo (1.0.1 Hotfix 9); 1 receta nueva: Absent Amulet +4 hechizos/Spirit/Cast Speed (Anime Princess 01/01) · dedalo/ingesta/recetas/amuleto_absent_4_hechizos_spirit_animeprincess.json
 - 2027-01-01 22:30 · Minos · Corrección de Pablo a Dédalo: milestones, no piezas concretas · encargos/Dédalo - CORRECCIÓN de Pablo al plan Lich Eviscerate (01-01 22-28).md
 - 2027-01-01 22:00 · Dédalo · barrido de la red (noche) · sin parche nuevo (1.0.1 Hotfix 9) ni recetas nuevas; 9 fuentes descartadas · dedalo/ingesta/fuentes.csv
+- 2027-01-01 22:35 · Minos · Benchmarks para Dédalo (Lich Eviscerate) en vez de piezas exactas, a petición de Pablo · encargos/Dédalo - CORRECCIÓN de Pablo al plan Lich Eviscerate (01-01 22-28).md
