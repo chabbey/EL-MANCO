@@ -311,3 +311,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 22:55 · Dédalo · barrido de la red (noche, 2.º) · sin parche nuevo (1.0.1 Hotfix 9); 1 receta de beneficio: anillos de ataque en lote (Zilax, vida por Catalysing 6/10 aprox) · dedalo/ingesta/recetas/anillo_ataque_vida_rareza_zilax.json
 - 2027-01-01 23:10 · Minos · Ruta por benchmarks v2 Lich Eviscerate: 17,67M (−20%), EHP ~30k, spirit +1, res 75/75/75; corrección de la medición del plan 31/12 (−28%, no −33,5%) · estudios/lich/eviscerate_muda_31dic/RUTA_BENCHMARKS_v2.md
 - 2027-01-01 22:58 · Minos · Comparación de amuletos (Amber/Jade/Bloodstone) en la ruta v2 · estudios/lich/eviscerate_muda_31dic/RUTA_BENCHMARKS_v2.md
+- 2027-01-01 23:05 · Minos · Estudio por parejas desde cero: pareja 1 (pechera+amuleto) medida; Jade + anoint Frenzied Bear = DPS de muda · estudios/lich/eviscerate_muda_31dic/PARES_v3.md
