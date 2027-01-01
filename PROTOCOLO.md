@@ -101,3 +101,10 @@ Todo nombre de afijo, stat, base, omen, esencia y moneda se escribe en inglés, 
 ## Regla 9 (usuario, 21/12/2026): «no puede volver a pasar» — orden marcas/Breach
 Toda Forgemark y su reforja va ANTES de Essence of the Breach (o cualquier fractura). verificar_pasos.py tiene el paso «breach» y da ERROR si se marca después. Todo plan de joyería con Breach se pasa por el verificador con el paso «breach» explícito.
 10. **Alloys y Perfect/Corrupted Essences quitan un afijo AL AZAR de cualquier lado.** Siempre con Omen of Sinistral/Dextral Crystallisation y, si el lado solo tiene mods buenos, un afijo cebo antes. En el verificador: `alloy:LADO:omen`. (30/12: la Alloy se llevó el «more Spell Damage» del bastón Lich. No puede volver a pasar.)
+
+## Regla: guardar todo lo aprendido y revisarlo en cada parche (usuario, 01/01/2027 05:25, «siempre»)
+Vale para todos los agentes.
+1. Todo lo que se aprenda (mecánicas, estrategias de farmeo, precios de referencia, fuentes, vídeos estudiados) se guarda en el repo, en `conocimiento/` o en el conocimiento del agente, con **versión del juego, fecha y fuente** de cada dato.
+2. Cada archivo de conocimiento lleva arriba una línea «Versión comprobada: X.Y.Z (fecha)».
+3. **En cada parche nuevo** (también hotfixes), se leen las notas y se revisan todos los archivos de `conocimiento/`: lo que cambie se corrige, lo que no se pueda comprobar se marca «Pendiente de revisar en X.Y.Z». Se apunta la revisión en el Registro común.
+4. Lo que venga de versiones anteriores se marca con su versión y no se da como vigente sin comprobar.
