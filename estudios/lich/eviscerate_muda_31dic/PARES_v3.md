@@ -17,3 +17,16 @@ Método: benchmarks = totales de la build de referencia (muda), medidos en el mo
 - EHP 37k con bases estimadas (muda 43,9k): falta evasión/ES plana desecrada en la pechera (Pendiente).
 - Elección: JADE (implícito Dex) gana con el anoint, porque el anoint ya da +10 Str.
 Coste pareja 1 (Rango): pechera base Spirit ~50 (trade, Pendiente hoy) + 2 Perfect Iron Rune 3,1 + Bloodvial ~7 (1/6) · amuleto Jade +3 Melee (Pendiente) + Spirit por ciclo de desecrado ~7-8 + Breach 0,26 + Reaver ~10 + anoint 0,33.
+
+## Pareja 2: anillo 1 (Breach Ring) + anillo 2 (Dusk Ring)
+| Variante | DPS | EHP | Res | Str/Dex |
+|---|---|---|---|---|
+| a anillos del plan 31/12 (sin AS; anillo 2 Reaver 20, 1 sufijo) | −7,1% | 43.746 | 75/75/75/35 | 140/137 ✗ |
+| b + Swift Alloy 8% AS en anillo 1 | −3,7% | | | |
+| c + Breach y Reaver 40 en anillo 2 | −5,4% | | | |
+| d = b + c | −1,9% | | | |
+| e + 4.º prefijo (rayo plano) en anillo 2 | +3,3% | | | |
+| **g = e + anillo 2 con DOS sufijos (all res + all Attributes)** | **+3,3% (22,93M)** | **43.871** | **75/75/75/35** | **152/149 ✓** |
+CORRECCIÓN: Dusk Ring = «+1 Prefix / −1 Suffix» → 4 prefijos y 2 sufijos (no 1 sufijo como decía el plan del 31/12).
+Reglas: un solo crafteado por objeto → anillo 1: Swift Alloy (+ Omen of Dextral Crystallisation); anillo 2: Essence of the Breach (+ Omen of Sinistral Crystallisation).
+Coste (Rango): bases (Breach Ring con Adds físico; Dusk Ring con Adds físico + chaos %) Pendiente hoy; Swift 0,027 + omen 0,238; Breach 0,133 + omen 0,130; exalts con Omen of Sinistral Exaltation (0,053) para los prefijos de daño plano (azar); Reaver 40% ~10 div por anillo.
