@@ -109,3 +109,12 @@ Vale para todos los agentes.
 3. **En cada parche nuevo** (también hotfixes), se leen las notas y se revisan todos los archivos de `conocimiento/`: lo que cambie se corrige, lo que no se pueda comprobar se marca «Pendiente de revisar en X.Y.Z». Se apunta la revisión en el Registro común.
 4. Lo que venga de versiones anteriores se marca con su versión y no se da como vigente sin comprobar.
 11. **(Usuario, 30/12) «Hablas sin saber».** Cada paso que gaste currency va marcado **[Confirmado]** (fuente o prueba del usuario) o **[Sin confirmar]**. Si un paso que gasta está sin confirmar, se dice ANTES y se propone la forma de comprobarlo sin gastar (o gastando lo mínimo). Nada de «probablemente» en un paso que gasta.
+
+## Regla: cómo se hacen SIEMPRE las consultas a Dédalo (usuario, 01/01/2027 22:35)
+Vale para todos los encargos de equipo a Dédalo (los escriba Minos, Dante o quien sea).
+1. **Benchmarks, no piezas exactas.** Se le dan objetivos totales del equipo (Spirit, resistencias, atributos, EHP, niveles de skill, velocidad, daño…), con prioridad: Obligatorio / Alto / Medio / Bajo. Nunca «copia la pieza X» ni textos exactos de objetos de otro jugador.
+2. **Las referencias (poe.ninja, otros jugadores) son solo ideas** (regla «no copiar» del usuario). Los benchmarks se sacan midiendo en el motor.
+3. **Obligatorios mínimos en todo encargo:** Spirit libre ≥0, resistencias al tope (y caos indicado), atributos ≥ requisitos, EHP mínimo indicado. Si un benchmark depende de un mod especial (Alloy, desecrado, esencia, fracturado/custom de liga), Dédalo debe decir cómo se consigue y su precio.
+4. **Lo que Dédalo entrega por cada benchmark:** en qué huecos puede salir, con qué mod/craft, coste con precios de HOY (o Pendiente con la búsqueda exacta para el usuario), qué se sacrifica y si está confirmado para la versión actual. Después, UNA ruta de reparto por huecos que cumpla los obligatorios, con el coste total, gemas y lineage incluidos.
+5. **Minos mide después** la ruta en el motor antes de cualquier compra. Nadie compra antes de esa medición.
+6. Se indica siempre lo que el usuario ya tiene (p. ej. Atziri's Communion desde el 01/01/2027) para no presupuestarlo.
