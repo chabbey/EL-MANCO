@@ -297,3 +297,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2026-12-31 · Minos · Blood Mage Eviscerate (equipo de muda) · 17,55M/39,5k vs Lich 22,2M/43,9k; coste de vida 302/uso · estudios/lich/eviscerate_muda_31dic/ESTUDIO.md
 - 2027-01-01 · Minos · Regla nueva: guardar todo y revisar en cada parche · PROTOCOLO.md
 - 2027-01-01 · Minos · Templo de Atziri, Atziri rush y Communion (1.0.1) · conocimiento/templo_atziri.md
+- 2027-01-01 · Minos · Tarea programada diaria «Minos · revisión de parches» (11:28 Madrid, trig_012qZynb1TBjsxAuxGzrkGnr) creada con permiso del usuario · -
