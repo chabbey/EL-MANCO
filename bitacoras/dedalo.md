@@ -180,3 +180,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: sin parche nuevo (1.0.1 Hotfix 9) ni recetas nuevas; 9 URLs nuevas descartadas y anotadas en fuentes.csv.
 - Estado: cerrado. Pendientes de vídeos del 01/01 siguen igual.
 - Lección: vhpg solo da cifras hipotéticas; no sirve para observaciones.
+
+### 2027-01-01 — Barrido de la red (noche, 2.º, programado)
+- Contexto: barrido programado de crafteos nuevos y parches.
+- Resultado: sin parche nuevo (1.0.1 Hotfix 9). 1 receta nueva: anillos de ataque en lote de Zilax (vida por Catalysing 6/10 aprox). 14 fuentes apuntadas en fuentes.csv.
+- Estado: acierto (solo beneficio; nada para las builds).
+- Lección: el navegador integrado sí lee subtítulos de YouTube con el método de METODO.md; el web-fetch no (permiso no respondido).

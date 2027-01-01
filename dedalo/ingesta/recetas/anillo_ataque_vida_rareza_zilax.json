@@ -1,0 +1,31 @@
+{
+  "id": "anillo_ataque_vida_rareza_zilax",
+  "nombre": "Anillos de ataque con vida T1, rareza y resistencias en lote desde bases mágicas de ~1 div (Zilax)",
+  "fuente": {
+    "url": "https://www.youtube.com/watch?v=4SjHQyxP4Jc",
+    "autor": "Zilax",
+    "fecha": "2026-12-31",
+    "version": "1.0.1",
+    "tipo": "video"
+  },
+  "barrido": "Catalizadores + Omen of Catalysing/Sinistral/Dextral Exaltation, Preserved/Ancient Collarbone, Omen of Abyssal Echoes y Forgemarks (oro) sin cambios de crafteo desde 1.0.0 hasta 1.0.1 Hotfix 9 (31/12; poe2k leído 01/01). 1.0.1 cambió pesos de anillo (daño %, Cast Speed +25%, regeneración -20%): por eso en el pool salen más mods de daño elemental (le salieron Lightning Damage y Cast Speed como fallos). Vídeo subido el 31/12 con 1.0.1 Hotfix 8-9: vigente.",
+  "uso": "Solo beneficio (anillos de ataque: daño plano físico, vida, rareza, resistencias). No sirve a las builds del usuario (hechizos).",
+  "base": {
+    "tipo": "Ring mágico (el vídeo no dice la base)",
+    "ilvl_min": 0,
+    "rareza": "magic",
+    "afijos_entrada": ["T1 rarity (Increased Rarity of Items found)", "resistencia T1-T3 (filtro 60+ en trade = T3)"],
+    "nota": "Compradas a ~1 div cada una (autor, 31/12); compra 6-8 por tanda. Prefiere T1-T2 de resistencia."
+  },
+  "pasos": [
+    {"n": 1, "accion": "Essence of Opulence (rareza en sufijo) sobre cada anillo mágico → raro", "materiales": ["Essence of Opulence (Greater; grado exacto no se ve en subtítulos)"], "busca": "rareza en sufijo; el anillo pasa a raro con rareza en prefijo y sufijo según el autor", "si_falla": "", "suerte": false, "mecanica": ""},
+    {"n": 2, "accion": "Flesh Catalyst a tope + Omen of Catalysing Exaltation + Omen of Sinistral Exaltation + Greater Exalted Orb (Perfect si el anillo ya es muy bueno)", "materiales": ["Flesh Catalyst", "Omen of Catalysing Exaltation", "Omen of Sinistral Exaltation", "Greater Exalted Orb"], "busca": "+# to maximum Life (prefijo)", "si_falla": "repetir calidad y otra vez el mismo paso si queda prefijo libre", "suerte": true, "mecanica": "catalysing_exalt:anillo_prefijo_vida"},
+    {"n": 3, "accion": "Catalizador de resistencia (Lightning o Cold, el más barato; el de otra resistencia si ya tiene esa) + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Greater/Perfect Exalted Orb", "materiales": ["Lightning/Cold Catalyst", "Omen of Catalysing Exaltation", "Omen of Dextral Exaltation", "Greater o Perfect Exalted Orb"], "busca": "resistencia en el sufijo libre", "si_falla": "si sale Cast Speed u otro mod flojo, se deja o se marca con Forgemark", "suerte": true, "mecanica": "catalysing_exalt:anillo_sufijo"},
+    {"n": 4, "accion": "Preserved (o Ancient) Collarbone en el último hueco; revelar; Omen of Abyssal Echoes si ninguna opción sirve", "materiales": ["Preserved Collarbone o Ancient Collarbone", "Omen of Abyssal Echoes (opcional)"], "busca": "daño de ataque / resistencia / vida", "si_falla": "coger lo menos malo; Omen of Light lo descarta por caro", "suerte": true, "mecanica": "collarbone:anillo_ataque"},
+    {"n": 5, "accion": "Forgemark de oro (el vídeo dice 'gold') sobre los mods malos que NO son desecrados, y una sola reforja", "materiales": ["Forgemark de oro (Auric/Eternal: no se distingue)"], "busca": "resistencia o daño físico de ataque en lugar del mod malo", "si_falla": "el mod queda fracturado; vender como está", "suerte": true, "mecanica": "forgemark_oro:anillo_ataque"}
+  ],
+  "resultado": {"prefijos": ["+# to maximum Life (T1)", "Adds # to # Physical Damage to Attacks", "rareza"], "sufijos": ["Increased Rarity of Items found", "resistencias"], "otros": ["ejemplo 160 de vida con Flesh Catalyst"]},
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Ventas PEDIDAS por el autor (no confirmadas): 30, 35, 40, 70, 100, 150 y ~200 div según anillo; fallos a ~1-2 div. Dice 500+ div de beneficio en pocos días. Ninguna venta confirmada. Cifras de intentos contadas en los subtítulos automáticos (aprox). Condicional: que la Essence of Opulence deje rareza también en prefijo (lo dice el autor; en las tablas de anillo la rareza es sufijo) y el nombre exacto de la Forgemark de oro. Se parece a las recetas de Unstoppable (anillo_ataque_res_unstoppable) y Dang Yo (anillo_breach_ataque_catalizador_flux); lo nuevo: base mágica con rareza T1 y Essence of Opulence para saltar el Regal, y Forgemark al final para arreglar mods malos."
+}

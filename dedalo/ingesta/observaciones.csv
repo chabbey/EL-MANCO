@@ -92,3 +92,6 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-31,bloodvial_sevira:cinturon,Belt raro (lote anterior),Legacy of … (Mage's Legacy),20,1,1,1.0.1,Mattjestic Life https://www.youtube.com/watch?v=sqLKSn9OUh8
 2026-12-31,fracturing:guantes_armour_ele,Vaal Mitts 4 mods,{fractured} Armour applies to Elemental,6,1,1,1.0.1,SaVeQ https://www.youtube.com/watch?v=RHmo5iGN-pw
 2026-12-31,crystallisation_sinistral_50:guantes,guantes 2 prefijos,quitó el prefijo malo,3,2,0,1.0.1,SaVeQ https://www.youtube.com/watch?v=RHmo5iGN-pw
+2026-12-31,catalysing_exalt:anillo_prefijo_vida,"anillo raro, Flesh Catalyst + Omen of Catalysing Exaltation + Omen of Sinistral Exaltation + Greater Exalted",+# to maximum Life,10,6,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc
+2026-12-31,catalysing_exalt:anillo_sufijo,"anillos, catalizador Lightning/Cold + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Greater/Perfect Exalted",resistencia,6,3,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc
+2026-12-31,catalysing_exalt:anillo_sufijo,"anillos, catalizador Lightning/Cold + Catalysing + Dextral (fallo)",increased Cast Speed,6,1,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc

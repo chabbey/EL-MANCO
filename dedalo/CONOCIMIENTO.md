@@ -372,3 +372,8 @@ En el bastón Lich «Fate Chant» del usuario, la Transcendent Alloy (sin omen) 
 ### Barrido de la red 01/01/2027 (noche)
 - Sin parche nuevo: el último sigue siendo **1.0.1 Hotfix 9** (31/12, sin crafteo; Confirmado poe2k y poepatchnotes 01/01; poe2db no cargó).
 - Sin recetas nuevas: 9 fuentes revisadas y descartadas (vhpg Bloodvials: solo cifras hipotéticas; espada genérica de poecurrency; poe-vault de 0.3). Los 5 vídeos pendientes del 01/01 siguen pendientes (no se usó el navegador).
+
+### Barrido de la red 01/01/2027 (noche, 2.º)
+- **Parche:** sigue **1.0.1 Hotfix 9** (31/12, sin crafteo; poe2k; búsquedas 01/01 sin Hotfix 10 ni 1.0.2). **Ninguna receta cambia.**
+- **Anillos de ataque en lote** (Zilax 31/12, 1.0.1, ficha `anillo_ataque_vida_rareza_zilax`): anillo mágico con rareza T1 + resistencia T1-T3 (~1 div) → Essence of Opulence → Flesh Catalyst + Omen of Catalysing Exaltation + Omen of Sinistral Exaltation + Greater Exalted para vida (**6/10, aprox; Rango 35-81%**) → catalizador Lightning/Cold + Catalysing + Dextral para resistencia (**3/6 aprox**; con ronarray 5/11 = 45%, Rango) → Collarbone (+Echoes) en el último hueco → Forgemark de oro sobre los mods malos y una reforja. Ventas pedidas 30-200 div (no confirmadas). Condicional: rareza en prefijo por la esencia y qué oro usa. Solo beneficio.
+- YouTube leído con el navegador integrado (subtítulos por timedtext: funciona). Pendientes nuevos: Solar Amulet +5 minion (MinionCasualMaster, fuera de builds), amuleto Eviscerate (Phalanx), espadón mirror y Zero to Mirror 7 (XTheFarmerX).
