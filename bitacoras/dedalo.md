@@ -174,3 +174,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 
 ## 2027-01-01 tarde · barrido de la red (programado)
 - Contexto: barrido de las 19:31 UTC. Resultado: 1 receta nueva (Absent Amulet +4 hechizos/Spirit/Cast Speed, Anime Princess 01/01); sin parche nuevo (1.0.1 Hotfix 9). Estado: cerrado. Lección: YouTube y Mobalytics de ignatius siguen bloqueando sin navegador integrado.
+
+## 2027-01-01 noche · Barrido de la red (tarea programada)
+- Contexto: tercer barrido del día.
+- Resultado: sin parche nuevo (1.0.1 Hotfix 9) ni recetas nuevas; 9 URLs nuevas descartadas y anotadas en fuentes.csv.
+- Estado: cerrado. Pendientes de vídeos del 01/01 siguen igual.
+- Lección: vhpg solo da cifras hipotéticas; no sirve para observaciones.
