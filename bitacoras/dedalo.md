@@ -171,3 +171,6 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Resultado: sin parche nuevo (1.0.1 Hotfix 9); sin recetas nuevas. MmoGah repite el anillo Sovereign. 7 fuentes descartadas por versión antigua.
 - Estado: 5 vídeos de YouTube y la guía de amuleto de ignatius quedan pendientes (no cargaron).
 - Lección: el límite de YouTube del lector web se agota enseguida; sin navegador integrado, dejar los vídeos para la siguiente pasada.
+
+## 2027-01-01 tarde · barrido de la red (programado)
+- Contexto: barrido de las 19:31 UTC. Resultado: 1 receta nueva (Absent Amulet +4 hechizos/Spirit/Cast Speed, Anime Princess 01/01); sin parche nuevo (1.0.1 Hotfix 9). Estado: cerrado. Lección: YouTube y Mobalytics de ignatius siguen bloqueando sin navegador integrado.

@@ -1,0 +1,38 @@
+{
+  "id": "amuleto_absent_4_hechizos_spirit_animeprincess",
+  "nombre": "Absent Amulet +4 hechizos con Spirit y Cast Speed desecrado (Anime Princess)",
+  "fuente": {
+    "url": "https://mobalytics.gg/poe-2/profile/animeprincess/guides/1-0-endgame-absent-amulet-crafting-guide-4-spells-and-spirit",
+    "autor": "Anime Princess",
+    "fecha": "2027-01-01",
+    "version": "1.0 (sin número de parche; actualizada 01/01/2027, vigente 1.0.1 Hotfix 9)",
+    "tipo": "guia"
+  },
+  "barrido": "Mismas mecánicas que las fichas amuleto_4_hechizos_spirit_cast y amuleto_4_hechizos_fracturing_chaos_spirit (barrido hecho allí): desecración desde 0.3.0; Essence of the Breach fracturada en 1.0 (Confirmado en el amuleto del usuario 19/12); Fracturing Orb pide 4 mods fracturables (1.0.0). 1.0.1 (23/12): Cast Speed en anillos y amuletos sale un 25% más (ayuda al paso 5). Hotfixes 1.0.1 hasta el 9 (31/12) sin cambios de crafteo (poe2k 31/12). Base Absent Amulet: solo 2 prefijos y 2 sufijos (dato de la guía; Condicional hasta verlo en poe2db).",
+  "uso": "Amuleto de caster con implícito Grants Skill: Cast on Critical (o Cast on Elemental Ailment). Modelo para el usuario si alguna build usa Cast on Crit; para Blood Mage/Infernalist sin CoC vale la variante con amuleto normal (fichas hermanas). También beneficio.",
+  "base": {
+    "tipo": "Absent Amulet ilvl 75+ (sin corromper, santificar ni fracturar)",
+    "ilvl_min": 75,
+    "rareza": "rare",
+    "afijos_entrada": [
+      "rara con 1 mod (Orb of Annulment para dejar uno)"
+    ]
+  },
+  "pasos": [
+    {"n": 1, "accion": "Chaos Orb hasta +3 to Level of all Spell Skills o +47-50 to Spirit (T1)", "materiales": ["Chaos Orb"], "busca": "+3 Spell Skills o Spirit T1", "si_falla": "seguir", "suerte": true, "mecanica": "chaos:absent_amulet_mas3_o_spirit"},
+    {"n": 2, "accion": "Omen of Greater Exaltation + Perfect Exalted Orb, otro Perfect Exalted Orb (4 mods) y Fracturing Orb", "materiales": ["Omen of Greater Exaltation", "Perfect Exalted Orb x2", "Fracturing Orb"], "busca": "fracturar el +3 o el Spirit (1/4 según la autora)", "si_falla": "revender y empezar otra base", "suerte": true, "mecanica": "fracturing:amuleto_4mods"},
+    {"n": 3, "accion": "Essence of the Breach (+20% to Maximum Quality fracturado) y Orb of Annulment hasta dejar 1 mod no fracturado", "materiales": ["Essence of the Breach", "Orb of Annulment"], "busca": "2 fracturados + 1 libre", "si_falla": "", "suerte": false},
+    {"n": 4, "accion": "Chaos Orb hasta el mod que falte (Spirit T1 47-50 o T2 43-46, o +3 Spell Skills)", "materiales": ["Chaos Orb"], "busca": "Spirit T2+ o +3 Spell Skills", "si_falla": "seguir", "suerte": true, "mecanica": "chaos:amuleto_spirit"},
+    {"n": 5, "accion": "Preserved Collarbone (o Ancient), Omen of Abyssal Echoes antes de revelar en la Well of Souls", "materiales": ["Preserved Collarbone", "Omen of Abyssal Echoes", "Omen of Light", "Orb of Annulment"], "busca": "% increased Cast Speed", "si_falla": "elegir cualquiera, Omen of Light + Orb of Annulment quita el desecrado, repetir. Si el fracturado es el +3, Omen of Dextral Annulment sirve en vez de Light; si el fracturado es Spirit, SOLO Omen of Light", "suerte": true, "mecanica": "desecrar_sufijo_echoes:amuleto_cast_speed"},
+    {"n": 6, "accion": "Sibilant Catalyst hasta 40% Caster (34% basta para +4)", "materiales": ["Sibilant Catalyst"], "busca": "+4 Spell Skills", "si_falla": "", "suerte": false},
+    {"n": 7, "accion": "Anoint (opcional) y Omen of Sanctification + Divine Orb para +5 (solo si el fracturado es Spirit; arriesga bajar valores)", "materiales": ["Distilled Emotions", "Omen of Sanctification", "Divine Orb"], "busca": "+5 Spell Skills", "si_falla": "", "suerte": true, "mecanica": "sanctification:amuleto_mas5"}
+  ],
+  "resultado": {
+    "prefijos": ["+20% to Maximum Quality (fracturado)", "+# to Spirit"],
+    "sufijos": ["+4 to Level of all Spell Skills (+3 ×1,4)", "% increased Cast Speed (desecrado)"],
+    "otros": ["Caster quality 40%", "Grants Skill: Cast on Critical"]
+  },
+  "valor_declarado_div": null,
+  "estado": "Rango",
+  "notas": "Cifras de la autora, estimadas con pesos (no intentos contados, no van a observaciones): Spirit T1 ~1/400 Chaos, +3 Spell Skills ~1/1.700, cualquiera de los dos ~1/350; fractura 1/4. Sin precios. Avisa: mirar precio de +3 Projectile/Minion/Melee antes de borrarlos. Lo nuevo frente a las fichas hermanas: base Absent (2+2 afijos), Cast Speed por desecrado en bucle Light+Annul, y la opción Sanctification a +5."
+}
