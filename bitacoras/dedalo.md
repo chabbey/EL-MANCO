@@ -165,3 +165,9 @@ Sigue el formato de `PROTOCOLO.md`. Cada entrada añade también una línea en e
 - Contexto: segundo barrido del día. poe2db en el navegador integrado (WebFetch bloqueado); YouTube por ytInitialData; subtítulos OK con el método del 21/12.
 - Resultado: sin parche nuevo (Hotfix 9). 2 fichas: cinturones Sevira en lote (Mattjestic; Legacy 9/346 acumulado) y guantes +2 melee (SaVeQ). 13 URLs a fuentes.csv.
 - Estado: hecho. Lección: los subtítulos vuelven a funcionar si se pulsa el botón de subtítulos después de saltar el anuncio.
+
+## 2027-01-01 · Barrido de la red (mañana, programado)
+- Contexto: barrido de dos veces al día.
+- Resultado: sin parche nuevo (1.0.1 Hotfix 9); sin recetas nuevas. MmoGah repite el anillo Sovereign. 7 fuentes descartadas por versión antigua.
+- Estado: 5 vídeos de YouTube y la guía de amuleto de ignatius quedan pendientes (no cargaron).
+- Lección: el límite de YouTube del lector web se agota enseguida; sin navegador integrado, dejar los vídeos para la siguiente pasada.
