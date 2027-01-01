@@ -118,3 +118,10 @@ Vale para todos los encargos de equipo a Dédalo (los escriba Minos, Dante o qui
 4. **Lo que Dédalo entrega por cada benchmark:** en qué huecos puede salir, con qué mod/craft, coste con precios de HOY (o Pendiente con la búsqueda exacta para el usuario), qué se sacrifica y si está confirmado para la versión actual. Después, UNA ruta de reparto por huecos que cumpla los obligatorios, con el coste total, gemas y lineage incluidos.
 5. **Minos mide después** la ruta en el motor antes de cualquier compra. Nadie compra antes de esa medición.
 6. Se indica siempre lo que el usuario ya tiene (p. ej. Atziri's Communion desde el 01/01/2027) para no presupuestarlo.
+
+## FUSIÓN Minos + Dédalo (usuario, 01/01/2027 22:47)
+- Minos asume también el crafteo: usa la skill y el motor de Dédalo (`dedalo/`), su `CONOCIMIENTO.md` y todas sus reglas (verificar_pasos, un solo crafteado, omens de Crystallisation con Alloys/Perfect, Forgemarks antes de Breach, precios del día).
+- Los encargos Minos↔Dédalo desaparecen: Minos propone el plan por benchmarks y lo mide en el motor de daño antes de dárselo al usuario.
+- La tarea programada «Dédalo · barrido de crafteos» queda PARADA (desactivada, no borrada) por orden del usuario.
+- El conocimiento de crafteo nuevo se sigue guardando en `dedalo/CONOCIMIENTO.md`; el general, en `conocimiento/`.
+- Dante sigue como auditor.

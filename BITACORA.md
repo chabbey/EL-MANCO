@@ -307,3 +307,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 22:00 · Dédalo · barrido de la red (noche) · sin parche nuevo (1.0.1 Hotfix 9) ni recetas nuevas; 9 fuentes descartadas · dedalo/ingesta/fuentes.csv
 - 2027-01-01 22:35 · Minos · Benchmarks para Dédalo (Lich Eviscerate) en vez de piezas exactas, a petición de Pablo · encargos/Dédalo - CORRECCIÓN de Pablo al plan Lich Eviscerate (01-01 22-28).md
 - 2027-01-01 22:36 · Minos · Regla permanente: consultas a Dédalo siempre por benchmarks (no piezas exactas) · PROTOCOLO.md
+- 2027-01-01 22:50 · Minos · FUSIÓN con Dédalo por orden del usuario; barrido de Dédalo desactivado (trig_01BjDTkmPYJ91yEo7tDAa3MB) · PROTOCOLO.md
