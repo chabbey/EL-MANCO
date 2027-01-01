@@ -312,3 +312,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 23:10 · Minos · Ruta por benchmarks v2 Lich Eviscerate: 17,67M (−20%), EHP ~30k, spirit +1, res 75/75/75; corrección de la medición del plan 31/12 (−28%, no −33,5%) · estudios/lich/eviscerate_muda_31dic/RUTA_BENCHMARKS_v2.md
 - 2027-01-01 22:58 · Minos · Comparación de amuletos (Amber/Jade/Bloodstone) en la ruta v2 · estudios/lich/eviscerate_muda_31dic/RUTA_BENCHMARKS_v2.md
 - 2027-01-01 23:05 · Minos · Estudio por parejas desde cero: pareja 1 (pechera+amuleto) medida; Jade + anoint Frenzied Bear = DPS de muda · estudios/lich/eviscerate_muda_31dic/PARES_v3.md
+- 2027-01-01 23:15 · Minos · Resumen vídeo nightbreakpoe (Expedition boss rush) · conocimiento/farmeo_expedition_boss_rush.md
