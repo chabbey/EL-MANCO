@@ -299,3 +299,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 · Minos · Templo de Atziri, Atziri rush y Communion (1.0.1) · conocimiento/templo_atziri.md
 - 2027-01-01 · Minos · Tarea programada diaria «Minos · revisión de parches» (11:28 Madrid, trig_012qZynb1TBjsxAuxGzrkGnr) creada con permiso del usuario · -
 - 2027-01-01 09:40 · Dédalo · barrido de la red (mañana) · sin parche nuevo (1.0.1 Hotfix 9) ni recetas nuevas; MmoGah repite el anillo Sovereign; 5 vídeos pendientes por límite de YouTube · dedalo/ingesta/fuentes.csv
+- 2027-01-01 · Minos · revisión de parches · sin parche nuevo (última versión 1.0.1 Hotfix 9, 31/12; poe2k y poecaddy copias del 31/12 22:5x UTC, búsquedas web 01/01 sin 1.0.1 Hotfix 10 ni 1.0.2; poe2db Version_1.0.1 sin lista de hotfixes). Nota: conocimiento/reglas_de_experiencia.md no tiene línea «Versión comprobada» · -
