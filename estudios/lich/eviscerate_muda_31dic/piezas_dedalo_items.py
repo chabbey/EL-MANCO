@@ -11,7 +11,7 @@ Implicits: 4
 {enchant}{rune}Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
 Grants 2 Rage on Hit
 Gains 1 to 2 Added Chaos damage per Rage
-{tags:attack}+4 to Level of all Melee Skills
+{tags:attack}{tags:attack}+4 to Level of all Melee Skills
 {tags:chaos_damage,damage,chaos,attack}Adds 37 to 47 Chaos damage
 {tags:chaos_damage,damage,chaos,attack}Adds 2 to 74 Chaos damage
 {tags:chaos_damage,damage,chaos,attack}{desecrated}Adds 31 to 50 Chaos damage
@@ -54,7 +54,7 @@ Implicits: 4
 39% increased Evasion and Energy Shield
 +48 to maximum Life
 {tags:elemental_damage,damage,elemental,fire,attack}Adds 17 to 28 Fire damage to Attacks
-+2 to Level of all Melee Skills
+{tags:attack}+2 to Level of all Melee Skills
 +21% to Chaos Resistance
 29% increased Critical Damage Bonus
 """
@@ -65,12 +65,12 @@ Catalyst: Reaver
 CatalystQuality: 20
 Item Level: 82
 Implicits: 1
-+12 to Strength
-+3 to Level of all Melee Skills
+{tags:attribute}+12 to Strength
+{tags:attack}+3 to Level of all Melee Skills
 +49 to Spirit
-+125 to maximum Life
-+13% to all Elemental Resistances
-+43% to Lightning Resistance
+{tags:resource,life}+125 to maximum Life
+{tags:elemental_resistance,resistance}+13% to all Elemental Resistances
+{tags:elemental_resistance,lightning_resistance,resistance}+43% to Lightning Resistance
 """
 R1="""Rarity: RARE
 Dedalo Breach
@@ -80,11 +80,11 @@ CatalystQuality: 40
 Item Level: 79
 Implicits: 1
 20% to Maximum Quality
-Adds 14 to 25 Physical Damage to Attacks
-Adds 13 to 30 Fire damage to Attacks
-Adds 1 to 35 Lightning damage to Attacks
-+31 to Intelligence
-+12% to all Elemental Resistances
+{tags:physical_damage,damage,physical,attack}Adds 14 to 25 Physical Damage to Attacks
+{tags:elemental_damage,damage,elemental,fire,attack}Adds 13 to 30 Fire damage to Attacks
+{tags:elemental_damage,damage,elemental,lightning,attack}Adds 1 to 35 Lightning damage to Attacks
+{tags:attribute}+31 to Intelligence
+{tags:elemental_resistance,resistance}+12% to all Elemental Resistances
 """
 R2="""Rarity: RARE
 Dedalo Dusk
@@ -95,10 +95,10 @@ Item Level: 80
 Implicits: 2
 +1 Prefix Modifier allowed
 -1 Suffix Modifier allowed
-Adds 14 to 32 Physical Damage to Attacks
-Adds 16 to 29 Fire damage to Attacks
-37% increased Chaos Damage
-+13% to all Elemental Resistances
+{tags:physical_damage,damage,physical,attack}Adds 14 to 32 Physical Damage to Attacks
+{tags:elemental_damage,damage,elemental,fire,attack}Adds 16 to 29 Fire damage to Attacks
+{tags:chaos_damage,damage,chaos}37% increased Chaos Damage
+{tags:elemental_resistance,resistance}+13% to all Elemental Resistances
 """
 HELM="""Rarity: RARE
 Dedalo Tiara

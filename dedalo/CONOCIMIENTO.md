@@ -377,3 +377,11 @@ En el bastón Lich «Fate Chant» del usuario, la Transcendent Alloy (sin omen) 
 - **Parche:** sigue **1.0.1 Hotfix 9** (31/12, sin crafteo; poe2k; búsquedas 01/01 sin Hotfix 10 ni 1.0.2). **Ninguna receta cambia.**
 - **Anillos de ataque en lote** (Zilax 31/12, 1.0.1, ficha `anillo_ataque_vida_rareza_zilax`): anillo mágico con rareza T1 + resistencia T1-T3 (~1 div) → Essence of Opulence → Flesh Catalyst + Omen of Catalysing Exaltation + Omen of Sinistral Exaltation + Greater Exalted para vida (**6/10, aprox; Rango 35-81%**) → catalizador Lightning/Cold + Catalysing + Dextral para resistencia (**3/6 aprox**; con ronarray 5/11 = 45%, Rango) → Collarbone (+Echoes) en el último hueco → Forgemark de oro sobre los mods malos y una reforja. Ventas pedidas 30-200 div (no confirmadas). Condicional: rareza en prefijo por la esencia y qué oro usa. Solo beneficio.
 - YouTube leído con el navegador integrado (subtítulos por timedtext: funciona). Pendientes nuevos: Solar Amulet +5 minion (MinionCasualMaster, fuera de builds), amuleto Eviscerate (Phalanx), espadón mirror y Zero to Mirror 7 (XTheFarmerX).
+
+## Mods «custom» de Conquerors en el equipo de mudabottttt (Minos, 01/01/2027)
+Datos poe2db 17/12 y CoE 16/12 (pesos de bloodmark = 1 en los datos: Rango).
+- «Gain (5-10)% of maximum Life as Extra maximum Energy Shield» en pechera = Bloodmark (sufijo). Pool bloodmark de pechera Dex/Int: 6 mods.
+- «Grants Skill: Purity of Lightning» en cinturón = Bloodmark (tag conquerors_vampire_mod). Pool bloodmark de cinturón: 8 mods.
+- «(7-9)% increased Attack Speed» en anillo = Swift Alloy (AlloyAttackSpeedRing1). «(20-30)% increased Explicit Resistance Modifier magnitudes» = Sovereign Alloy (joyería o cinturón). «+(10-15) to Spirit» en botas = Mystic Alloy.
+- «20% to Maximum Quality» fracturado = Essence of the Breach (ya confirmado 19/12).
+Precios poe.ninja 01/01 ~23:00 (div): Swift Alloy 0,027 · Mystic 0,025 · Sovereign 0,162 · Bloodvial Eldra 1,18 · Komaki 0,958 · Sevira 0,184 · Rithva 0,041 · Essence of the Breach 0,133 · Reaver Catalyst 0,319 · Omen Dextral Crystallisation 0,238 · Sinistral Crystallisation 0,130 · Fracturing Orb 3,53 · Perfect Exalted 2,72.
