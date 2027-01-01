@@ -26,3 +26,7 @@ CORRECCIÓN: la medición del plan del 31/12 daba −33,5%; faltaban las etiquet
 
 Coste aproximado (Rango): marcas/alloys/omens ~12 div + catalizadores ~30 div + bases y piezas compradas ~10-15 div (Pendiente precios de trade hoy) + lineage que faltan ~40-47 div (31/12; revisar) → **~90-105 div**. Atziri ya la tiene Pablo.
 Pasos exactos de cada pieza: pendientes de verificar_pasos antes de gastar.
+
+## Amuletos (01/01 22:57): Amber vs Jade vs Bloodstone dentro de la ruta v2
+Amber+Breach+Reaver40: 17,67M / 29.976 / rayo 75 / Str 145. Jade R20: 16,42M / 24.994 / rayo 34 / Str 130. Jade+Breach R40: 17,67M / 24.994. Bloodstone R20: 16,42M / 28.855 / rayo 54 / Str 130. Bloodstone+Breach R40: 17,67M / 26.880.
+Breach+Reaver 40 = +7,6% DPS (+3→+4 Melee en el motor; en juego Condicional). Spirit pareja pechera 50 + amuleto 48 + botas Mystic Alloy 12-15 = 110-113 ≥109.
