@@ -426,3 +426,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Armadura 94.2% (antes 92.8%): Heavy Armour (+150% del requisito de Str de casco/guantes/botas como armadura base; eviscerate 117+152+89) y «Armour if not hit recently» por defecto.
 - Golpe máximo ~80% (físico 187, fuego 176, frío 174, rayo 179, caos 184 de 223): el Guard de charm no se acumula (PoB «Shared Guard charge» = el mayor) y solo cuenta si el charm está en una ranura activa del cinturón.
 - TotalEHP: primeras observaciones en notas/ehp_pob.md.
+
+## 2027-01-02 (21) · EHP v1 y golpe máximo ~86%
+- Guard de charm: las líneas con rango «(205-260) Guard» se resuelven con su valor → golpe máximo físico 197, fuego 186, frío 184, rayo 189, caos 194 de 223.
+- mp/ehp.py: daño enemigo por tipo (config), golpes hasta morir (Guard → Ward → ES con caos doble → maná/vida). NumberOfDamagingHits: 145/223 con el daño de PoB, 106/223 con el mío. Detalle y pendientes en notas/ehp_pob.md.

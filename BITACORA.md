@@ -388,3 +388,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Golpe máximo: físico 163/223, elemental ~152/223 · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Armadura 94.2% (Heavy Armour, not hit recently) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Golpe máximo ~80% (Guard de charm) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · EHP v1 (145/223 golpes) y golpe máximo ~86% · motor_propio/ESTADO.md

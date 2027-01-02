@@ -22,7 +22,8 @@ def pools(b,O=None,R=None):
     extra_golpe=L*dif/(1-dif)   # solo para el golpe máximo (el pool de PoB no lo incluye)
     # Guard de charm: absorbe daño; no se acumula entre charms (PoB «Shared Guard charge» = el mayor; now3: 243 y 367 → 367)
     import re as _re
-    gs=[int(m_.group(1)) for s_,it in b.items.items() if s_.startswith('Charm') and int(s_.split()[1])<=O.get('CharmSlots',0) for l in it.lines for m_ in [_re.search(r'grants (\d+) Guard',l)] if m_]
+    from .calc import resolver as _resolver
+    gs=[int(m_.group(1)) for s_,it in b.items.items() if s_.startswith('Charm') and int(s_.split()[1])<=O.get('CharmSlots',0) for l in it.lines for m_ in [_re.search(r'grants (\d+) Guard',_resolver(l)[0])] if m_]
     extra_golpe+=max(gs) if gs else S['charm_gain_X_guard_for_duration']
     out={}
     for t in ('physical','fire','cold','lightning','chaos'):
