@@ -8,7 +8,7 @@ class Item:
 @dataclass
 class Build:
     clase:str=''; asc:str=''; nivel:int=1; nodos:list=field(default_factory=list); items:dict=field(default_factory=dict)
-    variantes:dict=field(default_factory=dict); joyas:dict=field(default_factory=dict); set_armas:int=1; gemas:list=field(default_factory=list); config:dict=field(default_factory=dict)
+    variantes:dict=field(default_factory=dict); joyas:dict=field(default_factory=dict); set_armas:int=1; grupo_principal:int=0; gemas:list=field(default_factory=list); config:dict=field(default_factory=dict)
 HDR=('Rarity:','Item Level:','Quality:','Implicits:','Sockets:','Rune:','LevelReq:','Catalyst','Unique ID:','Crafted:','Prefix:','Suffix:','Energy Shield:','Evasion:','Armour:','Radius:','Limited to:','Charm Slots:','Variant:','Selected Variant:','League:','Has Alt Variant','Item Class:','Requires','Source:','Upgrade:','Talisman Tier:','Spirit:','Ward:','Block:')
 def parse_item(slot,txt):
     txt=html.unescape(txt)
@@ -34,6 +34,7 @@ def from_pob_xml(x):
     b=Build()
     m=re.search(r'<Build [^>]*>',x); a=m.group(0)
     g=lambda k,s=a:(re.search(k+r'="([^"]*)"',s) or [None,''])[1]
+    b.grupo_principal=max(0,int(g('mainSocketGroup') or 1)-1)
     b.clase=g('className'); b.asc=g('ascendClassName'); b.nivel=int(g('level') or 1)
     act=re.search(r'<Tree activeSpec="(\d+)"',x); specs=re.findall(r'<Spec [^>]*>.*?</Spec>|<Spec [^>]*/>',x,re.S)
     sp=specs[int(act.group(1))-1] if act and specs else (specs[0] if specs else '')

@@ -156,3 +156,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   - Datos del juego de Sword Slash y Eviscerate: solo «Both weapons Hit separately»; ningún stat de velocidad por doble empuñadura.
   - PoB: ×1.30 (Sword Slash) y ×1.40 (Eviscerate).
   → Prueba en el juego propuesta a Pablo antes de dar por buena una regla.
+## 2027-01-02 14:55 — primera medición de DAÑO en el oráculo (skills de ataque principales)
+- 19 builds con ataque principal medidas; 4 dentro de ±2% (las 4 Lich Eviscerate: muda, ruta1, ruta2, version_dedalo → −0.0%).
+- Fallan (esperado, mecánicas sin implementar): Eviscerate de Blood Mage/Master at Arms (otra configuración de cargas/armas), Oil Grenade, Falling Thunder, Tasalio's Charge, Engulf in Darkness, Molten Shower, Charged Slash, Rampage, Explosive Spear; errores con Ice Shot/Leap Slam/Sword Slash (arma sin base: arcos, ¿desarmado?).
+- Hechizos y skills activadas (Cast on Elemental Ailment, Elemental Weakness como grupo principal, Exsanguinate, Comet, Arc…) pendientes: PoB elige la skill activa dentro del grupo (mainActiveSkill) → añadir al lector.

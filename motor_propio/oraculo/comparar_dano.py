@@ -1,0 +1,27 @@
+import sys,json,collections,traceback
+sys.path.insert(0,'/home/claude/mp')
+from mp.build import from_pob_xml
+from mp import dano,datos,gemas
+OR=json.load(open('/home/claude/mp/oraculo/oraculo_pob.json'))
+res=[];nosop=collections.Counter()
+for f,o in OR.items():
+    try: b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read())
+    except Exception: continue
+    b.config['_phylactery']='pob'
+    g=b.grupo_principal
+    if g>=len(b.gemas) or not b.gemas[g]['gemas']: continue
+    main=[x for x in b.gemas[g]['gemas'] if x['on']]
+    if not main: continue
+    nm=main[0]['nombre']; sk=gemas.indice().get(nm)
+    if not sk: nosop[nm+' (sin datos)']+=1; continue
+    tipos=datos.skills()[sk[0]]['active_skill']['types']
+    if 'Attack' not in tipos: nosop['hechizo/otro: '+nm]+=1; continue
+    try:
+        r=dano.dps_eviscerate(b,g) if nm=='Eviscerate' else dano.dps(b,g)
+    except Exception as e:
+        nosop['error %s: %s'%(nm,repr(e)[:60])]+=1; continue
+    res.append((f.replace('/home/claude/study/','')[:42],b.asc,nm,r['dps'],o.get('TotalDPS',0),r['velocidad'],o.get('Speed',0)))
+ok=sum(1 for x in res if x[4] and abs(x[3]-x[4])<=0.02*x[4])
+print('ataques medidos',len(res),'dentro de ±2%',ok)
+for x in res: print('%-42s %-18s %-16s mio %12.0f PoB %12.0f (%+.1f%%) vel %.3f/%.3f'%(x[0],x[1],x[2],x[3],x[4],100*(x[3]/x[4]-1) if x[4] else 0,x[5],x[6]))
+print('no soportadas:',nosop.most_common(25))
