@@ -71,7 +71,14 @@ def from_pob_xml(x):
             gg=lambda k:(re.search(k+r'="([^"]*)"',gm) or [None,''])[1]
             from . import gemas as _g; _g.alias(html.unescape(gg('nameSpec')),gg('skillId'))
             grp.append(dict(nombre=html.unescape(gg('nameSpec')),id=gg('gemId'),skill=gg('skillId'),nivel=int(gg('level') or 1)+(int(gg('corruptLevel')) if (gg('corruptLevel') or '').lstrip('-').isdigit() else 0),calidad=int(gg('quality') or 0),on=gg('enabled')!='false',corrupta=gg('corrupted')=='true'))
-        b.gemas.append(dict(on=(en.group(1)!='false') if en else True,gemas=grp,activa=int(mas.group(1)) if mas else 1))
+        on_=(en.group(1)!='false') if en else True
+        # grupo concedido por un objeto («source="Item:N:Nombre"»): solo cuenta si ese objeto sigue equipado en su ranura (PoB descarta los obsoletos)
+        src=re.search(r'source="Item:\d+:([^",]+)',sk); slt=re.search(r'slot="([^"]+)"',sk)
+        if src and slt and on_:
+            it_=b.items.get(html.unescape(slt.group(1)))
+            nombres=[g_['nombre'] for g_ in grp]
+            if it_ is None or not any(re.search(r'Grants Skill:.*'+re.escape(n_),re.sub(r'\{[^}]*\}','',l)) for l in it_.lines for n_ in nombres[:1]): on_=False
+        b.gemas.append(dict(on=on_,gemas=grp,activa=int(mas.group(1)) if mas else 1))
     # PoB usa el set de armas que permite la skill principal (weapon_restrictions de skills.json) si el activo no la permite
     try:
         from . import datos as _d, dano as _dn

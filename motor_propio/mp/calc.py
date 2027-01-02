@@ -89,9 +89,12 @@ def item_stats(it,R,efecto=0,extra=None):
         if re.match(r'\d+% increased (Effect of (Prefixes|Suffixes)|Explicit Resistance Modifier magnitudes)',t): continue
         expl=idx>=it.implicits and not ({'enchant','rune','implicit'}&fl)
         f=1.0
-        if expl and 'prefix' in fl and pre: f*=1+pre/100
-        if expl and 'suffix' in fl and suf: f*=1+suf/100
-        if expl and resm and 'Resistance' in t: f*=1+resm/100
+        # «increased Effect of Prefixes/Suffixes», «Explicit Resistance Modifier magnitudes»: solo se recalcula si la línea trae su rango
+        # ({range:…}, texto de PoB); un texto sin rango ya es el valor final mostrado (PoB no lo vuelve a escalar; observado en Dedalo Belt 42)
+        rng='{range:' in l
+        if expl and rng and 'prefix' in fl and pre: f*=1+pre/100
+        if expl and rng and 'suffix' in fl and suf: f*=1+suf/100
+        if expl and rng and resm and 'Resistance' in t: f*=1+resm/100
         if efecto: f*=1+efecto/100
         if it.catq and it.catalyst and not ({'enchant','rune'}&fl):  # PoB aplica el catalizador también a implícitos con el tag (observado)
             ct=CATAL.get(it.catalyst.replace('Refined ','').replace(' Catalyst',''),())

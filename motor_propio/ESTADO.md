@@ -400,3 +400,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - `defensa.multiplicadores`: elementales 1 − (resistencia con tope − 3)/100 (PoB resta 3 puntos; observado en 65→0.38, 61→0.42, 55→0.48; [Sin confirmar en juego], config `_pen_enemiga`); caos 1 − resistencia; físico 1 − reducción plana. Coincidencia con PoB: caos 209/223, elementales ~140/223 (arrastra los errores de resistencias totales), físico 77/223 (PoB usa una reducción por armadura contra un golpe de referencia).
 - `defensa.golpe_maximo`: pool / multiplicador; el físico resuelve la armadura DR = A/(A+10·daño). «X% of Life Loss is lost over 4 seconds instead» (Blood Mage) amplía la vida. Enfeeble (maldición) reduce el daño del enemigo (PoB «modifiers to enemy damage» 0.91; yo 0.899).
 - Coincidencia del golpe máximo todavía baja (físico 41/223, caos 94/223): faltan Eternal Life (Lich), la reducción física por armadura como la aplica PoB, y corregir resistencias totales (p. ej. tu build: rayo 77 en el motor vs 55 en PoB).
+
+## 2027-01-02 (17) · Resistencias: grupos de objetos y magnitudes
+- Grupos de gemas concedidos por un objeto («source="Item:…"»): solo cuentan si el objeto equipado en esa ranura tiene la línea «Grants Skill: <gema>». Tu build (version_dedalo): el cinturón Dedalo ya no da Purity of Lightning → rayo 77 → 55 (= PoB).
+- «increased Explicit Resistance Modifier magnitudes» / «Effect of Prefixes/Suffixes»: solo se reescala una línea que trae su rango ({range:…}); un texto sin rango ya es el valor final (PoB: Dedalo Belt 42 de fuego, no 52).
+- Stats con skills (oraculo_pob): fuego/frío 92.8%, rayo 93.3% (antes 91/91/92), vida 95.5%.
