@@ -65,3 +65,4 @@ ChaosResistTotal       142/223 =  63.7% [(
 ```
 - Añadido: nodos específicos de clase (overridePairs del árbol GGG, p. ej. Witch Raw Power→Raw Destruction). Conectividad del árbol implementada pero desactivada (empeora: revisar inicio de clase/ascendancia).
 - Abierto: Lich_98 Int 204 vs 193 (sobran 10 de base, sin localizar); maná de Blood Mage −4%; builds nivel 88 maná +2.5%.
+- Lich_98: PoB no cuenta los nodos 31950 y 59093 (atributo), aunque están en la lista y conectados. Hipótesis sin confirmar: diferencia de versión de árbol (PoB 1_0 vs GGG 1.0.1).
