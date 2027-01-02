@@ -331,3 +331,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · inicio motor propio de estadísticas · diseño y fuentes (RePoE PoE2 1.0.1.2.3, árbol GGG 1.0.1) · motor_propio/
 - 2027-01-02 · Minos · motor propio fase 1 · 516 únicos con mods desde poe2db; 85.6% líneas con id de stat del juego · motor_propio/datos/
 - 2027-01-02 · Minos · motor propio v0 · lector de builds, traductor, oráculo 223 builds, cálculo de atributos y res coincide con PoB en muda · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · primera medición 223 builds: atributos ~90%, vida 82%, armour 93%, ES 46%, evasión 23% · motor_propio/ESTADO.md

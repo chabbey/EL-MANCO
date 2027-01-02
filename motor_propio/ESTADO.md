@@ -11,3 +11,20 @@
 - Magnitud de prefijos/sufijos en jewels; magnitud de resistencias explícitas (cinturón).
 - Megalomaniac (Allocates X). Afinidades (Pale) contando objetos equipados con el tag.
 - Nodos de atributo: elección str/dex/int; variantes (tatuajes).
+## 2027-01-02 09:35 — primera medición sobre 223 builds (oráculo sin skills; ±1% o ±1)
+| Stat | Coinciden |
+|---|---|
+| Str | 92.4% |
+| Dex | 91.9% |
+| Int | 84.3% |
+| Life | 82.5% |
+| Armour | 93.3% |
+| Spirit | 79.8% |
+| Fire / Cold / Lightning res | 79.8% / 78.5% / 65.0% |
+| Chaos res | 54.7% |
+| Mana | 43.9% |
+| EnergyShield | 46.2% |
+| Evasion | 23.3% |
+- muda (Lich), sin skills: Str/Dex/Int/Life/Mana/Spirit exactos; ES 8547 vs 8448 (+1.2%); Evasión 6286 vs 6304 (−0.3%).
+- Hallazgo: la Phylactery del Lich dice «100% increased Effect of bonuses gained from Socketed Jewel», pero PoB NO duplica el jewel. El motor propio sigue el texto del juego (modo «pob» solo para comparar). A comprobar en el juego.
+- Skills que tocan defensas (p. ej. Charge Regulation: +20% ES y evasión en muda; Purity of Lightning: +22% res rayo) → fase de gemas.

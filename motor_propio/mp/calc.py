@@ -17,7 +17,7 @@ def resolver(l):
     t=re.sub(r'\{[^}]*\}','',l)
     def f(m):
         a,b=float(m.group(1)),float(m.group(2)); v=a+(b-a)*x
-        return str(int(math.floor(v+1e-9))) if '.' not in m.group(1)+m.group(2) else ('%.2f'%v)
+        return str(int(round(v))) if '.' not in m.group(1)+m.group(2) else ('%.2f'%v)
     t=re.sub(r'\((-?[\d.]+)-(-?[\d.]+)\)',f,t)
     return t.strip(),flags
 class Res:
@@ -46,7 +46,7 @@ def item_tags(it):
     for l in it.lines:
         for m in re.findall(r'\{tags:([^}]*)\}',l): tg.update(m.split(','))
     return tg
-def item_stats(it,R):
+def item_stats(it,R,efecto=0):
     loc=it.slot.startswith(LOCAL_SLOTS)
     L=collections.Counter()
     pre,suf,resm=magnitudes(it)
@@ -58,6 +58,7 @@ def item_stats(it,R):
         if expl and 'prefix' in fl and pre: f*=1+pre/100
         if expl and 'suffix' in fl and suf: f*=1+suf/100
         if expl and resm and 'Resistance' in t: f*=1+resm/100
+        if efecto: f*=1+efecto/100
         if f!=1.0: t=escalar(t,f)
         m=re.match(r'Allocates (.+)$',t)
         if m:
@@ -77,13 +78,14 @@ def item_stats(it,R):
     if b and loc and b['item_class'] not in('One Hand Sword','Two Hand Sword'):
         p=b['properties']; q=it.quality
         inc_all=L['local_armour_and_evasion_and_energy_shield_+%']
-        for nm,key,fl,inc in (('energy_shield','energy_shield',['local_energy_shield'],['local_energy_shield_+%','local_armour_and_energy_shield_+%','local_evasion_and_energy_shield_+%']),
-                              ('evasion','evasion',['local_evasion_rating'],['local_evasion_rating_+%','local_armour_and_evasion_+%','local_evasion_and_energy_shield_+%']),
-                              ('armour','armour',['local_base_physical_damage_reduction_rating'],['local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%'])):
+        for nm,key,fl,inc in (('energy_shield','energy_shield',['local_energy_shield','local_base_energy_shield'],['local_energy_shield_+%','local_armour_and_energy_shield_+%','local_evasion_and_energy_shield_+%']),
+                              ('evasion','evasion',['local_evasion_rating','local_base_evasion_rating'],['local_evasion_rating_+%','local_armour_and_evasion_+%','local_evasion_and_energy_shield_+%']),
+                              ('armour','armour',['local_base_physical_damage_reduction_rating','local_physical_damage_reduction_rating'],['local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%'])):
             base=(p.get(key) or {}).get('min') or 0
             if not base: continue
             flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all
-            out[nm]=math.floor((base+flat)*(1+pct/100)*(1+q/100)+1e-9)
+            out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
+    if L['local_spirit']: out['spirit']=L['local_spirit']
     return out,L
 def arbol_stats(b,R):
     P=datos.pasivos()['passives']
@@ -104,7 +106,10 @@ def calcular(b):
     for s,it in b.items.items():
         if not activo(s): continue
         d,_=item_stats(it,R); dfs[s]=d
-    for n,it in b.joyas.items(): item_stats(it,R)
+    P=datos.pasivos()['passives']
+    for n,it in b.joyas.items():
+        ef=P.get(str(n),{}).get('stats',{}).get('phylactery_jewel_socket_effect_+%',0) if (n in b.nodos and b.config.get('_phylactery','juego')=='juego') else 0
+        item_stats(it,R,efecto=ef)
     arbol_stats(b,R)
     # afinidades: cada objeto equipado con un mod del tag cuenta una vez
     eq=[it for s,it in b.items.items() if activo(s)]
@@ -122,15 +127,24 @@ def calcular(b):
         flat=C[k]+S['additional_'+k]+S['base_'+k]+allat+sum(v for kk,v in S.items() if kk.startswith(('additional_','base_')) and k in kk and '_and_' in kk)
         O[a]=round(flat*(1+(S[k+'_+%']+S['all_attributes_+%'])/100))
     lvl=b.nivel
-    O['Life']=round((C['life']+DEF['life_per_level']*lvl+2*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
+    life0=round((C['life']+DEF['life_per_level']*lvl+2*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
+    conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
+    O['Life']=round(life0*(1-conv/100))
     O['Mana']=round((C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana'])*(1+S['maximum_mana_+%']/100))
+    g=S['global_armour_evasion_energy_shield_+%']
+    body=dfs.get('Body Armour',{})
     es_items=sum(d.get('energy_shield',0) for d in dfs.values())
-    O['EnergyShield']=round((es_items+S['base_maximum_energy_shield'])*(1+S['maximum_energy_shield_+%']/100))
+    es_base=es_items+S['base_maximum_energy_shield']
+    if S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating']: es_base+=math.floor(body.get('evasion',0)/S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating'])
+    es_base+=life0*conv/100+O['Life']*S['maximum_life_%_to_gain_as_maximum_energy_shield']/100
+    O['EnergyShield']=round(es_base*(1+(S['maximum_energy_shield_+%']+g)/100))
     ev_items=sum(d.get('evasion',0) for d in dfs.values())
-    O['Evasion']=round((ev_items+S['base_evasion_rating']+DEF['base_evasion_rating']+DEF['evasion_rating_per_level']/100*lvl)*(1+S['evasion_rating_+%']/100))
+    ev_base=ev_items+S['base_evasion_rating']+S['evasion_rating_+_per_1_helmet_energy_shield']*dfs.get('Helmet',{}).get('energy_shield',0)
+    ev_inc=S['evasion_rating_+%']+g+S['evasion_+%_per_10_intelligence']*(O['Int']//10)
+    O['Evasion']=round(ev_base*(1+ev_inc/100))
     ar_items=sum(d.get('armour',0) for d in dfs.values())
-    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+S['physical_damage_reduction_rating_+%']/100))
-    O['Spirit']=round((S['base_spirit']+S['local_spirit'])*(1+S['spirit_+%']/100))
+    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g)/100))
+    O['Spirit']=round((S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values()))*(1+S['spirit_+%']/100))
     for e,k in (('Fire','fire'),('Cold','cold'),('Lightning','lightning')):
         O[e+'ResistTotal']=S['base_%s_damage_resistance_%%'%k]+S['base_resist_all_elements_%']+pen
     O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']
