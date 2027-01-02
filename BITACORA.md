@@ -364,3 +364,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-03 · Minos · motor propio · melee/close range; Blood Mage Eviscerate out1-3 dentro; 36 de 61 · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · condicionales de crítico/frascos, daño por tipo de arma; yharnam −2.3% · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · Eviscerate sin cargas según config; maa con árbol distinto · motor_propio/ESTADO.md
+- 2027-01-03 · Minos · motor propio · análisis Flameblast (canalización por etapas) · motor_propio/ESTADO.md
