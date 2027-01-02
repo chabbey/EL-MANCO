@@ -1,0 +1,28 @@
+# Motor propio de estadísticas PoE2 (Minos) — diseño
+Petición de Pablo (02-01-2027 08:00): sistema PROPIO (no réplica de PoB) que calcule todas las estadísticas que muestra PoB, para equipo real o ficticio (del optimizador). Cobertura total: todas las piezas, únicos y sus corrupciones, jewels (Pale, Prism...), gemas y lineage, todos los árboles y ascendencias (incluidas las Abyssal y nodos ocultos). Estudiar todo el contenido en cualquier idioma. Sin prisa: tardar lo necesario.
+PoB solo se usa como ORÁCULO: sus estadísticas de salida sirven para comprobar las nuestras. No se copia su código de cálculo ni sus tablas.
+
+## Fuentes de datos (jerarquía PROTOCOLO regla 12)
+1. Datos del juego: RePoE fork PoE2 (github.com/repoe-fork/poe2), extraído de los archivos del juego, versión 1.0.1.2.3 (commit 02-01-2027). Incluye mods con ids de stat, bases, gemas, skills, ascendencias, traducciones de stats en 11 idiomas.
+2. Árbol oficial de GGG: github.com/grindinggear/poe2-skilltree-export, 1.0.1 (24-12-2026). 5630 nodos, 12 clases, ascendencias incluida Abyssal Lich.
+3. Notas de parche oficiales y poe2db (mecánicas, fórmulas publicadas).
+4. Guías y comunidad (con fecha y versión), en cualquier idioma.
+Cada dato guarda fuente, versión y fecha; se revisa con cada parche (tarea «Minos · revisión de parches»).
+
+## Arquitectura
+- datos/: cargadores de las fuentes -> modelo interno (stats por id numérico del juego, no por texto).
+- texto/: traductor texto <-> stat id (usa stat_translations del juego, todos los idiomas).
+- calc/: cálculo propio por capas: atributos -> recursos (vida, ES, maná, spirit) -> defensas (res, armour, evasion, deflection, EHP) -> daño (golpe, velocidad, crítico, conversión, supports) -> mecánicas especiales (afinidades, jewels de radio, únicos).
+- oraculo/: banco de pruebas con builds reales; compara cada estadística con la salida de PoB. Informe de % de coincidencia por estadística.
+- api/: evaluar(build) rápido para el optimizador.
+
+## Fases (cada una se cierra solo cuando coincide con el oráculo)
+1. Datos e inventario completo.
+2. Núcleo: atributos, recursos, resistencias, defensas, EHP.
+3. Daño.
+4. Mecánicas especiales, únicos, jewels, ascendencias.
+5. Conexión con el optimizador.
+
+## Reglas
+- Lo no implementado se marca; nunca se devuelve un número inventado.
+- Tolerancia de validación: se publica por estadística.
