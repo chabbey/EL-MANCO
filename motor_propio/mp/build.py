@@ -78,7 +78,7 @@ def from_pob_xml(x):
             it_=b.items.get(html.unescape(slt.group(1)))
             nombres=[g_['nombre'] for g_ in grp]
             if it_ is None or not any(re.search(r'Grants Skill:.*'+re.escape(n_),re.sub(r'\{[^}]*\}','',l)) for l in it_.lines for n_ in nombres[:1]): on_=False
-        b.gemas.append(dict(on=on_,gemas=grp,activa=int(mas.group(1)) if mas else 1))
+        b.gemas.append(dict(on=on_,gemas=grp,activa=int(mas.group(1)) if mas else 1,**({'item_slot':html.unescape(slt.group(1)),'on_xml':(en.group(1)!='false') if en else True} if (src and slt) else {})))
     # PoB usa el set de armas que permite la skill principal (weapon_restrictions de skills.json) si el activo no la permite
     try:
         from . import datos as _d, dano as _dn
@@ -104,3 +104,11 @@ def from_pob_xml(x):
             n=re.search(r'name="([^"]+)"',tag); v=re.search(r'(?:boolean|number|string)="([^"]*)"',tag)
             if n and v: b.config[n.group(1)]=v.group(1)
     return b
+
+def revalidar_grupos_objeto(b):
+    """Tras cambiar objetos: un grupo concedido por un objeto solo está activo si el objeto de su ranura lo concede («Grants Skill: …»)."""
+    for g in b.gemas:
+        sl=g.get('item_slot')
+        if not sl: continue
+        it_=b.items.get(sl); n_=g['gemas'][0]['nombre'] if g['gemas'] else ''
+        g['on']=bool(g.get('on_xml',True) and it_ is not None and any(re.search(r'Grants Skill:.*'+re.escape(n_),re.sub(r'\{[^}]*\}','',l)) for l in it_.lines))

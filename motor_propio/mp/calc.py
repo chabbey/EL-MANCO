@@ -214,6 +214,7 @@ def arbol_stats(b,R):
         R.add(st_,'nodo %s'%p['name'])
 PEQ_SIN_ATRIB=True
 def calcular(b):
+    from .build import revalidar_grupos_objeto; revalidar_grupos_objeto(b)
     R=Res(); C={c['name']:c for c in datos.personajes()}[b.clase]['base_stats']
     dfs={}
     R0=Res(); arbol_stats(b,R0)

@@ -1080,3 +1080,26 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
     taken+=td   # «Enemies take increased Damage» (Yoke of Suffering, Asphyxia…) también afecta al Ignite
     dps=tot*0.2*mag*rapido*(1-r/100)*(1+taken/100)
     return dict(dps=dps,mag=mag,rapido=rapido,dur=dur,P=P,roll=roll,res=r,prob=prob)
+
+def spirit_reservado(b,S):
+    """Spirit reservado por grupos activos (gemas con reserva de Spirit + supports que la suman), con eficiencia de reserva.
+    Los grupos con Atziri's Communion reservan vida, no Spirit."""
+    tot=0
+    ef_=S['reservation_efficiency_+%_of_non_minion_skills']+S['base_reservation_efficiency_+%']
+    for g in b.gemas:
+        if not g['on']: continue
+        act=[x for x in g['gemas'] if x['on']]
+        if not act or any(x['nombre']=="Atziri's Communion" for x in act): continue
+        sk=gemas.indice().get(act[0]['nombre'],[None])[0]
+        Sd=datos.skills().get(sk,{}) if sk else {}
+        pl=Sd.get('per_level',{}).get(str(act[0]['nivel']),{})
+        sp=(pl.get('reservations') or Sd.get('static',{}).get('reservations') or {}).get('spirit',0)
+        if act[0]['nombre']=='Blasphemy':
+            stb,_=stats_gema('Blasphemy',act[0]['nivel'])
+            sp=stb.get('blasphemy_base_spirit_reservation_per_socketed_curse',0)*sum(1 for x in act if 'AppliesCurse' in stats_gema(x['nombre'],1)[1])
+        if not sp: continue
+        for x in act[1:]:
+            skx=gemas.indice().get(x['nombre'],[None])[0]
+            sp+=(datos.skills().get(skx,{}).get('static',{}).get('reservations') or {}).get('spirit',0) if skx else 0
+        tot+=math.ceil(sp/(1+ef_/100))
+    return tot

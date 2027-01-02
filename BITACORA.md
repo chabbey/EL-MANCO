@@ -392,3 +392,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · EHP v2: TotalEHP ±10% en 192/223 · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · EHP v3 (daño por golpe, deflect) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Optimizador conectado (ctx_mp, efectos_mp; corr. 0.9997 DPS / 0.996 EHP con PoB) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Optimizador con motor propio, primera pasada (pendiente equipo nuevo de Pablo) · motor_propio/ESTADO.md

@@ -16,6 +16,9 @@ def item(base,impl,lines,ilvl=82,q=None,rarity='RARE'):
     s+="Implicits: %d\n"%len(impl)+''.join(l+'\n' for l in impl+lines)
     return s
 BARE={'Ring 1':item('Iron Ring',[],[]),'Ring 2':item('Iron Ring',[],[]),'Helmet':item('Ancestral Tiara',[],[],q=20),'Gloves':item('Vaal Wraps',[],[],q=20),'Belt':item('Heavy Belt',[],[]),'Amulet':item('Jade Amulet',[],[])}
+# Requisitos de atributos y Spirit reservado de ESTA build: medidos una vez en PoB (oráculo) sobre la misma base.
+# El motor propio aún no calcula requisitos de gemas ni la reserva de Spirit de PoE2 (pendiente). [observado PoB: Req 147/147/157, reservado 210]
+REQ={'ReqStr':147.0,'ReqDex':147.0,'ReqInt':157.0}; SPIRIT_RES=210
 def ev(items,pad=False):
     b=copy.deepcopy(_B0)
     if pad: b.items['Body Armour']=parse_item('Body Armour',PAD_BODY)
@@ -24,5 +27,6 @@ def ev(items,pad=False):
     ign=(r.get('ignite') or {}).get('dps',0)
     e=_ehp.total(b,O,R)
     o={k:O.get(k,0) for k in ('FireResistTotal','ColdResistTotal','LightningResistTotal','ChaosResistTotal','Str','Dex','Int','Life','EnergyShield','Evasion','Spirit')}
+    o.update(REQ); o['SpiritUnreserved']=O.get('Spirit',0)-SPIRIT_RES
     o.update(DPS=r.get('dps',0)+ign,TotalEHP=e['TotalEHP'],Rarity=R.st['base_item_found_rarity_+%']+R.st['item_found_rarity_+%'])
     return o

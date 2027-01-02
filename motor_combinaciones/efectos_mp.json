@@ -2,7 +2,7 @@
 "__base_pad": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -11,6 +11,10 @@
 "EnergyShield": 4772,
 "Evasion": 6300,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16946.93862930854,
 "Rarity": 0
@@ -18,7 +22,7 @@
 "__base_nopad": {
 "FireResistTotal": -27.0,
 "ColdResistTotal": -25.0,
-"LightningResistTotal": 4.0,
+"LightningResistTotal": -18.0,
 "ChaosResistTotal": -7,
 "Str": 130,
 "Dex": 125,
@@ -27,8 +31,12 @@
 "EnergyShield": 4704,
 "Evasion": 5542,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
-"TotalEHP": 7795.2107153965,
+"TotalEHP": 7627.740095216946,
 "Rarity": 0
 },
 "__muda": 0,
@@ -708,7 +716,7 @@
 "B|Helmet|Imperial Greathelm": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -717,6 +725,10 @@
 "EnergyShield": 3875,
 "Evasion": 5869,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 14073.844386720295,
 "Rarity": 0
@@ -808,7 +820,7 @@
 "B|Helmet|Freebooter Cap": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -817,6 +829,10 @@
 "EnergyShield": 3875,
 "Evasion": 7211,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 15019.153536188154,
 "Rarity": 0
@@ -871,7 +887,7 @@
 "B|Helmet|Ancestral Tiara": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -880,6 +896,10 @@
 "EnergyShield": 4772,
 "Evasion": 6300,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16946.93862930854,
 "Rarity": 0
@@ -934,7 +954,7 @@
 "B|Helmet|Gladiatorial Helm": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -943,6 +963,10 @@
 "EnergyShield": 3875,
 "Evasion": 6606,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 14662.935985877166,
 "Rarity": 0
@@ -989,7 +1013,7 @@
 "B|Helmet|Cryptic Crown": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -998,6 +1022,10 @@
 "EnergyShield": 4342,
 "Evasion": 6092,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 15867.72210577985,
 "Rarity": 0
@@ -1044,7 +1072,7 @@
 "B|Helmet|Grinning Mask": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1053,6 +1081,10 @@
 "EnergyShield": 4342,
 "Evasion": 6829,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16303.985001729903,
 "Rarity": 0
@@ -1099,7 +1131,7 @@
 "B|Helmet|Grand Visage": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1108,6 +1140,10 @@
 "EnergyShield": 4150,
 "Evasion": 6431,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 15307.912413293418,
 "Rarity": 0
@@ -1181,7 +1217,7 @@
 "B|Gloves|Massive Mitts": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1190,6 +1226,10 @@
 "EnergyShield": 4554,
 "Evasion": 5945,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16087.768521696113,
 "Rarity": 0
@@ -1270,7 +1310,7 @@
 "B|Gloves|Polished Bracers": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1279,6 +1319,10 @@
 "EnergyShield": 4554,
 "Evasion": 6616,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16891.14936714335,
 "Rarity": 0
@@ -1314,7 +1358,7 @@
 "B|Gloves|Sirenscale Gloves": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1323,6 +1367,10 @@
 "EnergyShield": 4999,
 "Evasion": 5945,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16734.60053376527,
 "Rarity": 0
@@ -1358,7 +1406,7 @@
 "B|Gloves|Blacksteel Gauntlets": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1367,6 +1415,10 @@
 "EnergyShield": 4554,
 "Evasion": 6317,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16637.633841081944,
 "Rarity": 0
@@ -1403,7 +1455,7 @@
 "B|Gloves|Adherent Cuffs": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1412,6 +1464,10 @@
 "EnergyShield": 4772,
 "Evasion": 5945,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16424.659222570168,
 "Rarity": 0
@@ -1448,7 +1504,7 @@
 "B|Gloves|War Wraps": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1457,6 +1513,10 @@
 "EnergyShield": 4793,
 "Evasion": 6317,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16983.977861263025,
 "Rarity": 0
@@ -1493,7 +1553,7 @@
 "B|Gloves|Grand Manchettes": {
 "FireResistTotal": 73.0,
 "ColdResistTotal": 75.0,
-"LightningResistTotal": 104.0,
+"LightningResistTotal": 82.0,
 "ChaosResistTotal": -7,
 "Str": 230,
 "Dex": 225,
@@ -1502,6 +1562,10 @@
 "EnergyShield": 4691,
 "Evasion": 6158,
 "Spirit": 174,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": -36,
 "DPS": 6452678.728949637,
 "TotalEHP": 16561.858107710745,
 "Rarity": 0

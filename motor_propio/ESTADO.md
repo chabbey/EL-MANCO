@@ -442,3 +442,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Comparación con PoB en la build de Pablo (Doom, Embroidered, Bloodstone): base DPS 6.45M vs 6.31M (+2.3%), EHP 16.947 vs 17.166 (con relleno) y 7.795 vs 7.734 (sin relleno).
 - measure_mp.py → efectos_mp.json: efecto de 155 grupos de mods. Correlación con las medidas de PoB: DPS 0.9997, EHP 0.996. Diferencias: «+# to Level of all Spell Skills» (PoB +52k, yo 0) y Curse Effectiveness (yo la mitad).
 - Falta para correr opt.py con el motor propio: requisitos de atributos (objetos + gemas) y Spirit reservado; revisar rayo en la base desnuda (+22 frente a PoB).
+
+## 2027-01-02 (24) · Optimizador con motor propio: primera pasada
+- Grupos de gemas dados por objetos se revalidan al cambiar piezas (el Purity of Lightning del amuleto viejo daba +22 de rayo; ahora −18 = PoB).
+- Requisitos (147/147/157) y Spirit reservado (210) de la build: medidos en PoB como oráculo; reserva de Spirit propia pendiente (77/223).
+- run4_mp (fijas Doom/Embroidered/Bloodstone, piezas libres anillos/casco/guantes/cinturón/amuleto): perfección 20.18M / EHP 14.689; con EHP ≥ 43.876: 16.53M / EHP 40.619 (no llega). Pendiente: Pablo ha vendido equipo → rehacer con su equipo actual.
