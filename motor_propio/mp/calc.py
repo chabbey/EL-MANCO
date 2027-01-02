@@ -54,9 +54,18 @@ def magnitudes(it):
 def escalar(t,f):
     return re.sub(r'(?<![\d.])(\d+(?:\.\d+)?)',lambda m:str(int(math.floor(float(m.group(1))*f+1e-9))) if '.' not in m.group(1) else '%.2f'%(float(m.group(1))*f),t)
 def item_tags(it):
+    """Tags de los mods del objeto: los {tags:…} del export de PoB; si una línea no los trae (texto copiado del juego o
+    piezas del optimizador), se deducen del texto [aprox.: Energy Shield→energy_shield; Attack/añadido de arma/niveles melee→attack; Speed→speed]"""
     tg=set()
+    arma=it.slot.startswith('Weapon')
     for l in it.lines:
-        for m in re.findall(r'\{tags:([^}]*)\}',l): tg.update(m.split(','))
+        ms=re.findall(r'\{tags:([^}]*)\}',l)
+        for m in ms: tg.update(m.split(','))
+        if ms or l.startswith('{enchant}') or '{rune}' in l: continue
+        t=re.sub(r'\{[^}]*\}','',l)
+        if 'Energy Shield' in t: tg.add('energy_shield')
+        if re.search(r'Attack|Level of all Melee Skills',t) or (arma and re.search(r'^Adds \d+ to \d+ \w+ [Dd]amage$',t)): tg.add('attack')
+        if re.search(r'(Attack|Movement|Cast|Skill) Speed',t): tg.add('speed')
     return tg
 _KW={}
 def legado(nombre,it):
@@ -271,7 +280,10 @@ def calcular(b):
         n=sum(1 for it in eq if tag in item_tags(it))
         for bono in a['bonos'][:n]:
             r=tr().linea(bono,local=False)
-            if r: R.add(r[0],a['nombre'])
+            if r:
+                R.add(r[0],a['nombre'])
+                for k_,x_ in r[0].items():   # «increased X from Equipped Body Armour» de la afinidad: va a esa pieza (el EXTRA se calculó antes)
+                    if k_=='maximum_energy_shield_from_body_armour_+%' and 'Body Armour' in dfs: EXT.setdefault('Body Armour',{}); EXT['Body Armour']['energy_shield']=EXT['Body Armour'].get('energy_shield',0)+x_
             else: R.no.append(('afinidad',a['nombre'],bono))
     # Gem Enthusiast y similares: «if you have at least 10 Red/Blue/Green Support Gems Socketed» (skill_gems.json: color r/b/g)
     if any(k.endswith('_supports_socketed') for k in R.st):
