@@ -196,3 +196,44 @@ def dps(b,grupo,cond=None,buffs=True):
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
     avg=sum(m.values())/len(m); spd=sum(v.values())/len(v)
     return dict(medio=avg,velocidad=spd,dps=avg*spd,buffs=us,manos=m)
+
+CLOSE_COMBAT_EFECTO=0.6   # Close Combat «from distance»: fracción del máximo según distancia (supuesto del oráculo: 30→18)
+def supports_de(b,grupo):
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on']]
+    return {x['nombre']:stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] for x in act[1:]}
+def dps_eviscerate(b,grupo,cond=None):
+    cond=dict(cond or {})
+    if 'low_life' not in cond: cond['low_life']=vida_reservada_pct(b)>=65
+    main=[x for x in b.gemas[grupo]['gemas'] if x['on']][0]
+    out,R=golpe(b,grupo,cond); S=R.st
+    lvl=list(out.values())[0]['nivel']
+    st,_=stats_gema('Eviscerate',lvl,main['calidad'])
+    sup=supports_de(b,grupo)
+    ef,en,us=buffs_activos(b,excluir=grupo)
+    if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
+    for k,v in ef.items(): S[k]+=v
+    frenzy=3+S['maximum_frenzy_charges_+']+S['max_frenzy_charges']   # 3 por defecto (poe2db) + mods
+    heighten=sum(x.get('chance_%_to_double_effect_of_removing_charges',0) for x in sup.values())
+    N=frenzy*st['eviscerate_number_of_flickers_per_frenzy_charges_consumed']*(1+heighten/100)
+    more=(1+st['skill_kill_zone_damage_+%_final_per_flicker']*(N-1)/2/100)
+    for n,x in sup.items():
+        more*=1+x.get('support_close_combat_attack_damage_+%_final_from_distance',0)*CLOSE_COMBAT_EFECTO/100
+        if cond['low_life']: more*=1+x.get('support_executioner_damage_+%_final_while_on_low_life',0)/100
+        more*=1+x.get('support_rageforged_enraged_damage_+%_final',0)/100
+    more*=1+S['_attack_more']/100
+    CURSE_INC['v']=S['curse_effect_+%']
+    if en.get('chaos_res'): en=dict(en); en['chaos_res']=int(en['chaos_res'])+S['enemies_chaos_resistance_%_while_cursed']
+    viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
+    rage0=b.config.get('multiplierRage',0)
+    try:
+        b.config['multiplierRage']=float(rage0 or 0)*(1+S['rage_effect_+%']/100)
+        m=escalar(b,out,R,cond)
+    finally:
+        b.config['multiplierRage']=rage0; ENEMIGO_DEF['res'].update(viejo)
+    m={k:v*more for k,v in m.items()}
+    rage=float(rage0 or 0)
+    for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
+    W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
+    eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
+    spd=sum(v.values())/len(v)*eff
+    return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)

@@ -138,3 +138,13 @@ Sword Slash de muda (skills de apoyo apagadas): golpe medio 63,197 vs PoB 63,221
   - Gemas de soporte sobre buffs: niveles (Dialla's Desire +1, Uhtred's Augury +2 con otros dos supports), calidad (stats de calidad del juego: p. ej. Berserk 0.5% de efecto de Rage por 1%), Direstrike (daño de ataque en Low Life mientras reserva spirit).
   - Maldiciones por Blasphemy: efecto × (1 + calidad + árbol) × (1 − 41% de Blasphemy) × (1 − 50% contra jefe: supuesto de PoB, SIN fuente primaria para PoE2).
   - Low Life calculado: Atziri's Communion reserva 0.66% de vida por spirit → Blasphemy con 2 maldiciones (120 spirit) = 79% de vida reservada → Low Life (Killer Instinct +60%).
+## 2027-01-02 14:20 — Eviscerate (skill principal de muda)
+Propio: DPS 20.27M vs PoB 22.21M (−8.7%); golpe medio 522,450 vs 530,522 (−1.5%); velocidad 19.40 vs 20.93 (−7.3%); golpes por uso 20 = PoB.
+Modelo propio (documentado):
+- Nivel 32 = gema 20 + 1 (gema corrupta, corruptLevel del XML) + 11 de objetos → damage_multiplier 648%. Daño base = PoB exacto.
+- Golpes por uso N = Frenzy máx (4) × (3 + 1 por calidad 20%) × (1 + 25% Heightened Charges) = 20.
+- Rampa: +5% more por golpe previo → media 5% × (N−1)/2 = 47.5%.
+- Velocidad: un uso = 1 acción a velocidad normal + N golpes a 580% → multiplicador efectivo N / (N/5.8 + 1) = 4.496 (= PoB).
+- Supports: Close Combat (30% «según distancia»; se usa 60% = 18% como PoB, supuesto), Execute III 30% en Low Life, Rageforged II 35% (enfurecido), Medved's Felling +5% attack speed por 5 Rage.
+- DPS = (golpe medio mano principal + mano secundaria) × usos… (las dos armas golpean por separado).
+Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en Eviscerate (en Sword Slash ×1.30); el glosario del juego dice que la doble empuñadura no da bonos pasivos → comprobar en el juego. Golpe −1.5% sin localizar.
