@@ -224,3 +224,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - 21:50 Essence Drain (Lich): +45% → +0.0% / −0.4%. La causa era Low Life: calculaba 66% de vida reservada (Archmage 100 de espíritu × Atziri 0.66%) y PoB 60.01%: falta la eficiencia de reserva (reservation_efficiency_+%_of_non_minion_skills 10 → 100/1.1 = 91 de espíritu, redondeo hacia arriba). Con 60% no hay Low Life y Execute III no aplica.
   · PoB: el TotalDPS de Essence Drain es solo el golpe; su DoT de caos (skills.json: EssenceDrainDotPlayer, base_chaos_damage_to_deal_per_minute 27288 a nivel 20 = 454.8/s, 4 s, los modificadores de spell aplican al DoT) no entra en TotalDPS ni en CombinedDPS de esta salida → el DoT lo tendré que validar por otra vía [Pendiente].
   · comparar_dano: 61 medidas, 13 dentro de ±2%.
+- 22:10 Ice Shot (Acolyte of Chayula, 22 de las 61 medidas): análisis con pob_diag (ahora también lee el desglose MainHand de ataques). Cadena en PoB (monk/mazz.xml):
+  · Físico del arco 238–347 + añadido 20–38, × 4.75 (multiplicador de daño base del ataque) → 80% a frío (skills.json IceShotPlayer: active_skill_base_physical_damage_%_to_convert_to_cold 80).
+  · Gain as extra total 179% (Into the Breach 150% como caos + Heart of the Well 12% caos y 12% frío + nodo 32683 5% frío), y el caos ganado acaba como frío (hay una conversión caos→frío; fuente por localizar) → frío 4041–7704.
+  · Into the Breach: breach_flame_chaos_addition_% 7 por llama (skills.json); PoB usa 150% → nº de llamas de su config [Pendiente].
+  · DPS = golpe medio 95,402 × 2.33 ataques/s × 2.1 («DPS multiplier for this skill»: 2 proyectiles + ¿Surpassing 50%? [Pendiente]); Ignite 1,688/s aparte.
+  · Mi motor: 23,233 (−95%): faltan el multiplicador de daño base del ataque, la conversión de la skill, el gain de Into the Breach, la conversión caos→frío y el multiplicador de proyectiles.

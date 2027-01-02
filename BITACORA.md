@@ -348,3 +348,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · Exsanguinate cuadra; alias de gemas renombradas; 11 de 61 dentro de ±2% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · armadura del enemigo en golpes físicos (A/(A+10·daño)) · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · eficiencia de reserva en Low Life; Essence Drain cuadra; 13 de 61 dentro de ±2% · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · análisis Ice Shot (cadena de daño de PoB documentada) · motor_propio/ESTADO.md
