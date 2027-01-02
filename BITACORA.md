@@ -386,3 +386,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Defensa v3: Eternal Life, Guard; pools 175/223 · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Defensa v4: ES 97.8%, Evasión 95.1%, pools 204/223 · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Golpe máximo: físico 163/223, elemental ~152/223 · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Armadura 94.2% (Heavy Armour, not hit recently) · motor_propio/ESTADO.md

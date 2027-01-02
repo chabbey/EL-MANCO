@@ -325,7 +325,12 @@ def calcular(b):
         ev_more*=1+0.10*min(3,float(b.config.get('windDancerStacks',3)))   # Wind Dancer: 10% more Evasion por stage, máx 3 (skills.json); pierde los stages al recibir un golpe → 0 si «hit recently»
     O['Evasion']=round((ev_base*(1+ev_inc/100)+_ext('evasion'))*ev_more)
     ar_items=sum(d.get('armour',0) for d in dfs.values())
-    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100)+_ext('armour'))
+    pc=S['armour_+_from_%_strength_requirements_from_boots_gloves_helmets']   # Heavy Armour: +X% del requisito de Str de casco/guantes/botas como armadura base
+    if pc:
+        for s_ in ('Helmet','Gloves','Boots'):
+            if s_ in dfs: ar_items+=round(((base_de(b.items[s_].base) or {}).get('requirements') or {}).get('strength',0)*pc/100)
+    ar_inc_extra=S['armour_+%_if_you_havent_been_hit_recently'] if b.config.get('conditionBeenHitRecently')!='true' else 0
+    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%']+ar_inc_extra)/100)+_ext('armour'))
     O['Ward']=round((sum(d.get('ward',0) for d in dfs.values())+S['base_maximum_ward']+S['maximum_ward'])*(1+(S['maximum_ward_+%']+S['ward_+%'])/100))
     sp=S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values())
     # ranuras de charm: cinturón + «+N Charm Slot» (objetos y árbol); vacías = total − charms equipados (PoB CharmLimit)

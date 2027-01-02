@@ -423,3 +423,4 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 ## 2027-01-02 (20) · Golpe máximo: físico 163/223, fuego 152, frío 150, rayo 155, caos 160
 - Penetración del enemigo contra tus resistencias: PoB usa la config enemyXPen (3 en 170 builds, ausente = 0 en 53). Antes restaba 3 siempre.
 - «X% of <tipo> damage taken as <otro>» (físico→fuego/caos, frío/rayo→fuego, físico→elemento aleatorio): el golpe se reparte y cada parte usa su multiplicador; la parte física pasa por la armadura; la parte de caos gasta el ES doble. Cuadra exacto (Lippe 6503/6504, plan 4581/4583, w3 8191/8191).
+- Armadura 94.2% (antes 92.8%): Heavy Armour (+150% del requisito de Str de casco/guantes/botas como armadura base; eviscerate 117+152+89) y «Armour if not hit recently» por defecto.
