@@ -125,3 +125,12 @@ Vale para todos los encargos de equipo a Dédalo (los escriba Minos, Dante o qui
 - La tarea programada «Dédalo · barrido de crafteos» queda PARADA (desactivada, no borrada) por orden del usuario.
 - El conocimiento de crafteo nuevo se sigue guardando en `dedalo/CONOCIMIENTO.md`; el general, en `conocimiento/`.
 - Dante sigue como auditor.
+
+## Regla 12 (usuario, 02/01/2027): fuentes a las que no llegamos (Reddit, Discord, webs privadas). Vale para todos los agentes.
+1. **Orden de fiabilidad:** (a) pruebas propias en el juego · (b) datos del juego y notas oficiales (poe2db, parches) · (c) guías y vídeos públicos · (d) comunidad cerrada (Reddit, Discord, webs privadas).
+2. **No se salta ningún bloqueo** (ni otra herramienta, ni espejos, ni caché). Lo de (d) entra solo si el usuario lo pega, con enlace o captura; se apunta con su fuente.
+3. **Si un dato que hace falta para gastar no está en (a)-(c):** se dice ANTES, marcado [Sin fuente accesible], y se propone la **prueba más barata en el juego** que lo resuelve. Nada de rellenar con suposiciones.
+4. **Cada dato se guarda** (dedalo/CONOCIMIENTO.md o dedalo/ingesta/observaciones.csv) con: qué dice, fuente, versión del juego, fecha, etiqueta y nº de casos.
+5. **Etiquetas:** [Confirmado] = prueba propia, o dos fuentes independientes que coinciden. [Condicional] = una sola fuente. [Sin confirmar] = nada. Si dos fuentes se contradicen, se apunta la contradicción y manda la prueba propia.
+6. **Cada crafteo del usuario es una prueba:** qué se usó, sobre qué objeto y qué salió → observaciones.csv el mismo día, acierte o falle.
+7. Si el usuario escribe «para las notas», lo pegado se ordena, se compara con lo que ya sabemos y se avisa de cualquier contradicción.
