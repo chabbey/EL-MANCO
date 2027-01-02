@@ -331,3 +331,11 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Reaper's Touch (Assassin): 15% more contra raros y únicos.
 - «X to Y Added Attack Fire Damage per 25 Strength» (Brutus' Lead Sprinkler).
 - Molten Shower (wev −48%): PoB usa el daño base del arma sin sus mods locales y 100% de conversión (mis datos dan 80%); parece diferencia de versión/único. Pendiente.
+
+## 2027-01-02 (6) · Engulf/Grasp −13% → −0.3%; Leap Slam −24% → +5.8% (45/62 dentro de ±2%)
+- «Attacks with this Weapon have Added Cold Damage equal to X% to Y% of maximum Mana» (local del arma).
+- Leap Slam: skill_added_attack_time_by_distance_ms (+500 ms al tiempo de ataque; PoB base 0.67 con arma de 1.0).
+- Crown of Eyes: «Increases and Reductions to Spell damage also apply to Attacks» (spell damage, por maná, con arma marcial).
+- Crítico en ataques: «Critical Damage Bonus vs Unique», «with Daggers», «+1% per X Accuracy Rating».
+- «increased Damage with Hits against Unique enemies» si el objetivo es jefe (config por defecto).
+- Diferencias de versión de datos con PoB (no se copian): Runemastered Aberrant Sledge (mis datos 138–288 físico, PoB usa 68–141); Tasalio's Charge (PoB −20% de velocidad de skill que mis datos no tienen) → Shadow-Assassin pasa a +21% solo por velocidad. Leap Slam: PoB cuenta a la vez «on Full Life» y «on Low Life» (Killer Instinct).

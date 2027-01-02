@@ -62,7 +62,10 @@ def velocidad(b,W,R,cond=None):
     out={}
     for s,w in W.items():
         asm=(datos.skills().get(cond.get('_sk',''),{}).get('static') or {}).get('attack_speed_multiplier',0)  # skills.json: multiplicador de velocidad de ataque de la skill (Eviscerate +40, Sword Slash +30, Ice Shot −10)
-        out[s]=spd_more[0]*w['aps']*(1+asm/100)*(1+inc/100)
+        aps_=w['aps']*(1+asm/100)
+        add_t=sum(d0.get('value',0) for ss0 in (datos.skills().get(cond.get('_sk',''),{}).get('stat_sets') or [])[:1] for d0 in ss0['static'].get('stats',[]) if d0.get('id')=='skill_added_attack_time_by_distance_ms')
+        if add_t: aps_=1/(1/aps_+add_t/1000)   # Leap Slam: +500 ms de tiempo de ataque (PoB base 0.67 con arma de 1.0)
+        out[s]=spd_more[0]*aps_*(1+inc/100)
     return out,inc,dual
 def skill_de(x):
     """Skill id de una gema: el skillId del XML si existe en los datos del juego (p. ej. el ataque por defecto del arma), si no por nombre."""
@@ -184,6 +187,10 @@ def golpe(b,grupo_idx,cond=None):
         S['attack_minimum_added_%s_damage'%t]+=S['minimum_added_%s_damage_to_attacks_per_25_strength'%t]*nstr
         S['attack_maximum_added_%s_damage'%t]+=S['maximum_added_%s_damage_to_attacks_per_25_strength'%t]*nstr
     for s,w in W.items():
+        # «Attacks with this Weapon have Added Cold Damage equal to X% to Y% of maximum Mana» (local del arma)
+        for t in TIPOS:
+            a0=w['L'].get('local_attacks_have_added_min_%s_damage_equal_to_%%_of_maximum_mana'%t,0); a1=w['L'].get('local_attacks_have_added_max_%s_damage_equal_to_%%_of_maximum_mana'%t,0)
+            if a0 or a1: w=dict(w); w['dano']=dict(w['dano']); w['dano'][t]=(w['dano'][t][0]+a0*O['Mana']/100,w['dano'][t][1]+a1*O['Mana']/100)
         base={t:[(w['dano'][t][0]+S['attack_minimum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm,(w['dano'][t][1]+S['attack_maximum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm] for t in TIPOS}
         tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
         final={t:[0,0] for t in TIPOS}
@@ -209,6 +216,7 @@ def escalar(b,out,R,cond=None):
     gen=S['attack_damage_+%']+S['damage_+%']
     if cond.get('frenzy_consumida',True): gen+=S['damage_+%_if_consumed_frenzy_charge_in_past_8_seconds']
     if cond.get('raro_unico',True): gen+=S['damage_+%_to_rare_and_unique_enemies']
+    if cond.get('raro_unico',True) and b.config.get('enemyIsBoss')!='None': gen+=S['hit_damage_+%_vs_unique_enemies']   # objetivo jefe único
     if cond.get('low_life'): gen+=S['attack_damage_+%_when_on_low_life']
     elif cond.get('full_life'): gen+=S['attack_damage_+%_when_on_full_life']
     tipo={'physical':S['physical_damage_+%'],'fire':S['fire_damage_+%']+S['elemental_damage_+%'],'cold':S['cold_damage_+%']+S['elemental_damage_+%'],
@@ -222,6 +230,11 @@ def escalar(b,out,R,cond=None):
         try: cond['_armas']=list(resumen(b)[0].values())
         except Exception: cond['_armas']=[]
     gen0,more0=gen,more
+    if S['additive_spell_damage_modifiers_apply_to_attack_damage']:
+        # Crown of Eyes: «Increases and Reductions to Spell damage also apply to Attacks»
+        O_s=calcular(b)[0]
+        gen+=S['spell_damage_+%']+S['spell_damage_+%_per_100_maximum_mana']*int(O_s['Mana']//100)
+        if any(c_ not in ('Wand','Staff','Sceptre','Focus','Shield','Quiver','Buckler','Talisman') for c_ in [w.get('clase','') for w in cond.get('_armas',[])]): gen+=S['spell_damage_+%_while_wielding_martial_weapon']
     if 'Projectile' in tipos_sk: gen+=S['projectile_damage_+%']
     if 'Shapeshift' in tipos_sk: gen+=S['damage_+%_while_shapeshifted']
     tipo['fire']+=S['fire_damage_+%_per_rage']*rage   # «Every Rage also grants 1% increased Fire Damage»
@@ -477,6 +490,9 @@ def dps(b,grupo,cond=None,buffs=True):
     for s,o in out.items():
         o['crit']=o['crit']*(1+ef.get('critical_strike_chance_+%',0)/100)
         o['mult_crit']+=mk/100+(R.st['two_handed_melee_critical_strike_multiplier_+']/100 if dos_manos and 'Melee' in cond.get('_tipos',[]) else 0)
+        o['mult_crit']+=(R.st['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0)/100
+        if any('Dagger' in w.get('clase','') for w in W0.values()): o['mult_crit']+=R.st['critical_strike_multiplier_with_dagger_+']/100
+        o['_mc_acc']=True
     viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
     rage0=b.config.get('multiplierRage',0)
     try:
@@ -498,6 +514,13 @@ def dps(b,grupo,cond=None,buffs=True):
     inc_a=S['accuracy_rating_+%']+(S['bow_accuracy_rating_+%'] if 'Bow' in cond.get('_tipos',[]) else 0)
     if cond.get('rodeado',True): inc_a+=S['accuracy_rating_+%_while_surrounded']
     A*=1+inc_a/100
+    if S['critical_hit_damage_bonus_+1%_per_X_accuracy_rating']:
+        extra_mc=int(A//S['critical_hit_damage_bonus_+1%_per_X_accuracy_rating'])/100   # «+1% Critical Damage Bonus per X Accuracy Rating»
+        m={k:v for k,v in m.items()}
+        for s_,o_ in out.items():
+            f0=1+min(100,o_['crit'])/100*(o_['mult_crit']-1); f1=1+min(100,o_['crit'])/100*(o_['mult_crit']+extra_mc-1)
+            if s_ in m: m[s_]*=f1/f0
+        avg=sum(m.values())/len(m)
     E=float(b.config.get('enemyEvasion',0) or 0)
     hit=1.0 if (E<=0 or S['global_always_hit']) else max(0.05,min(1.0,A*1.25/(A+E*0.3)))
     mult*=hit
@@ -671,6 +694,7 @@ def hechizo(b,grupo,cond=None):
     C=b.config
     cond.setdefault('raro_unico',True)  # objetivo por defecto: jefe (Unique)
     gen+=S['damage_+%_to_rare_and_unique_enemies'] if cond['raro_unico'] else 0
+    gen+=S['hit_damage_+%_vs_unique_enemies'] if (cond['raro_unico'] and b.config.get('enemyIsBoss')!='None') else 0
     hay_charm=any(s.startswith('Charm') for s in b.items)
     gen+=S['damage_+%_while_using_charm'] if cond.get('usando_charm',hay_charm) else 0
     ail=any(C.get(k)=='true' for k in ('conditionEnemyIgnited','conditionEnemyChilled','conditionEnemyShocked','conditionEnemyPoisoned','conditionEnemyBleeding','conditionEnemyFrozen'))
