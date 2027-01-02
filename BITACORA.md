@@ -368,3 +368,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-03 · Minos · motor propio · skill id desde el XML (ataques por defecto del arma); Sword Slash +3.2% · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Charged Slash −1.4%, sets de armas, gain all elements, marcas · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Rampage −0.2%, Chaos Bolt +0.1%, Hulking Form, exposición de presencia · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Explosive Spear +0.5%, set de armas por skill, calidad alternativa Gemling, Mageblood, bloqueo (41/62) · motor_propio/ESTADO.md

@@ -299,3 +299,15 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Tectonic Slams: 1 réplica con 35% less → ×1.65 en DPS; PoB no muestra el −15% de velocidad en «Speed» pero el DPS total cuadra con él.
 - Precisión: −30% mientras rodeado (Frantic Fighter); War Banner da +50% de precisión.
 - Chaos Bolt: «40% increased Damage with Hits against Ignited Enemies» (Fulmination vía Megalomaniac): PoB lo cuenta si la skill hace daño de fuego [observado, Sin confirmar].
+
+## 2027-01-02 (3) · Explosive Spear −95% → +0.5% (41/62 dentro de ±2%)
+- Set de armas: si la skill principal no puede usarse con el set activo (weapon_restrictions de skills.json), se usa el otro set (PoB lo hace). Los pasivos del set se quitan después de elegir.
+- «+N to Level of all Dexterity/Strength/Intelligence Skill Gems»: por color de gema (skill_gems.json), en ataques y hechizos.
+- Gemling «Advanced Thaumaturgy»: calidad alternativa. RePoE no trae estos datos; se exportan a `datos/alt_quality.json` desde las tablas de datos del juego que incluye PoB (Data/Skills, campo altQualityStats). Son datos del juego, no lógica. Explosive Spear +1.5% fuego por calidad; Herald of Ash +1% daño de fuego por calidad.
+- Bloqueo del escudo (base × increased local × increased global, tope 50) y «Gain 1% of damage as Fire per 1% Chance to Block» (Chernobog's Pillar).
+- Mageblood: «Legacy of X» desde keywords.json del juego; el efecto por duplicado sube TODOS los legados (PoB: Diamond 75→104 con un Jade repetido).
+- Velocidad: «if rare or unique enemy nearby» con la config de PoB.
+- Ignite: si la skill hace fuego, PoB cuenta «vs Ignited / Burning / affected by Ailments» [observado, Sin confirmar].
+- Withered: el juego dice «Damage Over Time Taken»; PoB lo aplica a golpes elementales/caos (no físico). Solo con la opción `_wither_golpes='pob'` del comparador; el motor por defecto sigue al juego.
+- gao (+33%): sus nodos «Critical Damage» (4157, 55088) dan +30% en mi árbol GGG 1.0.1 y PoB no los cuenta: diferencia de versión de árbol.
+- Stats base: Str 97.8%, Dex 97.3%, Int 97.3%, Mana 96.4%, Spirit 97.3%.

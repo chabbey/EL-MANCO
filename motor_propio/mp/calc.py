@@ -51,6 +51,28 @@ def item_tags(it):
     for l in it.lines:
         for m in re.findall(r'\{tags:([^}]*)\}',l): tg.update(m.split(','))
     return tg
+_KW={}
+def legado(nombre,it):
+    if not _KW:
+        import json as _j; _KW.update(_j.load(open('/home/claude/mp/fuentes/repoe-poe2/data/keywords.json')))
+    kw=_KW.get('LegacyOf'+nombre)
+    if not kw: return {}
+    txt=re.sub(r'\[(?:[^\]|]*\|)?([^\]]*)\]',r'\1',kw['definition'])
+    m=re.search(r'which grants (.+?)(?:, and makes.*)?\.$',txt)
+    if not m: return {}
+    todos=[re.sub(r'\{[^}]*\}','',l).strip() for l in it.lines if re.sub(r'\{[^}]*\}','',l).strip().startswith('Legacy of ')]
+    dup=len(todos)-len(set(todos))   # duplicados en total: el efecto sube para TODOS los legados (PoB: Diamond 75→104 con un Jade duplicado)
+    ef=0
+    for l in it.lines:
+        mm=re.search(r"All Mage's Legacies have (\d+)% increased effect per duplicate",resolver(l)[0])
+        if mm: ef=int(mm.group(1))*max(0,dup)
+    out=collections.Counter()
+    for parte in re.split(r' and (?=[+\d])',m.group(1)):
+        t_=escalar(parte,1+ef/100) if ef else parte
+        r=tr().linea(t_,local=False)
+        if r:
+            for k,v in r[0].items(): out[k]+=v
+    return out
 def item_stats(it,R,efecto=0,extra=None):
     if it.slot.startswith('Charm'):
         bn=[k for k in CHARM if k in it.base or k in it.name]
@@ -84,6 +106,10 @@ def item_stats(it,R,efecto=0,extra=None):
         m=re.match(r'Grants ((?:Lesser|Moderate|Greater) \w+ Affinity)$',t)
         if m and m.group(1) in AFI: R.afinidades.append(AFI[m.group(1)]); continue
         if t.startswith('Bonded:'): R.no.append(('bonded',it.slot,t)); continue
+        m=re.match(r'Legacy of (\w+)$',t)
+        if m:   # Mageblood: «Mage's Legacy» (definición en keywords.json del juego), × efecto por duplicado
+            for st_,v_ in legado(m.group(1),it).items(): R.add({st_:v_},'legacy '+m.group(1))
+            continue
         r=tr().linea(t,local=loc)
         if r and loc and not it.slot.startswith('Weapon') and any(k.startswith('local_') and not re.search(r'(energy_shield|evasion|armour|physical_damage_reduction|spirit|block|ward)',k) for k in r[0]):
             r=tr().linea(t,local=False) or r
@@ -103,6 +129,10 @@ def item_stats(it,R,efecto=0,extra=None):
             if not base: continue
             flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all+(extra or {}).get(nm,0)
             out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
+    bb=base_de(it.base) if loc else None
+    if bb and (bb.get('properties') or {}).get('block'):
+        # bloqueo del escudo: base + adicional local, × increased local (PoB redondea hacia abajo: 26×1.3→33)
+        out['block']=(bb['properties']['block']+L['local_additional_block_chance_%'])*(1+L['local_block_chance_+%']/100)
     bs=base_de(it.base) if it.slot.startswith('Weapon') else None
     basesp=100 if (bs and bs.get('item_class')=='Sceptre') else 0   # poe2db Sceptres: Spirit 100 (2027-01-02)
     if L['local_spirit'] or basesp: out['spirit']=round((basesp+L['local_spirit'])*(1+L['local_spirit_+%']/100))
@@ -252,6 +282,12 @@ def calcular(b):
     if S['ascendancy_beidats_will_spirit_+_per_X_maximum_life']: sp+=math.floor(O['Life']/S['ascendancy_beidats_will_spirit_+_per_X_maximum_life'])
     O['Spirit']=round(sp*(1+S['spirit_+%']/100)*(0.5 if S['keystone_lord_of_the_wilds'] else 1))
     if S['keystone_darkness']: O['Spirit']=0
+    # Bloqueo: escudo del set activo × increased global (+ «while surrounded», modo efectivo), tope 50 + adicional [PoB: 33×1.3→43]
+    blk=sum(d.get('block',0) for s_,d in dfs.items() if s_.startswith('Weapon'))
+    if blk:
+        blk=blk*(1+(S['block_chance_+%']+S['block_chance_+%_while_surrounded'])/100)+S['additional_block_%']
+        O['BlockChance']=min(50+S['additional_maximum_block_%'],math.floor(blk))
+    else: O['BlockChance']=0
     # keystones de conversión
     mm=1+S['_defensas_more_%']/100
     if mm!=1:

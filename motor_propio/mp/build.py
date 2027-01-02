@@ -50,9 +50,7 @@ def from_pob_xml(x):
     items={i:t for i,t in re.findall(r'<Item id="(\d+)"[^>]*>(.*?)</Item>',x,re.S)}
     ws=re.search(r'<Items [^>]*weaponSet="(\d+)"',x); b.set_armas=int(ws.group(1)) if ws else 1
     # pasivos de set de armas (PoE2): los nodos del set inactivo no cuentan
-    for k_,ns_ in re.findall(r'<WeaponSet(\d) nodes="([^"]*)"',sp):
-        if int(k_)!=b.set_armas:
-            fuera={int(n) for n in ns_.split(',') if n}; b.nodos=[n for n in b.nodos if n not in fuera]
+    ws_nodos={int(k_):{int(n) for n in ns_.split(',') if n} for k_,ns_ in re.findall(r'<WeaponSet(\d) nodes="([^"]*)"',sp)}
     ise=re.search(r'<Items [^>]*activeItemSet="(\d+)"',x); sets=re.findall(r'<ItemSet [^>]*id="(\d+)"[^>]*>(.*?)</ItemSet>',x,re.S)
     st=dict(sets).get(ise.group(1)) if ise and sets else (sets[0][1] if sets else x)
     for tag in re.findall(r'<Slot [^>]*/?>',st):
@@ -70,6 +68,22 @@ def from_pob_xml(x):
             from . import gemas as _g; _g.alias(html.unescape(gg('nameSpec')),gg('skillId'))
             grp.append(dict(nombre=html.unescape(gg('nameSpec')),id=gg('gemId'),skill=gg('skillId'),nivel=int(gg('level') or 1)+(int(gg('corruptLevel')) if (gg('corruptLevel') or '').lstrip('-').isdigit() else 0),calidad=int(gg('quality') or 0),on=gg('enabled')!='false'))
         b.gemas.append(dict(on=(en.group(1)!='false') if en else True,gemas=grp,activa=int(mas.group(1)) if mas else 1))
+    # PoB usa el set de armas que permite la skill principal (weapon_restrictions de skills.json) si el activo no la permite
+    try:
+        from . import datos as _d, dano as _dn
+        g0=b.gemas[b.grupo_principal]; act0=[y for y in g0['gemas'] if y['on'] and not _d.skills().get(y.get('skill') or '',{}).get('is_support')]
+        sk0=_d.skills().get(act0[min(len(act0),g0.get('activa',1))-1].get('skill') or '',{}) if act0 else {}
+        rest=(sk0.get('active_skill') or {}).get('weapon_restrictions') or []
+        def clases(n):
+            out=[]
+            for s_,it_ in b.items.items():
+                if s_.startswith('Weapon') and (('Swap' in s_)==(n==2)):
+                    w_=_dn.arma(it_); out.append(w_['clase'] if w_ else '')
+            return out
+        if rest and not any(c in rest for c in clases(b.set_armas)) and any(c in rest for c in clases(3-b.set_armas)): b.set_armas=3-b.set_armas
+    except Exception: pass
+    for k_,fuera in ws_nodos.items():
+        if k_!=b.set_armas: b.nodos=[n for n in b.nodos if n not in fuera]   # pasivos del set de armas inactivo no cuentan
     cfg=re.search(r'<Config[^>]*>(.*?)</Config>',x,re.S)
     if cfg:
         for k,v in re.findall(r'<Placeholder name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config.setdefault(k,v)

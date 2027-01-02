@@ -44,6 +44,7 @@ def velocidad(b,W,R,cond=None):
         if cond.get('frasco_vida',True): inc+=S['attack_speed_+%_if_used_flask_in_past_8_seconds']   # PoB da por usados los frascos
         if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
         if cond.get('rodeado',True): inc+=S['attack_speed_+%_while_surrounded']   # PoB lo cuenta en modo efectivo [observado]
+        if float(b.config.get('multiplierNearbyRareOrUniqueEnemies') or 0)>0: inc+=S['attack_speed_+%_if_rare_or_unique_enemy_nearby']
         # velocidad final propia de la skill (stat estático de la gema activa, p. ej. Charged Slash +15)
         sk0=cond.get('_sk') or ''
         for ss0 in (datos.skills().get(sk0,{}).get('stat_sets') or [])[:1]:
@@ -66,6 +67,27 @@ def skill_de(x):
     if s and s in datos.skills(): return s
     return (gemas.indice().get(x['nombre']) or [None])[0]
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
+_ALTQ={}
+def calidad_alterna(b,grupo,S,sk):
+    """Stats de calidad alternativa (GrantedEffectQualityStats del juego, exportados en datos/alt_quality.json) si el personaje
+    tiene «Gem Quality grants Socketed Skills an additional effect» (Gemling). Valor = por_calidad × calidad total."""
+    out=collections.Counter()
+    if not S['ascendancy_gemling_enable_thaumaturgy_quality_stats']: return out
+    if not _ALTQ:
+        import json as _j; _ALTQ.update(_j.load(open('/home/claude/mp/datos/alt_quality.json')))
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and skill_de(x)==sk]
+    if not act: return out
+    q=act[0]['calidad']+S['all_skill_gem_quality_+']
+    for st_,per in _ALTQ.get(sk,[]): out[st_]+=per*q
+    return out
+_COL={}
+def COLOR_GEMA():
+    if not _COL:
+        import json as _j
+        for v in _j.load(open('/home/claude/mp/fuentes/repoe-poe2/data/skill_gems.json')).values():
+            for s_ in v.get('grants_skills') or []:
+                if v.get('color') in ('r','g','b'): _COL.setdefault(s_,v['color'])
+    return _COL
 def nivel_skill(b,grupo_idx,R):
     from . import gemas
     g=b.gemas[grupo_idx]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(skill_de(x),{}).get('is_support')]
@@ -79,6 +101,9 @@ def nivel_skill(b,grupo_idx,R):
         if t.lower() not in ('melee','strike','attack','spell'): lv+=S['%s_skill_gem_level_+'%t.lower()]
     for t in ELEM+('chaos','physical'):
         if t.capitalize() in tipos: lv+=S['%s_skill_gem_level_+'%t]
+    # «+N to Level of all Strength/Dexterity/Intelligence Skill Gems»: color de la gema (skill_gems.json r/g/b)
+    col=COLOR_GEMA().get(sk)
+    if col: lv+=S['%s_skill_gem_level_+'%{'r':'strength','g':'dexterity','b':'intelligence'}[col]]
     nom=datos.skills()[sk]['active_skill'].get('display_name',main['nombre'])
     for it in list(b.items.values())+list(b.joyas.values()):
         for l in it.lines:
@@ -115,6 +140,10 @@ def golpe(b,grupo_idx,cond=None):
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0)+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_attacks'%t] if 'Attack' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']   # «Extra Damage of all Elements» (Hate Scratch, runas)
+    if S['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance']: gain['fire']+=S['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance']*O.get('BlockChance',0)   # Chernobog's Pillar
+    for st_a,v_a in calidad_alterna(b,grupo_idx,S,sk).items():   # Gemling «Advanced Thaumaturgy»: efecto de calidad alternativo (datos del juego)
+        m_a=re.match(r'active_skill_base_all_damage_%_to_gain_as_(\w+)$',st_a)
+        if m_a and m_a.group(1) in TIPOS: gain[m_a.group(1)]+=v_a
     if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
     # Into the Breach: llamas moradas de Chayula (keywords.json: 7% del daño como caos extra por carga, hasta 10), × efecto de Remnants; PoB redondea hacia abajo por carga
     for g_ in b.gemas:
@@ -204,7 +233,10 @@ def escalar(b,out,R,cond=None):
     for cl,st_ in (('Sword','sword_damage_+%'),('Axe','axe_damage_+%'),('Mace','mace_damage_+%'),('Claw','claw_damage_+%'),('Dagger','dagger_damage_+%'),('Spear','spear_damage_+%'),('Flail','flail_damage_+%'),('Staff','staff_damage_+%'),('Crossbow','crossbow_damage_+%')):
         if any(cl in c for c in clases): gen+=S[st_]
     if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
-    if C.get('conditionEnemyIgnited')=='true': gen+=S['hit_damage_+%_vs_ignited_enemies']
+    # Ignite: PoB da al enemigo por prendido si la skill hace daño de fuego (puede prender) [observado en Chaos Bolt y Explosive Spear, Sin confirmar]
+    prende=C.get('conditionEnemyIgnited')=='true' or any(o_.get('final',{}).get('fire',[0,0])[1]>0 for o_ in out.values())
+    if prende: gen+=S['hit_damage_+%_vs_ignited_enemies']+S['damage_+%_vs_burning_enemies']
+    if prende or nail or C.get('conditionEnemyBleeding')=='true' or C.get('conditionEnemyPoisoned')=='true': gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
     sk_=cond.get('_sk') or ''
@@ -238,6 +270,9 @@ def escalar(b,out,R,cond=None):
     if not cond.get('_genericos'): gen,more,tmore=gen0,more0,{t:1.0 for t in TIPOS}  # Eviscerate tiene su propio modelo validado
     taken={t:0 for t in TIPOS}
     if S['keystone_withering_disintegration']: taken['chaos']+=5*wst*(1+S['withered_magnitude_+%']/100)   # Withered: 5% por stack (keywords.json)
+    elif b.config.get('_wither_golpes')=='pob' and wst and any(x['on'] and x['nombre']=='Withering Presence' for g_ in b.gemas if g_['on'] for x in g_['gemas']):
+        # keywords.json (juego): Withered = «increased Damage Over Time Taken»; PoB lo aplica también a golpes (observado en Explosive Spear). Solo para comparar con PoB.
+        for t in ELEM+('chaos',): taken[t]+=5*min(10,wst)*(1+S['withered_magnitude_+%']/100)   # PoB no lo aplica al físico (observado)
     resef={t:(res_enemigo(b,t)+(ENEMIGO_DEF['res'][t]-ENEMIGO_DEF_BASE[t]) if t!='physical' else 0) for t in TIPOS}
     if cond.get('_genericos'):
         # «Enemies take X% increased Damage for each Elemental Ailment type among your Ailments on them» (Yoke of Suffering; línea partida en dos)
@@ -347,6 +382,13 @@ def buffs_activos(b,excluir=None):
                 enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*(1+st.get('curse_effect_+%',0)/100+CURSE_INC.get('v',0)/100)*(1+bl_final/100)*(1-menos_rareza(b,'curse')/100)
                 usados.append(x['nombre']); continue
             if x is not act[0]: continue
+            if 'Buff' in tipos or 'Persistent' in tipos:
+                # calidad alternativa (Gemling) de buffs: p. ej. Herald of Ash «X% increased Fire Damage»
+                sk_b=skill_de(x)
+                if '_S' not in ef.__dict__: ef.__dict__['_S']=calcular(b)[1].st
+                for st_a,v_a in calidad_alterna(b,i,ef.__dict__['_S'],sk_b).items():
+                    m_a=re.match(r'herald_of_\w+?_(fire|cold|lightning|physical|chaos)_damage_\+%$',st_a)
+                    if m_a: ef['%s_damage_+%%'%m_a.group(1)]+=math.floor(v_a)
             if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
                 ef['attack_speed_+%']+=st.get('base_skill_buff_banner_attack_speed_+%_to_apply',0)
                 ef['accuracy_rating_+%']+=st.get('base_skill_buff_banner_accuracy_+%_to_apply',0)
@@ -514,6 +556,8 @@ def hechizo(b,grupo,cond=None):
     O,R=calcular(b); S=R.st
     lv=main['nivel']+S['all_skill_gem_level_+']
     if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
+    col_=COLOR_GEMA().get(sk)
+    if col_: lv+=S['%s_skill_gem_level_+'%{'r':'strength','g':'dexterity','b':'intelligence'}[col_]]
     for t in ELEM+('chaos','physical'):
         if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]*('Spell' in tipos)+S['%s_skill_gem_level_+'%t]
     for t in tipos:
@@ -570,7 +614,8 @@ def hechizo(b,grupo,cond=None):
     tr=cond['transformado']
     gen=S['damage_+%']+S['spell_damage_+%']+(S['damage_+%_while_shapeshifted'] if tr else 0)+(S['spell_damage_+%_with_spells_that_cost_life'] if cond['coste_vida'] else 0)
     # golpes contra enemigos con Ignite: PoB lo cuenta si el enemigo está marcado con Ignite o si la skill hace daño de fuego (puede prender) [observado, Sin confirmar]
-    if b.config.get('conditionEnemyIgnited')=='true' or final['fire'][1]>0: gen+=S['hit_damage_+%_vs_ignited_enemies']
+    prende_=b.config.get('conditionEnemyIgnited')=='true' or final['fire'][1]>0
+    if prende_: gen+=S['hit_damage_+%_vs_ignited_enemies']+S['damage_+%_vs_burning_enemies']
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
     crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
     cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
