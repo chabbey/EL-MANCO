@@ -35,3 +35,11 @@ Cada dato guarda fuente, versión y fecha; se revisa con cada parche (tarea «Mi
 - Japón, Brasil, Tailandia, Alemania, Francia: foros oficiales y wikis locales.
 - EE. UU./global: foro oficial, notas de parche, poe2db, wiki, vídeos de YouTube.
 Reglas que se mantienen: nada de Reddit ni espejos, nada de webs RMT, no saltar bloqueos ni CAPTCHAs, webs privadas solo con permiso y en modo lectura. Cada hallazgo se guarda con fuente, región, idioma, versión y fecha, y se contrasta con pruebas propias antes de usarlo.
+
+## Alcance ampliado (Pablo 02-01-2027 08:21)
+Todas las jewels y Timeless Jewels, todos los Diamonds y todos los socketables (runas, soul cores, idols, augments).
+- Socketables: augments.json (319, con stats por tipo de pieza) — disponible.
+- Bases de jewel: 9 en base_items; mods de jewel en mods.json.
+- Únicos de jewel/diamond: en datos/unicos.json (poe2db).
+- Timeless Jewels: necesitan las tablas de transformación de nodos por semilla (datos del juego AlternatePassiveSkills / AlternatePassiveAdditions / tablas de semillas). No están en RePoE: buscar fuente propia (poe2db, exportación de los archivos del juego). PENDIENTE.
+- Jewels de radio (Controlled Metamorphosis, From Nothing, Megalomaniac, Heart of the Well…) y el hueco de la Phylactery del Lich (+100% efecto).
