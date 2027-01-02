@@ -236,3 +236,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · velocidad: attack_speed_multiplier de la skill (Ice Shot −10%), supports de velocidad (Rapid Attacks II), carcaj/foco ya no son «locales» (sus mods son globales: +10% attack speed del carcaj) → 2.327 vs 2.329.
   · Barrage: repeticiones (2 + 1 por frenesí) × (1 − 45% de less con calidad 20) → ×2.1 = PoB.
   · Resto Ice Shot: −15% a −80% (niveles bajos, otras configuraciones); Lich Eviscerate intactas. comparar_dano: 13 dentro de ±2%.
+- 23:20 Ice Shot (22 builds): de −40…−80% a −2…−12% casi todas (mazz −2.0, trapik −4.6, limbo −4.7, tolomea −9.6, antenora/caina/giudecca −12); quedan raras las de nivel bajo (monk_nv50/65 −42%) y tree_68/88 (+48%/+14%).
+  · «+N to Level of all <Skill> Skills» (Prism of Belief) también en ataques; Low Life por config de PoB (conditionLowLife); supports «…_damage_+%_final» genéricos (Deliberation 20%); Ballistics (la velocidad de proyectil aumenta también el daño del proyectil); Freezing Mark (30% como frío extra); gain «with Attacks» del carcaj; velocidad «while not on Low Mana» y «if Hit Recently»; carcaj Asphyxia's Wrath: el enemigo con Chill recibe + daño igual a la magnitud del Chill (PoB usa 50) [Sin confirmar].
+  · Herramienta: oraculo/mio_diag_ataque.py (desglose de mi motor para ataques).
+  · comparar_dano: 61 medidas, 13 dentro de ±2% (ninguna Ice Shot entra aún; mazz en −2.0%).

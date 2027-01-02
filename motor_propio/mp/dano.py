@@ -40,6 +40,8 @@ def velocidad(b,W,R,cond=None):
     inc=S['attack_speed_+%']+S['skill_speed_+%']
     if cond.get('frenzy_consumida',True): inc+=S['skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds']
     if cond.get('_genericos'):
+        if not cond.get('low_mana'): inc+=S['attack_speed_+%_while_not_on_low_mana']
+        if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
         for x in [x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']][1:]:
             inc+=(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('attack_speed_+%',0)
     dual=len(W)==2 and all(w['clase'] not in('Shield','Buckler','Focus','Quiver') for w in W.values())
@@ -61,6 +63,11 @@ def nivel_skill(b,grupo_idx,R):
         if t.lower() not in ('melee','strike','attack','spell'): lv+=S['%s_skill_gem_level_+'%t.lower()]
     for t in ELEM+('chaos','physical'):
         if t.capitalize() in tipos: lv+=S['%s_skill_gem_level_+'%t]
+    nom=datos.skills()[sk]['active_skill'].get('display_name',main['nombre'])
+    for it in list(b.items.values())+list(b.joyas.values()):
+        for l in it.lines:
+            m=re.search(r'\+(\d+) to Level of all (.+?) Skills?$',re.sub(r'\{[^}]*\}','',l))
+            if m and m.group(2)==nom: lv+=int(m.group(1))
     return sk,int(lv),tipos
 def golpe(b,grupo_idx,cond=None):
     cond=cond or {}
@@ -86,7 +93,7 @@ def golpe(b,grupo_idx,cond=None):
         for l in it.lines:
             t,_=resolver(l)
             if t in KEYWORD_CONV: conv=KEYWORD_CONV[t]
-    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0) for t in TIPOS}
+    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0)+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_attacks'%t] if 'Attack' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
     # Into the Breach: llamas moradas de Chayula (keywords.json: 7% del daño como caos extra por carga, hasta 10), × efecto de Remnants; PoB redondea hacia abajo por carga
@@ -96,6 +103,12 @@ def golpe(b,grupo_idx,cond=None):
         if act_ and act_[0]['nombre']=='Into the Breach':
             re_=S['remnant_effect_+%']+sum((stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('remnant_effect_+%',0) for x in act_)
             gain['chaos']+=math.floor(7*(1+re_/100))*int(float(b.config.get('_llamas_chayula',10)))
+    # Marcas con buff de daño (Freezing Mark: X% del daño como frío extra contra el objetivo marcado)
+    for g_ in b.gemas:
+        if not g_['on']: continue
+        for x in g_['gemas']:
+            if x['on'] and x['nombre']=='Freezing Mark':
+                gain['cold']+=(stats_gema('Freezing Mark',x['nivel'],x['calidad'])[0] or {}).get('freezing_mark_damage_buff_damage_%_to_gain_as_cold',0)
     g_main=[x['nombre'] for x in b.gemas[grupo_idx]['gemas'] if x['on']]
     if 'Embitter' in g_main:  # Embitter (datos del juego): todo el daño ganado como extra pasa a ser frío
         tot_g=sum(gain.values()); gain={t:0 for t in TIPOS}; gain['cold']=tot_g
@@ -153,6 +166,10 @@ def escalar(b,out,R,cond=None):
             elif k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             elif k.startswith('support') and k.endswith('_physical_damage_+%_final') and 'spell' not in k and 'maximum' not in k: tmore['physical']*=1+v/100
             elif k.startswith('support') and k.endswith('attack_damage_+%_final'): more*=1+v/100
+            elif k.startswith('support') and k.endswith('_damage_+%_final') and k.count('_')<=5 and 'spell' not in k and 'minion' not in k: more*=1+v/100  # p. ej. support_deliberation_damage_+%_final
+            elif k=='projectile_speed_additive_modifiers_also_apply_to_projectile_damage' and 'Projectile' in tipos_sk:
+                ps_=S['base_projectile_speed_+%']+S['projectile_speed_+%']+sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('base_projectile_speed_+%',0) for y in g_main[1:])
+                gen+=ps_
     if not cond.get('_genericos'): gen,more,tmore=gen0,more0,{t:1.0 for t in TIPOS}  # Eviscerate tiene su propio modelo validado
     taken={t:0 for t in TIPOS}
     if S['keystone_withering_disintegration']: taken['chaos']+=5*wst*(1+S['withered_magnitude_+%']/100)   # Withered: 5% por stack (keywords.json)
@@ -164,6 +181,8 @@ def escalar(b,out,R,cond=None):
             m_=re.search(r'Enemies take (\d+)% increased Damage for each Elemental Ailment type',txt)
             if m_:
                 for t in TIPOS: taken[t]+=int(m_.group(1))*nail
+            if 'increase damage taken by Chill Magnitude' in txt and C.get('conditionEnemyChilled')=='true':
+                for t in TIPOS: taken[t]+=float(C.get('_chill_magnitud',50))  # PoB usa 50 (máximo de Chill) [Sin confirmar]
         # penetración (no baja de 0) y maldiciones/exposición como en hechizos
         RED=enemigo_elemental(b,cond.get('_grupo',b.grupo_principal),S)
         for t in ELEM:
@@ -280,7 +299,7 @@ def vida_reservada_pct(b,S=None):
 def dps(b,grupo,cond=None,buffs=True):
     cond=dict(cond or {})
     out,R=golpe(b,grupo,cond)
-    if 'low_life' not in cond: cond['low_life']=vida_reservada_pct(b,R.st)>=65
+    if 'low_life' not in cond: cond['low_life']=vida_reservada_pct(b,R.st)>=65 or b.config.get('conditionLowLife')=='true'
     cond['_grupo']=grupo; cond['_sk'],_,cond['_tipos']=nivel_skill(b,grupo,R); cond.setdefault('_genericos',True)
     CURSE_INC['v']=R.st['curse_effect_+%']+R.st['curse_effectiveness_+%']
     ef,en,us=buffs_activos(b,excluir=grupo) if buffs else ({},{},[])
