@@ -244,3 +244,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Con ello 9 Ice Shot quedan EXACTAS (tolomea, giudecca, antenora, caina, gr_ice, rl_ice: ±0.0%).
   · comparar_dano: 61 medidas, 22 dentro de ±2% (antes 13).
   · Quedan Ice Shot: limbo/limbo_cadiro/trapik −4.6…−4.8%, mazz −2.0%, ResurrectEndlessFlame −10%, hitandrun −29% (velocidad 2.23 vs 3.13), tree_68 +48%, tree_88 +14%, nv50/65 −40%.
+- 23:55 CORRECCIÓN de la nota de las 23:35: NO era un fallo de PoB. La «duplicación» venía de dos fuentes distintas: el nodo Feathered Fletching («Increases and Reductions to Projectile Speed also apply to Damage with Bows», arrow_speed_additive_modifiers_also_apply_to_bow_damage) y el support Ballistics. Implementadas las dos por separado; quitada la opción _ballistics.
+  · 17 Ice Shot dentro de ±0.4% (mazz +0.1, trapik −0.1, limbo +0.1, limbo_cadiro −0.1, ResurrectEndlessFlame +0.4, tolomea/giudecca/antenora/caina/gr_ice/rl_ice ±0.0).
+  · comparar_dano: 61 medidas, 29 dentro de ±2% (antes 22).
+  · Quedan Ice Shot: hitandrun −29% (velocidad), tree_68 +48%, tree_88 +14%, nv50/65 −40%.
