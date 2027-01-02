@@ -193,6 +193,9 @@ def vida_reservada_pct(b,S=None):
             for x in act[1:]:  # supports que reservan espíritu (p. ej. Clarity II)
                 skx=gemas.indice().get(x['nombre'],[None])[0]
                 spirit+=(datos.skills().get(skx,{}).get('static',{}).get('reservations') or {}).get('spirit',0) if skx else 0
+        if S is not None and spirit:
+            ef_=S['reservation_efficiency_+%_of_non_minion_skills']+S['base_reservation_efficiency_+%']
+            spirit=math.ceil(spirit/(1+ef_/100))  # eficiencia de reserva (Lich: 100 → 91, PoB 60.01% de vida)
         pct+=spirit*per
     return pct
 def dps(b,grupo,cond=None,buffs=True):
