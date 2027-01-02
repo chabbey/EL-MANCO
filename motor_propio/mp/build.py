@@ -67,5 +67,7 @@ def from_pob_xml(x):
     cfg=re.search(r'<Config[^>]*>(.*?)</Config>',x,re.S)
     if cfg:
         for k,v in re.findall(r'<Placeholder name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config.setdefault(k,v)
-        for k,v in re.findall(r'<Input name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config[k]=v
+        for tag in re.findall(r'<Input [^>]*>',cfg.group(1)):
+            n=re.search(r'name="([^"]+)"',tag); v=re.search(r'(?:boolean|number|string)="([^"]*)"',tag)
+            if n and v: b.config[n.group(1)]=v.group(1)
     return b

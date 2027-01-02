@@ -7,7 +7,9 @@ from . import datos
 from .calc import resolver,tr,base_de,calcular
 TIPOS=('physical','fire','cold','lightning','chaos')
 def arma(it):
-    b=base_de(it.base); p=b['properties']
+    b=base_de(it.base)
+    if not b or not b.get('properties') or b['properties'].get('physical_damage_min') is None: return None  # carcaj, escudo, foco: no es arma
+    p=b['properties']
     L=collections.Counter(); add=collections.Counter()
     for l in it.lines:
         t,fl=resolver(l)
@@ -27,7 +29,8 @@ def arma(it):
 def resumen(b):
     O,R=calcular(b)
     ws=[s for s in b.items if s.startswith('Weapon') and (('Swap' in s)==(b.set_armas==2))]
-    return {s:arma(b.items[s]) for s in ws},O,R
+    W={s:arma(b.items[s]) for s in ws}
+    return {s:w for s,w in W.items() if w},O,R
 DUAL_EVISC=40  # Eviscerate con dos armas: factor del oráculo (PoB); SIN confirmar
 DUAL_MORE=30   # 'dual_wield_inherent_attack_speed_+%_final': valor deducido del oráculo (PoB); sin confirmar en datos del juego
 def velocidad(b,W,R,cond=None):
@@ -164,8 +167,9 @@ def buffs_activos(b,excluir=None):
                 usados.append(x['nombre'])
     return ef,enemigo,usados
 
-def vida_reservada_pct(b):
+def vida_reservada_pct(b,S=None):
     pct=0
+    if S is not None: pct+=S['life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_%']
     for g in b.gemas:
         if not g['on']: continue
         act=[x for x in g['gemas'] if x['on']]
@@ -177,6 +181,14 @@ def vida_reservada_pct(b):
             stb,_=stats_gema('Blasphemy',act[0]['nivel'])
             ncurse=sum(1 for x in act if 'AppliesCurse' in stats_gema(x['nombre'],1)[1])
             spirit=stb.get('blasphemy_base_spirit_reservation_per_socketed_curse',0)*ncurse
+        else:
+            sk=gemas.indice().get(act[0]['nombre'],[None])[0]
+            Sd=datos.skills().get(sk,{}) if sk else {}
+            pl=Sd.get('per_level',{}).get(str(act[0]['nivel']),{})
+            spirit=(pl.get('reservations') or Sd.get('static',{}).get('reservations') or {}).get('spirit',0)
+            for x in act[1:]:  # supports que reservan espíritu (p. ej. Clarity II)
+                skx=gemas.indice().get(x['nombre'],[None])[0]
+                spirit+=(datos.skills().get(skx,{}).get('static',{}).get('reservations') or {}).get('spirit',0) if skx else 0
         pct+=spirit*per
     return pct
 def dps(b,grupo,cond=None,buffs=True):
@@ -248,15 +260,22 @@ def dps_eviscerate(b,grupo,cond=None):
 ELEM=('fire','cold','lightning')
 def hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
-    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on']]
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
     main=act[min(len(act),g.get('activa',1))-1]
-    from . import gemas
     sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
     O,R=calcular(b); S=R.st
     lv=main['nivel']+S['all_skill_gem_level_+']
     if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
     for t in ELEM+('chaos','physical'):
-        if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]+S['%s_skill_gem_level_+'%t]
+        if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]*('Spell' in tipos)+S['%s_skill_gem_level_+'%t]
+    for t in tipos:
+        if t.lower() not in ELEM+('chaos','physical','spell'): lv+=S['%s_skill_gem_level_+'%t.lower()]
+    # «+N to Level of all <Skill> Skills» (p. ej. Prism of Belief): por nombre de la skill
+    nom=Sd['active_skill'].get('display_name',main['nombre'])
+    for it in list(b.items.values())+list(b.joyas.values()):
+        for l in it.lines:
+            m=re.search(r'\+(\d+) to Level of all (.+?) Skills?$',re.sub(r'\{[^}]*\}','',l))
+            if m and m.group(2)==nom: lv+=int(m.group(1))
     ss=Sd['stat_sets'][0]
     pl=ss['per_level'].get(str(int(lv))) or ss['per_level'][max(ss['per_level'],key=int)]
     st={}
@@ -278,6 +297,8 @@ def hechizo(b,grupo,cond=None):
     if 'Spell' in tipos and 'Channel' not in tipos:
         if any(i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Pyromantic Pact' for x in g2['gemas']) for i,g2 in enumerate(b.gemas)):
             gain['fire']+=4*int(O['Mana']//100)*(2 if cond.get('mana_alto') else 1)
+        if any(i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Archmage' for x in g2['gemas']) for i,g2 in enumerate(b.gemas)):
+            sa,_=stats_gema('Archmage',20); gain['lightning']+=sa.get('archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells_per_100_max_mana',4)*int(O['Mana']//100)
     tele=[sum(base[t][i] for t in ELEM) for i in (0,1)]
     final={t:[base[t][i]+tot[i]*gain[t]/100+tele[i]*gele[t]/100 for i in (0,1)] for t in TIPOS}
     tr=cond['transformado']
@@ -285,13 +306,22 @@ def hechizo(b,grupo,cond=None):
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
     crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
     cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
-    cond.setdefault('critico_reciente',crit0 and not cond['activado'])
+    cond.setdefault('critico_reciente',b.config.get('conditionCritRecently')=='true' or (crit0 and not cond['activado']))
     gen+=S['spell_damage_+%_if_have_crit_recently'] if cond.get('critico_reciente') else 0
     gen+=S['spell_damage_+%_per_100_maximum_mana']*int(O['Mana']//100)
     gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
     ele=S['elemental_damage_+%']+(S['elemental_damage_+%_while_shapeshifted'] if tr else 0)
     inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
-    more=(1+S['foci_mod_all_spell_damage_+%_final']/100)
+    more=1.0
+    for _,v in R.src.get('foci_mod_all_spell_damage_+%_final',[]): more*=1+v/100  # cada línea «more» es un multiplicador aparte
+    if S['keystone_pain_attunement'] and cond.get('vida_baja',vida_reservada_pct(b,S)>=65) and b.config.get('conditionBeenHitRecently')=='true':
+        more*=1.20  # Pain Attunement (texto GGG): 20% more damage 8 s tras recibir un golpe en Low Life
+    for i2,g2 in enumerate(b.gemas):
+        if i2==grupo or not g2['on']: continue
+        for x in g2['gemas']:
+            if x['on'] and x['nombre']=='Sigil of Power':
+                st2,t2=stats_gema(x['nombre'],nivel_gema(S,x,stats_gema(x['nombre'],1)[1]),x['calidad'])
+                more*=1+st2.get('circle_of_power_spell_damage_+%_final_per_stage',0)*int(float(b.config.get('sigilOfPowerStages',1)))/100
     if 'Demon Form' in otras:
         sd,_=stats_gema('Demon Form',20); more*=1+sd.get('demon_form_spell_damage_+%_final_per_stack',3)*int(float(b.config.get('demonFormStacks',0)))/100
     # resistencia efectiva del enemigo: penetración no baja de 0; «treat as negated» (PoB lo trata como invertir) [Sin confirmar]
@@ -326,6 +356,8 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
             if k.startswith('support') and k.endswith('damage_+%_final') and ('spell' in k or '_all_' in k or 'slow_cast' in k): more*=1+v/100
             if k.startswith('support') and 'damage_+%_final_while_above_90%_maximum_mana' in k and cond.get('mana_alto',False): more*=1+v/100
             if k.startswith('support') and k.endswith('cast_speed_+%_final'): cs_more*=1+v/100
+            if k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('vida_baja'): more*=1+v/100
+            if k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             if k=='support_spell_echo_number_of_echo_cascades': cascadas+=v
         sk=gemas.indice().get(x['nombre'],[None])[0]
         stc=datos.skills().get(sk,{}).get('static',{}) if sk else {}
@@ -337,6 +369,8 @@ def dps_hechizo(b,grupo,cond=None):
     g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
     main=act[min(len(act),g.get('activa',1))-1]
     sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
+    S0=calcular(b)[1].st
+    cond.setdefault('vida_baja',vida_reservada_pct(b,S0)>=65)  # Low Life = 35% o menos de vida (keywords/juego)
     sp=soportes_hechizo(b,grupo,main,tipos,cond)
     main2=dict(main); main2['nivel']+=sp['lv']
     g2=dict(g); g2['gemas']=[main2 if x is main else x for x in g['gemas']]
@@ -373,10 +407,11 @@ def enemigo_elemental(b,grupo,S):
         act=[x for x in g['gemas'] if x['on']]
         tip=[(x,stats_gema(x['nombre'],1)[1]) for x in act]
         padre_meta=any(('Meta' in t) or x['nombre']=='Blasphemy' for x,t in tip)
-        expo_inc=sum(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0].get('exposure_effect_+%',0) for x,t in tip)+S['exposure_effect_+%']
+        expo_inc=sum((stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('exposure_effect_+%',0) for x,t in tip)+S['exposure_effect_+%']
         for x,t in tip:
             if not t: continue
             st,_=stats_gema(x['nombre'],nivel_gema(S,x,t),x['calidad'])
+            st=st or {}
             if 'AppliesCurse' in t and (padre_meta or i==grupo):
                 ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%'])/100)*(1-JEFE_CURSE_LESS/100)
                 for tt in ELEM: red[tt]+=-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef
