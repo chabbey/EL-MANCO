@@ -48,3 +48,5 @@ Azure 11 + Vaal: 20,63M · spirit 0 · déficit 41 + Dex 9 · ~11,3 (+Reaver 20%
 Bloodstone 12 + Vaal: 20,63M · spirit +9 · déficit 58 + Dex 9 · ~12,3.
 ### COMPRADOS (02/01 04:48): amuleto Jade 15 div (fractured +20% Max Quality, +3 Melee, spirit 37 desecrado, Dex 13, rayo 15) + botas Vaal Greaves 5 chaos (30% MS, +14 Spirit crafteado, fuego 37, rayo 27).
 Con la pechera Doom: 22,21M · spirit +2 · fuego 57 / rayo 32 · Dex 151 ✓ · déficit res 61 (fuego 18 + rayo 43). Pendiente: anoint Frenzied Bear, Reaver 40% en el amuleto, calidad de botas.
+### BOTAS NUEVAS (02/01 05:14): Embroidered Boots i81 (5 chaos) + Omen of Dextral Crystallisation + Mystic Alloy → quitó +26 Dex, puso {crafted} +13 Spirit. 30% MS · 104% evasión · {fractured} rayo 40 · {fractured} fuego 31. Confirmado en juego: con un solo sufijo no fracturado, el Alloy con omen de lado quita ese.
+Con pechera Doom + Jade: spirit +1 · fuego ~51 / rayo ~45 · déficit ~54 (motor, con +12: 0). Las Vaal corrompidas quedan libres (vender).
