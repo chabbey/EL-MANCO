@@ -59,6 +59,7 @@ def item_stats(it,R,efecto=0,extra=None):
                 r=tr().linea(l,local=False)
                 if r: R.add(r[0],'charm '+bn[0])
     loc=es_local(it.slot)
+    if loc and (base_de(it.base) or {}).get('item_class') in ('Quiver','Focus'): loc=False  # carcaj/foco: sus mods son globales
     L=collections.Counter()
     pre,suf,resm=magnitudes(it)
     for idx,l in enumerate(it.lines):
