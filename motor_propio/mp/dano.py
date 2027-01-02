@@ -116,8 +116,11 @@ def golpe(b,grupo_idx,cond=None):
     if 'Embitter' in g_main:  # Embitter (datos del juego): todo el daño ganado como extra pasa a ser frío
         tot_g=sum(gain.values()); gain={t:0 for t in TIPOS}; gain['cold']=tot_g
     out={}
+    add_fis=0
+    if S['attack_added_physical_damage_%_of_life_cost'] and 'Attack' in tipos:
+        add_fis=S['attack_added_physical_damage_%_of_life_cost']/100*coste_skill(b,grupo_idx,S,sk,lv)['vida']   # «Attacks gain added Physical damage equal to X% of their Life Cost»
     for s,w in W.items():
-        base={t:[(w['dano'][t][0]+S['attack_minimum_added_%s_damage'%t])*dm,(w['dano'][t][1]+S['attack_maximum_added_%s_damage'%t])*dm] for t in TIPOS}
+        base={t:[(w['dano'][t][0]+S['attack_minimum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm,(w['dano'][t][1]+S['attack_maximum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm] for t in TIPOS}
         tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
         final={t:[0,0] for t in TIPOS}
         for t in TIPOS:
@@ -678,3 +681,22 @@ def enemigo_elemental(b,grupo,S):
     red['armadura']=sum(rc.get('armadura',0) for nm,rc in maldic if nm in vistos)
     MALDICIONES_USADAS[:]=sorted(vistos)
     return {t:v for t,v in red.items()}
+
+def coste_skill(b,grupo,S,sk,lv):
+    """Coste de vida y maná de la skill (datos del juego): base por nivel × multiplicadores de supports / eficiencia.
+    Sanguimancy: coste base de vida = coste base de maná; Blood Magic: el coste de maná pasa a vida (PoB lo muestra como ×2 con Sanguimancy)."""
+    Sd=datos.skills().get(sk,{})
+    pl=Sd.get('per_level',{}).get(str(lv)) or Sd.get('per_level',{}).get(max(Sd.get('per_level',{'1':{}}),key=int),{})
+    c=dict((Sd.get('static') or {}).get('costs') or {}); c.update(pl.get('costs') or {})
+    mana=c.get('Mana',0); vida=c.get('Life',0)
+    if S['skill_cost_base_life_equal_to_base_mana']: vida+=mana
+    if S['keystone_blood_magic']: vida+=mana; mana=0
+    mult=1.0
+    for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:]:
+        skx=gemas.indice().get(x['nombre'],[None])[0]
+        if not skx: continue
+        Dx=datos.skills().get(skx,{})
+        cm=(Dx.get('per_level',{}).get(str(x['nivel'])) or {}).get('cost_multiplier') or (Dx.get('static') or {}).get('cost_multiplier') or 100
+        mult*=cm/100
+    ef=1+S['base_skill_cost_efficiency_+%']/100
+    return dict(vida=vida*mult/ef,mana=mana*mult/ef,mult=mult)

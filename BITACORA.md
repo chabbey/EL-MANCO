@@ -359,3 +359,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-03 · Minos · motor propio · Sword Slash: condicionales de movimiento/bleeding/atributo; +32% pendiente de stat set · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · el «doble arma» era attack_speed_multiplier de la skill; duda cerrada · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · Eviscerate no-Lich con increased genéricos; Blood Mage −40/−24% · motor_propio/ESTADO.md
+- 2027-01-03 · Minos · motor propio · coste de skills exacto (409 vs 408) y físico por coste de vida · motor_propio/ESTADO.md
