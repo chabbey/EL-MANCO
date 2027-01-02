@@ -315,3 +315,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 23:15 · Minos · Resumen vídeo nightbreakpoe (Expedition boss rush) · conocimiento/farmeo_expedition_boss_rush.md
 - 2027-01-01 23:20 · Minos · Pares v3: pareja 2 (anillos) +3,3% sobre muda; corrección Dusk Ring 2 sufijos · estudios/lich/eviscerate_muda_31dic/PARES_v3.md
 - 2027-01-01 23:20 · Minos · Bases en trade para parejas 1 y 2 (pechera Assassin Garb +59 Spirit a 1 ex) · estudios/lich/eviscerate_muda_31dic/BASES_PARES_01-01.md
+- 2027-01-02 03:46 · Minos · Pablo compra la pechera Doom Carapace (87% ev/ES, 61 Spirit) por 5 chaos · estudios/lich/eviscerate_muda_31dic/PARES_v3.md

@@ -30,3 +30,9 @@ Coste pareja 1 (Rango): pechera base Spirit ~50 (trade, Pendiente hoy) + 2 Perfe
 CORRECCIÓN: Dusk Ring = «+1 Prefix / −1 Suffix» → 4 prefijos y 2 sufijos (no 1 sufijo como decía el plan del 31/12).
 Reglas: un solo crafteado por objeto → anillo 1: Swift Alloy (+ Omen of Dextral Crystallisation); anillo 2: Essence of the Breach (+ Omen of Sinistral Crystallisation).
 Coste (Rango): bases (Breach Ring con Adds físico; Dusk Ring con Adds físico + chaos %) Pendiente hoy; Swift 0,027 + omen 0,238; Breach 0,133 + omen 0,130; exalts con Omen of Sinistral Exaltation (0,053) para los prefijos de daño plano (azar); Reaver 40% ~10 div por anillo.
+
+## 02/01/2027 03:46 · PECHERA COMPRADA: Doom Carapace (Assassin Garb i82), 5 chaos
+87% increased Evasion and Energy Shield · +61 to Spirit · +33% Cold · +22% Lightning · 1 prefijo y 1 sufijo libres · sin crafteado.
+Medida (pareja 1 con Jade+anoint, resto muda): calidad+runas 27.327 · + desecrado ev/ES plano + fuego 38.134 · + Bloodmark vida→ES sobre el rayo 41.226 (muda 43.876). Spirit −1 con amuleto 48.
+Comparadas: Corruption Keep (36.621 / 40.064), Agony Pelt 10c (29.318 / 31.881).
+Ruta: Q20 + 2 Perfect Iron Rune → Omen of Sinistral Necromancy + Rib (ev/ES plana) → Omen of Dextral Exaltation + Exalted (fuego ≥42) → Bloodvial of Eldra sobre el rayo + una reforja (vida→ES ~1/6, Rango, un solo intento). Pendiente verificar_pasos.
