@@ -20,7 +20,10 @@ def pools(b,O=None,R=None):
     # «X% of Life Loss is lost over 4 seconds instead» (Blood Mage): para un golpe máximo, esa parte de la vida no cuenta como perdida
     dif=min(99,S['lose_%_of_life_loss_over_4_seconds_instead'])/100
     extra_golpe=L*dif/(1-dif)   # solo para el golpe máximo (el pool de PoB no lo incluye)
-    extra_golpe+=S['charm_gain_X_guard_for_duration']   # Guard de charm: absorbe daño; PoB lo cuenta en el golpe máximo (observado: plan.xml +120)
+    # Guard de charm: absorbe daño; no se acumula entre charms (PoB «Shared Guard charge» = el mayor; now3: 243 y 367 → 367)
+    import re as _re
+    gs=[int(m_.group(1)) for s_,it in b.items.items() if s_.startswith('Charm') and int(s_.split()[1])<=O.get('CharmSlots',0) for l in it.lines for m_ in [_re.search(r'grants (\d+) Guard',l)] if m_]
+    extra_golpe+=max(gs) if gs else S['charm_gain_X_guard_for_duration']
     out={}
     for t in ('physical','fire','cold','lightning','chaos'):
         es=ES/2 if t=='chaos' and not S['chaos_damage_does_not_bypass_energy_shield'] else ES

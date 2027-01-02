@@ -424,3 +424,5 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Penetración del enemigo contra tus resistencias: PoB usa la config enemyXPen (3 en 170 builds, ausente = 0 en 53). Antes restaba 3 siempre.
 - «X% of <tipo> damage taken as <otro>» (físico→fuego/caos, frío/rayo→fuego, físico→elemento aleatorio): el golpe se reparte y cada parte usa su multiplicador; la parte física pasa por la armadura; la parte de caos gasta el ES doble. Cuadra exacto (Lippe 6503/6504, plan 4581/4583, w3 8191/8191).
 - Armadura 94.2% (antes 92.8%): Heavy Armour (+150% del requisito de Str de casco/guantes/botas como armadura base; eviscerate 117+152+89) y «Armour if not hit recently» por defecto.
+- Golpe máximo ~80% (físico 187, fuego 176, frío 174, rayo 179, caos 184 de 223): el Guard de charm no se acumula (PoB «Shared Guard charge» = el mayor) y solo cuenta si el charm está en una ranura activa del cinturón.
+- TotalEHP: primeras observaciones en notas/ehp_pob.md.
