@@ -128,7 +128,11 @@ Vale para todos los encargos de equipo a Dédalo (los escriba Minos, Dante o qui
 
 ## Regla 12 (usuario, 02/01/2027): fuentes a las que no llegamos (Reddit, Discord, webs privadas). Vale para todos los agentes.
 1. **Orden de fiabilidad:** (a) pruebas propias en el juego · (b) datos del juego y notas oficiales (poe2db, parches) · (c) guías y vídeos públicos · (d) comunidad cerrada (Reddit, Discord, webs privadas).
-2. **No se salta ningún bloqueo** (ni otra herramienta, ni espejos, ni caché). Lo de (d) entra solo si el usuario lo pega, con enlace o captura; se apunta con su fuente.
+2. **Acceso a cada tipo de fuente:**
+   - **Webs privadas con la sesión del usuario (Discord, foros, webs de pago, servidores de crafteo):** SÍ se leen con el Chrome del usuario, si él lo pide y tiene acceso. Solo leer: nada de escribir, comprar ni mensajes.
+   - **Verificación anti-bots** (p. ej. el trade): la pasa el usuario y se sigue.
+   - **Sitios que las herramientas rechazan por motivos legales (Reddit hoy):** no se rodean con otra herramienta, navegador, espejo ni caché. Entran si el usuario pega el texto, el enlace o una captura.
+   Todo lo que entre se apunta con su fuente.
 3. **Si un dato que hace falta para gastar no está en (a)-(c):** se dice ANTES, marcado [Sin fuente accesible], y se propone la **prueba más barata en el juego** que lo resuelve. Nada de rellenar con suposiciones.
 4. **Cada dato se guarda** (dedalo/CONOCIMIENTO.md o dedalo/ingesta/observaciones.csv) con: qué dice, fuente, versión del juego, fecha, etiqueta y nº de casos.
 5. **Etiquetas:** [Confirmado] = prueba propia, o dos fuentes independientes que coinciden. [Condicional] = una sola fuente. [Sin confirmar] = nada. Si dos fuentes se contradicen, se apunta la contradicción y manda la prueba propia.
