@@ -184,3 +184,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Increased condicionales nuevos: contra Rare/Unique (objetivo jefe), «while using charm» (si hay charms), «hit vs enemies affected by ailments» (config de PoB con enemigo ignited/chilled…), spell damage por Rage (config multiplierRage), cast speed «if crit recently».
   · Daño «Lucky» (chance_for_extra_damage_roll_with_<tipo>): media = min + (max−min)·(0.5 + p/6) (tirar dos veces y quedarse el mayor, reparto uniforme).
   · Arc Lippe: impacto 1,274,366 vs 1,265,933 (+0.67%), velocidad 2.040 vs 2.036, DPS +0.9%.
+- 18:20 Herramientas: oraculo/pob_diag.py (desglose de SALIDA de PoB: base, INC/MORE/gain por fuente, enemigo, maldiciones) y oraculo/mio_diag.py (lo mismo en mi motor) para comparar lado a lado.
+  · Maldiciones lanzadas a mano también cuentan (SKYRAY: Elemental Weakness con Cursed Ground + Heightened Curse 25%); redondeo de maldición como PoB (28.5→29, 55.65→56); exposición +5% de Stripped Defences (exposure_you_inflict_lowers_affected_resistance_by_extra_%). SKYRAY: enemigo −97 vs −98 PoB.
+  · Gain as extra «with Spells» (anillos). Beidat's Gaze: +1 maná por cada 6 de vida (texto GGG) → Mana en el oráculo 82% → 83.0%, Life 92.4% → 93.3%.
+  · Probé aplicar las líneas «Bonded:» de runas siempre: Life y Mana caían al 15% → PoB solo las aplica en casos concretos. Revertido; hay que averiguar la condición real de Bonded [Pendiente].
+  · Arc SKYRAY: −50% → −14.2%. Lo que falta: maná (PoB 6674 vs 6069 mío: Eldritch Battery convierte 1475 de ES, que incluye la línea Bonded «8% of Maximum Life Converted to Energy Shield») y joyas de radio («Notable Passive Skills in Radius also grant…», Armageddon Heart: +11% crit damage bonus ×3 notables, +1% maná ×3) [Pendiente: joyas de radio].
+  · comparar_dano: 61 medidas, 6 dentro de ±2%.

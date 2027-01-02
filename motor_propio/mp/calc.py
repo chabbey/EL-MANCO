@@ -20,7 +20,8 @@ def resolver(l):
         a,b=float(m.group(1)),float(m.group(2)); v=a+(b-a)*x
         return str(int(round(v))) if '.' not in m.group(1)+m.group(2) else ('%.2f'%v)
     t=re.sub(r'\((-?[\d.]+)-(-?[\d.]+)\)',f,t)
-    return t.strip(),flags
+    t=t.strip()
+    return t,flags
 class Res:
     def __init__(s): s.st=collections.Counter(); s.no=[]; s.src=collections.defaultdict(list); s.afinidades=[]
     def add(s,d,src):
@@ -200,6 +201,7 @@ def calcular(b):
     conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
     O['Life']=round(life0*(1-conv/100))
     manabase=C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana']
+    if S['ascendancy_beidats_gaze_mana_+_per_X_maximum_life']: manabase+=math.floor(O['Life']/S['ascendancy_beidats_gaze_mana_+_per_X_maximum_life'])  # Beidat's Gaze (texto GGG)
     O['Mana']=round(manabase*(1+S['maximum_mana_+%']/100))
     g=S['global_armour_evasion_energy_shield_+%']
     body=dfs.get('Body Armour',{})

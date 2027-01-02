@@ -64,7 +64,7 @@ def golpe(b,grupo_idx,cond=None):
         for l in it.lines:
             t,_=resolver(l)
             if t in KEYWORD_CONV: conv=KEYWORD_CONV[t]
-    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
     out={}
@@ -286,7 +286,7 @@ def hechizo(b,grupo,cond=None):
         if v is not None: st[d['id']]=v
     base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
     tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
-    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     otras=[x['nombre'] for i,g2 in enumerate(b.gemas) if i!=grupo and g2['on'] for x in g2['gemas'] if x['on']]
     # Demon Form es una transformación (shapeshift): si está activa, cuentan los «while shapeshifted»
@@ -427,12 +427,13 @@ def enemigo_elemental(b,grupo,S):
             if not t: continue
             st,_=stats_gema(x['nombre'],nivel_gema(S,x,t),x['calidad'])
             st=st or {}
-            if 'AppliesCurse' in t and (padre_meta or i==grupo):
-                ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%'])/100)*(1-JEFE_CURSE_LESS/100)
+            if 'AppliesCurse' in t:  # lanzada a mano, por Blasphemy o por una gema Meta (Demon Magus)
+                sup_ce=sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('curse_effect_+%',0) for y,ty in tip if not ty)
+                ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%']+sup_ce)/100)*(1-JEFE_CURSE_LESS/100)
                 rc={tt:-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef for tt in ELEM}
                 maldic.append((x['nombre'],rc))
             if st.get('active_skill_all_elemental_exposure_magnitude'):
-                v=math.floor(st['active_skill_all_elemental_exposure_magnitude']*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
+                v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
                 for tt in ELEM: red[tt]=red[tt]+v
     # Límite de maldiciones por enemigo: 1 (keywords.json) + Whispers of Doom (keystone_hex_master) + adicionales.
     # Elección: la lista de config '_maldiciones' o, si no hay, las que más bajan resistencias (como elegiría el jugador).
@@ -445,6 +446,6 @@ def enemigo_elemental(b,grupo,S):
     for nm,rc in maldic:
         if nm in vistos or len(vistos)>=lim: continue
         vistos.add(nm)
-        for tt in ELEM: red[tt]+=rc[tt]
+        for tt in ELEM: red[tt]+=math.floor(rc[tt]+0.5)  # PoB redondea la maldición (observado: 28.5→29, 55.65→56)
     MALDICIONES_USADAS[:]=sorted(vistos)
-    return {t:math.floor(v) if v else 0 for t,v in red.items()}
+    return {t:v for t,v in red.items()}
