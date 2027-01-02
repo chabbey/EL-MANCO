@@ -329,3 +329,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · amuletos con rarity vs Bloodstone · solo los de +3 Melee mantienen DPS (Gold 10 div, Stellar 12 div); +2 Melee = -7% DPS · motor_combinaciones/amu_rar.py
 - 2027-01-02 · Minos · motor v2 con amuleto libre · máx 20.13M sin EHP; 16.17M con EHP≥43.9k (v1 11.35M); referencia 22.21M sigue inalcanzable sin catalizadores/anoint/runas · motor_combinaciones/run4.log
 - 2027-01-02 · Minos · inicio motor propio de estadísticas · diseño y fuentes (RePoE PoE2 1.0.1.2.3, árbol GGG 1.0.1) · motor_propio/
+- 2027-01-02 · Minos · motor propio fase 1 · 516 únicos con mods desde poe2db; 85.6% líneas con id de stat del juego · motor_propio/datos/
