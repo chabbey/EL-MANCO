@@ -1,0 +1,13 @@
+# Estado del motor propio (se actualiza en cada avance)
+## 2027-01-02 09:00
+- Datos: RePoE PoE2 1.0.1.2.3 (mods, bases, pasivos con ids de stat, gemas, skills), árbol GGG 1.0.1 (clases, overridePairs), 516 únicos (poe2db), 97 afinidades (poe2db), stats por defecto del personaje (poe2db, datos del juego).
+- Traductor propio texto→stat (inverso de las traducciones del juego): 86% de líneas de únicos.
+- Lector de builds (formato XML de PoB solo como intercambio): objetos, árbol, variantes de nodos, atributos elegidos, jewels, gemas, config, set de armas activo.
+- Oráculo: 223 builds con ~900 estadísticas de salida de PoB cada una (oraculo_pob.json, no se sube por tamaño).
+- Cálculo v0 contra muda (Lich): Str, Dex, Int(±1), res fuego/frío/caos COINCIDEN. Vida 2040 vs 1940 (falta conversión vida→ES 5%). Pendiente: ES, evasión (Spectral Ward, evasión por Int y por ES de casco, flat local), spirit (+60 de misiones?), rayo (aura Purity of Lightning del cinturón), maná.
+## Mecánicas implementadas
+- Defensa local: (base+plano)×(1+inc%)×(1+calidad%) — comprobado con casco de muda (539 = PoB).
+- Penalización de resistencias −60 (final del juego).
+- Magnitud de prefijos/sufijos en jewels; magnitud de resistencias explícitas (cinturón).
+- Megalomaniac (Allocates X). Afinidades (Pale) contando objetos equipados con el tag.
+- Nodos de atributo: elección str/dex/int; variantes (tatuajes).

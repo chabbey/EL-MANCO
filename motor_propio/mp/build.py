@@ -1,0 +1,64 @@
+"""Lectura de builds: XML de PoB (solo como formato de intercambio) o equipo generado. Produce un objeto Build propio."""
+import re,html,json
+from dataclasses import dataclass,field
+@dataclass
+class Item:
+    slot:str; rarity:str; name:str; base:str; lines:list; implicits:int; quality:int=0; ilvl:int=0
+    corrupted:bool=False; catalyst:str=''; catq:int=0; runes:list=field(default_factory=list); raw:str=''
+@dataclass
+class Build:
+    clase:str=''; asc:str=''; nivel:int=1; nodos:list=field(default_factory=list); items:dict=field(default_factory=dict)
+    variantes:dict=field(default_factory=dict); joyas:dict=field(default_factory=dict); set_armas:int=1; gemas:list=field(default_factory=list); config:dict=field(default_factory=dict)
+HDR=('Rarity:','Item Level:','Quality:','Implicits:','Sockets:','Rune:','LevelReq:','Catalyst','Unique ID:','Crafted:','Prefix:','Suffix:','Energy Shield:','Evasion:','Armour:','Radius:','Limited to:','Charm Slots:','Variant:','Selected Variant:','League:','Has Alt Variant','Item Class:','Requires','Source:','Upgrade:','Talisman Tier:','Spirit:','Ward:','Block:')
+def parse_item(slot,txt):
+    txt=html.unescape(txt)
+    L=[l.strip() for l in txt.strip().split('\n') if l.strip() and not l.strip().startswith('<')]
+    rar=L[0].split(':',1)[1].strip() if L and L[0].startswith('Rarity:') else ''
+    i=1; name=L[i] if len(L)>i else ''
+    base=L[i+1] if rar in('RARE','UNIQUE','RELIC') and len(L)>i+1 else name
+    it=Item(slot,rar,name,base,[],0,raw=txt)
+    body=[]; imp=None
+    for l in L[1:]:
+        if l.startswith('Quality:'): it.quality=int(re.findall(r'\d+',l)[0])
+        elif l.startswith('Item Level:'): it.ilvl=int(re.findall(r'\d+',l)[0])
+        elif l.startswith('Implicits:'): imp=int(re.findall(r'\d+',l)[0]); body=[]
+        elif l.startswith('CatalystQuality:'): it.catq=int(re.findall(r'\d+',l)[0])
+        elif l.startswith('Catalyst:'): it.catalyst=l.split(':',1)[1].strip()
+        elif l.startswith('Rune:'): it.runes.append(l.split(':',1)[1].strip())
+        elif l=='Corrupted': it.corrupted=True
+        elif l.startswith(HDR) or l in(it.name,it.base) and imp is None: continue
+        elif imp is not None: body.append(l)
+    it.implicits=imp or 0; it.lines=body
+    return it
+def from_pob_xml(x):
+    b=Build()
+    m=re.search(r'<Build [^>]*>',x); a=m.group(0)
+    g=lambda k,s=a:(re.search(k+r'="([^"]*)"',s) or [None,''])[1]
+    b.clase=g('className'); b.asc=g('ascendClassName'); b.nivel=int(g('level') or 1)
+    act=re.search(r'<Tree activeSpec="(\d+)"',x); specs=re.findall(r'<Spec [^>]*>.*?</Spec>|<Spec [^>]*/>',x,re.S)
+    sp=specs[int(act.group(1))-1] if act and specs else (specs[0] if specs else '')
+    nodes=re.search(r'nodes="([^"]*)"',sp); b.nodos=[int(n) for n in nodes.group(1).split(',') if n] if nodes else []
+    for eff,nid in re.findall(r'<VariantOverride effectId="(\d+)" nodeId="(\d+)"',sp): b.variantes[int(nid)]=int(eff)
+    ao=re.search(r'<AttributeOverride ([^>]*)/>',sp)
+    if ao:
+        for k,v in (('strNodes',26297),('dexNodes',14927),('intNodes',57022)):
+            mm=re.search(k+r'="([^"]*)"',ao.group(1))
+            for n in (mm.group(1).split(',') if mm and mm.group(1) else []): b.variantes[int(n)]=v
+    b.joyas={int(n):i for i,n in re.findall(r'<Socket itemId="(\d+)" nodeId="(\d+)"',sp) if i!='0'} if sp else {}
+    items={i:t for i,t in re.findall(r'<Item id="(\d+)"[^>]*>(.*?)</Item>',x,re.S)}
+    ws=re.search(r'<Items [^>]*weaponSet="(\d+)"',x); b.set_armas=int(ws.group(1)) if ws else 1
+    ise=re.search(r'<Items [^>]*activeItemSet="(\d+)"',x); sets=re.findall(r'<ItemSet [^>]*id="(\d+)"[^>]*>(.*?)</ItemSet>',x,re.S)
+    st=dict(sets).get(ise.group(1)) if ise and sets else (sets[0][1] if sets else x)
+    for iid,name in [(i,n) for i,n in re.findall(r'<Slot itemId="(\d+)"[^>]*name="([^"]+)"',st)]+[(i,n) for n,i in re.findall(r'<Slot name="([^"]+)" itemId="(\d+)"',st)]:
+        if iid!='0' and iid in items: b.items[html.unescape(name)]=parse_item(html.unescape(name),items[iid])
+    b.joyas={n:parse_item('Jewel',items[i]) for n,i in b.joyas.items() if i in items}
+    for sk in re.findall(r'<Skill [^>]*>.*?</Skill>',x,re.S):
+        en=re.search(r'enabled="(\w+)"',sk); grp=[]
+        for gm in re.findall(r'<Gem [^>]*/?>',sk):
+            gg=lambda k:(re.search(k+r'="([^"]*)"',gm) or [None,''])[1]
+            grp.append(dict(nombre=html.unescape(gg('nameSpec')),id=gg('gemId'),skill=gg('skillId'),nivel=int(gg('level') or 1),calidad=int(gg('quality') or 0),on=gg('enabled')!='false'))
+        b.gemas.append(dict(on=(en.group(1)!='false') if en else True,gemas=grp))
+    cfg=re.search(r'<Config[^>]*>(.*?)</Config>',x,re.S)
+    if cfg:
+        for k,v in re.findall(r'<Input name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config[k]=v
+    return b

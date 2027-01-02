@@ -1,0 +1,137 @@
+"""Cálculo propio. v0: atributos, vida, maná, ES, evasión, armour, spirit, resistencias."""
+import re,json,math,collections
+from . import datos
+from .traductor import Traductor
+_TR=None
+def tr():
+    global _TR
+    if _TR is None: _TR=Traductor()
+    return _TR
+DEF=json.load(open('/home/claude/mp/datos/personaje_defecto.json'))['stats']
+LOCAL_SLOTS=('Weapon','Helmet','Body Armour','Gloves','Boots','Offhand')
+RANGE=re.compile(r'\{range:([\d.]+)\}')
+def resolver(l):
+    """devuelve (texto, flags) con rangos resueltos"""
+    flags=set(re.findall(r'\{(\w+)(?::[^}]*)?\}',l))
+    r=RANGE.search(l); x=float(r.group(1)) if r else 0.5
+    t=re.sub(r'\{[^}]*\}','',l)
+    def f(m):
+        a,b=float(m.group(1)),float(m.group(2)); v=a+(b-a)*x
+        return str(int(math.floor(v+1e-9))) if '.' not in m.group(1)+m.group(2) else ('%.2f'%v)
+    t=re.sub(r'\((-?[\d.]+)-(-?[\d.]+)\)',f,t)
+    return t.strip(),flags
+class Res:
+    def __init__(s): s.st=collections.Counter(); s.no=[]; s.src=collections.defaultdict(list); s.afinidades=[]
+    def add(s,d,src):
+        for k,v in d.items(): s.st[k]+=v; s.src[k].append((src,v))
+def base_de(nombre):
+    for k,v in datos.bases().items():
+        if v.get('name')==nombre and v.get('release_state')!='unreleased': return v
+    return None
+AFI=json.load(open('/home/claude/mp/datos/afinidades_poe2db_2027-01-02.json'))['afinidades']
+AFI={a['nombre']:a for a in AFI}
+TAGMAP={'Energy Shield':'energy_shield'}
+def magnitudes(it):
+    pre=suf=res=0.0
+    for l in it.lines:
+        t,_=resolver(l)
+        m=re.match(r'(\d+)% increased Effect of Prefixes',t); pre+=float(m.group(1)) if m else 0
+        m=re.match(r'(\d+)% increased Effect of Suffixes',t); suf+=float(m.group(1)) if m else 0
+        m=re.match(r'(\d+)% increased Explicit Resistance Modifier magnitudes',t); res+=float(m.group(1)) if m else 0
+    return pre,suf,res
+def escalar(t,f):
+    return re.sub(r'(?<![\d.])(\d+(?:\.\d+)?)',lambda m:str(int(math.floor(float(m.group(1))*f+1e-9))) if '.' not in m.group(1) else '%.2f'%(float(m.group(1))*f),t)
+def item_tags(it):
+    tg=set()
+    for l in it.lines:
+        for m in re.findall(r'\{tags:([^}]*)\}',l): tg.update(m.split(','))
+    return tg
+def item_stats(it,R):
+    loc=it.slot.startswith(LOCAL_SLOTS)
+    L=collections.Counter()
+    pre,suf,resm=magnitudes(it)
+    for idx,l in enumerate(it.lines):
+        t,fl=resolver(l)
+        if re.match(r'\d+% increased (Effect of (Prefixes|Suffixes)|Explicit Resistance Modifier magnitudes)',t): continue
+        expl=idx>=it.implicits and not ({'enchant','rune','implicit'}&fl)
+        f=1.0
+        if expl and 'prefix' in fl and pre: f*=1+pre/100
+        if expl and 'suffix' in fl and suf: f*=1+suf/100
+        if expl and resm and 'Resistance' in t: f*=1+resm/100
+        if f!=1.0: t=escalar(t,f)
+        m=re.match(r'Allocates (.+)$',t)
+        if m:
+            P=datos.pasivos()['passives']
+            hit=[p for p in P.values() if p['name']==m.group(1) and not p.get('ascendancy')]
+            if hit: R.add(hit[0]['stats'],'megalomaniac %s'%m.group(1)); continue
+        m=re.match(r'Grants ((?:Lesser|Moderate|Greater) \w+ Affinity)$',t)
+        if m and m.group(1) in AFI: R.afinidades.append(AFI[m.group(1)]); continue
+        if t.startswith('Bonded:'): R.no.append(('bonded',it.slot,t)); continue
+        r=tr().linea(t,local=loc)
+        if not r: R.no.append(('sin_traduccion',it.slot,t)); continue
+        for k,v in r[0].items():
+            if loc and k.startswith('local_'): L[k]+=v
+            else: R.add({k:v},it.slot)
+    # defensas locales
+    b=base_de(it.base); out={}
+    if b and loc and b['item_class'] not in('One Hand Sword','Two Hand Sword'):
+        p=b['properties']; q=it.quality
+        inc_all=L['local_armour_and_evasion_and_energy_shield_+%']
+        for nm,key,fl,inc in (('energy_shield','energy_shield',['local_energy_shield'],['local_energy_shield_+%','local_armour_and_energy_shield_+%','local_evasion_and_energy_shield_+%']),
+                              ('evasion','evasion',['local_evasion_rating'],['local_evasion_rating_+%','local_armour_and_evasion_+%','local_evasion_and_energy_shield_+%']),
+                              ('armour','armour',['local_base_physical_damage_reduction_rating'],['local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%'])):
+            base=(p.get(key) or {}).get('min') or 0
+            if not base: continue
+            flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all
+            out[nm]=math.floor((base+flat)*(1+pct/100)*(1+q/100)+1e-9)
+    return out,L
+def arbol_stats(b,R):
+    P=datos.pasivos()['passives']
+    for n in b.nodos:
+        p=P.get(str(n))
+        if not p: R.no.append(('nodo_desconocido',n,'')); continue
+        if p.get('variants'):
+            v=b.variantes.get(n)
+            if v is None and p['variants']==[26297,14927,57022]: v=57022
+            if v is not None and str(v) in P: p=P[str(v)]
+        R.add(p['stats'],'nodo %s'%p['name'])
+def calcular(b):
+    R=Res(); C={c['name']:c for c in datos.personajes()}[b.clase]['base_stats']
+    dfs={}
+    def activo(s):
+        if not s.startswith('Weapon'): return True
+        return ('Swap' in s)==(b.set_armas==2)
+    for s,it in b.items.items():
+        if not activo(s): continue
+        d,_=item_stats(it,R); dfs[s]=d
+    for n,it in b.joyas.items(): item_stats(it,R)
+    arbol_stats(b,R)
+    # afinidades: cada objeto equipado con un mod del tag cuenta una vez
+    eq=[it for s,it in b.items.items() if activo(s)]
+    for a in R.afinidades:
+        tag=TAGMAP.get(a['tag'],a['tag'].lower())
+        n=sum(1 for it in eq if tag in item_tags(it))
+        for bono in a['bonos'][:n]:
+            r=tr().linea(bono,local=False)
+            if r: R.add(r[0],a['nombre'])
+            else: R.no.append(('afinidad',a['nombre'],bono))
+    S=R.st; O={}
+    pen=float(b.config.get('resistancePenalty',-60))
+    allat=S['additional_all_attributes']
+    for a,k in (('Str','strength'),('Dex','dexterity'),('Int','intelligence')):
+        flat=C[k]+S['additional_'+k]+S['base_'+k]+allat+sum(v for kk,v in S.items() if kk.startswith(('additional_','base_')) and k in kk and '_and_' in kk)
+        O[a]=round(flat*(1+(S[k+'_+%']+S['all_attributes_+%'])/100))
+    lvl=b.nivel
+    O['Life']=round((C['life']+DEF['life_per_level']*lvl+2*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
+    O['Mana']=round((C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana'])*(1+S['maximum_mana_+%']/100))
+    es_items=sum(d.get('energy_shield',0) for d in dfs.values())
+    O['EnergyShield']=round((es_items+S['base_maximum_energy_shield'])*(1+S['maximum_energy_shield_+%']/100))
+    ev_items=sum(d.get('evasion',0) for d in dfs.values())
+    O['Evasion']=round((ev_items+S['base_evasion_rating']+DEF['base_evasion_rating']+DEF['evasion_rating_per_level']/100*lvl)*(1+S['evasion_rating_+%']/100))
+    ar_items=sum(d.get('armour',0) for d in dfs.values())
+    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+S['physical_damage_reduction_rating_+%']/100))
+    O['Spirit']=round((S['base_spirit']+S['local_spirit'])*(1+S['spirit_+%']/100))
+    for e,k in (('Fire','fire'),('Cold','cold'),('Lightning','lightning')):
+        O[e+'ResistTotal']=S['base_%s_damage_resistance_%%'%k]+S['base_resist_all_elements_%']+pen
+    O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']
+    return O,R
