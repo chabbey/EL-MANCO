@@ -1,0 +1,43 @@
+Loading main script...
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+missing node 24665
+missing node 63710
+missing node 35715
+missing node 28429
+missing node 26353
+missing node 950
+missing node 53403
+missing node 50198
+missing node 10889
+missing node 51916
+missing node 54579
+missing node 16732
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+R|base sin pad: res -27/-25/-18 Str 130/147 Dex 125/147 Int 96/157 spirit -36
+R|variables (base x mod x tier): 8324
+R|PERFECCION sin exigir EHP (it0) coste 185 | prev DPS 15.04M EHP 17501 | MOTOR DPS 20.13M EHP 16762 spirit 2.0 res 77/79/86 Str 153 Dex 148 Int 190
+R|   Ring 1 [Gold Ring] T1 +41% to Lightning Resistance ; T1 +15% to all Elemental Resistances ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks ; (Swift Alloy) 7% increased Attack Speed
+R|   Ring 2 [Gold Ring] T1 +31 to Intelligence ; T1 +41% to Fire Resistance ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks ; (Swift Alloy) 7% increased Attack Speed
+R|   Helmet [Ancestral Tiara] T1 +34 to Intelligence ; T1 +41% to Cold Resistance ; T1 30% increased Critical Hit Chance ; T3 8% increased Rarity of Items found
+R|   Gloves [Sirenscale Gloves] T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks ; T1 +2 to Level of all Melee Skills ; T1 14% increased Attack Speed ; T3 6% increased Rarity of Items found
+R|   Belt [Forking Belt] T1 +41% to Fire Resistance ; T1 +41% to Cold Resistance ; T1 +41% to Lightning Resistance
+R|   Amulet [Pearlescent Amulet] T1 +23 to all Attributes ; T1 +3 to Level of all Melee Skills ; T1 35% increased Critical Hit Chance ; T3 +38 to Spirit
+R|MAX DPS con EHP>=43876 (it0) coste 246 | prev DPS 13.43M EHP 31850 | MOTOR DPS 16.39M EHP 43832 spirit 2.0 res 102/75/82 Str 153 Dex 148 Int 167
+R|   Ring 1 [Two-Stone Ring] T1 +41% to Fire Resistance ; T1 +15% to all Elemental Resistances ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks ; T3 6% increased Rarity of Items found
+R|   Ring 2 [Gold Ring] T1 +15% to all Elemental Resistances ; T1 +24% to Chaos Resistance ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks ; (Swift Alloy) 7% increased Attack Speed
+R|   Helmet [Ancestral Tiara] T1 +34 to Intelligence ; T1 +41% to Lightning Resistance ; T1 +24% to Chaos Resistance ; T1 +61 to maximum Energy Shield ; T1 92% increased Energy Shield ; T3 8% increased Rarity of Items found
+R|   Gloves [Sirenscale Gloves] T1 +48 to maximum Energy Shield ; T1 92% increased Energy Shield ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 +2 to Level of all Melee Skills ; T1 14% increased Attack Speed ; T3 6% increased Rarity of Items found
+R|   Belt [Loaded Belt] T1 +41% to Fire Resistance ; T1 +41% to Cold Resistance ; T1 +24% to Chaos Resistance ; T1 +160 to maximum Life ; T1 +80 to maximum Energy Shield ; T1 13% of Damage is taken from Mana before Life
+R|   Amulet [Lapis Amulet] T1 +23 to all Attributes ; T1 +17% to all Elemental Resistances ; T1 +80 to maximum Energy Shield ; T1 45% increased Evasion Rating ; T1 +3 to Level of all Melee Skills ; T3 +38 to Spirit
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+R|MAX DPS con EHP>=43876 (it1) coste 263 | prev DPS 13.41M EHP 32301 | MOTOR DPS 16.17M EHP 43967 spirit 2.0 res 85/87/94 Str 158 Dex 153 Int 162
+R|   Ring 1 [Gold Ring] T1 +41% to Lightning Resistance ; T1 +15% to all Elemental Resistances ; T1 +24% to Chaos Resistance ; T1 +203 to Evasion Rating ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks
+R|   Ring 2 [Gold Ring] T1 +41% to Fire Resistance ; T1 +15% to all Elemental Resistances ; T1 +24% to Chaos Resistance ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T4 Adds 1 to 33 Lightning damage to Attacks
+R|   Helmet [Ancestral Tiara] T1 +34 to Intelligence ; T1 +41% to Cold Resistance ; T1 +24% to Chaos Resistance ; T1 +61 to maximum Energy Shield ; T1 92% increased Energy Shield ; T3 8% increased Rarity of Items found
+R|   Gloves [Sirenscale Gloves] T1 92% increased Energy Shield ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T1 +2 to Level of all Melee Skills ; T1 14% increased Attack Speed ; T3 6% increased Rarity of Items found
+R|   Belt [Wide Belt] T1 +41% to Fire Resistance ; T1 +41% to Cold Resistance ; T1 +41% to Lightning Resistance ; T1 +160 to maximum Life ; T1 +80 to maximum Energy Shield ; T1 13% of Damage is taken from Mana before Life
+R|   Amulet [Stellar Amulet] T1 +23 to all Attributes ; T1 +24% to Chaos Resistance ; T1 +80 to maximum Energy Shield ; T1 45% increased Evasion Rating ; T1 +3 to Level of all Melee Skills ; T3 +38 to Spirit

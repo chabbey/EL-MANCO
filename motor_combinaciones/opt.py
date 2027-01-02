@@ -3,10 +3,10 @@ import sys,json,re,numpy as np
 sys.path.insert(0,'/home/claude/study/motor')
 from common import *
 from scipy.optimize import milp,LinearConstraint,Bounds
-E=json.load(open('/home/claude/study/motor/efectos.json'))
+E=json.load(open('/home/claude/study/motor/efectos2.json'))
 TC=[8,4,2,1]                       # coste por tier: T1,T2,T3,T4 ("de la perfección a la imperfección")
 CRAFT={'Greater':3,'Perfect':6,'Swift Alloy':4}
-INST=[('Ring 1','Ring'),('Ring 2','Ring'),('Helmet','Helmet'),('Gloves','Gloves'),('Belt','Belt')]
+INST=[('Ring 1','Ring'),('Ring 2','Ring'),('Helmet','Helmet'),('Gloves','Gloves'),('Belt','Belt'),('Amulet','Amulet')]
 RARREQ={'Ring 1','Ring 2','Helmet','Gloves'}
 def limits(impl):
     p=s=3
@@ -15,6 +15,10 @@ def limits(impl):
     return p,s
 def build_vars(R=0.0):
     V=[]   # cada var: dict(inst,base,kind,group,type,mod,tier,cost,st,dps,ehp,lines)
+    for k,e in E.items():
+        if k.startswith('F|Amulet|'):
+            L=[l for l in e['text'].split('\n')[5:] if l.strip()]
+            V.append(dict(inst='Amulet',base=k[9:],kind='base',group=None,type=None,mod=k[9:],tier=0,cost=0,st=stats(L),dps=e['dDPS'],ehp=e['dEHP'],lines=L,lim=(0,0),fixed=e['text']))
     for inst,sl in INST:
         for b in cand_bases(sl):
             il=fill([b['implicit']],0.0) if b['implicit'] else []
@@ -61,6 +65,7 @@ def solve(V,base,req,dps_t,ehp_t,mode='cost',extra=[]):
         row(lambda v:v['st'][k],75-base[tk],np.inf)
     for k,ak,rk in (('str','Str','ReqStr'),('dex','Dex','ReqDex'),('int','Int','ReqInt')):
         row(lambda v:v['st'][k],req[rk]-base[ak],np.inf)
+    row(lambda v:v['st']['spirit'],-base['SpiritUnreserved'],np.inf)
     row(lambda v:v['ehp'],ehp_t,np.inf)
     if mode=='cost': row(lambda v:v['dps'],dps_t,np.inf); c=np.array([v['cost'] for v in V],float)+1e-9*np.array([-v['dps'] for v in V])
     else: c=-np.array([v['dps'] for v in V])/1e6
@@ -75,5 +80,5 @@ def items_of(sel):
     for inst,sl in INST:
         b=[v for v in sel if v['inst']==inst and v['kind']=='base'][0]
         ls=[l for v in sel if v['inst']==inst and v['kind']!='base' for l in v['lines']]
-        out[inst]=(b['base'],b['lines'],ls,[v for v in sel if v['inst']==inst and v['kind']!='base'])
+        out[inst]=(b['base'],b['lines'] if not b.get('fixed') else b['fixed'],ls,[v for v in sel if v['inst']==inst and v['kind']!='base'])
     return out

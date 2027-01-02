@@ -18,7 +18,7 @@ def firstnum(lines):
     return 1.0
 EL=('Fire','Cold','Lightning')
 def stats(lines):
-    s=dict(fire=0,cold=0,lightning=0,chaos=0,str=0,dex=0,int=0,rar=0)
+    s=dict(fire=0,cold=0,lightning=0,chaos=0,str=0,dex=0,int=0,rar=0,spirit=0)
     for l in lines:
         m=re.match(r'\+?(-?\d+)% to (.*) Resistances?$',l)
         if m:
@@ -34,12 +34,14 @@ def stats(lines):
             if 'all Attributes' in t: t='Strength Dexterity Intelligence'
             for k,w in (('str','Strength'),('dex','Dexterity'),('int','Intelligence')):
                 if w in t: s[k]+=v
+        m2=re.match(r'\+(\d+) to Spirit$',l)
+        if m2: s['spirit']+=int(m2.group(1))
         if 'increased Rarity of Items found' in l: s['rar']+=int(re.search(r'\d+',l).group(0))
     return s
 M=parse_mods('ModItem.lua'); ESS=ess_mods()
-SLOTS={'Ring':'ring.lua','Belt':'belt.lua','Helmet':'helmet.lua','Gloves':'gloves.lua'}
+SLOTS={'Ring':'ring.lua','Belt':'belt.lua','Helmet':'helmet.lua','Gloves':'gloves.lua','Amulet':'amulet.lua'}
 def cand_bases(slot):
-    B=[b for b in parse_bases(SLOTS[slot]) if not b['unique'] and not b['name'].startswith(('Runeforged','Runemastered'))]
+    B=[b for b in parse_bases(SLOTS[slot]) if not b['unique'] and not b['name'].startswith(('Runeforged','Runemastered','Veridical','Corona','Enriched'))]
     if slot in('Helmet','Gloves'):
         best={}
         for b in B:
@@ -56,7 +58,7 @@ def pool_for(slot,base):
         P.setdefault((m['group'],m['type']),[]).append(m)
     for k in P: P[k].sort(key=lambda m:-m['level'])   # T1 primero
     C={}
-    key={'Ring':'Ring','Belt':'Belt','Helmet':'Helmet','Gloves':'Gloves'}[slot]
+    key=slot
     for name,mid in ESS.get(key,[]):
         m=M.get(mid)
         if m: C[(name,mid)]=m

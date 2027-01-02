@@ -327,3 +327,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 05:18 · Minos · Benchmark nuevo del usuario: rarity en guantes, anillos y casco · PROTOCOLO.md
 - 2027-01-02 · Minos · motor de combinaciones · referencia 22.21M/43.9k inalcanzable cambiando solo anillos/casco/guantes/cinturón (máx 18.2M sin EHP; 11.35M con EHP igual) · motor_combinaciones/
 - 2027-01-02 · Minos · amuletos con rarity vs Bloodstone · solo los de +3 Melee mantienen DPS (Gold 10 div, Stellar 12 div); +2 Melee = -7% DPS · motor_combinaciones/amu_rar.py
+- 2027-01-02 · Minos · motor v2 con amuleto libre · máx 20.13M sin EHP; 16.17M con EHP≥43.9k (v1 11.35M); referencia 22.21M sigue inalcanzable sin catalizadores/anoint/runas · motor_combinaciones/run4.log
