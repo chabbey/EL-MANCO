@@ -22,6 +22,13 @@ for f,o in OR.items():
     tipos=datos.skills()[sk[0]]['active_skill']['types']
     es_h='Spell' in tipos and 'Attack' not in tipos
     if 'Attack' not in tipos and not es_h: nosop['otro: '+nm]+=1; continue
+    if o.get('TotalDot') and not o.get('TotalDPS'):
+        # DoT propio de la skill (PoB muestra el stat set de DoT)
+        b.config['_redondeo']='pob'; b.config['_inevitable']='pob'; b.config['_coste_vida']='pob'
+        try:
+            rd=dano.dps_dot(b,g)
+            if rd: res.append((f.replace('/home/claude/study/','')[:42],b.asc,nm+' (DoT)',rd['dot'],o['TotalDot'],0,0)); continue
+        except Exception as e: nosop['error DoT %s: %s'%(nm,repr(e)[:60])]+=1; continue
     if es_h and (o.get('SkillTriggerRate') or not o.get('TotalDPS')): nosop['hechizo activado o sin DPS: '+nm]+=1; continue
     try:
         if es_h:

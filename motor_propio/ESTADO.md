@@ -355,3 +355,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Searing Flame: −40% final al daño de golpe (ataques y hechizos).
 - Crítico: «+X% to Fire Spell Critical Hit Chance» se suma a la base; Critical Weakness de Malice +1% total por stack (PoB usa 10).
 - Lo que queda (+12%): lich/ref es build con diferencia de árbol (Event Horizon y Spaghettification: PoB no los cuenta; Str/Dex/Int también fallan en esta build).
+
+## 2027-01-02 (9) · 47/63 dentro de ±2% (nueva medida de DoT)
+- Armadura del enemigo en ataques: se evalúa con el golpe FINAL (después de los more que se aplican fuera de escalar: War Banner, Eviscerate, Heavy Swing). Eviscerate Blood Mage ×3 pasan a −0.1%, yharnam de −2.3% a +0.7%.
+- DoT propio de skills (`dano.dps_dot`): stat set con base_X_damage_to_deal_per_minute (datos del juego), increased y more del hechizo (spell_damage_modifiers_apply_to_skill_dot), resistencia efectiva sin penetración, Withered = +5% daño en el tiempo recibido por stack (keywords.json). Essence Drain Lich_98: 164 922 vs PoB 164 902 (+0.0%). El comparador mide el DoT cuando PoB lo muestra.
+- kaid (−3.8%): PoB da a Screamcatcher «50% increased Spell Damage» (mis datos del objeto: runa 30%); versión del único. SKYRAY: Kalandra's Touch copia también el implícito en PoB [Sin confirmar en juego].
+- Ignite (pendiente, estudio empezado): juego (keywords.json) = 20% del daño de fuego del golpe por segundo, no le afectan modificadores de daño, sí la mitigación sin penetración. PoB usa «tirada media del más fuerte» (P−(N−1)/2)/(P+1) con P = hits durante la duración / máx. stacks; magnitud = (1+ignite+ailment magnitude)×finales; ritmo = 1+faster burn. Queda un factor 1.17 sin explicar en Explosive Spear; 47 builds con IgniteDPS en el oráculo para validarlo.

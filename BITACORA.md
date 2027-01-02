@@ -374,3 +374,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Engulf −0.3%, Leap Slam +5.8%, Crown of Eyes, crítico vs únicos/dagas (45/62) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Living Bomb 0.0%, daño vs ailments; maa y Comet Infernalist = diferencias de árbol (45/62) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Flameblast (etapas), Blackflame, Unholy Might por maná, Critical Weakness (45/62) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · DoT Essence Drain 0.0%, armadura con golpe final (47/63) · motor_propio/ESTADO.md

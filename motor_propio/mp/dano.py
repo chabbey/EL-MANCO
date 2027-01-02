@@ -342,7 +342,7 @@ def escalar(b,out,R,cond=None):
             h[t]=[x*f for x in o['final'][t]]
         if cond.get('_genericos'):
             A=max(0.0,float(b.config.get('enemyArmour',0) or 0)-RED.get('armadura',0))
-            dfis=(h['physical'][0]+h['physical'][1])/2*(1+min(100,o['crit'])/100*(o['mult_crit']-1))
+            dfis=(h['physical'][0]+h['physical'][1])/2*(1+min(100,o['crit'])/100*(o['mult_crit']-1))*cond.get('_more_ext',1.0)   # la armadura se evalúa con el golpe final (PoB: incluye los more posteriores)
             if A>0 and dfis>0: h['physical']=[x*(1-A/(A+10*dfis)) for x in h['physical']]
         o['_gen']=gen; o['_tipo']=dict(tipo); o['_more']=more; o['_tmore']=dict(tmore); o['_res']=dict(resef); o['_taken']=dict(taken)
         o['golpe']=h; o['medio_sin_crit']=sum((v[0]+v[1])/2 for v in h.values())
@@ -503,6 +503,7 @@ def dps(b,grupo,cond=None,buffs=True):
     rage0=b.config.get('multiplierRage',0)
     try:
         b.config['multiplierRage']=float(rage0 or 0)*(1+R.st['rage_effect_+%']/100)
+        cond['_more_ext']=1+R.st['_attack_more']/100
         m=escalar(b,out,R,cond)
     finally:
         b.config['multiplierRage']=rage0; ENEMIGO_DEF['res'].update(viejo)
@@ -589,7 +590,7 @@ def dps_eviscerate(b,grupo,cond=None):
     if en.get('chaos_res'): en=dict(en); en['chaos_res']=int(en['chaos_res'])+S['enemies_chaos_resistance_%_while_cursed']
     viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
     rage0=b.config.get('multiplierRage',0)
-    cond.update(_genericos=True,_sin_sup=True,_grupo=grupo,_tipos=nivel_skill(b,grupo,R)[2])
+    cond.update(_genericos=True,_sin_sup=True,_grupo=grupo,_tipos=nivel_skill(b,grupo,R)[2],_more_ext=more*fis_more)
     try:
         b.config['multiplierRage']=float(rage0 or 0)*(1+S['rage_effect_+%']/100)
         m=escalar(b,out,R,cond)
@@ -953,3 +954,44 @@ def coste_skill(b,grupo,S,sk,lv):
         mult*=cm/100
     ef=1+S['base_skill_cost_efficiency_+%']/100
     return dict(vida=vida*mult/ef,mana=mana*mult/ef,mult=mult)
+
+def dps_dot(b,grupo,cond=None):
+    """Daño en el tiempo propio de la skill (stat set con base_X_damage_to_deal_per_minute, datos del juego).
+    Usa los increased y more del hechizo (spell_damage_modifiers_apply_to_skill_dot), la resistencia efectiva sin penetración
+    y el daño en el tiempo recibido (Withered: 5% por stack, keywords.json). El crítico no afecta al DoT."""
+    cond=dict(cond or {})
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(skill_de(x) or '',{}).get('is_support')]
+    if not act: return None
+    main=act[min(len(act),g.get('activa',1))-1]; sk=skill_de(main); Sd=datos.skills().get(sk,{})
+    sets=Sd.get('stat_sets') or []
+    cap={}
+    orig=hechizo
+    def spy(*a,**k):
+        h=orig(*a,**k); cap['h']=h; return h
+    globals()['hechizo']=spy
+    try: r=dps_hechizo(b,grupo,cond)
+    finally: globals()['hechizo']=orig
+    h=cap.get('h')
+    if not h: return None
+    lv=str(h['nivel']); S=h['R'].st
+    base={}
+    for ss in sets:
+        ids=[d['id'] for d in ss['static'].get('stats',[])]
+        pl=ss['per_level'].get(lv) or ss['per_level'].get(max(ss['per_level'],key=int)) or {}
+        vals=pl.get('stats') or []
+        for i,d in enumerate(ss['static'].get('stats',[])):
+            m=re.match(r'base_(\w+?)_damage_to_deal_per_minute$',d['id'])
+            if m and m.group(1) in TIPOS:
+                v=(vals[i] or {}).get('value') if i<len(vals) and vals[i] else d.get('value')
+                if v: base[m.group(1)]=base.get(m.group(1),0)+v/60
+    if not base: return None
+    wst=float(b.config.get('multiplierWitheredStackCount',0) or 0)
+    wither=any(x['on'] and x['nombre']=='Withering Presence' for g_ in b.gemas if g_['on'] for x in g_['gemas'])
+    taken=5*min(10,wst)*(1+S['withered_magnitude_+%']/100) if (wither or S['keystone_withering_disintegration']) else 0
+    tot=0; det={}
+    for t,v in base.items():
+        inc=h['inc'][t]+S['damage_over_time_+%']+S['%s_damage_over_time_+%%'%t]
+        res=h['efm'][t]+ (h['pen'][t]/100 if t in h['pen'] else 0)   # la penetración no aplica al DoT
+        d=v*(1+inc/100)*h['more']*r['sp']['more']*r['sp']['tipo_more'][t]*res*(1+taken/100)
+        det[t]=d; tot+=d
+    return dict(dot=tot,det=det,base=base)
