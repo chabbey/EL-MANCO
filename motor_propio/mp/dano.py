@@ -560,6 +560,7 @@ def dps(b,grupo,cond=None,buffs=True):
             f_=[x*(1+R.st['_attack_more']/100) for x in o_['_pre']['fire']]
             fuentes.append((f_,o_['crit']*hit,o_['mult_crit']))
         cond['_taken_dot']=o_['_taken'] if out else {}
+        cond['_golpes_por_uso']=mult/hit if hit else mult   # proyectiles/repeticiones que golpean (PoB «DPS multiplier for this skill»)
         ign=ignite(b,R.st,fuentes,spd,hit,b.gemas[grupo],cond.get('_tipos',[]),o_['_res'] if out else {},cond)
     except Exception as e: ign=None
     return dict(medio=avg,velocidad=spd,dps=avg*spd*mult,buffs=us,manos=m,mult_dps=mult,ignite=ign)
@@ -1026,13 +1027,21 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
         for k_,v_ in st_.items():
             if k_.startswith('support') and k_.endswith('ignite_effect_+%_final'): mag*=1+v_/100   # Searing Flame, Scouring Flame
     rapido=1+(S['faster_burn_%']+S['damaging_ailments_deal_damage_+%_faster'])/100
-    dur=5*(1+(S['ignite_duration_+%']+S['damaging_ailment_duration_+%'])/100)/rapido
+    dur=5*(1+(S['ignite_duration_+%']+S['damaging_ailment_duration_+%']+S['ignite_shock_chill_duration_+%'])/100)/rapido
     # Temporal Chains en el enemigo: sus debuffs pasan más despacio (solo alarga la duración, no cambia el DPS)
     if any(x['on'] and x['nombre']=='Temporal Chains' for g_ in b.gemas if g_['on'] for x in g_['gemas']):
         tc=(stats_gema('Temporal Chains',20,0)[0] or {}).get('base_temporal_chains_other_buff_time_passed_+%_to_apply',0)*(1+CURSE_INC.get('v',0)/100)*(1-menos_rareza(b,'curse')/100)
         dur/=max(0.1,1+math.floor(tc)/100) if tc>0 else 1+math.ceil(tc)/100
     N=1+S['number_of_additional_ignites_allowed']
-    P=max(1e-9,hit*dur*vel/N)
+    # Probabilidad de Ignite (keywords.json / poe2wiki): cada golpe de fuego deja Flammability = 1% por cada 5% del umbral de ailments
+    # del enemigo hecho como fuego (× increased Flammability Magnitude); las instancias duran 8 s y se suman hasta 100%.
+    # Umbral del enemigo: config '_umbral_ailments' o 71303 (nivel 82, observado en PoB; fuente de juego pendiente).
+    T=float(b.config.get('_umbral_ailments',71303))
+    mult_h=cond.get('_golpes_por_uso',1.0)
+    dmedio=sum(((mn+mx)/2)*(1+min(c,100)/100*(mc-1)) for (mn,mx),c,mc in fuentes)/len(fuentes)
+    p_golpe=dmedio/T*20*(1+(S['ignite_chance_+%']+S['chance_to_inflict_ailments_+%'])/100)/100
+    prob=1.0 if S['always_ignite'] else min(1.0,p_golpe*8*vel*hit*mult_h)
+    P=max(1e-9,hit*prob*dur*vel*mult_h/N)
     roll=(P-(N-1)/2)/(P+1) if P>=1 else P/2
     tot=0
     for (mn,mx),c,mc in fuentes:
@@ -1050,4 +1059,4 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
     if b.config.get('_wither_golpes')=='pob' and wither and tipo!='physical': td-=5*min(10,wst)*(1+S['withered_magnitude_+%']/100)   # ya contado arriba
     taken+=td   # «Enemies take increased Damage» (Yoke of Suffering, Asphyxia…) también afecta al Ignite
     dps=tot*0.2*mag*rapido*(1-r/100)*(1+taken/100)
-    return dict(dps=dps,mag=mag,rapido=rapido,dur=dur,P=P,roll=roll,res=r)
+    return dict(dps=dps,mag=mag,rapido=rapido,dur=dur,P=P,roll=roll,res=r,prob=prob)
