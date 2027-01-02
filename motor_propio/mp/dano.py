@@ -54,11 +54,17 @@ def velocidad(b,W,R,cond=None):
         asm=(datos.skills().get(cond.get('_sk',''),{}).get('static') or {}).get('attack_speed_multiplier',0)  # skills.json: multiplicador de velocidad de ataque de la skill (Eviscerate +40, Sword Slash +30, Ice Shot −10)
         out[s]=spd_more[0]*w['aps']*(1+asm/100)*(1+inc/100)
     return out,inc,dual
+def skill_de(x):
+    """Skill id de una gema: el skillId del XML si existe en los datos del juego (p. ej. el ataque por defecto del arma), si no por nombre."""
+    s=x.get('skill')
+    if s and s in datos.skills(): return s
+    return (gemas.indice().get(x['nombre']) or [None])[0]
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
 def nivel_skill(b,grupo_idx,R):
     from . import gemas
-    g=b.gemas[grupo_idx]; main=[x for x in g['gemas'] if x['on']][0]
-    sk=gemas.indice()[main['nombre']][0]; tipos=datos.skills()[sk]['active_skill']['types']
+    g=b.gemas[grupo_idx]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(skill_de(x),{}).get('is_support')]
+    main=act[min(len(act),g.get('activa',1))-1] if act else [x for x in g['gemas'] if x['on']][0]
+    sk=skill_de(main); tipos=datos.skills()[sk]['active_skill']['types']
     S=R.st; lv=main['nivel']+S['all_skill_gem_level_+']
     if 'Melee' in tipos: lv+=S['melee_skill_gem_level_+']
     if 'Strike' in tipos: lv+=S['strike_skill_gem_level_+']
@@ -450,7 +456,7 @@ def hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
     g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
     main=act[min(len(act),g.get('activa',1))-1]
-    sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
+    sk=skill_de(main); Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
     O,R=calcular(b); S=R.st
     lv=main['nivel']+S['all_skill_gem_level_+']
     if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
@@ -611,9 +617,9 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
 
 def dps_hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
-    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(skill_de(x) or '',{}).get('is_support')]
     main=act[min(len(act),g.get('activa',1))-1]
-    sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
+    sk=skill_de(main); Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
     S0=calcular(b)[1].st
     cond.setdefault('vida_baja',vida_reservada_pct(b,S0)>=65)  # Low Life = 35% o menos de vida (keywords/juego)
     sp=soportes_hechizo(b,grupo,main,tipos,cond)

@@ -14,10 +14,10 @@ for f,o in OR.items():
         if f.endswith(k): b.config['_maldiciones']=v
     g=b.grupo_principal
     if g>=len(b.gemas) or not b.gemas[g]['gemas']: continue
-    main=[x for x in b.gemas[g]['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
+    main=[x for x in b.gemas[g]['gemas'] if x['on'] and not datos.skills().get(dano.skill_de(x) or '',{}).get('is_support')]
     if not main: continue
     main=[main[min(len(main),b.gemas[g].get('activa',1))-1]]
-    nm=main[0]['nombre']; sk=gemas.indice().get(nm)
+    nm=main[0]['nombre']; sk=[dano.skill_de(main[0])] if dano.skill_de(main[0]) else None
     if not sk: nosop[nm+' (sin datos)']+=1; continue
     tipos=datos.skills()[sk[0]]['active_skill']['types']
     es_h='Spell' in tipos and 'Attack' not in tipos
