@@ -893,6 +893,8 @@ def dps_hechizo(b,grupo,cond=None):
     try:
         pre={t:[h['golpe'][t][i]/h['efm'][t]*sp['more']*sp['tipo_more'][t]*(sp['max_more'][t] if i==1 else 1) if h['efm'][t] else 0 for i in (0,1)] for t in TIPOS}
         src=pre['fire'] if not S['keystone_fire_spells_become_chaos_spells'] else [pre['fire'][i]+pre['chaos'][i] for i in (0,1)]
+        if PINNACLE[0]:   # Pinnacle of Power (texto del juego): «Buff causes all Elemental Damage to Contribute to Flammability and Ignite Magnitudes»
+            src=[src[i]+pre['cold'][i]+pre['lightning'][i] for i in (0,1)]
         cond['_stp']=stp; cond['_sk']=sk
         if sp['cd']: cond['_vel_ailment']=min(vel,1/(math.ceil(sp['cd']/TICK-1e-9)*TICK))
         ign=ignite(b,S,[(src,min(h['crit'],100),mc)],vel,1.0,g,tipos,{t:(1-h['efm'][t])*100 for t in TIPOS},cond)

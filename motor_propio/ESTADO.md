@@ -385,3 +385,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Con cooldown, PoB acumula Flammability al ritmo de lanzamiento (no al del cooldown) y usa el cooldown para el solapamiento de Ignites; el motor usa el ritmo real de golpes en ambos. Opción `_flam_vel='pob'` solo en el comparador. Comet Infernalist: −59% → +24% (la magnitud aún difiere).
 - Stormweaver (Ice Nova en video/storm, Living Bomb): PoB suma el frío (y rayo) al daño que causa el Ignite; no encuentro en el juego qué lo permite (no hay «contributes» en sus objetos ni ascendencia; posiblemente las Infusiones elementales). Pendiente de buscar.
 - Bleed/Poison: el oráculo no tiene builds con Bleed ni Poison (WithBleedDPS = WithPoisonDPS = TotalDPS en las 223), así que no se pueden validar todavía.
+
+## 2027-01-02 (14) · Ignite 21/33 · evaluador para el optimizador
+- Pinnacle of Power: el texto del juego dice «Buff causes all Elemental Damage to Contribute to Flammability and Ignite Magnitudes, Shock chance, and Freeze buildup» (poe2wiki Freeze, poebuilds.cc). Con el buff activo, frío y rayo también causan Ignite. Living Bomb −22% → −0.2%.
+- Nuevo `mp/evaluar.py`: evaluar(xml, {ranura: texto del objeto}) → DPS (golpe + Ignite), Life, ES, Mana, Spirit, atributos, resistencias, rarity. Sin PoB. Build de Pablo (dedalo_evis/version_dedalo.xml): 15.08 M de golpe (modo juego; con las opciones de PoB 14.76 M = PoB), Ignite 0. 0.07 s por evaluación tras la primera (3.9 s).
+- El optimizador actual (motor_combinaciones/opt.py) mide con el motor viejo (study/motor) y pide EHP ≥ 43 876 (TotalEHP de PoB). Falta calcular EHP propio para poder conectarlo.
