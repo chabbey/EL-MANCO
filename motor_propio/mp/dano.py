@@ -1,5 +1,6 @@
 import copy
 RED_EN={}
+MALDICIONES_USADAS=[]
 from . import gemas
 """Fase 3: daño propio. v0: daño local de armas, crítico y velocidad base."""
 import re,math,collections
@@ -309,6 +310,15 @@ def hechizo(b,grupo,cond=None):
     cond.setdefault('critico_reciente',b.config.get('conditionCritRecently')=='true' or (crit0 and not cond['activado']))
     gen+=S['spell_damage_+%_if_have_crit_recently'] if cond.get('critico_reciente') else 0
     gen+=S['spell_damage_+%_per_100_maximum_mana']*int(O['Mana']//100)
+    C=b.config
+    cond.setdefault('raro_unico',True)  # objetivo por defecto: jefe (Unique)
+    gen+=S['damage_+%_to_rare_and_unique_enemies'] if cond['raro_unico'] else 0
+    hay_charm=any(s.startswith('Charm') for s in b.items)
+    gen+=S['damage_+%_while_using_charm'] if cond.get('usando_charm',hay_charm) else 0
+    ail=any(C.get(k)=='true' for k in ('conditionEnemyIgnited','conditionEnemyChilled','conditionEnemyShocked','conditionEnemyPoisoned','conditionEnemyBleeding','conditionEnemyFrozen'))
+    gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments'] if cond.get('enemigo_con_ailment',ail) else 0
+    rabia=int(float(C.get('multiplierRage',0) or 0))
+    gen+=S['spell_damage_+%_per_rage']*rabia
     gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
     ele=S['elemental_damage_+%']+(S['elemental_damage_+%_while_shapeshifted'] if tr else 0)
     inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
@@ -378,6 +388,7 @@ def dps_hechizo(b,grupo,cond=None):
     h=hechizo(b2,grupo,cond); S=h['R'].st
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
     inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']
+    if b.config.get('conditionCritRecently')=='true' or cond.get('critico_reciente'): inc_cs+=S['cast_speed_+%_if_have_crit_recently']
     for x in otras:
         if x['nombre']=='Demon Form':
             sd,_=stats_gema('Demon Form',x['nivel'],x['calidad']); inc_cs+=sd.get('demon_form_grants_cast_speed_+%',0)
@@ -388,7 +399,11 @@ def dps_hechizo(b,grupo,cond=None):
     if b.config.get('_redondeo')=='pob': vel=round(vel,2)  # PoB muestra/usa la tasa redondeada a 2 decimales (observado)
     c=min(h['crit'],100)/100
     golpe={t:[v*sp['more'] for v in h['golpe'][t]] for t in TIPOS}
-    avg=sum((v[0]+v[1])/2 for v in golpe.values())*(1+c*(h['mult_crit']-1))
+    def media_tipo(t,v):
+        # «Lucky»: se tira dos veces y se queda el mayor; para un reparto uniforme la media es min+2/3·(max−min)
+        p=min(1,(S['chance_for_extra_damage_roll_with_%s_damage_%%'%t])/100)
+        return v[0]+(v[1]-v[0])*(0.5+p/6)
+    avg=sum(media_tipo(t,v) for t,v in golpe.items())*(1+c*(h['mult_crit']-1))
     return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
 
 def nivel_gema(S,x,tipos):
@@ -401,7 +416,7 @@ def nivel_gema(S,x,tipos):
 
 def enemigo_elemental(b,grupo,S):
     """Reducción de resistencias elementales del enemigo por maldiciones y exposición de otras skills."""
-    red={t:0.0 for t in TIPOS}
+    red={t:0.0 for t in TIPOS}; maldic=[]
     for i,g in enumerate(b.gemas):
         if not g['on']: continue
         act=[x for x in g['gemas'] if x['on']]
@@ -414,9 +429,22 @@ def enemigo_elemental(b,grupo,S):
             st=st or {}
             if 'AppliesCurse' in t and (padre_meta or i==grupo):
                 ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%'])/100)*(1-JEFE_CURSE_LESS/100)
-                for tt in ELEM: red[tt]+=-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef
-                for tt in ELEM: red[tt]+=-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef
+                rc={tt:-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef for tt in ELEM}
+                maldic.append((x['nombre'],rc))
             if st.get('active_skill_all_elemental_exposure_magnitude'):
                 v=math.floor(st['active_skill_all_elemental_exposure_magnitude']*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
                 for tt in ELEM: red[tt]=red[tt]+v
+    # Límite de maldiciones por enemigo: 1 (keywords.json) + Whispers of Doom (keystone_hex_master) + adicionales.
+    # Elección: la lista de config '_maldiciones' o, si no hay, las que más bajan resistencias (como elegiría el jugador).
+    # PoB elige por su propia prioridad interna (p. ej. en Lippe pone Temporal Chains y deja fuera Elemental Weakness).
+    lim=1+S['keystone_hex_master']+S['number_of_additional_curses_allowed']
+    pref=b.config.get('_maldiciones')
+    if pref: maldic=[m for m in maldic if m[0] in pref]
+    maldic.sort(key=lambda m:-sum(m[1].values()))
+    vistos=set()
+    for nm,rc in maldic:
+        if nm in vistos or len(vistos)>=lim: continue
+        vistos.add(nm)
+        for tt in ELEM: red[tt]+=rc[tt]
+    MALDICIONES_USADAS[:]=sorted(vistos)
     return {t:math.floor(v) if v else 0 for t,v in red.items()}

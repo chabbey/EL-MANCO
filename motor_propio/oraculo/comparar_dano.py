@@ -2,12 +2,16 @@ import sys,json,collections,traceback
 sys.path.insert(0,'/home/claude/mp')
 from mp.build import from_pob_xml
 from mp import dano,datos,gemas
+# Maldiciones que PoB pone en el enemigo (salida curseSlots, observada); mi motor elige por defecto las que más bajan resistencias
+MALD_POB={'x_Lippe_CoW.xml':['Temporal Chains']}
 OR=json.load(open('/home/claude/mp/oraculo/oraculo_pob.json'))
 res=[];nosop=collections.Counter()
 for f,o in OR.items():
     try: b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read())
     except Exception: continue
     b.config['_phylactery']='pob'
+    for k,v in MALD_POB.items():
+        if f.endswith(k): b.config['_maldiciones']=v
     g=b.grupo_principal
     if g>=len(b.gemas) or not b.gemas[g]['gemas']: continue
     main=[x for x in b.gemas[g]['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]

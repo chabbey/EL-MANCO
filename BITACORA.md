@@ -339,3 +339,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · hechizos: impacto de Comet igual a PoB (212,048) · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · hechizos v1: velocidad, supports, maldiciones y exposición; comparar_dano con hechizos · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · hechizos v2: 61 medidas, 5 dentro de ±2%; Arc con base exacta · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · hechizos: límite de maldiciones, Lucky y condicionales; Arc Lippe +0.9% · motor_propio/ESTADO.md
