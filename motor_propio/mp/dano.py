@@ -262,7 +262,11 @@ def hechizo(b,grupo,cond=None):
     base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
     tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
-    if cond.get('transformado',getattr(b,'config',{}).get('_shapeshift')=='pob'):
+    otras=[x['nombre'] for i,g2 in enumerate(b.gemas) if i!=grupo and g2['on'] for x in g2['gemas'] if x['on']]
+    # Demon Form es una transformación (shapeshift): si está activa, cuentan los «while shapeshifted»
+    cond.setdefault('transformado','Demon Form' in otras or b.config.get('_shapeshift')=='pob')
+    cond.setdefault('coste_vida',S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0)
+    if cond['transformado']:
         for t in TIPOS: gain[t]+=S['non_skill_base_all_damage_%%_to_gain_as_%s_while_shapeshifted'%t]
     # Pyromantic Pact (datos del juego): 4% como fuego extra por cada 100 de maná actual; doble con High Mana
     if 'Spell' in tipos and 'Channel' not in tipos:
@@ -270,7 +274,27 @@ def hechizo(b,grupo,cond=None):
             if i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Pyromantic Pact' for x in g2['gemas']):
                 gain['fire']+=4*int(O['Mana']//100)*(2 if cond.get('mana_alto') else 1)
     final={t:[base[t][i]+tot[i]*gain[t]/100 for i in (0,1)] for t in TIPOS}
-    gen=S['damage_+%']+S['spell_damage_+%']
-    inc={t:gen+S['%s_damage_+%%'%t]+(S['elemental_damage_+%'] if t in ELEM else 0) for t in TIPOS}
+    tr=cond['transformado']
+    gen=S['damage_+%']+S['spell_damage_+%']+(S['damage_+%_while_shapeshifted'] if tr else 0)+(S['spell_damage_+%_with_spells_that_cost_life'] if cond['coste_vida'] else 0)
+    gen+=S['spell_damage_+%_if_have_crit_recently'] if cond.get('critico_reciente') else 0
+    gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
+    ele=S['elemental_damage_+%']+(S['elemental_damage_+%_while_shapeshifted'] if tr else 0)
+    inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
+    more=(1+S['foci_mod_all_spell_damage_+%_final']/100)
+    if 'Demon Form' in otras:
+        sd,_=stats_gema('Demon Form',20); more*=1+sd.get('demon_form_spell_damage_+%_final_per_stack',3)*int(float(b.config.get('demonFormStacks',0)))/100
+    # resistencia efectiva del enemigo: penetración no baja de 0; «treat as negated» (PoB lo trata como invertir) [Sin confirmar]
+    pen={t:S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+(S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%'] if t in ELEM else 0) for t in TIPOS}
+    inv=S['treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance']/100
+    efm={}
+    for t in TIPOS:
+        r=ENEMIGO_DEF.get(t,0) if isinstance(ENEMIGO_DEF,dict) else 0
+        r=50 if t in ELEM else 0
+        rn=max(0,r-pen[t]) if r>0 else r
+        re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
+        efm[t]=1-re_/100
+    mr=round(more,2) if b.config.get('_redondeo')=='pob' else more  # PoB redondea el more total a 2 decimales (observado en salida)
+    golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t] for i in (0,1)] for t in TIPOS}
     crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
-    return dict(nivel=int(lv),base=base,final=final,inc=inc,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
+    media=None
+    return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)

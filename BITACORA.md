@@ -336,3 +336,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · res 85-90%, maná 80% (Eldritch Battery, Kalandra, res híbridas) · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · gemas v0; con skills: vida 93%, res 83-90%, armour 93% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · hechizos v0: Comet con daño base exacto a PoB · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · hechizos: impacto de Comet igual a PoB (212,048) · motor_propio/ESTADO.md

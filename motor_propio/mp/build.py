@@ -66,5 +66,6 @@ def from_pob_xml(x):
         b.gemas.append(dict(on=(en.group(1)!='false') if en else True,gemas=grp,activa=int(mas.group(1)) if mas else 1))
     cfg=re.search(r'<Config[^>]*>(.*?)</Config>',x,re.S)
     if cfg:
+        for k,v in re.findall(r'<Placeholder name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config.setdefault(k,v)
         for k,v in re.findall(r'<Input name="([^"]+)" (?:boolean|number|string)="([^"]*)"',cfg.group(1)): b.config[k]=v
     return b
