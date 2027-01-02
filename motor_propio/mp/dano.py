@@ -168,7 +168,7 @@ def escalar(b,out,R,cond=None):
     if 'Area' in tipos_sk: gen+=S['attack_area_damage_+%']
     tmore={t:1.0 for t in TIPOS}
     g_main=[x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']]
-    for x in g_main[1:]:
+    for x in ([] if cond.get('_sin_sup') else g_main[1:]):
         st_,_=stats_gema(x['nombre'],x['nivel'],x['calidad'])
         for k,v in (st_ or {}).items():
             if k=='support_attack_skills_elemental_damage_+%_final':
@@ -196,7 +196,7 @@ def escalar(b,out,R,cond=None):
                 for t in TIPOS: taken[t]+=float(C.get('_chill_magnitud',50))  # PoB usa 50 (máximo de Chill) [Sin confirmar]
         # penetración (no baja de 0) y maldiciones/exposición como en hechizos
         RED=enemigo_elemental(b,cond.get('_grupo',b.grupo_principal),S)
-        resef['chaos']=ENEMIGO_DEF['res']['chaos']-RED.get('chaos',0)
+        if not cond.get('_sin_sup'): resef['chaos']=ENEMIGO_DEF['res']['chaos']-RED.get('chaos',0)
         for t in ELEM:
             r_=ENEMIGO_DEF['res'][t]-RED.get(t,0)
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
@@ -378,16 +378,25 @@ def dps_eviscerate(b,grupo,cond=None):
         more*=1+x.get('support_close_combat_attack_damage_+%_final_from_distance',0)*CLOSE_COMBAT_EFECTO/100
         if cond['low_life']: more*=1+x.get('support_executioner_damage_+%_final_while_on_low_life',0)/100
         more*=1+x.get('support_rageforged_enraged_damage_+%_final',0)/100
+    fis_more=1.0; vel_more=1.0
+    for n,x in sup.items():
+        fis_more*=1+x.get('support_melee_physical_damage_+%_final',0)/100       # Heavy Swing: más daño físico
+        vel_more*=1+x.get('support_melee_physical_damage_attack_speed_+%_final',0)/100   # Heavy Swing: menos velocidad
     more*=1+S['_attack_more']/100
     CURSE_INC['v']=S['curse_effect_+%']
     if en.get('chaos_res'): en=dict(en); en['chaos_res']=int(en['chaos_res'])+S['enemies_chaos_resistance_%_while_cursed']
     viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
     rage0=b.config.get('multiplierRage',0)
+    cond.update(_genericos=True,_sin_sup=True,_grupo=grupo,_tipos=nivel_skill(b,grupo,R)[2])
     try:
         b.config['multiplierRage']=float(rage0 or 0)*(1+S['rage_effect_+%']/100)
         m=escalar(b,out,R,cond)
     finally:
         b.config['multiplierRage']=rage0; ENEMIGO_DEF['res'].update(viejo)
+    if fis_more!=1.0:
+        for s_,o_ in out.items():
+            g_=o_['golpe']; tot=sum((v[0]+v[1])/2 for v in g_.values()); fis=(g_['physical'][0]+g_['physical'][1])/2
+            if tot: m[s_]*=(tot+fis*(fis_more-1))/tot
     m={k:v*more for k,v in m.items()}
     rage=float(rage0 or 0)
     for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
@@ -395,7 +404,7 @@ def dps_eviscerate(b,grupo,cond=None):
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
     eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
     fdual=1  # el «1.40 de doble arma» era el attack_speed_multiplier +40 de Eviscerate (skills.json)
-    spd=sum(v.values())/len(v)*eff*fdual
+    spd=sum(v.values())/len(v)*eff*fdual  # la velocidad de supports (Heavy Swing) ya la aplica velocidad()
     return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)
 ELEM=('fire','cold','lightning')
 def hechizo(b,grupo,cond=None):
