@@ -342,3 +342,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · hechizos: límite de maldiciones, Lucky y condicionales; Arc Lippe +0.9% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · herramientas de diagnóstico; maldiciones a mano; Arc SKYRAY −50%→−14% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · joyas de radio, catalizador en implícitos, Gem Enthusiast; regla Bonded documentada · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · Spark −0.2%: Inevitable crits, Arcane Surge, gains entre tipos; 7 de 61 dentro de ±2% · motor_propio/ESTADO.md

@@ -25,7 +25,7 @@ for f,o in OR.items():
     if es_h and (o.get('SkillTriggerRate') or not o.get('TotalDPS')): nosop['hechizo activado o sin DPS: '+nm]+=1; continue
     try:
         if es_h:
-            b.config['_redondeo']='pob'; r=dano.dps_hechizo(b,g); r['velocidad']=r['vel']
+            b.config['_redondeo']='pob'; b.config['_inevitable']='pob'; r=dano.dps_hechizo(b,g); r['velocidad']=r['vel']
         else:
             r=dano.dps_eviscerate(b,g) if nm=='Eviscerate' else dano.dps(b,g)
     except Exception as e:

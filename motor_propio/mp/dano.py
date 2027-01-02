@@ -301,7 +301,16 @@ def hechizo(b,grupo,cond=None):
         if any(i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Archmage' for x in g2['gemas']) for i,g2 in enumerate(b.gemas)):
             sa,_=stats_gema('Archmage',20); gain['lightning']+=sa.get('archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells_per_100_max_mana',4)*int(O['Mana']//100)
     tele=[sum(base[t][i] for t in ELEM) for i in (0,1)]
+    # «random element»: PoB reparte a partes iguales entre los tres elementos (media)
+    for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_random_element']/3+S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']
     final={t:[base[t][i]+tot[i]*gain[t]/100+tele[i]*gele[t]/100 for i in (0,1)] for t in TIPOS}
+    # gain de un tipo concreto a otro (p. ej. Esh's Radiance: 40% del rayo como caos extra); sobre el daño base de ese tipo
+    gs=collections.Counter(cond.get('gain_sup',{}))
+    for src in TIPOS:
+        for dst in TIPOS:
+            v=gs[(src,dst)]+S['non_skill_base_%s_damage_%%_to_gain_as_%s'%(src,dst)]
+            if v and src!=dst:
+                for i in (0,1): final[dst][i]+=base[src][i]*v/100
     tr=cond['transformado']
     gen=S['damage_+%']+S['spell_damage_+%']+(S['damage_+%_while_shapeshifted'] if tr else 0)+(S['spell_damage_+%_with_spells_that_cost_life'] if cond['coste_vida'] else 0)
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
@@ -317,6 +326,9 @@ def hechizo(b,grupo,cond=None):
     gen+=S['damage_+%_while_using_charm'] if cond.get('usando_charm',hay_charm) else 0
     ail=any(C.get(k)=='true' for k in ('conditionEnemyIgnited','conditionEnemyChilled','conditionEnemyShocked','conditionEnemyPoisoned','conditionEnemyBleeding','conditionEnemyFrozen'))
     gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments'] if cond.get('enemigo_con_ailment',ail) else 0
+    if S['gain_arcane_surge_on_crit_%_chance'] or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true': gen+=S['spell_damage_+%_while_you_have_arcane_surge']
+    if 'Projectile' in tipos: gen+=S['projectile_damage_+%']
+    if 'Area' in tipos or 'AreaSpell' in tipos: gen+=S['area_damage_+%']
     rabia=int(float(C.get('multiplierRage',0) or 0))
     gen+=S['spell_damage_+%_per_rage']*rabia
     gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
@@ -347,7 +359,8 @@ def hechizo(b,grupo,cond=None):
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
     mr=round(more,2) if b.config.get('_redondeo')=='pob' else more  # PoB redondea el more total a 2 decimales (observado en salida)
-    golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t] for i in (0,1)] for t in TIPOS}
+    maxmore={t:1.0 for t in TIPOS}; maxmore['lightning']*=1+S['witch_passive_maximum_lightning_damage_+%_final']/100  # Pure Power: more daño MÁXIMO de rayo
+    golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t]*(maxmore[t] if i==1 else 1) for i in (0,1)] for t in TIPOS}
     crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
     media=None
     return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
@@ -355,7 +368,7 @@ def hechizo(b,grupo,cond=None):
 import math,re as _re
 TICK=0.033  # PoB redondea cooldown a ticks de servidor de 33 ms (observado en salida) [Sin confirmar en juego]
 def soportes_hechizo(b,grupo,main,tipos,cond):
-    g=b.gemas[grupo]; lv=0; more=1.0; cs_more=1.0; cd=None; usos=1; cascadas=0
+    g=b.gemas[grupo]; lv=0; more=1.0; cs_more=1.0; cd=None; usos=1; cascadas=0; gsup=collections.Counter(); sin_crit=False; cs_inc=0
     for x in g['gemas']:
         if not x['on'] or x is main: continue
         st,_=stats_gema(x['nombre'],x['nivel'],x['calidad'])
@@ -369,10 +382,14 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
             if k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('vida_baja'): more*=1+v/100
             if k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             if k=='support_spell_echo_number_of_echo_cascades': cascadas+=v
+            if k=='global_cannot_crit': sin_crit=True
+            if k=='base_cast_speed_+%': cs_inc+=v
+            m2=_re.match(r'non_skill_base_(\w+?)_damage_%_to_gain_as_(\w+)$',k)
+            if m2: gsup[(m2.group(1),m2.group(2))]+=v
         sk=gemas.indice().get(x['nombre'],[None])[0]
         stc=datos.skills().get(sk,{}).get('static',{}) if sk else {}
         if stc.get('cooldown'): cd=stc['cooldown']/1000; usos=stc.get('stored_uses',1)
-    return dict(lv=lv,more=more,cs_more=cs_more,cd=cd,usos=usos,cascadas=cascadas)
+    return dict(lv=lv,more=more,cs_more=cs_more,cd=cd,usos=usos,cascadas=cascadas,gsup=gsup,sin_crit=sin_crit,cs_inc=cs_inc)
 
 def dps_hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
@@ -385,10 +402,15 @@ def dps_hechizo(b,grupo,cond=None):
     main2=dict(main); main2['nivel']+=sp['lv']
     g2=dict(g); g2['gemas']=[main2 if x is main else x for x in g['gemas']]
     b2=copy.copy(b); b2.gemas=list(b.gemas); b2.gemas[grupo]=g2
+    cond['gain_sup']=sp['gsup']
     h=hechizo(b2,grupo,cond); S=h['R'].st
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
-    inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']
+    inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']+sp['cs_inc']
     if b.config.get('conditionCritRecently')=='true' or cond.get('critico_reciente'): inc_cs+=S['cast_speed_+%_if_have_crit_recently']
+    arcane=bool(S['gain_arcane_surge_on_crit_%_chance']) or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true'  # PoB lo da activo con fuentes «on crit» (observado)
+    if arcane: inc_cs+=15*(1+S['arcane_surge_effect_on_self_+%']/100)  # keywords.json: Arcane Surge 15% increased Cast Speed
+    for t in ELEM+('chaos','physical'):
+        if t.capitalize() in tipos: inc_cs+=S['attack_and_cast_speed_+%%_with_%s_skills'%t]
     for x in otras:
         if x['nombre']=='Demon Form':
             sd,_=stats_gema('Demon Form',x['nivel'],x['calidad']); inc_cs+=sd.get('demon_form_grants_cast_speed_+%',0)
@@ -397,13 +419,21 @@ def dps_hechizo(b,grupo,cond=None):
         cdt=math.ceil(sp['cd']/TICK-1e-9)*TICK
         vel=min(vel,sp['usos']*(1+sp['cascadas'])/cdt)
     if b.config.get('_redondeo')=='pob': vel=round(vel,2)  # PoB muestra/usa la tasa redondeada a 2 decimales (observado)
-    c=min(h['crit'],100)/100
+    c=0 if sp['sin_crit'] else min(h['crit'],100)/100
+    mc=h['mult_crit']
+    fo=S['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll']
+    if fo and c>0:
+        # Inevitable Critical Hits (keywords.json): se repite la tirada hasta criticar; cada repetición −50% de Critical Damage Bonus.
+        # Esperanza exacta de 0.5^k con k geométrica: p / (1 − 0.5·(1−p)). PoB usa otro valor (−65% en Spark) [diferencia documentada]
+        q=1+fo/100; e=c/(1-q*(1-c))
+        if b.config.get('_inevitable')=='pob': e=0.35
+        mc=1+(mc-1)*e; c=1.0
     golpe={t:[v*sp['more'] for v in h['golpe'][t]] for t in TIPOS}
     def media_tipo(t,v):
         # «Lucky»: se tira dos veces y se queda el mayor; para un reparto uniforme la media es min+2/3·(max−min)
         p=min(1,(S['chance_for_extra_damage_roll_with_%s_damage_%%'%t])/100)
         return v[0]+(v[1]-v[0])*(0.5+p/6)
-    avg=sum(media_tipo(t,v) for t,v in golpe.items())*(1+c*(h['mult_crit']-1))
+    avg=sum(media_tipo(t,v) for t,v in golpe.items())*(1+c*(mc-1))
     return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
 
 def nivel_gema(S,x,tipos):
