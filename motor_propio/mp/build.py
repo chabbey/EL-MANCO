@@ -49,6 +49,10 @@ def from_pob_xml(x):
     b.joyas={int(n):i for i,n in re.findall(r'<Socket itemId="(\d+)" nodeId="(\d+)"',sp) if i!='0'} if sp else {}
     items={i:t for i,t in re.findall(r'<Item id="(\d+)"[^>]*>(.*?)</Item>',x,re.S)}
     ws=re.search(r'<Items [^>]*weaponSet="(\d+)"',x); b.set_armas=int(ws.group(1)) if ws else 1
+    # pasivos de set de armas (PoE2): los nodos del set inactivo no cuentan
+    for k_,ns_ in re.findall(r'<WeaponSet(\d) nodes="([^"]*)"',sp):
+        if int(k_)!=b.set_armas:
+            fuera={int(n) for n in ns_.split(',') if n}; b.nodos=[n for n in b.nodos if n not in fuera]
     ise=re.search(r'<Items [^>]*activeItemSet="(\d+)"',x); sets=re.findall(r'<ItemSet [^>]*id="(\d+)"[^>]*>(.*?)</ItemSet>',x,re.S)
     st=dict(sets).get(ise.group(1)) if ise and sets else (sets[0][1] if sets else x)
     for tag in re.findall(r'<Slot [^>]*/?>',st):

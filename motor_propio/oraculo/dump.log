@@ -1,0 +1,244 @@
+Loading main script...
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+missing node 24665
+missing node 63710
+missing node 35715
+missing node 28429
+missing node 26353
+missing node 950
+missing node 53403
+missing node 50198
+missing node 10889
+missing node 51916
+missing node 54579
+missing node 16732
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+R| /home/claude/study/coea/out_base/base-frostbolt-comet.xml Witch|Infernalist 929
+R| /home/claude/study/coea/out_final/infernalist-frio-coea.xml Witch|Infernalist 909
+R| /home/claude/study/compare/CON_TU_EQUIPO_Comet_Infernalist_rbol_del_98_.xml Witch|Infernalist 905
+R| /home/claude/study/compare/CON_TU_EQUIPO_Exsanguinate_Blood_Mage_bast_n_y_botas_.xml Witch|Blood Mage 845
+R| /home/claude/study/compare/CON_TU_EQUIPO_Lich_Contagion_rbol_del_98_.xml Witch|Lich 918
+R| /home/claude/study/compare/CON_TU_EQUIPO_Toads_Blood_Mage_rbol_Patchxs_91_.xml Witch|Blood Mage 868
+R| /home/claude/study/compare/CON_TU_EQUIPO_Toads_Infernalist_rbol_del_97_.xml Witch|Infernalist 861
+R| /home/claude/study/compare/Exsang_88.xml Witch|Blood Mage 854
+R| /home/claude/study/compare/Exsang_con_TU_equipo.xml Witch|Blood Mage 847
+R| /home/claude/study/compare/Lich_98.xml Witch|Lich 869
+R| /home/claude/study/compare/Lich_con_TU_equipo.xml Witch|Lich 921
+R| /home/claude/study/dedalo_evis/ruta1.xml Witch|Lich 738
+R| /home/claude/study/dedalo_evis/ruta2.xml Witch|Lich 739
+R| /home/claude/study/dedalo_evis/version_dedalo.xml Witch|Lich 737
+R| /home/claude/study/evisc/build/out1/eviscerate-bloodmage.xml Witch|Blood Mage 730
+R| /home/claude/study/evisc/build/out2/eviscerate-bloodmage.xml Witch|Blood Mage 734
+R| /home/claude/study/evisc/build/out3/eviscerate-bloodmage.xml Witch|Blood Mage 734
+R| /home/claude/study/evisc/yharnam.xml Witch|Blood Mage 741
+R| /home/claude/study/exsang/kaid.xml Witch|Blood Mage 860
+R| /home/claude/study/exsang/ref/ref.xml Witch|Blood Mage 710
+R| /home/claude/study/exsang/ref/ref_fixed.xml Witch|Blood Mage 860
+R| /home/claude/study/exsang/toad2/toad2_fixed.xml Witch|Blood Mage 840
+R| /home/claude/study/exsang/toad2/toad2_set1.xml Witch|Blood Mage 839
+R| /home/claude/study/f1/demo/out/minos-demo-infernalist.xml Witch|Infernalist 778
+R| /home/claude/study/f1/out_a/level80.spec.xml Witch|Infernalist 808
+R| /home/claude/study/f1/out_final/Duelist-Knight.xml Duelist|Knight 727
+R| /home/claude/study/f1/out_final/Monk-Martial_Artist.xml Monk|Martial Artist 707
+R| /home/claude/study/f1/out_final/Shadow-Assassin.xml Shadow|Assassin 654
+R| /home/claude/study/f1/out_final/minos-demo-infernalist-mapas.xml Witch|Infernalist 778
+R| /home/claude/study/f1/out_final/minos-demo-infernalist.xml Witch|Infernalist 778
+R| /home/claude/study/f3c/minos-demo-infernalist-completa.xml Witch|Infernalist 795
+R| /home/claude/study/fem/fem.xml Witch|Lich 860
+R| /home/claude/study/inf/bm.xml Witch|Blood Mage 881
+R| /home/claude/study/inf/desnudo.xml Witch|Infernalist 861
+R| /home/claude/study/inf/hnaod.xml Witch|Infernalist 864
+R| /home/claude/study/inf/nuestro_silks.xml Witch|Infernalist 857
+R| /home/claude/study/inf/plan.xml Witch|Infernalist 861
+R| /home/claude/study/inf/start.xml Witch|Infernalist 864
+R| /home/claude/study/level80.roundtrip.xml Witch|Infernalist 808
+R| /home/claude/study/lich/ref.xml Witch|Lich 916
+R| /home/claude/study/maa/ref1.xml Duelist|Master at Arms 762
+R| /home/claude/study/mine88/mine.xml Witch|Infernalist 826
+R| /home/claude/study/monk/lev/monk_nv50.xml Monk|Acolyte of Chayula 699
+R| /home/claude/study/monk/lev/monk_nv65.xml Monk|Acolyte of Chayula 699
+R| /home/claude/study/monk/lev/tree_68.xml Monk|Acolyte of Chayula 726
+R| /home/claude/study/monk/lev/tree_88.xml Monk|Acolyte of Chayula 726
+R| /home/claude/study/monk/mazz.xml Monk|Acolyte of Chayula 730
+R| /home/claude/study/monk/trapik.xml Monk|Acolyte of Chayula 726
+R| /home/claude/study/muda/m.xml Witch|Lich 757
+R| /home/claude/study/now/now.xml Witch|Blood Mage 812
+R| /home/claude/study/now10/now10.xml Witch|Blood Mage 893
+R| /home/claude/study/now11/now11.xml Witch|Blood Mage 893
+R| /home/claude/study/now12/now12.xml Witch|Blood Mage 893
+R| /home/claude/study/now13/now13.xml Witch|Blood Mage 889
+R| /home/claude/study/now14/now14.xml Witch|Blood Mage 889
+R| /home/claude/study/now15/now15.xml Witch|Blood Mage 888
+R| /home/claude/study/now16/now16.xml Witch|Blood Mage 906
+R| /home/claude/study/now17/now17.xml Witch|Blood Mage 904
+R| /home/claude/study/now18/now18.xml Witch|Blood Mage 906
+R| /home/claude/study/now18/now18s.xml Witch|Blood Mage 907
+R| /home/claude/study/now19/now19.xml Witch|Blood Mage 904
+R| /home/claude/study/now2/now2.xml Witch|Blood Mage 895
+R| /home/claude/study/now20/now20.xml Witch|Blood Mage 886
+R| /home/claude/study/now21/now21.xml Witch|Blood Mage 886
+R| /home/claude/study/now3/now3.xml Witch|Blood Mage 895
+R| /home/claude/study/now4/now4.xml Witch|Blood Mage 895
+R| /home/claude/study/now5/now5.xml Witch|Blood Mage 894
+R| /home/claude/study/now5/now6.xml Witch|Blood Mage 895
+R| /home/claude/study/now5/set1.xml Witch|Blood Mage 894
+R| /home/claude/study/now5/set1b.xml Witch|Blood Mage 895
+R| /home/claude/study/now5/set2.xml Witch|Blood Mage 891
+R| /home/claude/study/now5/set2b.xml Witch|Blood Mage 891
+R| /home/claude/study/now7/now7.xml Witch|Blood Mage 895
+R| /home/claude/study/now7/set1b.xml Witch|Blood Mage 895
+R| /home/claude/study/now7/set2b.xml Witch|Blood Mage 891
+R| /home/claude/study/now8/now8.xml Witch|Blood Mage 893
+R| /home/claude/study/now8/set1_sorrow.xml Witch|Blood Mage 893
+R| /home/claude/study/now8/set1b.xml Witch|Blood Mage 893
+R| /home/claude/study/now8/set2b.xml Witch|Blood Mage 890
+R| /home/claude/study/now9/now9.xml Witch|Blood Mage 893
+R| /home/claude/study/now9/set1b.xml Witch|Blood Mage 893
+R| /home/claude/study/now9/set2b.xml Witch|Blood Mage 890
+R| /home/claude/study/opt/dano.xml Witch|Blood Mage 893
+R| /home/claude/study/opt/defensa.xml Witch|Blood Mage 893
+R| /home/claude/study/opt/equilibrado.xml Witch|Blood Mage 893
+R| /home/claude/study/p0101/p.xml Witch|Lich 864
+R| /home/claude/study/p3012/p.xml Witch|Infernalist 861
+R| /home/claude/study/p3012b/p.xml Witch|Lich 857
+R| /home/claude/study/p3012c/p.xml Witch|Lich 857
+R| /home/claude/study/p3012d/p.xml Witch|Lich 862
+R| /home/claude/study/p3112/p.xml Witch|Blood Mage 868
+R| /home/claude/study/p3112b/p.xml Witch|Lich 739
+R| /home/claude/study/plus25/bm95.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/bm95_D.xml Witch|Blood Mage 894
+R| /home/claude/study/plus25/bm95_ew20.xml Witch|Blood Mage 894
+R| /home/claude/study/plus25/gr_bm.xml Witch|Blood Mage 894
+R| /home/claude/study/plus25/gr_ice.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/limbo.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/limbo_cadiro.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/bm_dite95.drive.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_flegetonte.drive.xml Witch|Blood Mage 894
+R| /home/claude/study/plus25/out/bm_flegetonte.xml Witch|Blood Mage 894
+R| /home/claude/study/plus25/out/bm_gerione.drive.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_gerione.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_gerione_egrin.drive.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_gerione_egrin.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_gerione_snake.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_nesso.drive.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/bm_nesso.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/out/ice_antenora.drive.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_antenora.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_caina.drive.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_giudecca.drive.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_giudecca.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_giudecca_hitandrun.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_limbo_plan_cadiro.drive.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_limbo_plan_cadiro.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_tolomea.drive.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/out/ice_tolomea.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/rl_bm.xml Witch|Blood Mage 895
+R| /home/claude/study/plus25/rl_ice.xml Monk|Acolyte of Chayula 725
+R| /home/claude/study/plus25/tr_bm.xml Witch|Blood Mage 895
+[calcs.buildActiveSkill] Failed to process skill: On Kill Monster Explosion
+R| /home/claude/study/pob2712/drstr.xml Witch|Infernalist 872
+R| /home/claude/study/pob2712/p.xml Witch|Infernalist 861
+R| /home/claude/study/pob2712/p2812.xml Witch|Infernalist 840
+R| /home/claude/study/pob2712/p2812b.xml Witch|Infernalist 839
+R| /home/claude/study/pob2712/p2912.xml Witch|Infernalist 860
+R| /home/claude/study/pob2712/p2912b.xml Witch|Infernalist 860
+R| /home/claude/study/pob2712/wb.xml Shadow|Assassin 717
+R| /home/claude/study/pob2712/witchc.xml Witch|Infernalist 873
+R| /home/claude/study/ref_217d66d6/ref.xml Witch|Infernalist 914
+R| /home/claude/study/ref_684f5303/ref.xml Witch|Infernalist 867
+R| /home/claude/study/rit/gao.xml Huntress|Ritualist 749
+R| /home/claude/study/rit/mana.xml Huntress|Ritualist 737
+R| /home/claude/study/rit/wev.xml Huntress|Ritualist 717
+R| /home/claude/study/rit/wev_slim.xml Huntress|Ritualist 717
+R| /home/claude/study/sleepy/s.xml Witch|Infernalist 903
+R| /home/claude/study/spark/ref.xml Witch|Blood Mage 916
+R| /home/claude/study/spike/created-from-scratch.xml Witch|Infernalist 778
+R| /home/claude/study/swap-test.xml Witch|Infernalist 807
+R| /home/claude/study/toads/patchxs.xml Witch|Blood Mage 867
+R| /home/claude/study/toads/toads_infernalist.xml Witch|Infernalist 877
+R| /home/claude/study/toads/tu_equipo_y_Damnation.xml Witch|Blood Mage 870
+R| /home/claude/study/toads/tu_equipo_y_tu_amuleto.xml Witch|Blood Mage 870
+R| /home/claude/study/toadsbm/A_Sunsplinter_runas_baratas_cuerpo_2x_Gr.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/B_A_Damnation_Pendant.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/C_B_Elemental_Weakness_nivel_20.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/D_A_Elemental_Weakness_nivel_20_sin_Damn.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/R_referencia_V2_con_runas_Perfect_lo_de_.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/V1_Prism_Guardian.xml Witch|Blood Mage 887
+R| /home/claude/study/toadsbm/V2_Sunsplinter_sin_runas.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/fin_C_Archmage_20.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/fin_C_Chiming_Staff_Sigil_of_Power_.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/fin_C_Despair_20.xml Witch|Blood Mage 886
+R| /home/claude/study/toadsbm/fin_C_Mana_Remnants_20.xml Witch|Blood Mage 886
+R| /home/claude/study/trans/current_new.xml Witch|Infernalist 828
+R| /home/claude/study/trans/out85/frio-85.xml Witch|Infernalist 905
+R| /home/claude/study/trans/stages/B.xml Witch|Infernalist 910
+R| /home/claude/study/trans/stages/C01-Belt.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/C02-Weapon1.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/C03-Amulet.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/C04-Helmet.xml Witch|Infernalist 910
+R| /home/claude/study/trans/stages/C05-Ring1.xml Witch|Infernalist 910
+R| /home/claude/study/trans/stages/C06-Ring2.xml Witch|Infernalist 910
+R| /home/claude/study/trans/stages/C07-BodyArmour.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/C08-Weapon2.xml Witch|Infernalist 906
+R| /home/claude/study/trans/stages/C09-Gloves.xml Witch|Infernalist 907
+R| /home/claude/study/trans/stages/C10-Boots.xml Witch|Infernalist 908
+R| /home/claude/study/trans/stages/P06-BodyArmour.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/P07-Weapon2.xml Witch|Infernalist 906
+R| /home/claude/study/trans/stages/P08-Ring2.xml Witch|Infernalist 906
+R| /home/claude/study/trans/stages/P09-Gloves.xml Witch|Infernalist 907
+R| /home/claude/study/trans/stages/P10-Boots.xml Witch|Infernalist 908
+R| /home/claude/study/trans/stages/V-barata_actual.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/V-barata_barato.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/V-barata_ideal.xml Witch|Infernalist 911
+R| /home/claude/study/trans/stages/V-ideal_barato.xml Witch|Infernalist 911
+R| /home/claude/study/trans/t87/out_base87/base87.xml Witch|Infernalist 905
+R| /home/claude/study/trans/t87/out_eb/eb.xml Witch|Infernalist 888
+R| /home/claude/study/trans/t87/out_regrow/regrow.xml Witch|Infernalist 889
+R| /home/claude/study/trans/t87/out_regrow10/regrow10.xml Witch|Infernalist 889
+R| /home/claude/study/trans/t87/out_w2/w2.xml Witch|Infernalist 888
+R| /home/claude/study/trans/t87/out_w3/w3.xml Witch|Infernalist 888
+R| /home/claude/study/trans/t87/stages/P01-Belt.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/P02-Weapon1.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/P03-Amulet.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/P04-Helmet.xml Witch|Infernalist 893
+R| /home/claude/study/trans/t87/stages/P05-Ring1.xml Witch|Infernalist 893
+R| /home/claude/study/trans/t87/stages/P06-BodyArmour.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/P07-Weapon2.xml Witch|Infernalist 889
+R| /home/claude/study/trans/t87/stages/P08-Ring2.xml Witch|Infernalist 889
+R| /home/claude/study/trans/t87/stages/P09-Gloves.xml Witch|Infernalist 890
+R| /home/claude/study/trans/t87/stages/P10-Boots.xml Witch|Infernalist 891
+R| /home/claude/study/trans/t87/stages/V-barata_actual.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/V-barata_barato.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/V-barata_ideal.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/stages/V-ideal_barato.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/wand/dia-Sol_Spire_y_Damnation_Pendant.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/wand/dia-Sol_Spire_y_amuleto_actual.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/wand/dia_del_cambio-solspire.xml Witch|Infernalist 894
+R| /home/claude/study/trans/t87/wand/final-Sol_Spire_y_Damnation_Pendant.xml Witch|Infernalist 888
+R| /home/claude/study/trans/t87/wand/final-solspire.xml Witch|Infernalist 888
+R| /home/claude/study/trans/t87/wand/mitad-Sol_Spire_y_Damnation_Pendant.xml Witch|Infernalist 889
+R| /home/claude/study/trans/t87/wand/mitad-solspire.xml Witch|Infernalist 889
+R| /home/claude/study/user22/user.xml Witch|Infernalist 864
+R| /home/claude/study/user2212/user.xml Witch|Infernalist 860
+R| /home/claude/study/user2312/user.xml Witch|Infernalist 864
+R| /home/claude/study/user2312b/user.xml Witch|Infernalist 860
+R| /home/claude/study/user88b/user88b.xml Witch|Blood Mage 861
+R| /home/claude/study/val/x_AWkyle_D.xml Duelist|Knight 748
+R| /home/claude/study/val/x_BABYROSHAN_COM.xml Druid|Oracle 942
+R| /home/claude/study/val/x_Bearenruede.xml Warrior|Titan 751
+R| /home/claude/study/val/x_Gemgineer.xml Mercenary|Gemling Legionnaire 746
+R| /home/claude/study/val/x_KingPinUwU_Youtube.xml Shadow|Assassin 894
+R| /home/claude/study/val/x_LetsGetDoryaniTonight.xml Sorceress|Stormweaver 953
+R| /home/claude/study/val/x_Lippe_CoW.xml Witch|Infernalist 943
+R| /home/claude/study/val/x_ResurrectEndlessFlame.xml Monk|Acolyte of Chayula 716
+R| /home/claude/study/val/x_SKYRAY_CONQUEROR.xml Witch|Infernalist 940
+R| /home/claude/study/val/x_sotsunakuCoW.xml Duelist|Master at Arms 732
+R| /home/claude/study/val/x_嘉哥的三角是只小阿比.xml Witch|Lich 914
+R| /home/claude/study/val/x_如星_.xml Witch|Blood Mage 914
+R| /home/claude/study/variants/ff+heft.xml Witch|Infernalist 807
+R| /home/claude/study/video/storm.xml Sorceress|Stormweaver 927
+R|total 223

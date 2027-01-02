@@ -43,6 +43,12 @@ def velocidad(b,W,R,cond=None):
         if not cond.get('low_mana'): inc+=S['attack_speed_+%_while_not_on_low_mana']
         if cond.get('frasco_vida',True): inc+=S['attack_speed_+%_if_used_flask_in_past_8_seconds']   # PoB da por usados los frascos
         if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
+        if cond.get('rodeado',True): inc+=S['attack_speed_+%_while_surrounded']   # PoB lo cuenta en modo efectivo [observado]
+        # velocidad final propia de la skill (stat estático de la gema activa, p. ej. Charged Slash +15)
+        sk0=cond.get('_sk') or ''
+        for ss0 in (datos.skills().get(sk0,{}).get('stat_sets') or [])[:1]:
+            for d0 in ss0['static'].get('stats',[]):
+                if d0.get('id')=='supplementary_stat_container_attack_speed_+%_final' and d0.get('value'): spd_more[0]*=1+d0['value']/100
         for x in [x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']][1:]:
             st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
             inc+=st_.get('attack_speed_+%',0)
@@ -105,6 +111,7 @@ def golpe(b,grupo_idx,cond=None):
             if t in KEYWORD_CONV: conv=KEYWORD_CONV[t]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0)+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_attacks'%t] if 'Attack' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']   # «Extra Damage of all Elements» (Hate Scratch, runas)
     if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
     # Into the Breach: llamas moradas de Chayula (keywords.json: 7% del daño como caos extra por carga, hasta 10), × efecto de Remnants; PoB redondea hacia abajo por carga
     for g_ in b.gemas:
@@ -123,6 +130,8 @@ def golpe(b,grupo_idx,cond=None):
         for k_,v_ in (stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).items():
             m_=re.match(r'non_skill_base_all_damage_%_to_gain_as_(\w+)$',k_)
             if m_ and m_.group(1) in TIPOS: gain[m_.group(1)]+=v_
+            if k_=='gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%':   # Atalui's Bloodletting (datos del juego): tope 40
+                gain['physical']+=min(40,v_*int(coste_skill(b,grupo_idx,S,sk,lv)['vida']//20))
     g_main=[x['nombre'] for x in b.gemas[grupo_idx]['gemas'] if x['on']]
     if 'Embitter' in g_main:  # Embitter (datos del juego): todo el daño ganado como extra pasa a ser frío
         tot_g=sum(gain.values()); gain={t:0 for t in TIPOS}; gain['cold']=tot_g
@@ -173,7 +182,6 @@ def escalar(b,out,R,cond=None):
     if 'Bow' in tipos_sk and S['arrow_speed_additive_modifiers_also_apply_to_bow_damage']:
         # Feathered Fletching: los increased de velocidad de proyectil también aplican al daño con arcos
         gen+=S['base_projectile_speed_+%']+S['projectile_speed_+%']+sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('base_projectile_speed_+%',0) for y in [x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']][1:])
-    if 'Area' in tipos_sk: gen+=S['area_damage_+%']
     nail=sum(1 for k in ('conditionEnemyChilled','conditionEnemyShocked','conditionEnemyIgnited','conditionEnemyFrozen','conditionEnemyElectrocuted') if C.get(k)=='true')
     gen+=S['damage_+%_per_enemy_elemental_ailment']*nail
     activas=[x['nombre'] for g in b.gemas if g['on'] for x in g['gemas'] if x['on']]
@@ -193,7 +201,15 @@ def escalar(b,out,R,cond=None):
     if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
-    if 'Area' in tipos_sk and 'Strike' not in tipos_sk: gen+=S['attack_area_damage_+%']   # PoB no lo aplica a Eviscerate (Strike) [observado]
+    sk_=cond.get('_sk') or ''
+    es_area=any(d_.get('id')=='is_area_damage' for d_ in (datos.skills().get(sk_,{}).get('stat_sets') or [{}])[0].get('static',{}).get('stats',[]))
+    if es_area: gen+=S['attack_area_damage_+%']+S['area_damage_+%']*0   # solo si la skill hace daño de área (stat is_area_damage en skills.json; Eviscerate no lo tiene)
+    if cond.get('rodeado',True): gen+=S['attack_damage_+%_while_surrounded']   # PoB lo cuenta en modo efectivo [observado]
+    if cond.get('mato_reciente',True): gen+=S['damage_+%_if_enemy_killed_recently']
+    clases_=[w.get('clase','') for w in cond.get('_armas',[])]
+    if any('Two Hand' in c or c in ('Bow','Staff','Crossbow','Warstaff') for c in clases_):
+        gen+=S['damage_+%_with_two_handed_weapons']
+        if 'Melee' in tipos_sk: gen+=S['damage_+%_with_two_handed_melee_weapons']
     if 'Melee' in tipos_sk:
         gen+=S['melee_damage_+%']
         if cond.get('cerca',b.config.get('enemyDistance') in (None,'') or float(b.config.get('enemyDistance') or 0)<=20): gen+=S['melee_damage_+%_at_close_range']   # «within 2 metres»; PoB usa distancia 20 (=2 m)
@@ -232,6 +248,16 @@ def escalar(b,out,R,cond=None):
             r_=resef[t]-RED.get(t,0)
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
             resef[t]=max(0,r_-p_) if r_>0 else r_
+        # «treat resistances as negated»: PoB lo modela como resistencia invertida [Sin confirmar en juego]
+        inv_=S['treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance']
+        if not cond.get('_sin_sup'):
+            for x in g_main[1:]:
+                inv_+=(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance',0)
+        inv_=min(100,inv_)/100
+        if inv_:
+            for t in ELEM:
+                r0=res_enemigo(b,t)-RED.get(t,0)
+                resef[t]=(1-inv_)*resef[t]+inv_*(-r0)
     res={}
     for s,o in out.items():
         h={}
@@ -359,8 +385,21 @@ def dps(b,grupo,cond=None,buffs=True):
     if en.get('chaos_res'): en=dict(en); en['chaos_res']=int(en['chaos_res'])+R.st['enemies_chaos_resistance_%_while_cursed']
     if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
     for k,v in ef.items(): R.st[k]+=v
+    # multiplicador de crítico extra: marcas activas (p. ej. Sniper's Mark, stat del enemigo) y 2H melee
+    mk=0
+    for g_ in b.gemas:
+        if not g_['on']: continue
+        for x in g_['gemas']:
+            if not x['on']: continue
+            t_=stats_gema(x['nombre'],1)[1]
+            if 'Mark' in t_:
+                st_=stats_gema(x['nombre'],nivel_gema(R.st,x,t_),x['calidad'])[0] or {}
+                mk=max(mk,st_.get('enemy_additional_critical_strike_multiplier_against_self',0)*(1+R.st['mark_effect_+%']/100))   # sin reducción por rareza [Sin confirmar: config sin jefe]
+    W0,_,_=resumen(b)
+    dos_manos=any('Two Hand' in w.get('clase','') for w in W0.values())
     for s,o in out.items():
         o['crit']=o['crit']*(1+ef.get('critical_strike_chance_+%',0)/100)
+        o['mult_crit']+=mk/100+(R.st['two_handed_melee_critical_strike_multiplier_+']/100 if dos_manos and 'Melee' in cond.get('_tipos',[]) else 0)
     viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
     rage0=b.config.get('multiplierRage',0)
     try:
@@ -733,6 +772,8 @@ def coste_skill(b,grupo,S,sk,lv):
     mana=c.get('Mana',0); vida=c.get('Life',0)
     if S['skill_cost_base_life_equal_to_base_mana']: vida+=mana
     if S['keystone_blood_magic']: vida+=mana; mana=0
+    cvm=sum((stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('base_skill_cost_life_instead_of_mana_%',0) for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:])
+    if cvm and mana: vida+=mana*min(100,cvm)/100; mana*=1-min(100,cvm)/100   # supports «cuesta vida en vez de maná» (Atalui's Bloodletting)
     mult=1.0
     for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:]:
         skx=gemas.indice().get(x['nombre'],[None])[0]

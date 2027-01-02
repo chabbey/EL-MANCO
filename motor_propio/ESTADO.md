@@ -280,3 +280,13 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - 04:05 Skill id desde el XML (dano.skill_de): se usa el skillId de la gema si existe en los datos del juego; antes se buscaba por nombre y «Sword Slash» del ataque por defecto del arma (Melee1HSwordPlayer) se confundía con la gema Sword Slash (MeleeSwordSwordPlayer, attack_speed_multiplier +30). Sword Slash gao +26% → +3.2% (velocidad 1.841/1.899).
   · Pendientes grandes (−85…−98%): Charged Slash, Rampage, Explosive Spear, Infernal Step, Molten Shower; Engulf in Darkness −26%; Living Bomb −17%; Comet de Blood Mage −77% y de Assassin −97%; Oil Grenade +351%.
   · comparar_dano: 61 medidas, 36 dentro de ±2%.
+
+## 2027-01-02 · Charged Slash −87% → −1.4% (37/61 dentro de ±2%)
+- Pasivos de set de armas (PoE2): los nodos de `<WeaponSetN>` del set inactivo ya no cuentan. Stats base mejoran: Str 92.8→97.3%, Dex 93.3→96.9%, Int 84.3→97.3%, Life 92.4→93.7%, Mana 83.4→96.4%.
+- «Extra Damage of all Elements» (non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning) ahora en ataques.
+- Área de ataque solo si la skill tiene `is_area_damage` (skills.json). Rodeado, mató reciente, 2H y 2H melee en genéricos.
+- Velocidad: attack_speed while surrounded; velocidad final propia de la skill (supplementary_stat_container_attack_speed_+%_final).
+- Rakiata's Flow: «treat resistances as negated» = PoB invierte la resistencia [Sin confirmar en juego].
+- Marcas: Sniper's Mark suma multiplicador de crítico (stat del enemigo, sin reducción por rareza [Sin confirmar]); 2H melee crit multiplier.
+- Atalui's Bloodletting: coste en vida + gain físico 2% por 20 de coste de vida (tope 40).
+- maa/ref1 empeora a −47% (la velocidad ya cuadra 1.968/1.961; el hueco de daño es otro). Pendiente.
