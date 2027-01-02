@@ -383,3 +383,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Runic Ward y pools de defensa v1 · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Defensa v2: multiplicadores de daño recibido y golpe máximo (primer paso) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · resistencias: grupos de objetos y magnitudes (tu rayo 55 = PoB) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Defensa v3: Eternal Life, Guard; pools 175/223 · motor_propio/ESTADO.md

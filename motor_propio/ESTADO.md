@@ -405,3 +405,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Grupos de gemas concedidos por un objeto («source="Item:…"»): solo cuentan si el objeto equipado en esa ranura tiene la línea «Grants Skill: <gema>». Tu build (version_dedalo): el cinturón Dedalo ya no da Purity of Lightning → rayo 77 → 55 (= PoB).
 - «increased Explicit Resistance Modifier magnitudes» / «Effect of Prefixes/Suffixes»: solo se reescala una línea que trae su rango ({range:…}); un texto sin rango ya es el valor final (PoB: Dedalo Belt 42 de fuego, no 52).
 - Stats con skills (oraculo_pob): fuego/frío 92.8%, rayo 93.3% (antes 91/91/92), vida 95.5%.
+
+## 2027-01-02 (18) · Defensa v3: pools 175/223, golpe máximo ~75/223 (caos 132)
+- Eternal Life (Lich, «your life cannot change while you have energy shield»): con «X% of damage bypasses Energy Shield», el ES aguanta ES/(1−X) de daño; PoB lo llama «Life change prevented» y cuadra exacto (10% → 628 sobre 5657; 25% → 1927 sobre 5781; 15% → 1099 sobre 6228).
+- «Life loss over 4 seconds» y el Guard de charm (charm_gain_X_guard_for_duration) cuentan solo en el golpe máximo, no en el pool (como PoB).
+- Pool físico 175/223 y de caos 172/223 dentro de ±2%; golpe máximo físico 75, fuego 79, frío 71, rayo 78, caos 132 de 223.
+- ES de ruta1: increased idéntico a PoB (445%); la diferencia (1.5%) está en la vida convertida/ganada como ES.
