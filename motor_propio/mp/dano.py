@@ -50,8 +50,8 @@ def velocidad(b,W,R,cond=None):
     dual=len(W)==2 and all(w['clase'] not in('Shield','Buckler','Focus','Quiver') for w in W.values())
     out={}
     for s,w in W.items():
-        asm=(datos.skills().get(cond.get('_sk',''),{}).get('static') or {}).get('attack_speed_multiplier',0) if cond.get('_genericos') else 0
-        out[s]=spd_more[0]*w['aps']*(1+asm/100)*(1+inc/100)*(1+(DUAL_MORE+S['attack_speed_while_dual_wielding_+%']*0)/100 if dual else 1)
+        asm=(datos.skills().get(cond.get('_sk',''),{}).get('static') or {}).get('attack_speed_multiplier',0)  # skills.json: multiplicador de velocidad de ataque de la skill (Eviscerate +40, Sword Slash +30, Ice Shot −10)
+        out[s]=spd_more[0]*w['aps']*(1+asm/100)*(1+inc/100)
     return out,inc,dual
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
 def nivel_skill(b,grupo_idx,R):
@@ -391,9 +391,10 @@ def dps_eviscerate(b,grupo,cond=None):
     m={k:v*more for k,v in m.items()}
     rage=float(rage0 or 0)
     for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
+    cond.setdefault('_sk',nivel_skill(b,grupo,R)[0])
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
     eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
-    fdual=(1+DUAL_EVISC/100)/(1+DUAL_MORE/100) if dual else 1
+    fdual=1  # el «1.40 de doble arma» era el attack_speed_multiplier +40 de Eviscerate (skills.json)
     spd=sum(v.values())/len(v)*eff*fdual
     return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)
 ELEM=('fire','cold','lightning')
