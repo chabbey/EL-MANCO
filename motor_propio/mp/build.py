@@ -49,8 +49,13 @@ def from_pob_xml(x):
     ws=re.search(r'<Items [^>]*weaponSet="(\d+)"',x); b.set_armas=int(ws.group(1)) if ws else 1
     ise=re.search(r'<Items [^>]*activeItemSet="(\d+)"',x); sets=re.findall(r'<ItemSet [^>]*id="(\d+)"[^>]*>(.*?)</ItemSet>',x,re.S)
     st=dict(sets).get(ise.group(1)) if ise and sets else (sets[0][1] if sets else x)
-    for iid,name in [(i,n) for i,n in re.findall(r'<Slot itemId="(\d+)"[^>]*name="([^"]+)"',st)]+[(i,n) for n,i in re.findall(r'<Slot name="([^"]+)" itemId="(\d+)"',st)]:
-        if iid!='0' and iid in items: b.items[html.unescape(name)]=parse_item(html.unescape(name),items[iid])
+    for tag in re.findall(r'<Slot [^>]*/?>',st):
+        gg=lambda k:(re.search(k+r'="([^"]*)"',tag) or [None,None])[1]
+        iid,name,act=gg('itemId'),gg('name'),gg('active')
+        if not iid or iid=='0' or iid not in items or not name: continue
+        name=html.unescape(name)
+        if (name.startswith('Charm') or name.startswith('Flask')) and act!='true': continue
+        b.items[name]=parse_item(name,items[iid])
     b.joyas={n:parse_item('Jewel',items[i]) for n,i in b.joyas.items() if i in items}
     for sk in re.findall(r'<Skill [^>]*>.*?</Skill>',x,re.S):
         en=re.search(r'enabled="(\w+)"',sk); grp=[]

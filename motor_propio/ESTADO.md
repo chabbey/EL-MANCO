@@ -28,3 +28,21 @@
 - muda (Lich), sin skills: Str/Dex/Int/Life/Mana/Spirit exactos; ES 8547 vs 8448 (+1.2%); Evasión 6286 vs 6304 (−0.3%).
 - Hallazgo: la Phylactery del Lich dice «100% increased Effect of bonuses gained from Socketed Jewel», pero PoB NO duplica el jewel. El motor propio sigue el texto del juego (modo «pob» solo para comparar). A comprobar en el juego.
 - Skills que tocan defensas (p. ej. Charge Regulation: +20% ES y evasión en muda; Purity of Lightning: +22% res rayo) → fase de gemas.
+## 2027-01-02 10:10 — medición 223 builds (sin skills)
+```
+builds 223 fallos 0
+Str                    206/223 =  92.4% 
+Dex                    205/223 =  91.9% 
+Int                    188/223 =  84.3% 
+Life                   185/223 =  83.0% 
+Mana                   122/223 =  54.7% 
+EnergyShield           183/223 =  82.1% 
+Evasion                193/223 =  86.5% 
+Armour                 209/223 =  93.7% 
+Spirit                 194/223 =  87.0% 
+FireResistTotal        178/223 =  79.8% 
+ColdResistTotal        175/223 =  78.5% 
+LightningResistTotal   145/223 =  65.0% 
+ChaosResistTotal       142/223 =  63.7% 
+```
+- Añadido: Beidat's Hand/Will (Infernalist), keystones (Eldritch Battery, Iron Reflexes, CI, Blood Magic, Giant's Blood, Embrace the Night, Lord of the Wilds), % de defensas del pecho, charms (buff de la base, límite de huecos del cinturón), evasión base 7 (PoB; los datos del juego dicen 27: sin confirmar), spirit local del pecho.

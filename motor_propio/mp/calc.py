@@ -28,6 +28,7 @@ def base_de(nombre):
     for k,v in datos.bases().items():
         if v.get('name')==nombre and v.get('release_state')!='unreleased': return v
     return None
+CHARM=json.load(open('/home/claude/mp/datos/charms.json'))['buff']
 AFI=json.load(open('/home/claude/mp/datos/afinidades_poe2db_2027-01-02.json'))['afinidades']
 AFI={a['nombre']:a for a in AFI}
 TAGMAP={'Energy Shield':'energy_shield'}
@@ -46,7 +47,13 @@ def item_tags(it):
     for l in it.lines:
         for m in re.findall(r'\{tags:([^}]*)\}',l): tg.update(m.split(','))
     return tg
-def item_stats(it,R,efecto=0):
+def item_stats(it,R,efecto=0,extra=None):
+    if it.slot.startswith('Charm'):
+        bn=[k for k in CHARM if k in it.base or k in it.name]
+        if bn:
+            for l in CHARM[bn[0]]:
+                r=tr().linea(l,local=False)
+                if r: R.add(r[0],'charm '+bn[0])
     loc=it.slot.startswith(LOCAL_SLOTS)
     L=collections.Counter()
     pre,suf,resm=magnitudes(it)
@@ -83,7 +90,7 @@ def item_stats(it,R,efecto=0):
                               ('armour','armour',['local_base_physical_damage_reduction_rating','local_physical_damage_reduction_rating'],['local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%'])):
             base=(p.get(key) or {}).get('min') or 0
             if not base: continue
-            flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all
+            flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all+(extra or {}).get(nm,0)
             out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
     if L['local_spirit']: out['spirit']=L['local_spirit']
     return out,L
@@ -100,12 +107,26 @@ def arbol_stats(b,R):
 def calcular(b):
     R=Res(); C={c['name']:c for c in datos.personajes()}[b.clase]['base_stats']
     dfs={}
+    R0=Res(); arbol_stats(b,R0)
+    for n,it in b.joyas.items(): item_stats(it,R0)
+    for s_,it in b.items.items():
+        if s_ in('Amulet','Ring 1','Ring 2','Belt'): item_stats(it,R0)
+    S0=R0.st
+    EXTRA={'Body Armour':{'evasion':S0['body_armour_evasion_rating_+%'],'armour':S0['body_armour_+%'],'energy_shield':S0['maximum_energy_shield_from_body_armour_+%']},
+           'Helmet':{'energy_shield':S0['energy_shield_from_helmet_+%']}}
+    nch=0
+    if 'Belt' in b.items:
+        for l in b.items['Belt'].lines:
+            m=re.search(r'Has (\d+) Charm Slot',resolver(l)[0])
+            if m: nch=int(m.group(1))
     def activo(s):
+        if s.startswith('Flask'): return False
+        if s.startswith('Charm'): return int(s.split()[1])<=nch
         if not s.startswith('Weapon'): return True
         return ('Swap' in s)==(b.set_armas==2)
     for s,it in b.items.items():
         if not activo(s): continue
-        d,_=item_stats(it,R); dfs[s]=d
+        d,_=item_stats(it,R,extra=EXTRA.get(s)); dfs[s]=d
     P=datos.pasivos()['passives']
     for n,it in b.joyas.items():
         ef=P.get(str(n),{}).get('stats',{}).get('phylactery_jewel_socket_effect_+%',0) if (n in b.nodos and b.config.get('_phylactery','juego')=='juego') else 0
@@ -127,7 +148,8 @@ def calcular(b):
         flat=C[k]+S['additional_'+k]+S['base_'+k]+allat+sum(v for kk,v in S.items() if kk.startswith(('additional_','base_')) and k in kk and '_and_' in kk)
         O[a]=round(flat*(1+(S[k+'_+%']+S['all_attributes_+%'])/100))
     lvl=b.nivel
-    life0=round((C['life']+DEF['life_per_level']*lvl+2*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
+    strlife=1 if S['keystone_giants_blood'] else 2
+    life0=round((C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
     conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
     O['Life']=round(life0*(1-conv/100))
     O['Mana']=round((C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana'])*(1+S['maximum_mana_+%']/100))
@@ -136,15 +158,24 @@ def calcular(b):
     es_items=sum(d.get('energy_shield',0) for d in dfs.values())
     es_base=es_items+S['base_maximum_energy_shield']
     if S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating']: es_base+=math.floor(body.get('evasion',0)/S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating'])
+    if S['ascendancy_beidats_hand_energy_shield_+_per_X_maximum_life']: es_base+=math.floor(O['Life']/S['ascendancy_beidats_hand_energy_shield_+_per_X_maximum_life'])
     es_base+=life0*conv/100+O['Life']*S['maximum_life_%_to_gain_as_maximum_energy_shield']/100
-    O['EnergyShield']=round(es_base*(1+(S['maximum_energy_shield_+%']+g)/100))
+    O['EnergyShield']=round(es_base*(1+(S['maximum_energy_shield_+%']+g+S['maximum_life_mana_and_energy_shield_+%'])/100))
     ev_items=sum(d.get('evasion',0) for d in dfs.values())
-    ev_base=ev_items+S['base_evasion_rating']+S['evasion_rating_+_per_1_helmet_energy_shield']*dfs.get('Helmet',{}).get('energy_shield',0)
-    ev_inc=S['evasion_rating_+%']+g+S['evasion_+%_per_10_intelligence']*(O['Int']//10)
+    ev_base=ev_items+S['base_evasion_rating']+float(b.config.get('_ev_base',7))+S['evasion_rating_+_per_1_helmet_energy_shield']*dfs.get('Helmet',{}).get('energy_shield',0)
+    ev_inc=S['evasion_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%']+S['evasion_+%_per_10_intelligence']*(O['Int']//10)
     O['Evasion']=round(ev_base*(1+ev_inc/100))
     ar_items=sum(d.get('armour',0) for d in dfs.values())
-    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g)/100))
-    O['Spirit']=round((S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values()))*(1+S['spirit_+%']/100))
+    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100))
+    sp=S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values())
+    if S['ascendancy_beidats_will_spirit_+_per_X_maximum_life']: sp+=math.floor(O['Life']/S['ascendancy_beidats_will_spirit_+_per_X_maximum_life'])
+    O['Spirit']=round(sp*(1+S['spirit_+%']/100)*(0.5 if S['keystone_lord_of_the_wilds'] else 1))
+    if S['keystone_darkness']: O['Spirit']=0
+    # keystones de conversión
+    if S['keystone_eldritch_battery']: O['Mana']+=O['EnergyShield']; O['EnergyShield']=0
+    if S['keystone_iron_reflexes']: O['Armour']+=O['Evasion']; O['Evasion']=0
+    if S['keystone_chaos_inoculation']: O['Life']=1
+    if S['keystone_blood_magic']: O['Mana']=0
     for e,k in (('Fire','fire'),('Cold','cold'),('Lightning','lightning')):
         O[e+'ResistTotal']=S['base_%s_damage_resistance_%%'%k]+S['base_resist_all_elements_%']+pen
     O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']
