@@ -349,3 +349,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · armadura del enemigo en golpes físicos (A/(A+10·daño)) · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · eficiencia de reserva en Low Life; Essence Drain cuadra; 13 de 61 dentro de ±2% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · análisis Ice Shot (cadena de daño de PoB documentada) · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · revisión de parches 1.0.1 Hotfix 10 · hotfix del 02/01: Veteran/Elite enemigos en Missions 50%/100% → 5%/10% more Damage/Life; nada cambia en crafteo ni en la build; Versión comprobada actualizada; poe2db bloqueado (sin permiso) · conocimiento/*.md, conocimiento/liga_conquerors_misiones.md

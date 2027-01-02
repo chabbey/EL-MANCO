@@ -1,4 +1,5 @@
 # Reglas de experiencia (EL MANCO)
+Versión comprobada: 1.0.1 Hotfix 10 (02/01/2027, Minos). Revisar en cada parche. Reglas generales: el hotfix 10 no cambia ninguna.
 
 Lista general de lo que saben los buenos creadores y lo que hemos aprendido nosotros.
 No es una lista por creador: son reglas para cualquier build. Minos la lee antes de

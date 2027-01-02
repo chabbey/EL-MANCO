@@ -1,5 +1,6 @@
 # Farmeo: «Expedition boss rush» (nightbreakpoe)
-Versión comprobada: 1.0.1 (01/01/2027, Minos). Revisar en cada parche.
+Versión comprobada: 1.0.1 Hotfix 10 (02/01/2027, Minos). Revisar en cada parche.
+Historial: 1.0.1 (01/01/2027) → 1.0.1 Hotfix 10 (02/01/2027): sin cambios en este archivo (el hotfix solo toca Missions/Battles).
 Fuente: YouTube nightbreakpoe, «1000 divines in 6 hours by boss rushing in POE 2 1.0» (31/12/2026, 27:22), subtítulos automáticos leídos enteros. Nombres mal transcritos marcados «?». Marcas ±30 s.
 
 - Objetivo: jefe de Expedition (Medved?) para «Verona's Siege?» (~1 de cada 7 jefes, 24:37) y Legacies (Aldur's Legacy, Legacy of Twisted Empyrean…). Se entra con Medved Saga en los barcos del mar del atlas (gasta logbook; encuentro garantizado) (04:48-05:50). Boss maps T16 (waystones exalteadas y corruptas); travel maps T15 sin tablets, camino más corto, mejor grand expeditions (16:59-17:59).

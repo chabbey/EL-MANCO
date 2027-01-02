@@ -1,5 +1,6 @@
 # Templo de Atziri y Atziri's Communion
-Versión comprobada: 1.0.1 (01/01/2027, Minos). Revisar en cada parche.
+Versión comprobada: 1.0.1 Hotfix 10 (02/01/2027, Minos). Revisar en cada parche.
+Historial: 1.0.1 (01/01/2027) → 1.0.1 Hotfix 10 (02/01/2027): sin cambios en este archivo (el hotfix solo toca Missions/Battles).
 
 ## Atziri's Communion
 - Lineage Support. Persistent skills reservan vida = 66% del spirit base en vez de spirit. Nivel 65. No sirve para minions. Añadida en 0.5.1. — allthings.how, guides-factory.com (1.0.1) — Confirmado.
