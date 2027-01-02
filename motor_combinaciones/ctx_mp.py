@@ -1,0 +1,28 @@
+# Contexto del optimizador con el MOTOR PROPIO (sin PoB): mismas funciones que ctx.py (item, BARE, ev)
+import sys,json,copy
+sys.path.insert(0,'/home/claude/mp')
+from mp.build import from_pob_xml,parse_item
+from mp.calc import calcular
+from mp import ehp as _ehp
+from mp.evaluar import _dps
+BASE_XML='/home/claude/mp/datos/base_X.xml'
+FIJAS=json.load(open('/home/claude/mp/datos/fijas_pablo.json'))   # Doom Carapace, Embroidered Boots, Bloodstone (sin anoint)
+PAD_BODY=FIJAS['Body Armour'].rstrip('\n')+'\n+100 to all Attributes\n+100% to all Elemental Resistances\n'
+_B0=from_pob_xml(open(BASE_XML,encoding='utf-8').read())
+for s,t in FIJAS.items(): _B0.items[s]=parse_item(s,t)
+def item(base,impl,lines,ilvl=82,q=None,rarity='RARE'):
+    s="Rarity: %s\nMotor\n%s\nItem Level: %d\n"%(rarity,base,ilvl)
+    if q: s+="Quality: %d\n"%q
+    s+="Implicits: %d\n"%len(impl)+''.join(l+'\n' for l in impl+lines)
+    return s
+BARE={'Ring 1':item('Iron Ring',[],[]),'Ring 2':item('Iron Ring',[],[]),'Helmet':item('Ancestral Tiara',[],[],q=20),'Gloves':item('Vaal Wraps',[],[],q=20),'Belt':item('Heavy Belt',[],[]),'Amulet':item('Jade Amulet',[],[])}
+def ev(items,pad=False):
+    b=copy.deepcopy(_B0)
+    if pad: b.items['Body Armour']=parse_item('Body Armour',PAD_BODY)
+    for s,t in items.items(): b.items[s]=parse_item(s,t)
+    O,R=calcular(b); r=_dps(b) or {}
+    ign=(r.get('ignite') or {}).get('dps',0)
+    e=_ehp.total(b,O,R)
+    o={k:O.get(k,0) for k in ('FireResistTotal','ColdResistTotal','LightningResistTotal','ChaosResistTotal','Str','Dex','Int','Life','EnergyShield','Evasion','Spirit')}
+    o.update(DPS=r.get('dps',0)+ign,TotalEHP=e['TotalEHP'],Rarity=R.st['base_item_found_rarity_+%']+R.st['item_found_rarity_+%'])
+    return o

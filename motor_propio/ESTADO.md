@@ -436,3 +436,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Evasión ±1 punto en 216/223. Tu build (version_dedalo): 17.307 vs PoB 17.327.
 - Pendientes: deflect (curva propia + mods), bloqueo 25%, golpes «enteros» de PoB (49, 29…), mi daño por golpe vs TakenHit de PoB.
 - EHP v3: daño por golpe con «taken as» y armadura de PoE2 (TakenHit ±2% en 187–206/223 según tipo), deflect ajustado (±1 en 200/223). TotalEHP ±10% en 192/223.
+
+## 2027-01-02 (23) · Optimizador conectado al motor propio (primer paso)
+- motor_combinaciones/ctx_mp.py: mismo interfaz que ctx.py (item, BARE, ev) pero con el motor propio + EHP propio (sin PoB). 0.38 s por evaluación.
+- Comparación con PoB en la build de Pablo (Doom, Embroidered, Bloodstone): base DPS 6.45M vs 6.31M (+2.3%), EHP 16.947 vs 17.166 (con relleno) y 7.795 vs 7.734 (sin relleno).
+- measure_mp.py → efectos_mp.json: efecto de 155 grupos de mods. Correlación con las medidas de PoB: DPS 0.9997, EHP 0.996. Diferencias: «+# to Level of all Spell Skills» (PoB +52k, yo 0) y Curse Effectiveness (yo la mitad).
+- Falta para correr opt.py con el motor propio: requisitos de atributos (objetos + gemas) y Spirit reservado; revisar rayo en la base desnuda (+22 frente a PoB).
