@@ -94,9 +94,39 @@ def item_stats(it,R,efecto=0,extra=None):
             out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
     if L['local_spirit']: out['spirit']=L['local_spirit']
     return out,L
+def conectados(b):
+    t=datos.arbol_ggg(); N=t['nodes']
+    alloc=set(str(n) for n in b.nodos)
+    if any('without being connected' in ' '.join(it.lines) for it in b.joyas.values()): return set(b.nodos)
+    ci=[i for i,c in enumerate(t['classes']) if c['name']==b.clase]
+    starts=[k for k,v in N.items() if v.get('classStartIndex') and ci and ci[0] in v['classStartIndex']]
+    starts+=[k for k,v in N.items() if v.get('isAscendancyStart')]
+    seen=set(); st=[x for x in starts]
+    adj=lambda k:[str(x) for x in N.get(k,{}).get('out',[])+N.get(k,{}).get('in',[])]
+    while st:
+        k=st.pop()
+        if k in seen: continue
+        seen.add(k)
+        for j in adj(k):
+            if j in alloc and j not in seen: st.append(j)
+    return set(int(x) for x in seen if x in alloc)
 def arbol_stats(b,R):
     P=datos.pasivos()['passives']
+    ok=conectados(b)
+    R.desconectados=[n for n in b.nodos if n not in ok]
+    cl=[c for c in datos.arbol_ggg()['classes'] if c['name']==b.clase]
+    OVR=cl[0].get('overridePairs',{}) if cl else {}
+    SO=datos.arbol_ggg()['skillOverrides']
     for n in b.nodos:
+        if b.config.get("_conectividad")=="si" and n not in ok: continue
+        if str(n) in OVR:
+            o=SO.get(str(OVR[str(n)]))
+            if o:
+                for l in o.get('stats',[]):
+                    r=tr().linea(l,local=False)
+                    if r: R.add(r[0],'nodo %s'%o['name'])
+                    else: R.no.append(('override',o['name'],l))
+                continue
         p=P.get(str(n))
         if not p: R.no.append(('nodo_desconocido',n,'')); continue
         if p.get('variants'):

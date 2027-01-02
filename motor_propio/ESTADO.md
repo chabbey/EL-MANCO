@@ -46,3 +46,22 @@ LightningResistTotal   145/223 =  65.0%
 ChaosResistTotal       142/223 =  63.7% 
 ```
 - Añadido: Beidat's Hand/Will (Infernalist), keystones (Eldritch Battery, Iron Reflexes, CI, Blood Magic, Giant's Blood, Embrace the Night, Lord of the Wilds), % de defensas del pecho, charms (buff de la base, límite de huecos del cinturón), evasión base 7 (PoB; los datos del juego dicen 27: sin confirmar), spirit local del pecho.
+## 2027-01-02 10:45
+```
+builds 223 fallos 0
+Str                    206/223 =  92.4% [(
+Dex                    205/223 =  91.9% [(
+Int                    188/223 =  84.3% [(
+Life                   185/223 =  83.0% [(
+Mana                   122/223 =  54.7% [(
+EnergyShield           183/223 =  82.1% [(
+Evasion                194/223 =  87.0% [(
+Armour                 209/223 =  93.7% [(
+Spirit                 194/223 =  87.0% [(
+FireResistTotal        185/223 =  83.0% [(
+ColdResistTotal        182/223 =  81.6% [(
+LightningResistTotal   152/223 =  68.2% [(
+ChaosResistTotal       142/223 =  63.7% [(
+```
+- Añadido: nodos específicos de clase (overridePairs del árbol GGG, p. ej. Witch Raw Power→Raw Destruction). Conectividad del árbol implementada pero desactivada (empeora: revisar inicio de clase/ascendancia).
+- Abierto: Lich_98 Int 204 vs 193 (sobran 10 de base, sin localizar); maná de Blood Mage −4%; builds nivel 88 maná +2.5%.
