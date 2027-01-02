@@ -36,3 +36,6 @@ Coste (Rango): bases (Breach Ring con Adds físico; Dusk Ring con Adds físico +
 Medida (pareja 1 con Jade+anoint, resto muda): calidad+runas 27.327 · + desecrado ev/ES plano + fuego 38.134 · + Bloodmark vida→ES sobre el rayo 41.226 (muda 43.876). Spirit −1 con amuleto 48.
 Comparadas: Corruption Keep (36.621 / 40.064), Agony Pelt 10c (29.318 / 31.881).
 Ruta: Q20 + 2 Perfect Iron Rune → Omen of Sinistral Necromancy + Rib (ev/ES plana) → Omen of Dextral Exaltation + Exalted (fuego ≥42) → Bloodvial of Eldra sobre el rayo + una reforja (vida→ES ~1/6, Rango, un solo intento). Pendiente verificar_pasos.
+### Pechera TERMINADA (02/01 03:56)
++61 Spirit · 87% ev/ES · {desecrated} +140 ev / +39 ES (T2, Ancient Rib, sin Echoes) · {fractured} Corrupted Blood cannot be inflicted on you (Bloodvial of Eldra, buscaba Life→ES: fallo) · +33% Cold · Deflection 17% of Evasion · Q20 · runas pendientes. Fractured Item: ya no admite marcas. Hueco de crafteado libre.
+EHP motor (pareja 1, Jade+anoint, resto muda): ~33.500; fuego 33% → falta ~42% de fuego en otra pieza.

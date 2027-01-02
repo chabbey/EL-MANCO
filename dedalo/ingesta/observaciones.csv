@@ -95,3 +95,6 @@ fecha,mecanica,objeto,resultado,intentos,aciertos,aprox,version,fuente
 2026-12-31,catalysing_exalt:anillo_prefijo_vida,"anillo raro, Flesh Catalyst + Omen of Catalysing Exaltation + Omen of Sinistral Exaltation + Greater Exalted",+# to maximum Life,10,6,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc
 2026-12-31,catalysing_exalt:anillo_sufijo,"anillos, catalizador Lightning/Cold + Omen of Catalysing Exaltation + Omen of Dextral Exaltation + Greater/Perfect Exalted",resistencia,6,3,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc
 2026-12-31,catalysing_exalt:anillo_sufijo,"anillos, catalizador Lightning/Cold + Catalysing + Dextral (fallo)",increased Cast Speed,6,1,1,1.0.1,https://www.youtube.com/watch?v=4SjHQyxP4Jc
+2027-01-02,bloodvial_eldra_pecho_dex_int,Assassin Garb i82,Gain % of maximum Life as Extra maximum Energy Shield,1,0,0,1.0.1,usuario Pablo 02/01/2027
+2027-01-02,bloodvial_eldra_pecho_dex_int,Assassin Garb i82,Corrupted Blood cannot be inflicted on you,1,1,0,1.0.1,usuario Pablo 02/01/2027
+2027-01-02,desecrar_ancient_rib_sinistral_pecho_dex_int,Assassin Garb i82,+# to Evasion Rating +# to maximum Energy Shield (T2),1,1,0,1.0.1,usuario Pablo 02/01/2027
