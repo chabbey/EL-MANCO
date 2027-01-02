@@ -311,3 +311,13 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Withered: el juego dice «Damage Over Time Taken»; PoB lo aplica a golpes elementales/caos (no físico). Solo con la opción `_wither_golpes='pob'` del comparador; el motor por defecto sigue al juego.
 - gao (+33%): sus nodos «Critical Damage» (4157, 55088) dan +30% en mi árbol GGG 1.0.1 y PoB no los cuenta: diferencia de versión de árbol.
 - Stats base: Str 97.8%, Dex 97.3%, Int 97.3%, Mana 96.4%, Spirit 97.3%.
+
+## 2027-01-02 (4) · Infernal Step −97% → +1.8% (42/62 dentro de ±2%)
+- Ranuras «Weapon N Set 3» (tercer set de armas) y «Weapon 1 Jewel Socket N» (joya engastada en el arma: stats globales si el set de su arma está activo).
+- Infernal Step (datos del juego): golpes = 2 + 3 por Sacrificial Flame; las repeticiones van a +113% de velocidad final → factor N/(1+(N−1)/2.13) = 1.93 con 3 llamas; daño +15% final por llama. Llamas: máximo 3 (keywords.json), PoB usa el máximo. Oro's Sacrifice: +12% de fuego por llama.
+- «Hits ignore enemy Fire Resistance» (Greater Molten Affinity).
+- Concentrated Area (+30% more de área) en ataques.
+- Auras y estandartes: × (1 + increased Aura Magnitudes [+ Banner Aura Magnitudes]) × finales de supports (Enduring Legacy −50%). Transience da velocidad de skill. Elemental Conflux: 1/3 de su more a cada elemento (como PoB).
+- Joyas con «increased Effect of Notable/Small Passive Skills in Radius»: ahora también aumentan los stats de esos nodos (PoB: Knight of Izaro 15→18).
+- Velocidad por tipo de arma (sword_attack_speed_+%, etc.).
+- PoB cuenta dos veces los nodos de Banner Aura Magnitudes (mod del jugador sin el aumento de la joya + mod de la skill): War Banner 25 → 77 en vez de 63. El motor usa una vez; opción `_banner_doble='pob'` solo en el comparador [observado, Sin confirmar en juego].

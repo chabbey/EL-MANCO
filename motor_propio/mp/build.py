@@ -31,6 +31,10 @@ def parse_item(slot,txt):
         else: body.append(l)  # líneas del objeto (si no hay «Implicits:», todo lo que no es cabecera)
     it.implicits=imp or 0; it.lines=body
     return it
+def set_de_slot(s):
+    """Set de armas de una ranura de PoB: 'Swap' = 2, 'Set N' = N, si no 1."""
+    m=re.search(r'Set (\d+)',s)
+    return int(m.group(1)) if m else (2 if 'Swap' in s else 1)
 def from_pob_xml(x):
     b=Build()
     m=re.search(r'<Build [^>]*>',x); a=m.group(0)
@@ -77,10 +81,12 @@ def from_pob_xml(x):
         def clases(n):
             out=[]
             for s_,it_ in b.items.items():
-                if s_.startswith('Weapon') and (('Swap' in s_)==(n==2)):
+                if s_.startswith('Weapon') and 'Jewel' not in s_ and set_de_slot(s_)==n:
                     w_=_dn.arma(it_); out.append(w_['clase'] if w_ else '')
             return out
-        if rest and not any(c in rest for c in clases(b.set_armas)) and any(c in rest for c in clases(3-b.set_armas)): b.set_armas=3-b.set_armas
+        if rest and not any(c in rest for c in clases(b.set_armas)):
+            for n_ in (1,2,3):
+                if n_!=b.set_armas and any(c in rest for c in clases(n_)): b.set_armas=n_; break
     except Exception: pass
     for k_,fuera in ws_nodos.items():
         if k_!=b.set_armas: b.nodos=[n for n in b.nodos if n not in fuera]   # pasivos del set de armas inactivo no cuentan

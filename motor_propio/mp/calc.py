@@ -163,6 +163,18 @@ def arbol_stats(b,R):
     # «X% increased effect of Small Passive Skills» (Titan: Hulking Form): se aplica a los nodos pequeños y se redondea hacia abajo (PoB: 25→37)
     ef_peq=sum((P.get(str(n)) or {}).get('stats',{}).get('small_passives_effect_+%',0) for n in b.nodos)
     Tn=datos.arbol_ggg()['nodes']
+    # «X% increased Effect of Notable/Small Passive Skills in Radius» (joyas): aumenta los stats de esos nodos, redondeo hacia abajo (PoB: 15×1.21→18)
+    ef_radio=collections.Counter()
+    for nj,it in b.joyas.items():
+        if nj not in b.nodos: continue
+        efj={'Notable':0,'Small':0}
+        for l in it.lines:
+            m=re.match(r'(\d+)% increased Effect of (Notable|Small) Passive Skills in Radius',resolver(l)[0])
+            if m: efj[m.group(2)]+=int(m.group(1))
+        if not any(efj.values()): continue
+        nota,peq=nodos_en_radio(b,nj,RADIO.get(it.radio or 'Small',800))
+        for x in nota: ef_radio[int(x)]+=efj['Notable']
+        for x in peq: ef_radio[int(x)]+=efj['Small']
     def es_peq(n):
         t=Tn.get(str(n),{})
         return not (t.get('isNotable') or t.get('isKeystone') or t.get('ascendancyId') or t.get('isJewelSocket') or t.get('isMastery') or t.get('isFree') or t.get('isGenericAttribute' if PEQ_SIN_ATRIB else '_'))
@@ -183,7 +195,8 @@ def arbol_stats(b,R):
             if v is None and p['variants']==[26297,14927,57022]: v=57022
             if v is not None and str(v) in P: p=P[str(v)]
         st_=p['stats']
-        if ef_peq and es_peq(n): st_={k:(math.floor(v*(1+ef_peq/100)) if isinstance(v,(int,float)) else v) for k,v in st_.items()}
+        efn=(ef_peq if es_peq(n) else 0)+ef_radio.get(int(n),0)
+        if efn: st_={k:(math.floor(v*(1+efn/100)) if isinstance(v,(int,float)) else v) for k,v in st_.items()}
         R.add(st_,'nodo %s'%p['name'])
 PEQ_SIN_ATRIB=True
 def calcular(b):
@@ -209,7 +222,8 @@ def calcular(b):
         if s.startswith('Flask'): return False
         if s.startswith('Charm'): return int(s.split()[1])<=nch
         if not s.startswith('Weapon'): return True
-        return ('Swap' in s)==(b.set_armas==2)
+        from .build import set_de_slot
+        return set_de_slot(s)==b.set_armas
     for s,it in b.items.items():
         if not activo(s): continue
         d,_=item_stats(it,R,extra=EXTRA.get(s)); dfs[s]=d

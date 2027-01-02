@@ -30,7 +30,8 @@ def arma(it):
     return dict(dano=d,crit=crit,aps=aps,L=L,clase=b['item_class'])
 def resumen(b):
     O,R=calcular(b)
-    ws=[s for s in b.items if s.startswith('Weapon') and (('Swap' in s)==(b.set_armas==2))]
+    from .build import set_de_slot
+    ws=[s for s in b.items if s.startswith('Weapon') and 'Jewel' not in s and set_de_slot(s)==b.set_armas]
     W={s:arma(b.items[s]) for s in ws}
     return {s:w for s,w in W.items() if w},O,R
 DUAL_EVISC=40  # Eviscerate con dos armas: factor del oráculo (PoB); SIN confirmar
@@ -45,6 +46,8 @@ def velocidad(b,W,R,cond=None):
         if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
         if cond.get('rodeado',True): inc+=S['attack_speed_+%_while_surrounded']   # PoB lo cuenta en modo efectivo [observado]
         if float(b.config.get('multiplierNearbyRareOrUniqueEnemies') or 0)>0: inc+=S['attack_speed_+%_if_rare_or_unique_enemy_nearby']
+        for cl_,st_c in (('Sword','sword_attack_speed_+%'),('Axe','axe_attack_speed_+%'),('Mace','mace_attack_speed_+%'),('Spear','spear_attack_speed_+%'),('Dagger','dagger_attack_speed_+%'),('Claw','claw_attack_speed_+%'),('Flail','flail_attack_speed_+%'),('Bow','bow_attack_speed_+%'),('Crossbow','crossbow_attack_speed_+%'),('Staff','staff_attack_speed_+%')):
+            if any(cl_ in w_.get('clase','') for w_ in W.values()): inc+=S[st_c]
         # velocidad final propia de la skill (stat estático de la gema activa, p. ej. Charged Slash +15)
         sk0=cond.get('_sk') or ''
         for ss0 in (datos.skills().get(sk0,{}).get('stat_sets') or [])[:1]:
@@ -67,6 +70,9 @@ def skill_de(x):
     if s and s in datos.skills(): return s
     return (gemas.indice().get(x['nombre']) or [None])[0]
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
+def LLAMAS_SACRIFICIO(b):
+    # keywords.json: máximo 3 Sacrificial Flame; PoB usa el máximo (observado: Infernal Step 45% = 3×15)
+    return min(3,int(float(b.config.get('_llamas_sacrificio',3))))
 _ALTQ={}
 def calidad_alterna(b,grupo,S,sk):
     """Stats de calidad alternativa (GrantedEffectQualityStats del juego, exportados en datos/alt_quality.json) si el personaje
@@ -140,6 +146,7 @@ def golpe(b,grupo_idx,cond=None):
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0)+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_attacks'%t] if 'Attack' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']   # «Extra Damage of all Elements» (Hate Scratch, runas)
+    gain['fire']+=S['non_skill_base_all_damage_%_to_gain_as_fire_per_sacrificial_flame']*LLAMAS_SACRIFICIO(b)   # Oro's Sacrifice
     if S['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance']: gain['fire']+=S['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance']*O.get('BlockChance',0)   # Chernobog's Pillar
     for st_a,v_a in calidad_alterna(b,grupo_idx,S,sk).items():   # Gemling «Advanced Thaumaturgy»: efecto de calidad alternativo (datos del juego)
         m_a=re.match(r'active_skill_base_all_damage_%_to_gain_as_(\w+)$',st_a)
@@ -251,7 +258,7 @@ def escalar(b,out,R,cond=None):
     if 'Melee' in tipos_sk:
         gen+=S['melee_damage_+%']
         if cond.get('cerca',b.config.get('enemyDistance') in (None,'') or float(b.config.get('enemyDistance') or 0)<=20): gen+=S['melee_damage_+%_at_close_range']   # «within 2 metres»; PoB usa distancia 20 (=2 m)
-    tmore={t:1.0 for t in TIPOS}
+    tmore={t:(1+S['_conflux_more']/100 if t in ELEM else 1.0) for t in TIPOS}
     g_main=[x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']]
     for x in ([] if cond.get('_sin_sup') else g_main[1:]):
         st_,_=stats_gema(x['nombre'],x['nivel'],x['calidad'])
@@ -259,6 +266,7 @@ def escalar(b,out,R,cond=None):
             if k=='support_attack_skills_elemental_damage_+%_final':
                 for tt in ELEM: tmore[tt]*=1+v/100
             elif k=='support_close_combat_attack_damage_+%_final_from_distance': more*=1+v*CLOSE_COMBAT_EFECTO/100   # PoB: 30→18 (observado)
+            elif k=='support_area_concentrate_area_damage_+%_final' and 'Area' in tipos_sk: more*=1+v/100   # Concentrated Area
             elif k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('low_life'): more*=1+v/100
             elif k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             elif k.startswith('support') and k.endswith('_physical_damage_+%_final') and 'spell' not in k and 'maximum' not in k: tmore['physical']*=1+v/100
@@ -291,6 +299,7 @@ def escalar(b,out,R,cond=None):
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
             if 'Shapeshift' in tipos_sk: p_+=S['penetrate_elemental_resistance_%_while_shapeshifted']
             resef[t]=max(0,r_-p_) if r_>0 else r_
+            if S['hits_ignore_enemy_%s_resistance'%t] or S['hits_ignore_enemy_elemental_resistances']: resef[t]=0   # «Hits ignore enemy Fire Resistance»
         # «treat resistances as negated»: PoB lo modela como resistencia invertida [Sin confirmar en juego]
         inv_=S['treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance']
         if not cond.get('_sin_sup'):
@@ -390,9 +399,20 @@ def buffs_activos(b,excluir=None):
                     m_a=re.match(r'herald_of_\w+?_(fire|cold|lightning|physical|chaos)_damage_\+%$',st_a)
                     if m_a: ef['%s_damage_+%%'%m_a.group(1)]+=math.floor(v_a)
             if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
-                ef['attack_speed_+%']+=st.get('base_skill_buff_banner_attack_speed_+%_to_apply',0)
-                ef['accuracy_rating_+%']+=st.get('base_skill_buff_banner_accuracy_+%_to_apply',0)
-                ef['_attack_more']+=st.get('base_skill_buff_attack_damage_+%_final_to_apply',0)
+                if '_S' not in ef.__dict__: ef.__dict__['_S']=calcular(b)[1].st
+                S_=ef.__dict__['_S']
+                fb=1.0
+                if 'Banner' in tipos or 'Aura' in tipos:
+                    # magnitud de aura/estandarte: increased Aura Magnitudes (+ Banner) × finales de supports (Enduring Legacy −50%)
+                    fb=1+(S_['aura_effect_+%']+(S_['banner_aura_effect_+%']*(2 if b.config.get('_banner_doble')=='pob' else 1) if 'Banner' in tipos else 0))/100
+                    # _banner_doble: PoB cuenta los nodos de «Banner Aura Magnitudes» dos veces (como mod del jugador y de la skill); solo para comparar [observado: 25→77]
+                    for y in act[1:]: fb*=1+(stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('enduring_legacy_aura_effect_+%_final',0)/100
+                ef['attack_speed_+%']+=math.floor(st.get('base_skill_buff_banner_attack_speed_+%_to_apply',0)*fb)
+                ef['accuracy_rating_+%']+=math.floor(st.get('base_skill_buff_banner_accuracy_+%_to_apply',0)*fb)
+                ef['_attack_more']+=math.floor(st.get('base_skill_buff_attack_damage_+%_final_to_apply',0)*fb)
+                ef['skill_speed_+%']+=math.floor(st.get('base_skill_aura_buff_skill_speed_+%_to_apply',0)*fb)   # Transience
+                if st.get('skill_elemental_conflux_active_element_damage_+%_final'):
+                    ef['_conflux_more']+=st['skill_elemental_conflux_active_element_damage_+%_final']/3   # un elemento activo al azar: PoB reparte 1/3 a cada uno
                 ef['skill_speed_+%']+=st.get('charge_mastery_skill_speed_+%_with_frenzy_charges',0)
                 ef['critical_strike_chance_+%']+=st.get('charge_mastery_crit_chance_+%_with_power_charges',0)
                 ef['rage_effect_+%']+=math.floor(st.get('skill_base_rage_effect_+%_to_apply',0))
@@ -475,6 +495,13 @@ def dps(b,grupo,cond=None,buffs=True):
     E=float(b.config.get('enemyEvasion',0) or 0)
     hit=1.0 if (E<=0 or S['global_always_hit']) else max(0.05,min(1.0,A*1.25/(A+E*0.3)))
     mult*=hit
+    # Infernal Step (datos del juego): N golpes = base + extra × llamas; las repeticiones van con +X% velocidad final; daño +Y% final por llama
+    st_sk=collections.Counter({d_['id']:d_.get('value',0) for ss_ in (datos.skills().get(cond.get('_sk',''),{}).get('stat_sets') or [])[:1] for d_ in ss_['static'].get('stats',[])})
+    if st_sk['passions_rebuke_base_flicker_count']:
+        ll=LLAMAS_SACRIFICIO(b)
+        N=st_sk['passions_rebuke_base_flicker_count']+st_sk['passions_rebuke_extra_flickers_per_sacrificial_flame_stack']*ll
+        spd*=N/(1+(N-1)/(1+st_sk['flicker_strike_repeat_attack_speed_+%_final']/100))
+        mult*=1+st_sk['damage_+%_final_per_sacrificial_flame_stack']*ll/100
     # Réplicas de supports (Tectonic Slams: N réplicas con X% less); PoB las suma al DPS [observado]
     for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:]:
         st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
@@ -676,6 +703,7 @@ def hechizo(b,grupo,cond=None):
         r=ENEMIGO_DEF.get(t,0) if isinstance(ENEMIGO_DEF,dict) else 0
         r=(res_enemigo(b,t)-RED_EN.get(t,0)) if t in ELEM+('chaos',) else 0
         rn=max(0,r-pen[t]) if r>0 else r  # la penetración no baja de 0
+        if t in ELEM and (S['hits_ignore_enemy_%s_resistance'%t] or S['hits_ignore_enemy_elemental_resistances']): rn=0; r=0
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
     mr=round(more,2) if b.config.get('_redondeo')=='pob' else more  # PoB redondea el more total a 2 decimales (observado en salida)
