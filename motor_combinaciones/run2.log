@@ -1,0 +1,29 @@
+Loading main script...
+Loading passive tree data for version '1_0'...
+Loading passive tree assets...
+Processing tree...
+missing node 24665
+missing node 63710
+missing node 35715
+missing node 28429
+missing node 26353
+missing node 950
+missing node 53403
+missing node 50198
+missing node 10889
+missing node 51916
+missing node 54579
+missing node 16732
+Startup time: 0 ms
+Uniques loaded
+Rares loaded
+R|base sin pad: res -27/10/-18 Str 130/147 Dex 125/147 Int 96/157
+R|variables (base x mod x tier): 6515
+R|MAX DPS con EHP>=30000 (it0) coste 223 | prev DPS 13.42M EHP 30155 | MOTOR DPS 14.01M EHP 40982 spirit 0.0 res 82/78/79 Str 167 Dex 147 Int 186
+R|   Ring 1 [Two-Stone Ring] T1 +11 to all Attributes ; T1 +41% to Fire Resistance ; T1 +15% to all Elemental Resistances ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks ; T3 8% increased Rarity of Items found
+R|   Ring 2 [Gold Ring] T1 +31 to Intelligence ; T1 +11 to all Attributes ; T1 +24% to Chaos Resistance ; T1 +203 to Evasion Rating ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 Adds 21 to 32 Cold damage to Attacks
+R|   Helmet [Ancestral Tiara] T1 +41% to Fire Resistance ; T1 +41% to Lightning Resistance ; T1 +24% to Chaos Resistance ; T1 +61 to maximum Energy Shield ; T1 92% increased Energy Shield ; T3 8% increased Rarity of Items found
+R|   Gloves [Sirenscale Gloves] T1 +31 to Intelligence ; T1 +48 to maximum Energy Shield ; T1 92% increased Energy Shield ; T1 Adds 25 to 37 Fire damage to Attacks ; T1 +2 to Level of all Melee Skills ; (Greater Essence of Opulence) 15% increased Rarity of Items found
+R|   Belt [Sinew Belt] T1 +41% to Cold Resistance ; T1 +41% to Lightning Resistance ; T1 +24% to Chaos Resistance ; T1 +160 to maximum Life ; T1 +80 to maximum Energy Shield ; T1 13% of Damage is taken from Mana before Life
+R|EHP 38000: imposible
+R|EHP 43876: imposible

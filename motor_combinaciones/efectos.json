@@ -1,0 +1,1592 @@
+{
+"__base_pad": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 17223.705017152,
+"Life": 1818.0,
+"EnergyShield": 4565.0,
+"Evasion": 6300.0,
+"DPS": 8050433.4976076055
+},
+"__base_nopad": {
+"FireResistTotal": -27.0,
+"ColdResistTotal": 10.0,
+"LightningResistTotal": -18.0,
+"ChaosResistTotal": -7.0,
+"Str": 130.0,
+"Dex": 125.0,
+"Int": 96.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 8047.0034823205,
+"Life": 1607.0,
+"EnergyShield": 4500.0,
+"Evasion": 5541.0,
+"DPS": 8050433.4976076055
+},
+"__muda": 0,
+"G|Strength": {
+"mod": "Strength8",
+"lines": [
+"+32 to Strength"
+],
+"unit": 32.0,
+"dDPS": 0.0,
+"dEHP": 119.39435435600171
+},
+"G|Dexterity": {
+"mod": "Dexterity8",
+"lines": [
+"+32 to Dexterity"
+],
+"unit": 32.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|Intelligence": {
+"mod": "Intelligence8",
+"lines": [
+"+32 to Intelligence"
+],
+"unit": 32.0,
+"dDPS": 0.0,
+"dEHP": 51.0014075470026
+},
+"G|AllAttributes": {
+"mod": "AllAttributes4",
+"lines": [
+"+12 to all Attributes"
+],
+"unit": 12.0,
+"dDPS": 0.0,
+"dEHP": 92.05118947600204
+},
+"G|FireResistance": {
+"mod": "FireResist8",
+"lines": [
+"+43% to Fire Resistance"
+],
+"unit": 43.0,
+"dDPS": 0.0,
+"dEHP": 88.42235315400103
+},
+"G|ColdResistance": {
+"mod": "ColdResist8",
+"lines": [
+"+43% to Cold Resistance"
+],
+"unit": 43.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|LightningResistance": {
+"mod": "LightningResist8",
+"lines": [
+"+43% to Lightning Resistance"
+],
+"unit": 43.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|AllResistances": {
+"mod": "AllResistances5",
+"lines": [
+"+16% to all Elemental Resistances"
+],
+"unit": 16.0,
+"dDPS": 0.0,
+"dEHP": 88.42235315400103
+},
+"G|ChaosResistance": {
+"mod": "ChaosResist6",
+"lines": [
+"+26% to Chaos Resistance"
+],
+"unit": 26.0,
+"dDPS": 0.0,
+"dEHP": 1068.6654467180015
+},
+"G|IncreasedLife": {
+"mod": "IncreasedLife8",
+"lines": [
+"+130 to maximum Life"
+],
+"unit": 130.0,
+"dDPS": 0.0,
+"dEHP": 258.0200141109999
+},
+"G|IncreasedMana": {
+"mod": "IncreasedMana12",
+"lines": [
+"+172 to maximum Mana"
+],
+"unit": 172.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|EvasionRating": {
+"mod": "IncreasedEvasionRating9",
+"lines": [
+"+218 to Evasion Rating"
+],
+"unit": 218.0,
+"dDPS": 0.0,
+"dEHP": 767.6958651880013
+},
+"G|PhysicalDamage": {
+"mod": "AddedPhysicalDamage9",
+"lines": [
+"Adds 16 to 27 Physical Damage to Attacks"
+],
+"unit": 16.0,
+"dDPS": 593336.744292384,
+"dEHP": 0.0
+},
+"G|FireDamage": {
+"mod": "AddedFireDamage9",
+"lines": [
+"Adds 27 to 41 Fire damage to Attacks"
+],
+"unit": 27.0,
+"dDPS": 938305.5661928207,
+"dEHP": 0.0
+},
+"G|ColdDamage": {
+"mod": "AddedColdDamage9",
+"lines": [
+"Adds 22 to 34 Cold damage to Attacks"
+],
+"unit": 22.0,
+"dDPS": 772694.8583999015,
+"dEHP": 0.0
+},
+"G|LightningDamage": {
+"mod": "AddedLightningDamage9",
+"lines": [
+"Adds 2 to 66 Lightning damage to Attacks"
+],
+"unit": 2.0,
+"dDPS": 938310.3780540712,
+"dEHP": 0.0
+},
+"G|LifeRegeneration": {
+"mod": "LifeRegeneration7",
+"lines": [
+"15.55 Life Regeneration per second"
+],
+"unit": 15.55,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ManaRegeneration": {
+"mod": "ManaRegeneration6",
+"lines": [
+"64% increased Mana Regeneration Rate"
+],
+"unit": 64.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|LifeLeechPermyriad": {
+"mod": "LifeLeech3",
+"lines": [
+"Leech 7.45% of Physical Attack Damage as Life"
+],
+"unit": 7.45,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ManaLeechPermyriad": {
+"mod": "ManaLeech3",
+"lines": [
+"Leech 6.45% of Physical Attack Damage as Mana"
+],
+"unit": 6.45,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|LifeGainedFromEnemyDeath": {
+"mod": "LifeGainedFromEnemyDeath6",
+"lines": [
+"Gain 47 Life per enemy killed"
+],
+"unit": 47.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ManaGainedFromEnemyDeath": {
+"mod": "ManaGainedFromEnemyDeath6",
+"lines": [
+"Gain 24 Mana per enemy killed"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|IncreasedAccuracy": {
+"mod": "IncreasedAccuracy8",
+"lines": [
+"+398 to Accuracy Rating"
+],
+"unit": 398.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ItemFoundRarityIncrease": {
+"mod": "ItemFoundRarityIncrease3",
+"lines": [
+"16% increased Rarity of Items found"
+],
+"unit": 16.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ItemFoundRarityIncreasePrefix": {
+"mod": "ItemFoundRarityIncreasePrefix3",
+"lines": [
+"18% increased Rarity of Items found"
+],
+"unit": 18.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|LightRadiusAndManaRegeneration": {
+"mod": "LightRadiusAndManaRegeneration3",
+"lines": [
+"20% increased Mana Regeneration Rate",
+"15% increased Light Radius"
+],
+"unit": 20.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|FireDamagePercentage": {
+"mod": "FireDamagePercent6",
+"lines": [
+"38% increased Fire Damage"
+],
+"unit": 38.0,
+"dDPS": 7445.624265134335,
+"dEHP": 0.0
+},
+"G|ColdDamagePercentage": {
+"mod": "ColdDamagePercent6",
+"lines": [
+"38% increased Cold Damage"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|LightningDamagePercentage": {
+"mod": "LightningDamagePercent6",
+"lines": [
+"38% increased Lightning Damage"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|IncreasedChaosDamage": {
+"mod": "ChaosDamagePercent6",
+"lines": [
+"38% increased Chaos Damage"
+],
+"unit": 38.0,
+"dDPS": 411655.91976978816,
+"dEHP": 0.0
+},
+"G|MinionDamage": {
+"mod": "MinionDamage8",
+"lines": [
+"Minions deal 30% increased Damage"
+],
+"unit": 30.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionElementalResistance": {
+"mod": "MinionElementalResistance6",
+"lines": [
+"Minions have +24% to all Elemental Resistances"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionAttackSpeedAndCastSpeed": {
+"mod": "MinionAttackSpeedAndCastSpeed4",
+"lines": [
+"Minions have 10% increased Attack and Cast Speed"
+],
+"unit": 10.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionCriticalStrikeChanceIncrease": {
+"mod": "MinionCriticalStrikeChanceRing6",
+"lines": [
+"Minions have 48% increased Critical Hit Chance"
+],
+"unit": 48.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionCriticalStrikeMultiplier": {
+"mod": "MinionCriticalStrikeMultiplierRing6",
+"lines": [
+"Minions have 33% increased Critical Damage Bonus"
+],
+"unit": 33.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionLife": {
+"mod": "MinionLifeRing6",
+"lines": [
+"Minions have 28% increased maximum Life"
+],
+"unit": 28.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellDamage": {
+"mod": "SpellDamageRing8",
+"lines": [
+"37% increased Spell Damage"
+],
+"unit": 37.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellManaCostEfficiency": {
+"mod": "SpellCostEfficiency6",
+"lines": [
+"24% increased Mana Cost Efficiency of Spells"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ArcaneSurgeEffect": {
+"mod": "ArcaneSurgeEffect4",
+"lines": [
+"36% increased effect of Arcane Surge on you"
+],
+"unit": 36.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellCriticalStrikeChance": {
+"mod": "SpellCriticalStrikeChanceRing6",
+"lines": [
+"24% increased Critical Hit Chance for Spells"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellCriticalStrikeMultiplier": {
+"mod": "SpellCriticalStrikeMultiplierRing6",
+"lines": [
+"28% increased Critical Spell Damage Bonus"
+],
+"unit": 28.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|CurseEffectiveness": {
+"mod": "CurseEffectiveness4",
+"lines": [
+"11% increased Curse Magnitudes"
+],
+"unit": 11.0,
+"dDPS": 132527.2797548473,
+"dEHP": 0.0
+},
+"G|GlobalIncreaseSpellSkillGemLevel": {
+"mod": "GlobalIncreaseSpellSkillGemLevel1",
+"lines": [
+"+1 to Level of all Spell Skills"
+],
+"unit": 1.0,
+"dDPS": 66263.63987742364,
+"dEHP": 0.0
+},
+"G|SpellAreaOfEffectPercent": {
+"mod": "SpellAreaOfEffectPercent3",
+"lines": [
+"Spell Skills have 13% increased Area of Effect"
+],
+"unit": 13.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|RemnantPickupRadiusIncrease": {
+"mod": "RemnantPickupRadiusIncrease5",
+"lines": [
+"Remnants can be collected from 48% further away"
+],
+"unit": 48.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|IncreasedCastSpeed": {
+"mod": "CastSpeedJewellery5",
+"lines": [
+"20% increased Cast Speed"
+],
+"unit": 20.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MaximumManaIncreasePercent": {
+"mod": "EssenceIncreasedManaPercent1",
+"lines": [
+"5% increased maximum Mana"
+],
+"unit": 5.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|IncreasedAttackSpeedNoCastSpeed": {
+"mod": "AlloyAttackSpeedRing1",
+"lines": [
+"8% increased Attack Speed"
+],
+"unit": 8.0,
+"dDPS": 322017.33990430273,
+"dEHP": 0.0
+},
+"G|PhysicalDamageReductionRating": {
+"mod": "IncreasedPhysicalDamageReductionRating10",
+"lines": [
+"+332 to Armour"
+],
+"unit": 332.0,
+"dDPS": 0.0,
+"dEHP": 303.4135328550001
+},
+"G|EnergyShield": {
+"mod": "IncreasedEnergyShield10",
+"lines": [
+"+84 to maximum Energy Shield"
+],
+"unit": 84.0,
+"dDPS": 0.0,
+"dEHP": 1455.4186848680001
+},
+"G|StunThreshold": {
+"mod": "StunThreshold10",
+"lines": [
+"+279 to Stun Threshold"
+],
+"unit": 279.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ThornsPhysicalDamage": {
+"mod": "AttackerTakesDamage7",
+"lines": [
+"126 to 186 Physical Thorns damage"
+],
+"unit": 126.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltFlaskLifeRecoveryRate": {
+"mod": "BeltFlaskLifeRecoveryRate6",
+"lines": [
+"38% increased Flask Life Recovery rate"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltFlaskManaRecoveryRate": {
+"mod": "BeltFlaskManaRecoveryRate6",
+"lines": [
+"38% increased Flask Mana Recovery rate"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltIncreasedCharmDuration": {
+"mod": "BeltIncreasedCharmDuration5",
+"lines": [
+"30% increased Charm Effect Duration"
+],
+"unit": 30.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|AllFlaskChargeGeneration": {
+"mod": "BeltFlaskChargeGeneration5",
+"lines": [
+"Flasks gain 0.59 charges per Second"
+],
+"unit": 0.59,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltIncreasedFlaskChargesGained": {
+"mod": "BeltIncreasedFlaskChargesGained6",
+"lines": [
+"38% increased Flask Charges gained"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltReducedFlaskChargesUsed": {
+"mod": "BeltReducedFlaskChargesUsed6",
+"lines": [
+"24% reduced Flask Charges used"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltIncreasedCharmChargesGained": {
+"mod": "BeltIncreasedCharmChargesGained6",
+"lines": [
+"38% increased Charm Charges gained"
+],
+"unit": 38.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|BeltReducedCharmChargesUsed": {
+"mod": "BeltReducedCharmChargesUsed6",
+"lines": [
+"24% reduced Charm Charges used"
+],
+"unit": 24.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionMovementSpeed": {
+"mod": "MinionMovementSpeed4",
+"lines": [
+"Minions have 15% increased Movement Speed"
+],
+"unit": 15.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionReviveSpeed": {
+"mod": "MinionReviveSpeed4",
+"lines": [
+"Minions Revive 11% faster"
+],
+"unit": 11.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionCommandSkillDamage": {
+"mod": "MinionCommandSkillDamage6",
+"lines": [
+"Minions deal 57% increased Damage with Command Skills"
+],
+"unit": 57.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|GlobalIncreaseMinionSpellSkillGemLevel": {
+"mod": "MinionGemLevelBelt2",
+"lines": [
+"+2 to Level of all Minion Skills"
+],
+"unit": 2.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionImmobilisationBuildup": {
+"mod": "MinionImmobilisationBuildup6",
+"lines": [
+"Minions have 52% increased Immobilisation buildup"
+],
+"unit": 52.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|OfferingDuration": {
+"mod": "OfferingDuration5",
+"lines": [
+"Offering Skills have 50% increased Duration"
+],
+"unit": 50.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|MinionAreaOfEffect": {
+"mod": "MinionAreaOfEffect5",
+"lines": [
+"Minions have 22% increased Area of Effect"
+],
+"unit": 22.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellDamageDuringManaFlaskEffect": {
+"mod": "SpellDamageDuringManaFlaskEffect6",
+"lines": [
+"52% increased Spell Damage during any Flask Effect"
+],
+"unit": 52.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|DamageRemovedFromManaBeforeLife": {
+"mod": "DamageRemovedFromManaBeforeLife4",
+"lines": [
+"14% of Damage is taken from Mana before Life"
+],
+"unit": 14.0,
+"dDPS": 0.0,
+"dEHP": 362.7672695870024
+},
+"G|RemnantGrantEffectTwiceChance": {
+"mod": "RemnantGrantEffectTwiceChance5",
+"lines": [
+"16% chance for Remnants you pick up to count as picking up an additional Remnant"
+],
+"unit": 16.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|CastSpeedDuringManaFlaskEffect": {
+"mod": "CastSpeedDuringManaFlaskEffect4",
+"lines": [
+"18% increased Cast Speed during any Mana Flask Effect"
+],
+"unit": 18.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|SpellCooldownRecovery": {
+"mod": "SpellCooldownRecovery5",
+"lines": [
+"Spells have 23% increased Cooldown Recovery Rate"
+],
+"unit": 23.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|EssenceFireRecoupLife": {
+"mod": "EssenceFireRecoupLife1",
+"lines": [
+"28% of Fire Damage taken Recouped as Life"
+],
+"unit": 28.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"B|Helmet|Imperial Greathelm": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 14390.411496565,
+"Life": 1818.0,
+"EnergyShield": 3708.0,
+"Evasion": 5869.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Imperial Greathelm|LocalPhysicalDamageReductionRating": {
+"mod": "LocalIncreasedPhysicalDamageReductionRating8",
+"lines": [
+"+206 to Armour"
+],
+"unit": 206.0,
+"dDPS": 0.0,
+"dEHP": 256.90032548699855
+},
+"L|Helmet|Imperial Greathelm|LocalPhysicalDamageReductionRatingPercent": {
+"mod": "LocalIncreasedPhysicalDamageReductionRatingPercent7",
+"lines": [
+"96% increased Armour"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 453.24130697799956
+},
+"L|Helmet|Imperial Greathelm|LocalIncreasedArmourAndLife": {
+"mod": "LocalIncreasedArmourAndLife6",
+"lines": [
+"40% increased Armour",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 329.2159886089994
+},
+"L|Helmet|Imperial Greathelm|LocalIncreasedArmourAndMana": {
+"mod": "LocalIncreasedArmourAndMana6",
+"lines": [
+"40% increased Armour",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 189.46955565899952
+},
+"G|LocalAttributeRequirements": {
+"mod": "ReducedLocalAttributeRequirements5",
+"lines": [
+"35% reduced Attribute Requirements"
+],
+"unit": 35.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|CriticalStrikeChance": {
+"mod": "CriticalStrikeChance5",
+"lines": [
+"32% increased Critical Hit Chance"
+],
+"unit": 32.0,
+"dDPS": 278416.05830915924,
+"dEHP": 0.0
+},
+"G|LightRadiusAndAccuracy": {
+"mod": "LightRadiusAndAccuracy3",
+"lines": [
+"+50 to Accuracy Rating",
+"15% increased Light Radius"
+],
+"unit": 50.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|ArmourAppliesToElementalDamage": {
+"mod": "ArmourAppliesToElementalDamage5",
+"lines": [
+"+40% of Armour also applies to Elemental Damage"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|EssenceColdRecoupLife": {
+"mod": "EssenceColdRecoupLife1",
+"lines": [
+"28% of Cold Damage taken Recouped as Life"
+],
+"unit": 28.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"B|Helmet|Freebooter Cap": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 15498.630777196,
+"Life": 1818.0,
+"EnergyShield": 3708.0,
+"Evasion": 7211.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Freebooter Cap|LocalEvasionRating": {
+"mod": "LocalIncreasedEvasionRating8",
+"lines": [
+"+192 to Evasion Rating"
+],
+"unit": 192.0,
+"dDPS": 0.0,
+"dEHP": 754.1777222919991
+},
+"L|Helmet|Freebooter Cap|LocalEvasionRatingIncreasePercent": {
+"mod": "LocalIncreasedEvasionRatingPercent7",
+"lines": [
+"96% increased Evasion Rating"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 1569.8371856239992
+},
+"L|Helmet|Freebooter Cap|LocalIncreasedEvasionAndLife": {
+"mod": "LocalIncreasedEvasionAndLife6",
+"lines": [
+"40% increased Evasion Rating",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 521.1419122989992
+},
+"L|Helmet|Freebooter Cap|LocalIncreasedEvasionAndMana": {
+"mod": "LocalIncreasedEvasionAndMana6",
+"lines": [
+"40% increased Evasion Rating",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 369.82845194900074
+},
+"G|EvasionAppliesToDeflection": {
+"mod": "EvasionGrantsDeflection5",
+"lines": [
+"Gain Deflection Rating equal to 22% of Evasion Rating"
+],
+"unit": 22.0,
+"dDPS": 0.0,
+"dEHP": 421.23384751400226
+},
+"B|Helmet|Ancestral Tiara": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 17223.705017152,
+"Life": 1818.0,
+"EnergyShield": 4565.0,
+"Evasion": 6300.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Ancestral Tiara|LocalEnergyShield": {
+"mod": "LocalIncreasedEnergyShield8",
+"lines": [
+"+67 to maximum Energy Shield"
+],
+"unit": 67.0,
+"dDPS": 0.0,
+"dEHP": 1778.0977614520016
+},
+"L|Helmet|Ancestral Tiara|LocalEnergyShieldPercent": {
+"mod": "LocalIncreasedEnergyShieldPercent7_",
+"lines": [
+"96% increased Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 3091.3982731489996
+},
+"L|Helmet|Ancestral Tiara|LocalIncreasedEnergyShieldAndLife": {
+"mod": "LocalIncreasedEnergyShieldAndLife6",
+"lines": [
+"40% increased Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 854.616462500002
+},
+"L|Helmet|Ancestral Tiara|LocalIncreasedEnergyShieldAndMana": {
+"mod": "LocalIncreasedEnergyShieldAndMana6",
+"lines": [
+"40% increased Energy Shield",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 735.1644396990014
+},
+"G|EnergyShieldRegeneration": {
+"mod": "EnergyShieldRechargeRate4",
+"lines": [
+"18% increased Energy Shield Recharge Rate"
+],
+"unit": 18.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"B|Helmet|Gladiatorial Helm": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 15120.672698954,
+"Life": 1818.0,
+"EnergyShield": 3708.0,
+"Evasion": 6606.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Gladiatorial Helm|LocalBaseArmourAndEvasionRating": {
+"mod": "LocalBaseArmourAndEvasionRating5",
+"lines": [
+"+94 to Armour",
+"+86 to Evasion Rating"
+],
+"unit": 94.0,
+"dDPS": 0.0,
+"dEHP": 480.07951184599915
+},
+"L|Helmet|Gladiatorial Helm|LocalArmourAndEvasion": {
+"mod": "LocalIncreasedArmourAndEvasion7",
+"lines": [
+"96% increased Armour and Evasion"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 992.04413957
+},
+"L|Helmet|Gladiatorial Helm|LocalIncreasedArmourAndEvasionAndLife": {
+"mod": "LocalIncreasedArmourAndEvasionAndLife6",
+"lines": [
+"40% increased Armour and Evasion",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 629.0960968300005
+},
+"L|Helmet|Gladiatorial Helm|LocalIncreasedArmourAndEvasionAndMana": {
+"mod": "LocalIncreasedArmourAndEvasionAndMana6",
+"lines": [
+"40% increased Armour and Evasion",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 480.07951184599915
+},
+"B|Helmet|Cryptic Crown": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16247.857356888,
+"Life": 1818.0,
+"EnergyShield": 4153.0,
+"Evasion": 6093.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Cryptic Crown|LocalBaseArmourAndEnergyShield": {
+"mod": "LocalBaseArmourAndEnergyShield5",
+"lines": [
+"+94 to Armour",
+"+28 to maximum Energy Shield"
+],
+"unit": 94.0,
+"dDPS": 0.0,
+"dEHP": 599.8856867619998
+},
+"L|Helmet|Cryptic Crown|LocalArmourAndEnergyShield": {
+"mod": "LocalIncreasedArmourAndEnergyShield7",
+"lines": [
+"96% increased Armour and Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 1468.0024159590012
+},
+"L|Helmet|Cryptic Crown|LocalIncreasedArmourAndEnergyShieldAndLife": {
+"mod": "LocalIncreasedArmourAndEnergyShieldAndLife6",
+"lines": [
+"40% increased Armour and Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 619.7716380859983
+},
+"L|Helmet|Cryptic Crown|LocalIncreasedArmourAndEnergyShieldAndMana": {
+"mod": "LocalIncreasedArmourAndEnergyShieldAndMana6",
+"lines": [
+"40% increased Armour and Energy Shield",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 520.7477172099989
+},
+"B|Helmet|Grinning Mask": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16629.74379001,
+"Life": 1818.0,
+"EnergyShield": 4153.0,
+"Evasion": 6829.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Grinning Mask|LocalBaseEvasionRatingAndEnergyShield": {
+"mod": "LocalBaseEvasionRatingAndEnergyShield5_",
+"lines": [
+"+86 to Evasion Rating",
+"+28 to maximum Energy Shield"
+],
+"unit": 86.0,
+"dDPS": 0.0,
+"dEHP": 1331.4863982749994
+},
+"L|Helmet|Grinning Mask|LocalEvasionAndEnergyShield": {
+"mod": "LocalIncreasedEvasionAndEnergyShield7",
+"lines": [
+"96% increased Evasion and Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 2176.5563387039983
+},
+"L|Helmet|Grinning Mask|LocalIncreasedEvasionAndEnergyShieldAndLife": {
+"mod": "LocalIncreasedEvasionAndEnergyShieldAndLife6",
+"lines": [
+"40% increased Evasion and Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 1352.555532544
+},
+"L|Helmet|Grinning Mask|LocalIncreasedEvasionAndEnergyShieldAndMana": {
+"mod": "LocalIncreasedEvasionAndEnergyShieldAndMana6",
+"lines": [
+"40% increased Evasion and Energy Shield",
+"+36 to maximum Mana"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 1247.639843533998
+},
+"B|Helmet|Grand Visage": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 15719.69765693,
+"Life": 1818.0,
+"EnergyShield": 3970.0,
+"Evasion": 6431.0,
+"DPS": 8050433.4976076055
+},
+"L|Helmet|Grand Visage|LocalPhysicalDamageReductionRating": {
+"mod": "LocalIncreasedPhysicalDamageReductionRating8",
+"lines": [
+"+206 to Armour"
+],
+"unit": 206.0,
+"dDPS": 0.0,
+"dEHP": 345.565996981999
+},
+"L|Helmet|Grand Visage|LocalEvasionRating": {
+"mod": "LocalIncreasedEvasionRating8",
+"lines": [
+"+192 to Evasion Rating"
+],
+"unit": 192.0,
+"dDPS": 0.0,
+"dEHP": 1115.932203374001
+},
+"L|Helmet|Grand Visage|LocalEnergyShield": {
+"mod": "LocalIncreasedEnergyShield8",
+"lines": [
+"+67 to maximum Energy Shield"
+],
+"unit": 67.0,
+"dDPS": 0.0,
+"dEHP": 1887.447882554001
+},
+"L|Helmet|Grand Visage|LocalBaseArmourAndEvasionRating": {
+"mod": "LocalBaseArmourAndEvasionRating5",
+"lines": [
+"+94 to Armour",
+"+86 to Evasion Rating"
+],
+"unit": 94.0,
+"dDPS": 0.0,
+"dEHP": 501.94838617799905
+},
+"L|Helmet|Grand Visage|LocalBaseArmourAndEnergyShield": {
+"mod": "LocalBaseArmourAndEnergyShield5",
+"lines": [
+"+94 to Armour",
+"+28 to maximum Energy Shield"
+],
+"unit": 94.0,
+"dDPS": 0.0,
+"dEHP": 994.5344821989984
+},
+"L|Helmet|Grand Visage|LocalBaseEvasionRatingAndEnergyShield": {
+"mod": "LocalBaseEvasionRatingAndEnergyShield5_",
+"lines": [
+"+86 to Evasion Rating",
+"+28 to maximum Energy Shield"
+],
+"unit": 86.0,
+"dDPS": 0.0,
+"dEHP": 1547.4726572729978
+},
+"L|Helmet|Grand Visage|LocalArmourAndEvasionAndEnergyShield": {
+"mod": "LocalIncreasedArmourAndEvasionAndEnergyShield8",
+"lines": [
+"106% increased Armour, Evasion and Energy Shield"
+],
+"unit": 106.0,
+"dDPS": 0.0,
+"dEHP": 1856.2237334619986
+},
+"B|Gloves|Massive Mitts": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16362.426109144,
+"Life": 1818.0,
+"EnergyShield": 4356.0,
+"Evasion": 5945.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Massive Mitts|LocalPhysicalDamageReductionRating": {
+"mod": "LocalIncreasedPhysicalDamageReductionRating7__",
+"lines": [
+"+175 to Armour"
+],
+"unit": 175.0,
+"dDPS": 0.0,
+"dEHP": 207.61815705799927
+},
+"L|Gloves|Massive Mitts|LocalPhysicalDamageReductionRatingPercent": {
+"mod": "LocalIncreasedPhysicalDamageReductionRatingPercent7",
+"lines": [
+"96% increased Armour"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 207.61815705799927
+},
+"L|Gloves|Massive Mitts|LocalIncreasedArmourAndLife": {
+"mod": "LocalIncreasedArmourAndLife6",
+"lines": [
+"40% increased Armour",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 178.94369242100038
+},
+"G|GlobalIncreaseMeleeSkillGemLevel": {
+"mod": "GlobalMeleeSkillGemLevel2",
+"lines": [
+"+2 to Level of all Melee Skills"
+],
+"unit": 2.0,
+"dDPS": 1287395.59945908,
+"dEHP": 0.0
+},
+"G|LifeGainPerTarget": {
+"mod": "LifeGainPerTarget4",
+"lines": [
+"Gain 5 Life per Enemy Hit with Attacks"
+],
+"unit": 5.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|IncreasedAttackSpeed": {
+"mod": "IncreasedAttackSpeed4",
+"lines": [
+"15% increased Attack Speed"
+],
+"unit": 15.0,
+"dDPS": 599310.0492663439,
+"dEHP": 0.0
+},
+"G|EssenceLightningRecoupLife": {
+"mod": "EssenceLightningRecoupLife1",
+"lines": [
+"28% of Lightning Damage taken Recouped as Life"
+],
+"unit": 28.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"G|EssenceGoldDropped": {
+"mod": "EssenceGoldDropped1",
+"lines": [
+"12% increased Quantity of Gold Dropped by Slain Enemies"
+],
+"unit": 12.0,
+"dDPS": 0.0,
+"dEHP": 0.0
+},
+"B|Gloves|Polished Bracers": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 17196.829234109,
+"Life": 1818.0,
+"EnergyShield": 4356.0,
+"Evasion": 6615.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Polished Bracers|LocalEvasionRating": {
+"mod": "LocalIncreasedEvasionRating7_",
+"lines": [
+"+162 to Evasion Rating"
+],
+"unit": 162.0,
+"dDPS": 0.0,
+"dEHP": 723.5526326360014
+},
+"L|Gloves|Polished Bracers|LocalEvasionRatingIncreasePercent": {
+"mod": "LocalIncreasedEvasionRatingPercent7",
+"lines": [
+"96% increased Evasion Rating"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 723.5526326360014
+},
+"L|Gloves|Polished Bracers|LocalIncreasedEvasionAndLife": {
+"mod": "LocalIncreasedEvasionAndLife6",
+"lines": [
+"40% increased Evasion Rating",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 403.43904924800154
+},
+"B|Gloves|Sirenscale Gloves": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 17023.380362145,
+"Life": 1818.0,
+"EnergyShield": 4781.0,
+"Evasion": 5945.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Sirenscale Gloves|LocalEnergyShield": {
+"mod": "LocalIncreasedEnergyShield7",
+"lines": [
+"+54 to maximum Energy Shield"
+],
+"unit": 54.0,
+"dDPS": 0.0,
+"dEHP": 1293.9772329280022
+},
+"L|Gloves|Sirenscale Gloves|LocalEnergyShieldPercent": {
+"mod": "LocalIncreasedEnergyShieldPercent7_",
+"lines": [
+"96% increased Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 1216.841417740001
+},
+"L|Gloves|Sirenscale Gloves|LocalIncreasedEnergyShieldAndLife": {
+"mod": "LocalIncreasedEnergyShieldAndLife6",
+"lines": [
+"40% increased Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 439.3124006520011
+},
+"B|Gloves|Blacksteel Gauntlets": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16976.394690864,
+"Life": 1818.0,
+"EnergyShield": 4356.0,
+"Evasion": 6316.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Blacksteel Gauntlets|LocalBaseArmourAndEvasionRating": {
+"mod": "LocalBaseArmourAndEvasionRating4",
+"lines": [
+"+78 to Armour",
+"+72 to Evasion Rating"
+],
+"unit": 78.0,
+"dDPS": 0.0,
+"dEHP": 389.91039802700107
+},
+"L|Gloves|Blacksteel Gauntlets|LocalArmourAndEvasion": {
+"mod": "LocalIncreasedArmourAndEvasion7",
+"lines": [
+"96% increased Armour and Evasion"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 434.7689111719992
+},
+"L|Gloves|Blacksteel Gauntlets|LocalIncreasedArmourAndEvasionAndLife": {
+"mod": "LocalIncreasedArmourAndEvasionAndLife6",
+"lines": [
+"40% increased Armour and Evasion",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 141.31312822200198
+},
+"B|Gloves|Adherent Cuffs": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16728.950646494,
+"Life": 1818.0,
+"EnergyShield": 4565.0,
+"Evasion": 5945.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Adherent Cuffs|LocalBaseArmourAndEnergyShield": {
+"mod": "LocalBaseArmourAndEnergyShield4",
+"lines": [
+"+78 to Armour",
+"+24 to maximum Energy Shield"
+],
+"unit": 78.0,
+"dDPS": 0.0,
+"dEHP": 416.108735015001
+},
+"L|Gloves|Adherent Cuffs|LocalArmourAndEnergyShield": {
+"mod": "LocalIncreasedArmourAndEnergyShield7",
+"lines": [
+"96% increased Armour and Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 499.0216761520023
+},
+"L|Gloves|Adherent Cuffs|LocalIncreasedArmourAndEnergyShieldAndLife": {
+"mod": "LocalIncreasedArmourAndEnergyShieldAndLife6",
+"lines": [
+"40% increased Armour and Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 305.87317133800025
+},
+"B|Gloves|War Wraps": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 17314.951308943,
+"Life": 1818.0,
+"EnergyShield": 4585.0,
+"Evasion": 6316.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|War Wraps|LocalBaseEvasionRatingAndEnergyShield": {
+"mod": "LocalBaseEvasionRatingAndEnergyShield4",
+"lines": [
+"+72 to Evasion Rating",
+"+24 to maximum Energy Shield"
+],
+"unit": 72.0,
+"dDPS": 0.0,
+"dEHP": 741.4799956130009
+},
+"L|Gloves|War Wraps|LocalEvasionAndEnergyShield": {
+"mod": "LocalIncreasedEvasionAndEnergyShield7",
+"lines": [
+"96% increased Evasion and Energy Shield"
+],
+"unit": 96.0,
+"dDPS": 0.0,
+"dEHP": 794.9480669799996
+},
+"L|Gloves|War Wraps|LocalIncreasedEvasionAndEnergyShieldAndLife": {
+"mod": "LocalIncreasedEvasionAndEnergyShieldAndLife6",
+"lines": [
+"40% increased Evasion and Energy Shield",
+"+46 to maximum Life"
+],
+"unit": 40.0,
+"dDPS": 0.0,
+"dEHP": 281.3117408670005
+},
+"B|Gloves|Grand Manchettes": {
+"FireResistTotal": 73.0,
+"ColdResistTotal": 110.0,
+"LightningResistTotal": 82.0,
+"ChaosResistTotal": -7.0,
+"Str": 230.0,
+"Dex": 225.0,
+"Int": 202.0,
+"ReqStr": 147.0,
+"ReqDex": 147.0,
+"ReqInt": 157.0,
+"SpiritUnreserved": 0.0,
+"TotalEHP": 16821.976950214,
+"Life": 1818.0,
+"EnergyShield": 4486.0,
+"Evasion": 6158.0,
+"DPS": 8050433.4976076055
+},
+"L|Gloves|Grand Manchettes|LocalPhysicalDamageReductionRating": {
+"mod": "LocalIncreasedPhysicalDamageReductionRating7__",
+"lines": [
+"+175 to Armour"
+],
+"unit": 175.0,
+"dDPS": 0.0,
+"dEHP": 167.97757298599754
+},
+"L|Gloves|Grand Manchettes|LocalEvasionRating": {
+"mod": "LocalIncreasedEvasionRating7_",
+"lines": [
+"+162 to Evasion Rating"
+],
+"unit": 162.0,
+"dDPS": 0.0,
+"dEHP": 686.7206474739978
+},
+"L|Gloves|Grand Manchettes|LocalEnergyShield": {
+"mod": "LocalIncreasedEnergyShield7",
+"lines": [
+"+54 to maximum Energy Shield"
+],
+"unit": 54.0,
+"dDPS": 0.0,
+"dEHP": 842.7245085079994
+},
+"L|Gloves|Grand Manchettes|LocalBaseArmourAndEvasionRating": {
+"mod": "LocalBaseArmourAndEvasionRating4",
+"lines": [
+"+78 to Armour",
+"+72 to Evasion Rating"
+],
+"unit": 78.0,
+"dDPS": 0.0,
+"dEHP": 463.97573998000007
+},
+"L|Gloves|Grand Manchettes|LocalBaseArmourAndEnergyShield": {
+"mod": "LocalBaseArmourAndEnergyShield4",
+"lines": [
+"+78 to Armour",
+"+24 to maximum Energy Shield"
+],
+"unit": 78.0,
+"dDPS": 0.0,
+"dEHP": 504.54871861799984
+},
+"L|Gloves|Grand Manchettes|LocalBaseEvasionRatingAndEnergyShield": {
+"mod": "LocalBaseEvasionRatingAndEnergyShield4",
+"lines": [
+"+72 to Evasion Rating",
+"+24 to maximum Energy Shield"
+],
+"unit": 72.0,
+"dDPS": 0.0,
+"dEHP": 721.3100717800007
+},
+"L|Gloves|Grand Manchettes|LocalArmourAndEvasionAndEnergyShield": {
+"mod": "LocalIncreasedArmourAndEvasionAndEnergyShield8",
+"lines": [
+"106% increased Armour, Evasion and Energy Shield"
+],
+"unit": 106.0,
+"dDPS": 0.0,
+"dEHP": 712.7518309240004
+}
+}
