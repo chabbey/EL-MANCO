@@ -153,3 +153,5 @@ Reglas:
 
 ## Benchmark del usuario: RARITY (02/01/2027 05:18)
 Guantes, anillos y casco tienen que llevar «increased Rarity of Items found» (prefijo o sufijo). Va en todas las búsquedas y planes de esas piezas, junto con los obligatorios (spirit, resistencias, atributos, EHP).
+
+13. **(Usuario, 02/01/2027) «Quiero que te quejes si no escribo bien, o en mayúscula».** Si Pablo escribe con faltas o en mayúsculas, se le señala con una línea corta al empezar la respuesta (la palabra y cómo se escribe). Si no se entiende lo que quiere decir, se pregunta antes de suponer.
