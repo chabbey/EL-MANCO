@@ -269,3 +269,6 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Blood Mage Eviscerate: yharnam −40%→−18%, out2/3 −37%→−5.4%, out1 −24%→+15.8% (velocidad 8.79 vs 5.65: nº de cargas de frenesí distinto) [Pendiente].
 - 02:40 Config del enemigo de PoB: enemyIsBoss «None» = monstruo normal → sin el 50% less de maldición/exposición y resistencias elementales base 0 (si la build no fija enemy<Tipo>Resist); res_enemigo() lee enemyFireResist etc. de la config. overrideFrenzyCharges (cargas fijadas) en Eviscerate. Gain de supports (Brutality: X% de todo el daño como físico extra) y Brutality −50% elemental en Eviscerate.
   · Blood Mage Eviscerate: out1 +15.8%→−9.2% (velocidad exacta 5.640/5.654), out2/3 −5.4%→−9.8% (velocidad exacta), yharnam −18.1%. Lich intactas.
+- 03:00 Increased cuerpo a cuerpo: melee_damage (skills Melee) y «Melee Damage with Hits on targets within 2 metres» (config enemyDistance 20 = 2 m, valor por defecto de PoB); attack_area_damage no se aplica a Strikes (PoB no lo cuenta en Eviscerate) [observado].
+  · Blood Mage Eviscerate: out1 −1.3%, out2/3 −0.5% → dentro. yharnam −21.6% (config distinta) [Pendiente]. Lich intactas.
+  · comparar_dano: 61 medidas, 36 dentro de ±2%.

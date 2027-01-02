@@ -173,7 +173,10 @@ def escalar(b,out,R,cond=None):
     if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
-    if 'Area' in tipos_sk: gen+=S['attack_area_damage_+%']
+    if 'Area' in tipos_sk and 'Strike' not in tipos_sk: gen+=S['attack_area_damage_+%']   # PoB no lo aplica a Eviscerate (Strike) [observado]
+    if 'Melee' in tipos_sk:
+        gen+=S['melee_damage_+%']
+        if cond.get('cerca',b.config.get('enemyDistance') in (None,'') or float(b.config.get('enemyDistance') or 0)<=20): gen+=S['melee_damage_+%_at_close_range']   # «within 2 metres»; PoB usa distancia 20 (=2 m)
     tmore={t:1.0 for t in TIPOS}
     g_main=[x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']]
     for x in ([] if cond.get('_sin_sup') else g_main[1:]):
@@ -426,7 +429,7 @@ def dps_eviscerate(b,grupo,cond=None):
     eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
     fdual=1  # el «1.40 de doble arma» era el attack_speed_multiplier +40 de Eviscerate (skills.json)
     spd=sum(v.values())/len(v)*eff*fdual  # la velocidad de supports (Heavy Swing) ya la aplica velocidad()
-    return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)
+    return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m,_out=out)
 ELEM=('fire','cold','lightning')
 def hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
