@@ -395,3 +395,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Optimizador con motor propio, primera pasada (pendiente equipo nuevo de Pablo) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Equipo real de Pablo tras ventas (datos/equipo_pablo_2027-01-02.py): DPS 2.10M, EHP 5.345; presupuesto 157 div + 4239 chaos · motor_propio/datos
 - 2027-01-02 · Protocolo · Regla 13: señalar faltas y mayúsculas de Pablo · PROTOCOLO.md
+- 2027-01-02 · Optimizador · Rarity ≥100 con equipo real: 11.99M / EHP 19.8k (perfecto); links de trade en motor_combinaciones/trade/links.md

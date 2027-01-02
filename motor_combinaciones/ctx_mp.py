@@ -8,8 +8,13 @@ from mp.evaluar import _dps
 BASE_XML='/home/claude/mp/datos/base_X.xml'
 FIJAS=json.load(open('/home/claude/mp/datos/fijas_pablo.json'))   # Doom Carapace, Embroidered Boots, Bloodstone (sin anoint)
 PAD_BODY=FIJAS['Body Armour'].rstrip('\n')+'\n+100 to all Attributes\n+100% to all Elemental Resistances\n'
-_B0=from_pob_xml(open(BASE_XML,encoding='utf-8').read())
-for s,t in FIJAS.items(): _B0.items[s]=parse_item(s,t)
+import os,pickle
+if os.environ.get('MP_BASE')=='viejo':
+    _B0=from_pob_xml(open(BASE_XML,encoding='utf-8').read())
+    for s,t in FIJAS.items(): _B0.items[s]=parse_item(s,t)
+else:   # equipo real de Pablo (02-01-2027 18:11): Bramble Hunger + Benevolence, Doom, Embroidered, Bloodstone; resto vacío
+    _B0=pickle.load(open('/home/claude/mp/datos/build_pablo_actual.pkl','rb'))
+    _B0.items['Amulet']=parse_item('Amulet',FIJAS['Amulet'].replace('Catalyst: Reaver\nCatalystQuality: 20\n',''))
 def item(base,impl,lines,ilvl=82,q=None,rarity='RARE'):
     s="Rarity: %s\nMotor\n%s\nItem Level: %d\n"%(rarity,base,ilvl)
     if q: s+="Quality: %d\n"%q
