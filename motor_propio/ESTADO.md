@@ -290,3 +290,12 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Marcas: Sniper's Mark suma multiplicador de crítico (stat del enemigo, sin reducción por rareza [Sin confirmar]); 2H melee crit multiplier.
 - Atalui's Bloodletting: coste en vida + gain físico 2% por 20 de coste de vida (tope 40).
 - maa/ref1 empeora a −47% (la velocidad ya cuadra 1.968/1.961; el hueco de daño es otro). Pendiente.
+
+## 2027-01-02 (2) · Rampage −85% → −0.2%; Chaos Bolt −6.6% → +0.1% (39/61 dentro de ±2%)
+- Titan Hulking Form: «increased effect of Small Passive Skills» se aplica a nodos pequeños (no notables, keystones, ascendencia, zócalos, maestrías, atributos genéricos ni nodos de misión isFree), redondeo hacia abajo (PoB 25→37). Con atributos incluidos Str salía 252 vs 217: excluidos.
+- Conversión de equipo: «Bear Skills Convert 70% of Physical to Fire» y conversión global.
+- «Enemies in your Presence have Exposure» (−30 por defecto, con reducción por rareza), penetración mientras transformado, daño mientras transformado, «Every Rage grants 1% increased Fire Damage».
+- Close Combat en ataques genéricos (30→18, igual que PoB).
+- Tectonic Slams: 1 réplica con 35% less → ×1.65 en DPS; PoB no muestra el −15% de velocidad en «Speed» pero el DPS total cuadra con él.
+- Precisión: −30% mientras rodeado (Frantic Fighter); War Banner da +50% de precisión.
+- Chaos Bolt: «40% increased Damage with Hits against Ignited Enemies» (Fulmination vía Megalomaniac): PoB lo cuenta si la skill hace daño de fuego [observado, Sin confirmar].

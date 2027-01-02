@@ -104,7 +104,10 @@ def golpe(b,grupo_idx,cond=None):
             if v_ is not None: st0[d_['id']]=v_
     for t in TIPOS:
         v_=st0['active_skill_base_physical_damage_%%_to_convert_to_%s'%t]
-        if v_: conv=('physical',t,v_)
+        # conversión de equipo/árbol: global y por tipo de skill (p. ej. «Bear Skills Convert 70% of Physical Damage to Fire»)
+        v_+=S['non_skill_physical_damage_%%_to_convert_to_%s'%t]+S['physical_damage_%%_to_convert_to_%s'%t]
+        if 'Bear' in tipos: v_+=S['non_skill_physical_damage_%%_to_convert_to_%s_with_bear_skills'%t]
+        if v_: conv=('physical',t,min(100,v_))
     for it in b.items.values():
         for l in it.lines:
             t,_=resolver(l)
@@ -178,6 +181,8 @@ def escalar(b,out,R,cond=None):
         except Exception: cond['_armas']=[]
     gen0,more0=gen,more
     if 'Projectile' in tipos_sk: gen+=S['projectile_damage_+%']
+    if 'Shapeshift' in tipos_sk: gen+=S['damage_+%_while_shapeshifted']
+    tipo['fire']+=S['fire_damage_+%_per_rage']*rage   # «Every Rage also grants 1% increased Fire Damage»
     if 'Bow' in tipos_sk: gen+=S['bow_damage_+%']
     if 'Bow' in tipos_sk and S['arrow_speed_additive_modifiers_also_apply_to_bow_damage']:
         # Feathered Fletching: los increased de velocidad de proyectil también aplican al daño con arcos
@@ -199,6 +204,7 @@ def escalar(b,out,R,cond=None):
     for cl,st_ in (('Sword','sword_damage_+%'),('Axe','axe_damage_+%'),('Mace','mace_damage_+%'),('Claw','claw_damage_+%'),('Dagger','dagger_damage_+%'),('Spear','spear_damage_+%'),('Flail','flail_damage_+%'),('Staff','staff_damage_+%'),('Crossbow','crossbow_damage_+%')):
         if any(cl in c for c in clases): gen+=S[st_]
     if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
+    if C.get('conditionEnemyIgnited')=='true': gen+=S['hit_damage_+%_vs_ignited_enemies']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
     sk_=cond.get('_sk') or ''
@@ -220,6 +226,7 @@ def escalar(b,out,R,cond=None):
         for k,v in (st_ or {}).items():
             if k=='support_attack_skills_elemental_damage_+%_final':
                 for tt in ELEM: tmore[tt]*=1+v/100
+            elif k=='support_close_combat_attack_damage_+%_final_from_distance': more*=1+v*CLOSE_COMBAT_EFECTO/100   # PoB: 30→18 (observado)
             elif k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('low_life'): more*=1+v/100
             elif k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             elif k.startswith('support') and k.endswith('_physical_damage_+%_final') and 'spell' not in k and 'maximum' not in k: tmore['physical']*=1+v/100
@@ -247,6 +254,7 @@ def escalar(b,out,R,cond=None):
         for t in ELEM:
             r_=resef[t]-RED.get(t,0)
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
+            if 'Shapeshift' in tipos_sk: p_+=S['penetrate_elemental_resistance_%_while_shapeshifted']
             resef[t]=max(0,r_-p_) if r_>0 else r_
         # «treat resistances as negated»: PoB lo modela como resistencia invertida [Sin confirmar en juego]
         inv_=S['treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance']
@@ -341,6 +349,7 @@ def buffs_activos(b,excluir=None):
             if x is not act[0]: continue
             if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
                 ef['attack_speed_+%']+=st.get('base_skill_buff_banner_attack_speed_+%_to_apply',0)
+                ef['accuracy_rating_+%']+=st.get('base_skill_buff_banner_accuracy_+%_to_apply',0)
                 ef['_attack_more']+=st.get('base_skill_buff_attack_damage_+%_final_to_apply',0)
                 ef['skill_speed_+%']+=st.get('charge_mastery_skill_speed_+%_with_frenzy_charges',0)
                 ef['critical_strike_chance_+%']+=st.get('charge_mastery_crit_chance_+%_with_power_charges',0)
@@ -419,10 +428,16 @@ def dps(b,grupo,cond=None,buffs=True):
     acc_loc=sum(w['L'].get('local_accuracy_rating',0) for w in W_.values())/max(1,len(W_))
     A=(6*(b.nivel-1)+6*O_['Dex']+S['accuracy_rating']+S['base_accuracy_rating']+acc_loc)
     inc_a=S['accuracy_rating_+%']+(S['bow_accuracy_rating_+%'] if 'Bow' in cond.get('_tipos',[]) else 0)
+    if cond.get('rodeado',True): inc_a+=S['accuracy_rating_+%_while_surrounded']
     A*=1+inc_a/100
     E=float(b.config.get('enemyEvasion',0) or 0)
     hit=1.0 if (E<=0 or S['global_always_hit']) else max(0.05,min(1.0,A*1.25/(A+E*0.3)))
     mult*=hit
+    # Réplicas de supports (Tectonic Slams: N réplicas con X% less); PoB las suma al DPS [observado]
+    for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:]:
+        st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
+        if st_.get('number_of_dual_cascade_aftershocks'):
+            mult*=1+st_['number_of_dual_cascade_aftershocks']*(1+st_.get('aftershock_damage_+%_final_from_support_dual_cascade_aftershocks',0)/100)
     # Barrage (datos del juego): el ataque potenciado se repite N veces (+1 por carga de frenesí consumida) y las repeticiones hacen X% less; PoB lo cuenta siempre activo
     if 'Projectile' in cond.get('_tipos',[]):
         for g_ in b.gemas:
@@ -554,6 +569,8 @@ def hechizo(b,grupo,cond=None):
                 for i in (0,1): final[dst][i]+=base[src][i]*v/100
     tr=cond['transformado']
     gen=S['damage_+%']+S['spell_damage_+%']+(S['damage_+%_while_shapeshifted'] if tr else 0)+(S['spell_damage_+%_with_spells_that_cost_life'] if cond['coste_vida'] else 0)
+    # golpes contra enemigos con Ignite: PoB lo cuenta si el enemigo está marcado con Ignite o si la skill hace daño de fuego (puede prender) [observado, Sin confirmar]
+    if b.config.get('conditionEnemyIgnited')=='true' or final['fire'][1]>0: gen+=S['hit_damage_+%_vs_ignited_enemies']
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
     crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
     cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
@@ -746,6 +763,10 @@ def enemigo_elemental(b,grupo,S):
             if st.get('active_skill_all_elemental_exposure_magnitude'):
                 v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-menos_rareza(b,'expo')/100))
                 for tt in ELEM: red[tt]=red[tt]+v
+    if S['enemies_in_presence_have_exposure'] and not any(red[tt] for tt in ELEM):
+        # «Enemies in your Presence have Exposure»: Exposure por defecto −30 (keywords.json), con reducción por rareza
+        v=math.floor((30+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+S['exposure_effect_+%']/100)*(1-menos_rareza(b,'expo')/100))
+        for tt in ELEM: red[tt]+=v
     # Límite de maldiciones por enemigo: 1 (keywords.json) + Whispers of Doom (keystone_hex_master) + adicionales.
     # Elección: la lista de config '_maldiciones' o, si no hay, las que más bajan resistencias (como elegiría el jugador).
     # PoB elige por su propia prioridad interna (p. ej. en Lippe pone Temporal Chains y deja fuera Elemental Weakness).

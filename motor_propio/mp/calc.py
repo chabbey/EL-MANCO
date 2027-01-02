@@ -130,6 +130,12 @@ def arbol_stats(b,R):
     cl=[c for c in datos.arbol_ggg()['classes'] if c['name']==b.clase]
     OVR=cl[0].get('overridePairs',{}) if cl else {}
     SO=datos.arbol_ggg()['skillOverrides']
+    # «X% increased effect of Small Passive Skills» (Titan: Hulking Form): se aplica a los nodos pequeños y se redondea hacia abajo (PoB: 25→37)
+    ef_peq=sum((P.get(str(n)) or {}).get('stats',{}).get('small_passives_effect_+%',0) for n in b.nodos)
+    Tn=datos.arbol_ggg()['nodes']
+    def es_peq(n):
+        t=Tn.get(str(n),{})
+        return not (t.get('isNotable') or t.get('isKeystone') or t.get('ascendancyId') or t.get('isJewelSocket') or t.get('isMastery') or t.get('isFree') or t.get('isGenericAttribute' if PEQ_SIN_ATRIB else '_'))
     for n in b.nodos:
         if b.config.get("_conectividad")=="si" and n not in ok: continue
         if str(n) in OVR:
@@ -146,7 +152,10 @@ def arbol_stats(b,R):
             v=b.variantes.get(n)
             if v is None and p['variants']==[26297,14927,57022]: v=57022
             if v is not None and str(v) in P: p=P[str(v)]
-        R.add(p['stats'],'nodo %s'%p['name'])
+        st_=p['stats']
+        if ef_peq and es_peq(n): st_={k:(math.floor(v*(1+ef_peq/100)) if isinstance(v,(int,float)) else v) for k,v in st_.items()}
+        R.add(st_,'nodo %s'%p['name'])
+PEQ_SIN_ATRIB=True
 def calcular(b):
     R=Res(); C={c['name']:c for c in datos.personajes()}[b.clase]['base_stats']
     dfs={}

@@ -5,7 +5,7 @@ X=open(sys.argv[1]).read()
 eng.rt.execute(r'''function z_d()
  local env=build.calcsTab.mainEnv local sk=env.player.mainSkill local o=build.calcsTab.mainOutput local bd=env.player.breakdown local t={}
  t[#t+1]='skill='..tostring(sk.activeEffect.grantedEffect.name)..' lvl='..tostring(sk.activeEffect.level)
- for _,k in ipairs({'TotalDPS','AverageHit','Speed','CritChance','CritMultiplier','ProjectileCount','HitChance','ScaledDamageEffect','DamageEffectiveness'}) do t[#t+1]=k..'='..tostring(o[k]) end
+ for _,k in ipairs({'TotalDPS','AverageHit','Speed','CritChance','CritMultiplier','ProjectileCount','HitChance','Accuracy','ScaledDamageEffect','DamageEffectiveness'}) do t[#t+1]=k..'='..tostring(o[k]) end
  for _,k in ipairs({'Physical','Cold','Lightning','Fire','Chaos','Speed','CritChance','CritMultiplier'}) do if bd[k] then local l={} for i,x in ipairs(bd[k]) do l[#l+1]=type(x)=='table' and 'tbl' or tostring(x) end
    if bd[k].damageTypes then for _,dt in ipairs(bd[k].damageTypes) do l[#l+1]='[inc '..tostring(dt.inc)..' more '..tostring(dt.more)..']' end end
    t[#t+1]='BD '..k..': '..table.concat(l,' | ') end end
