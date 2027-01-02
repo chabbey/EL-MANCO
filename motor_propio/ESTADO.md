@@ -134,3 +134,7 @@ Sword Slash de muda (skills de apoyo apagadas): golpe medio 63,197 vs PoB 63,221
 - 13:40 Buffs de otras skills (dano.dps): War Banner (+25% attack speed, 25% more daño de ataque), Charge Regulation (+19% velocidad de skill con Frenzy), Berserk (efecto de Rage), maldiciones vía Blasphemy (Despair: −res. caos). Sword Slash con todo activo: velocidad 3.749 vs PoB 3.751; golpe medio 132,955 vs 142,437 (−6.7%).
   - Diferencias localizadas: Berserk en PoB da +73% de efecto de Rage (yo 58% con nivel 19 → faltan supports/niveles: Dialla's Desire, Uhtred's Augury, Direstrike); Despair en PoB quita −17% de res. caos (yo −49%): reducción del efecto de maldición (¿jefes?/supports Blasphemy) por confirmar con fuentes. El árbol suma −3% (Void, con enemigo maldito).
   - Cargas de poder: PoB NO las da por activas (crítico sin cambios); las de Frenzy sí.
+- 14:00 Sword Slash de muda CON TODAS las skills: DPS propio ≈ PoB (ver cifra en el commit). Añadido:
+  - Gemas de soporte sobre buffs: niveles (Dialla's Desire +1, Uhtred's Augury +2 con otros dos supports), calidad (stats de calidad del juego: p. ej. Berserk 0.5% de efecto de Rage por 1%), Direstrike (daño de ataque en Low Life mientras reserva spirit).
+  - Maldiciones por Blasphemy: efecto × (1 + calidad + árbol) × (1 − 41% de Blasphemy) × (1 − 50% contra jefe: supuesto de PoB, SIN fuente primaria para PoE2).
+  - Low Life calculado: Atziri's Communion reserva 0.66% de vida por spirit → Blasphemy con 2 maldiciones (120 spirit) = 79% de vida reservada → Low Life (Killer Instinct +60%).

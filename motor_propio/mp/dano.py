@@ -79,6 +79,8 @@ def escalar(b,out,R,cond=None):
     gen=S['attack_damage_+%']+S['damage_+%']
     if cond.get('frenzy_consumida',True): gen+=S['damage_+%_if_consumed_frenzy_charge_in_past_8_seconds']
     if cond.get('raro_unico',True): gen+=S['damage_+%_to_rare_and_unique_enemies']
+    if cond.get('low_life'): gen+=S['attack_damage_+%_when_on_low_life']
+    elif cond.get('full_life'): gen+=S['attack_damage_+%_when_on_full_life']
     tipo={'physical':S['physical_damage_+%'],'fire':S['fire_damage_+%']+S['elemental_damage_+%'],'cold':S['cold_damage_+%']+S['elemental_damage_+%'],
           'lightning':S['lightning_damage_+%']+S['elemental_damage_+%'],'chaos':S['chaos_damage_+%']}
     more=1+rage/100   # keywords.json: Rage = 1% more daño de ataque por Rage
@@ -94,7 +96,7 @@ def escalar(b,out,R,cond=None):
         o['medio']=o['medio_sin_crit']*(1+min(100,o['crit'])/100*(o['mult_crit']-1))
         res[s]=o['medio']
     return res
-def stats_gema(nombre,nivel,calidad=0):
+def stats_gema(nombre,nivel,calidad=0,calidad_stats=True):
     from . import gemas
     sk=gemas.indice().get(nombre)
     if not sk: return None,[]
@@ -110,7 +112,12 @@ def stats_gema(nombre,nivel,calidad=0):
                 v=d.get('value')
                 if i<len(pls) and pls[i] is not None: v=pls[i].get('value',v)
                 if v is not None and d['id'] not in out: out[d['id']]=v
+            if calidad_stats:
+                for q in ss['static'].get('quality_stats',[]):
+                    for k,per in q['stats'].items(): out[k]+=per*calidad/1000
     return out,tipos
+JEFE_CURSE_LESS=50   # supuesto del oráculo (PoB, jefe pináculo); sin fuente primaria en PoE2
+CURSE_INC={}
 def buffs_activos(b,excluir=None):
     """Efectos de skills activas no principales: buffs propios y maldiciones al enemigo."""
     ef=collections.Counter(); enemigo=collections.Counter(); usados=[]
@@ -119,12 +126,27 @@ def buffs_activos(b,excluir=None):
         act=[x for x in g['gemas'] if x['on']]
         if not act: continue
         blasf=any(x['nombre']=='Blasphemy' for x in act)
+        sup=[x for x in act if stats_gema(x['nombre'],1)[0] is not None and x['nombre'] not in('Blasphemy',) and not ('AppliesCurse' in stats_gema(x['nombre'],1)[1]) and not ('Persistent' in stats_gema(x['nombre'],1)[1])]
+        sup=[x for x in sup if x is not act[0]]
+        lv_sup=q_sup=0; bl_final=0
+        for x in sup:
+            st0,_=stats_gema(x['nombre'],x['nivel'],0)
+            lv_sup+=st0.get('supported_active_skill_gem_level_+',0); q_sup+=st0.get('supported_active_skill_gem_quality_%',0)
+            if st0.get('supported_active_skill_gem_level_+_if_two_other_supports') and len(sup)>=3: lv_sup+=st0['supported_active_skill_gem_level_+_if_two_other_supports']
+        if blasf:
+            stb,_=stats_gema('Blasphemy',[x for x in act if x['nombre']=='Blasphemy'][0]['nivel'])
+            bl_final=stb.get('support_blasphemy_curse_effect_+%_final',0)
+        tipos0=stats_gema(act[0]['nombre'],1)[1]
+        if 'Persistent' in tipos0:
+            for x in sup:
+                st0,_=stats_gema(x['nombre'],x['nivel'],0)
+                ef['attack_damage_+%_when_on_low_life']+=st0.get('support_attack_damage_spirit_cost_attack_damage_+%_on_low_life',0)
         for x in act:
-            st,tipos=stats_gema(x['nombre'],x['nivel'],x['calidad'])
+            st,tipos=stats_gema(x['nombre'],x['nivel']+lv_sup,x['calidad']+q_sup)
             if not st: continue
             if 'AppliesCurse' in tipos and not blasf and x is not act[0]: continue
             if 'AppliesCurse' in tipos:
-                enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)
+                enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*(1+st.get('curse_effect_+%',0)/100+CURSE_INC.get('v',0)/100)*(1+bl_final/100)*(1-JEFE_CURSE_LESS/100)
                 usados.append(x['nombre']); continue
             if x is not act[0]: continue
             if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
@@ -132,14 +154,32 @@ def buffs_activos(b,excluir=None):
                 ef['_attack_more']+=st.get('base_skill_buff_attack_damage_+%_final_to_apply',0)
                 ef['skill_speed_+%']+=st.get('charge_mastery_skill_speed_+%_with_frenzy_charges',0)
                 ef['critical_strike_chance_+%']+=st.get('charge_mastery_crit_chance_+%_with_power_charges',0)
-                ef['rage_effect_+%']+=st.get('skill_base_rage_effect_+%_to_apply',0)
+                ef['rage_effect_+%']+=math.floor(st.get('skill_base_rage_effect_+%_to_apply',0))
                 usados.append(x['nombre'])
     return ef,enemigo,usados
 
+def vida_reservada_pct(b):
+    pct=0
+    for g in b.gemas:
+        if not g['on']: continue
+        act=[x for x in g['gemas'] if x['on']]
+        if not any(x['nombre']=="Atziri's Communion" for x in act): continue
+        st,_=stats_gema("Atziri's Communion",1)
+        per=st.get('skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit',0)/100
+        spirit=0
+        if act[0]['nombre']=='Blasphemy':
+            stb,_=stats_gema('Blasphemy',act[0]['nivel'])
+            ncurse=sum(1 for x in act if 'AppliesCurse' in stats_gema(x['nombre'],1)[1])
+            spirit=stb.get('blasphemy_base_spirit_reservation_per_socketed_curse',0)*ncurse
+        pct+=spirit*per
+    return pct
 def dps(b,grupo,cond=None,buffs=True):
-    cond=cond or {}
+    cond=dict(cond or {})
+    if 'low_life' not in cond: cond['low_life']=vida_reservada_pct(b)>=65
     out,R=golpe(b,grupo,cond)
+    CURSE_INC['v']=R.st['curse_effect_+%']+R.st['curse_effectiveness_+%']
     ef,en,us=buffs_activos(b,excluir=grupo) if buffs else ({},{},[])
+    if en.get('chaos_res'): en=dict(en); en['chaos_res']=int(en['chaos_res'])+R.st['enemies_chaos_resistance_%_while_cursed']
     if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
     for k,v in ef.items(): R.st[k]+=v
     for s,o in out.items():
