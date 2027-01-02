@@ -33,14 +33,15 @@ def pools(b,O=None,R=None):
         out[t]=L+es+mana+W
     return dict(pool=out,life_unreserved=L,life_reserved=life_res,mom=mom,extra_golpe=extra_golpe)
 
-PEN_ENEMIGA=3   # PoB resta 3 puntos a tus resistencias elementales al calcular el golpe recibido (observado: 65→0.38, 61→0.42, 55→0.48) [Sin confirmar en juego]
+PEN_ENEMIGA=3   # (solo si se fuerza con _pen_enemiga) PoB resta 3 puntos a tus resistencias elementales al calcular el golpe recibido (observado: 65→0.38, 61→0.42, 55→0.48) [Sin confirmar en juego]
 def multiplicadores(b,O=None,R=None):
     if O is None: O,R=calcular(b)
     S=R.st; pen=float(b.config.get('_pen_enemiga',PEN_ENEMIGA))
     m={}
     for t,k in (('fire','FireResistTotal'),('cold','ColdResistTotal'),('lightning','LightningResistTotal')):
         mx=75+S['base_maximum_%s_damage_resistance_%%'%t]+S['additional_maximum_all_elemental_resistances_%']
-        m[t]=1-(min(O.get(k,0),mx)-pen)/100
+        pe=float(b.config.get('enemy%sPen'%t.capitalize(),0)) if '_pen_enemiga' not in b.config else pen   # PoB: penetración del enemigo = config enemyXPen (0 si no está; 170/223 builds la tienen a 3)
+        m[t]=1-(min(O.get(k,0),mx)-pe)/100
     mxc=75+S['base_maximum_chaos_damage_resistance_%']
     m['chaos']=1-min(O.get('ChaosResistTotal',0),mxc)/100
     m['physical']=1-min(90,S['base_physical_damage_reduction_%']+S['physical_damage_reduction_%'])/100
@@ -52,8 +53,45 @@ def golpe_maximo(b,O=None,R=None):
     pp=pools(b,O,R); p={t:v+pp['extra_golpe'] for t,v in pp['pool'].items()}; m=multiplicadores(b,O,R); A=O.get('Armour',0)
     em=dano_enemigo_mult(b,O,R)
     m={t:v*em for t,v in m.items()}   # maldiciones que reducen el daño del enemigo (Enfeeble)
+    # «X% of <tipo> damage taken as <otro>»: el golpe se reparte entre tipos y cada parte usa su multiplicador
+    S=R.st; ELE=('fire','cold','lightning')
+    rep={t:{t:1.0} for t in ('physical','fire','cold','lightning','chaos')}
+    def mover(o,dst,pc):
+        if pc<=0: return
+        pc=min(pc,rep[o][o]*100)/100; rep[o][o]-=pc
+        for d_,w in (dst.items() if isinstance(dst,dict) else ((dst,1.0),)): rep[o][d_]=rep[o].get(d_,0)+pc*w
+    for o in ('physical','cold','lightning','fire'):
+        for dst in ('fire','cold','lightning','chaos'):
+            if dst!=o: mover(o,dst,S['%s_hit_and_dot_damage_%%_taken_as_%s'%(o,dst)])
+    mover('physical',{e:1/3 for e in ELE},S['physical_damage_from_hits_%_taken_as_random_element'])
+    ES=O['EnergyShield']; chaos_es=0 if S['chaos_damage_does_not_bypass_energy_shield'] else 1
     out={}
-    for t in ('fire','cold','lightning','chaos'): out[t]=p[t]/m[t] if m[t]>0 else float('inf')
+    for t in ('fire','cold','lightning','chaos'):
+        if len(rep[t])==1: out[t]=p[t]/m[t] if m[t]>0 else float('inf'); continue
+        mt=sum(w*m[d_] for d_,w in rep[t].items())
+        out[t]=p[t]/mt if mt>0 else float('inf')
+    if len(rep['physical'])>1:
+        # la parte que no es física usa su multiplicador; la física pasa por armadura (abajo); el caos quita ES doble
+        m_nf=sum(w*m[d_] for d_,w in rep['physical'].items() if d_!='physical'); wf=rep['physical']['physical']
+        fc=rep['physical'].get('chaos',0)*m['chaos']
+        pool_f=p['physical']
+    else:
+        m_nf=0; wf=1.0; fc=0; pool_f=p['physical']
+    def _solve(pool):
+        X=pool/max(1e-9,(m['physical']*wf+m_nf))
+        for _ in range(60):
+            dr=min(0.9,A/(A+10*X*wf)) if A>0 and wf>0 else 0
+            mt=m['physical']*wf*(1-dr)+m_nf
+            X2=pool/mt
+            if abs(X2-X)<0.5: return X2,mt
+            X=X2
+        return X,mt
+    X,mt=_solve(pool_f)
+    if fc and chaos_es and ES:
+        w=1+fc/mt   # el ES se gasta más rápido por la parte de caos
+        X,mt=_solve(pool_f-ES+ES/w)
+    out['physical']=X
+    return out
     X=p['physical']/m['physical']
     for _ in range(60):   # resolver X·(1−DR(X))·m = pool
         dr=min(0.9,A/(A+10*X)) if A>0 else 0
