@@ -435,3 +435,4 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - mp/ehp.py: simulación golpe a golpe (caos primero contra ES ×2; Guard → ES → Ward → maná/vida; fracción del último golpe), evasión ajustada a PoB, bloqueo, deflect aproximado.
 - Evasión ±1 punto en 216/223. Tu build (version_dedalo): 17.307 vs PoB 17.327.
 - Pendientes: deflect (curva propia + mods), bloqueo 25%, golpes «enteros» de PoB (49, 29…), mi daño por golpe vs TakenHit de PoB.
+- EHP v3: daño por golpe con «taken as» y armadura de PoE2 (TakenHit ±2% en 187–206/223 según tipo), deflect ajustado (±1 en 200/223). TotalEHP ±10% en 192/223.

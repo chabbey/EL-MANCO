@@ -390,3 +390,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Golpe máximo ~80% (Guard de charm) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · EHP v1 (145/223 golpes) y golpe máximo ~86% · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · EHP v2: TotalEHP ±10% en 192/223 · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · EHP v3 (daño por golpe, deflect) · motor_propio/ESTADO.md

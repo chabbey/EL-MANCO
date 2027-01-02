@@ -51,14 +51,22 @@ def multiplicadores(b,O=None,R=None):
     m['physical']=1-min(90,S['base_physical_damage_reduction_%']+S['physical_damage_reduction_%'])/100
     return m
 
-def golpe_maximo(b,O=None,R=None):
-    """Golpe máximo recibido por tipo: pool / multiplicador; el físico pasa antes por la armadura (DR = A/(A+10·daño), tope 90%)."""
-    if O is None: O,R=calcular(b)
-    pp=pools(b,O,R); p={t:v+pp['extra_golpe'] for t,v in pp['pool'].items()}; m=multiplicadores(b,O,R); A=O.get('Armour',0)
-    em=dano_enemigo_mult(b,O,R)
-    m={t:v*em for t,v in m.items()}   # maldiciones que reducen el daño del enemigo (Enfeeble)
-    # «X% of <tipo> damage taken as <otro>»: el golpe se reparte entre tipos y cada parte usa su multiplicador
-    S=R.st; ELE=('fire','cold','lightning')
+def armadura_aplicada(b,O,R):
+    """Armadura con la que defiendes: «defend with X% of Armour while not on Low ES» (si tienes ES) y charms de armadura doble.
+    [observado: eviscerate 10921×1.2=13105; lich/ref 1140×2]"""
+    S=R.st; A=O.get('Armour',0); f=1.0
+    if O.get('EnergyShield',0)>0 and S['defend_with_%_of_armour_while_not_on_low_energy_shield']: f=max(f,S['defend_with_%_of_armour_while_not_on_low_energy_shield']/100)
+    if S['charm_defend_with_double_armour_during_effect']: f*=2
+    return A*f
+
+def dr_armadura(A,dano):
+    """PoE2 (PoB): DR = A/(A+10·daño), redondeada al %, tope 90% [t87: 1227/(1227+1130) = 52%]"""
+    if A<=0 or dano<=0: return 0.0
+    return min(90,round(100*A/(A+10*dano)))/100
+
+def reparto(S):
+    """«X% of <tipo> damage taken as <otro>»: rep[origen][destino] = fracción."""
+    ELE=('fire','cold','lightning')
     rep={t:{t:1.0} for t in ('physical','fire','cold','lightning','chaos')}
     def mover(o,dst,pc):
         if pc<=0: return
@@ -68,6 +76,16 @@ def golpe_maximo(b,O=None,R=None):
         for dst in ('fire','cold','lightning','chaos'):
             if dst!=o: mover(o,dst,S['%s_hit_and_dot_damage_%%_taken_as_%s'%(o,dst)])
     mover('physical',{e:1/3 for e in ELE},S['physical_damage_from_hits_%_taken_as_random_element'])
+    return rep
+
+def golpe_maximo(b,O=None,R=None):
+    """Golpe máximo recibido por tipo: pool / multiplicador; el físico pasa antes por la armadura (DR = A/(A+10·daño), tope 90%)."""
+    if O is None: O,R=calcular(b)
+    pp=pools(b,O,R); p={t:v+pp['extra_golpe'] for t,v in pp['pool'].items()}; m=multiplicadores(b,O,R); A=O.get('Armour',0)
+    em=dano_enemigo_mult(b,O,R)
+    m={t:v*em for t,v in m.items()}   # maldiciones que reducen el daño del enemigo (Enfeeble)
+    # «X% of <tipo> damage taken as <otro>»: el golpe se reparte entre tipos y cada parte usa su multiplicador
+    S=R.st; rep=reparto(S)
     ES=O['EnergyShield']; chaos_es=0 if S['chaos_damage_does_not_bypass_energy_shield'] else 1
     out={}
     for t in ('fire','cold','lightning','chaos'):

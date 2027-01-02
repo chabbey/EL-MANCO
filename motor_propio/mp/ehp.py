@@ -63,17 +63,25 @@ def golpes(rec,D,byp=0.0,eternal=False,mom=0.0,dif=0.0,chaos_es=True,max_golpes=
         n+=1
     return float(n)
 
+def dr_fisica(b,S,A,dano):
+    """armadura + reducción física plana"""
+    plana=min(90,S['base_physical_damage_reduction_%']+S['physical_damage_reduction_%'])
+    return min(0.9, defensa.dr_armadura(A,dano)+plana/100)
+
 def ehp(b,O=None,R=None,D=None):
     if O is None: O,R=calcular(b)
     S=R.st; pp=defensa.pools(b,O,R)
     E=dano_enemigo(b)
     if D is None:
         m=defensa.multiplicadores(b,O,R); em=defensa.dano_enemigo_mult(b,O,R)
-        A=O.get('Armour',0)
+        A=defensa.armadura_aplicada(b,O,R)
+        rep=defensa.reparto(S)
+        entr={t:0.0 for t in TIPOS}   # daño que entra por tipo después de «taken as»
+        for o in TIPOS:
+            for d_,w in rep[o].items(): entr[d_]+=E[o]*w
         D={}
         for t in TIPOS:
-            x=E[t]*m[t]*em
-            if t=='physical' and A>0: x*=1-min(0.9,A/(A+10*E[t]))
+            x=entr[t]*(1-dr_fisica(b,S,A,entr[t]) if t=='physical' else m[t])*em
             D[t]=x
     gs=[int(mm.group(1)) for s_,it in b.items.items() if s_.startswith('Charm') and int(s_.split()[1])<=O.get('CharmSlots',0) for l in it.lines for mm in [re.search(r'grants (\d+) Guard',resolver(l)[0])] if mm]
     rec=dict(guard=max(gs) if gs else 0, ward=O.get('Ward',0) if b.config.get('_ehp_ward')!='no' else 0, es=O['EnergyShield'], mana=O['Mana'], life=pp['life_unreserved'])
@@ -93,13 +101,19 @@ def prob_evadir(rating,prec=2114):
     hit=0.99865577*prec/(prec+(0.34061964*rating)**0.95082773)
     return min(0.95,max(0.0,1-hit))
 
+def prob_deflect(rating):
+    """Ajuste a PoB (nivel 82): deflect = 1 − exp(−(R/12397)^0.976), redondeado al %; ±2 puntos en 14 puntos medidos
+    (2041→16, 7917→47, 20252→80). [Calculado, pendiente de confirmar en el juego]"""
+    if rating<=0: return 0.0
+    return round(100*(1-math.exp(-(rating/12396.85)**0.975998)))/100
+
 def total(b,O=None,R=None,D=None):
     """TotalEHP como PoB: golpes con daño reducido por deflect, ÷ (1 − bloqueo), ÷ (1 − evasión) × daño entrante."""
     if O is None: O,R=calcular(b)
     S=R.st; r=ehp(b,O,R,D)
     ev=math.floor(prob_evadir(O.get('Evasion',0))*100)/100
     drat=O.get('Evasion',0)*S['base_deflection_rating_%_of_evasion_rating']/100+S['base_deflection_rating']
-    dc=math.floor(prob_evadir(drat)*100)/100   # [aproximado: el deflect de PoB no sigue bien esta curva, pendiente]
+    dc=prob_deflect(drat)
     de=0.40+S['deflection_damage_prevented_+%']/100 if 'deflection_damage_prevented_+%' in S else 0.40
     blk=O.get('BlockChance',0)/100
     Dd={t:x*(1-dc*de) for t,x in r['dano_por_golpe'].items()}

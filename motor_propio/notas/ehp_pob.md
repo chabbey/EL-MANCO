@@ -17,3 +17,9 @@
 - TotalNumberOfHits = NumberOfMitigatedDamagingHits / (1 − evasión) exacto. Bloqueo: ÷ (1 − bloqueo) (20% → 1.25 exacto; 25% varía 1.28–1.33, pendiente). Deflect: reduce el daño un 40% en la fracción desviada (aprox., pendiente).
 - Evasión: ajuste a PoB 1 − 0.9987·A/(A + (0.3406·E)^0.9508), A = 2114 (nivel 82). La fórmula publicada 1 − 1.25A/(A+0.3E) no cuadra con PoB 1.0.1. El deflect no sigue esta curva (otros mods): pendiente.
 - Resultado: TotalEHP ±2% en 99/223, ±10% en 192/223; EvadeChance ±1 en 216/223. version_dedalo 17.307 vs PoB 17.327.
+
+## Avance 3 (2027-01-02)
+- Daño por golpe: se aplica el reparto «taken as» antes de resistencias (fuego recibe lo convertido de físico/frío/rayo). Armadura: DR = A/(A+10·daño físico que entra), redondeada al %, + reducción plana, tope 90%. Armadura aplicada: «defend with X% while not on Low ES» (con ES) y charm de armadura doble (eviscerate ×1.2, lich/ref ×2).
+- TakenHit por tipo ±2%: físico 206, caos 204, rayo 193, fuego 188, frío 187 de 223. Golpes con mi daño: 138/223.
+- Deflect: ajuste 1 − exp(−(R/12397)^0.976) redondeado; ±1 punto en 200/223.
+- TotalEHP ±10% 192/223. Errores restantes: la evasión alta se desvía 1 punto (ice/monk: 69 vs 68) y eso pesa ×1/(1−ev); bloqueo 25%.
