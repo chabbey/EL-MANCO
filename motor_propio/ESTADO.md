@@ -411,3 +411,11 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - «Life loss over 4 seconds» y el Guard de charm (charm_gain_X_guard_for_duration) cuentan solo en el golpe máximo, no en el pool (como PoB).
 - Pool físico 175/223 y de caos 172/223 dentro de ±2%; golpe máximo físico 75, fuego 79, frío 71, rayo 78, caos 132 de 223.
 - ES de ruta1: increased idéntico a PoB (445%); la diferencia (1.5%) está en la vida convertida/ganada como ES.
+
+## 2027-01-02 (19) · Defensa v4: ES 97.8%, Evasión 95.1%, pools 204/223
+- «increased X from Equipped <pieza>» (Beastial Skin cuerpo, casco, guantes/botas, focus, escudo): PoB lo suma al increased global solo para esa pieza, no como local (trapik: cuerpo 2831 × (1+3.22+1.00)). Spectral Ward usa la evasión local del cuerpo (2831/12=235).
+- Conversión y «gain as» de vida a ES sobre la vida BASE, antes de increased (ruta1: 1917 × 12% = 230) [observado en PoB; Sin confirmar en juego].
+- «Evasion if not hit recently» cuenta por defecto; Wind Dancer 10% more por stage (máx 3), 0 si la config dice «hit recently».
+- Objetos mágicos: la base se saca del nombre con prefijo/sufijo (la base más larga contenida).
+- Low Life: PoB limita la vida recuperable del pool al 35% si cuentas como Low Life (opción _lowlife_pool='pob'; en el juego no baja tu vida).
+- Resultados (±2%, 223 builds): ES 218, Evasión 212, pool físico 204, pool caos 199; golpe máximo físico 78, fuego 102, frío 91, rayo 99, caos 160. Daño sin cambios (47/63; Ignite 21/33).

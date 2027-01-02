@@ -27,10 +27,17 @@ class Res:
     def __init__(s): s.st=collections.Counter(); s.no=[]; s.src=collections.defaultdict(list); s.afinidades=[]
     def add(s,d,src):
         for k,v in d.items(): s.st[k]+=v; s.src[k].append((src,v))
+_BASE_CACHE={}
 def base_de(nombre):
+    if nombre in _BASE_CACHE: return _BASE_CACHE[nombre]
+    r=None; mejor=''
     for k,v in datos.bases().items():
-        if v.get('name')==nombre and v.get('release_state')!='unreleased': return v
-    return None
+        if v.get('release_state')=='unreleased': continue
+        n=v.get('name') or ''
+        if n==nombre: r=v; break
+        # objetos mágicos: el nombre lleva prefijo/sufijo («Aqua Trapper Hood of the Polar Bear») → la base más larga contenida
+        if n and len(n)>len(mejor) and re.search(r'(^|\s)'+re.escape(n)+r'($|\s)',nombre): mejor=n; r=v
+    _BASE_CACHE[nombre]=r; return r
 CHARM=json.load(open('/home/claude/mp/datos/charms.json'))['buff']
 AFI=json.load(open('/home/claude/mp/datos/afinidades_poe2db_2027-01-02.json'))['afinidades']
 AFI={a['nombre']:a for a in AFI}
@@ -231,9 +238,22 @@ def calcular(b):
         if not s.startswith('Weapon'): return True
         from .build import set_de_slot
         return set_de_slot(s)==b.set_armas
+    EXT={}
     for s,it in b.items.items():
         if not activo(s): continue
-        d,_=item_stats(it,R,extra=EXTRA.get(s)); dfs[s]=d
+        ex=dict(EXTRA.get(s,{}))
+        if s in('Gloves','Boots'):
+            ex['energy_shield']=ex.get('energy_shield',0)+S0['energy_shield_from_gloves_and_boots_+%']
+            ex['armour']=ex.get('armour',0)+S0['armour_from_gloves_and_boots_+%']
+        if s in('Helmet','Gloves'): ex['armour']=ex.get('armour',0)+S0['armour_from_helmet_and_gloves_+%']
+        if s in('Helmet','Boots'): ex['evasion']=ex.get('evasion',0)+S0['evasion_rating_from_helmet_and_boots_+%']
+        if s.startswith('Weapon'):
+            cls=(base_de(it.base) or {}).get('item_class')
+            if cls=='Focus': ex['energy_shield']=ex.get('energy_shield',0)+S0['energy_shield_from_focus_+%']
+            if cls in('Shield','Buckler'):
+                for k in ('energy_shield','evasion','armour'): ex[k]=ex.get(k,0)+S0['shield_armour_evasion_energy_shield_+%']
+                ex['evasion']=ex.get('evasion',0)+S0['shield_evasion_rating_+%']
+        d,_=item_stats(it,R); dfs[s]=d; EXT[s]=ex   # «increased X from Equipped <slot>»: PoB lo suma al increased global solo para esa pieza (trapik: cuerpo 2831×(1+3.22+1.00))
     P=datos.pasivos()['passives']
     for n,it in b.joyas.items():
         if not zocalo_activo(b,n): continue  # una joya solo cuenta si su zócalo está asignado (o es un zócalo especial dado por un objeto)
@@ -279,7 +299,8 @@ def calcular(b):
     lvl=b.nivel
     strlife=1 if S['keystone_giants_blood'] else 2
     bodyes=dfs.get('Body Armour',{}).get('energy_shield',0)*S['gain_%_life_from_body_es']/100
-    life0=round((C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life']+bodyes)*(1+S['maximum_life_+%']/100))
+    life_flat=C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life']+bodyes
+    life0=round(life_flat*(1+S['maximum_life_+%']/100))
     conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
     O['Life']=round(life0*(1-conv/100))
     manabase=C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana']
@@ -291,14 +312,20 @@ def calcular(b):
     es_base=es_items+S['base_maximum_energy_shield']
     if S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating']: es_base+=math.floor(body.get('evasion',0)/S['maximum_energy_shield_+1_per_x_body_armour_evasion_rating'])
     if S['ascendancy_beidats_hand_energy_shield_+_per_X_maximum_life']: es_base+=math.floor(O['Life']/S['ascendancy_beidats_hand_energy_shield_+_per_X_maximum_life'])
-    es_base+=life0*conv/100+O['Life']*S['maximum_life_%_to_gain_as_maximum_energy_shield']/100
-    O['EnergyShield']=round(es_base*(1+(S['maximum_energy_shield_+%']+g+S['maximum_life_mana_and_energy_shield_+%'])/100))
+    # PoB: la conversión y el «gain as» de vida a ES se calculan sobre la vida BASE (antes de increased): ruta1 1917×(5%+7%)=230 [observado en PoB; Sin confirmar en juego]
+    es_base+=life_flat*(conv+S['maximum_life_%_to_gain_as_maximum_energy_shield'])/100
+    def _ext(k): return sum(dfs[s_].get(k,0)*EXT.get(s_,{}).get(k,0) for s_ in dfs)/100
+    O['EnergyShield']=round(es_base*(1+(S['maximum_energy_shield_+%']+g+S['maximum_life_mana_and_energy_shield_+%'])/100)+_ext('energy_shield'))
     ev_items=sum(d.get('evasion',0) for d in dfs.values())
     ev_base=ev_items+S['base_evasion_rating']+float(b.config.get('_ev_base',7))+S['evasion_rating_+_per_1_helmet_energy_shield']*dfs.get('Helmet',{}).get('energy_shield',0)
     ev_inc=S['evasion_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%']+S['evasion_+%_per_10_intelligence']*(O['Int']//10)
-    O['Evasion']=round(ev_base*(1+ev_inc/100))
+    if b.config.get('conditionBeenHitRecently')!='true': ev_inc+=S['evasion_rating_+%_if_have_not_been_hit_recently']   # PoB: «not hit recently» por defecto
+    ev_more=1.0
+    if b.config.get('_skills','si')=='si' and b.config.get('conditionBeenHitRecently')!='true' and any(g['on'] and any(x['on'] and x.get('skill')=='WindDancerPlayer' for x in g['gemas']) for g in b.gemas):
+        ev_more*=1+0.10*min(3,float(b.config.get('windDancerStacks',3)))   # Wind Dancer: 10% more Evasion por stage, máx 3 (skills.json); pierde los stages al recibir un golpe → 0 si «hit recently»
+    O['Evasion']=round((ev_base*(1+ev_inc/100)+_ext('evasion'))*ev_more)
     ar_items=sum(d.get('armour',0) for d in dfs.values())
-    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100))
+    O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100)+_ext('armour'))
     O['Ward']=round((sum(d.get('ward',0) for d in dfs.values())+S['base_maximum_ward']+S['maximum_ward'])*(1+(S['maximum_ward_+%']+S['ward_+%'])/100))
     sp=S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values())
     # ranuras de charm: cinturón + «+N Charm Slot» (objetos y árbol); vacías = total − charms equipados (PoB CharmLimit)

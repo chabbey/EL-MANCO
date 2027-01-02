@@ -10,6 +10,10 @@ def pools(b,O=None,R=None):
     S=R.st
     life=O['Life']; pct=dano.vida_reservada_pct(b,S)
     life_res=round(life*pct/100); L=life-life_res
+    # PoB: si cuentas como Low Life (you_count_as_low_life o config), la vida recuperable del pool es solo el umbral de Low Life (35%).
+    # En el juego «count as Low Life» no baja tu vida; es un supuesto de PoB → opción _lowlife_pool='pob' [observado: limbo 1334→466.9]
+    if b.config.get('_lowlife_pool')=='pob' and (S['you_count_as_low_life'] or b.config.get('conditionLowLife')=='true'):
+        L=min(L,life*0.35)
     ES=O['EnergyShield']; M=O['Mana']; W=O.get('Ward',0)
     mom=min(100,S['base_damage_removed_from_mana_before_life_%']+S['damage_removed_from_mana_before_life_%'])/100
     if S['keystone_mana_shield']: mom=1.0   # Mind Over Matter (keywords.json): todo el daño va al maná antes que a la vida
