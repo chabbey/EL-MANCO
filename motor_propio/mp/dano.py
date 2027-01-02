@@ -262,6 +262,13 @@ def hechizo(b,grupo,cond=None):
     base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
     tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    if cond.get('transformado',getattr(b,'config',{}).get('_shapeshift')=='pob'):
+        for t in TIPOS: gain[t]+=S['non_skill_base_all_damage_%%_to_gain_as_%s_while_shapeshifted'%t]
+    # Pyromantic Pact (datos del juego): 4% como fuego extra por cada 100 de maná actual; doble con High Mana
+    if 'Spell' in tipos and 'Channel' not in tipos:
+        for i,g2 in enumerate(b.gemas):
+            if i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Pyromantic Pact' for x in g2['gemas']):
+                gain['fire']+=4*int(O['Mana']//100)*(2 if cond.get('mana_alto') else 1)
     final={t:[base[t][i]+tot[i]*gain[t]/100 for i in (0,1)] for t in TIPOS}
     gen=S['damage_+%']+S['spell_damage_+%']
     inc={t:gen+S['%s_damage_+%%'%t]+(S['elemental_damage_+%'] if t in ELEM else 0) for t in TIPOS}
