@@ -112,3 +112,5 @@ ChaosResistTotal       184/221 =  83.3%
 - Multiplicador de crítico 2.35: EXACTO (100% base + 35).
 - Probabilidad de crítico: 10.5% (media de las dos armas 5% y 16%) vs PoB 10.53%: PoB no redondea el «+11.06%» del arma; el juego muestra enteros. Diferencia anotada.
 - Velocidad (PoB 20.93) depende del modelo de golpes encadenados de Eviscerate: pendiente.
+- 12:15 Velocidad (caja negra, muda, Sword Slash del set 2 como skill principal, demás skills apagadas): 2.92175 golpes/s con doble empuñadura; solo Dark Blade 2.2475; sin árbol 2.356; sin jewels 2.714. Charge Regulation +12.3% y War Banner +16% de velocidad. Base del arma 1.449 (690 ms). Mis «increased» suman 39% (+5% condicional) → con una sola arma faltan ~11% sin localizar; la doble empuñadura aporta ×1.30 (a investigar: ¿«more» por doble empuñadura o media de dos armas?).
+- Eviscerate: PoB Speed 20.93, TotalNumberOfHits 10.33, AverageBurstHits 40 → modelo de golpes encadenados propio pendiente.
