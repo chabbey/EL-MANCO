@@ -28,7 +28,7 @@ def parse_item(slot,txt):
         elif l=='Corrupted': it.corrupted=True
         elif l.startswith('Radius:'): it.radio=l.split(':',1)[1].strip()
         elif l.startswith(HDR) or l in(it.name,it.base) and imp is None: continue
-        elif imp is not None: body.append(l)
+        else: body.append(l)  # líneas del objeto (si no hay «Implicits:», todo lo que no es cabecera)
     it.implicits=imp or 0; it.lines=body
     return it
 def from_pob_xml(x):

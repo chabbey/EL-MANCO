@@ -326,6 +326,17 @@ def dps(b,grupo,cond=None,buffs=True):
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
     avg=sum(m.values())/len(m); spd=sum(v.values())/len(v)
     mult=1.0
+    # Probabilidad de impactar (ataques): hit = A·1.25·100 / (A + E·0.3), entre 5% y 100% (mobalytics/poe2wiki).
+    # A = base por nivel + 6 por Destreza (keywords.json) + planos, × increased. Base por nivel: PoB usa 6·(nivel−1) (294 a nivel 50); poe2db da 3/nivel [Sin confirmar].
+    S=R.st; O_=calcular(b)[0]
+    W_,_,_=resumen(b)
+    acc_loc=sum(w['L'].get('local_accuracy_rating',0) for w in W_.values())/max(1,len(W_))
+    A=(6*(b.nivel-1)+6*O_['Dex']+S['accuracy_rating']+S['base_accuracy_rating']+acc_loc)
+    inc_a=S['accuracy_rating_+%']+(S['bow_accuracy_rating_+%'] if 'Bow' in cond.get('_tipos',[]) else 0)
+    A*=1+inc_a/100
+    E=float(b.config.get('enemyEvasion',0) or 0)
+    hit=1.0 if (E<=0 or S['global_always_hit']) else max(0.05,min(1.0,A*1.25/(A+E*0.3)))
+    mult*=hit
     # Barrage (datos del juego): el ataque potenciado se repite N veces (+1 por carga de frenesí consumida) y las repeticiones hacen X% less; PoB lo cuenta siempre activo
     if 'Projectile' in cond.get('_tipos',[]):
         for g_ in b.gemas:
@@ -334,7 +345,7 @@ def dps(b,grupo,cond=None,buffs=True):
                 if x['on'] and x['nombre']=='Barrage':
                     st_,_=stats_gema('Barrage',x['nivel'],x['calidad'])
                     rep=st_.get('empower_barrage_base_number_of_barrage_repeats',0)+st_.get('empower_barrage_number_of_barrage_repeats_per_frenzy_charge',0)*int(float(b.config.get('_frenesi_barrage',0)))
-                    mult=1+rep*(1-st_.get('empower_barrage_damage_-%_final_with_repeated_projectiles',0)/100)
+                    mult*=1+rep*(1-st_.get('empower_barrage_damage_-%_final_with_repeated_projectiles',0)/100)
     return dict(medio=avg,velocidad=spd,dps=avg*spd*mult,buffs=us,manos=m,mult_dps=mult)
 
 CLOSE_COMBAT_EFECTO=0.6   # Close Combat «from distance»: fracción del máximo según distancia (supuesto del oráculo: 30→18)

@@ -252,3 +252,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Joyas: solo cuentan si su zócalo está asignado en el árbol, o si es un zócalo especial sin conexiones que da un objeto (Sinister Jewel Sockets, Zarokh's Gift) → tree_68 +48%→+0.0%, tree_88 +14%→−0.0% (eran árboles de progresión con joyas en zócalos sin asignar). Core sin pérdidas.
   · Arreglo: el foco vuelve a tener defensas locales (solo el carcaj tiene mods globales); había bajado Mana/ES al haberlo incluido.
   · comparar_dano: 61 medidas, 32 dentro de ±2%. Ice Shot: 20 de 22 exactas; quedan monk_nv50/65 (−40%).
+- 00:45 Lectura de objetos: los únicos sin línea «Implicits:» (p. ej. Slivertongue en monk_nv50) perdían todas sus líneas; ahora se leen. Core sin cambios.
+  · Probabilidad de impactar en ataques: hit = A·1.25·100/(A + E·0.3), entre 5% y 100% (fórmula publicada por mobalytics; poe2wiki). A = base por nivel + 6 por Destreza (keywords.json: «+6 to Accuracy Rating per 1 Dexterity») + planos, × increased (incl. bow accuracy). Base por nivel: PoB usa 294 a nivel 50 (= 6·(nivel−1)); poe2db dice 3 por nivel → [Sin confirmar]. Evasión del enemigo: config enemyEvasion (1175).
+  · monk_nv50 +39.9%→+1.9%, nv65 +31%→+2.1% (PoB: 73% de impacto). Arreglo: Barrage ahora multiplica (antes sobrescribía el multiplicador).
+  · comparar_dano: 61 medidas, 33 dentro de ±2%.
