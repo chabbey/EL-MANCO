@@ -112,6 +112,10 @@ def golpe(b,grupo_idx,cond=None):
         for x in g_['gemas']:
             if x['on'] and x['nombre']=='Freezing Mark':
                 gain['cold']+=(stats_gema('Freezing Mark',x['nivel'],x['calidad'])[0] or {}).get('freezing_mark_damage_buff_damage_%_to_gain_as_cold',0)
+    for x in [x for x in b.gemas[grupo_idx]['gemas'] if x['on']][1:]:   # gain de supports (Brutality: X% de todo el daño como físico extra)
+        for k_,v_ in (stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).items():
+            m_=re.match(r'non_skill_base_all_damage_%_to_gain_as_(\w+)$',k_)
+            if m_ and m_.group(1) in TIPOS: gain[m_.group(1)]+=v_
     g_main=[x['nombre'] for x in b.gemas[grupo_idx]['gemas'] if x['on']]
     if 'Embitter' in g_main:  # Embitter (datos del juego): todo el daño ganado como extra pasa a ser frío
         tot_g=sum(gain.values()); gain={t:0 for t in TIPOS}; gain['cold']=tot_g
@@ -131,7 +135,8 @@ def golpe(b,grupo_idx,cond=None):
             for i in (0,1): final[t][i]+=tot[i]*gain[t]/100
         out[s]=dict(nivel=lv,dm=dm,base=base,final=final,crit=w['crit']*(1+S['critical_strike_chance_+%']/100),mult_crit=1+(100+S['base_critical_strike_multiplier_+'])/100)
     return out,R
-ENEMIGO_DEF={'res':{'fire':50,'cold':50,'lightning':50,'chaos':0,'physical':0}}   # supuesto de jefe (igual que PoB por defecto); configurable
+ENEMIGO_DEF={'res':{'fire':50,'cold':50,'lightning':50,'chaos':0,'physical':0}}
+ENEMIGO_DEF_BASE=dict(ENEMIGO_DEF['res'])   # supuesto de jefe (igual que PoB por defecto); configurable
 def escalar(b,out,R,cond=None):
     cond=cond or {}; S=R.st
     rage=float(b.config.get('multiplierRage',0))
@@ -187,7 +192,7 @@ def escalar(b,out,R,cond=None):
     if not cond.get('_genericos'): gen,more,tmore=gen0,more0,{t:1.0 for t in TIPOS}  # Eviscerate tiene su propio modelo validado
     taken={t:0 for t in TIPOS}
     if S['keystone_withering_disintegration']: taken['chaos']+=5*wst*(1+S['withered_magnitude_+%']/100)   # Withered: 5% por stack (keywords.json)
-    resef={t:ENEMIGO_DEF['res'][t] for t in TIPOS}
+    resef={t:(res_enemigo(b,t)+(ENEMIGO_DEF['res'][t]-ENEMIGO_DEF_BASE[t]) if t!='physical' else 0) for t in TIPOS}
     if cond.get('_genericos'):
         # «Enemies take X% increased Damage for each Elemental Ailment type among your Ailments on them» (Yoke of Suffering; línea partida en dos)
         for it in b.items.values():
@@ -199,9 +204,9 @@ def escalar(b,out,R,cond=None):
                 for t in TIPOS: taken[t]+=float(C.get('_chill_magnitud',50))  # PoB usa 50 (máximo de Chill) [Sin confirmar]
         # penetración (no baja de 0) y maldiciones/exposición como en hechizos
         RED=enemigo_elemental(b,cond.get('_grupo',b.grupo_principal),S)
-        if not cond.get('_sin_sup'): resef['chaos']=ENEMIGO_DEF['res']['chaos']-RED.get('chaos',0)
+        if not cond.get('_sin_sup'): resef['chaos']=resef['chaos']-RED.get('chaos',0)
         for t in ELEM:
-            r_=ENEMIGO_DEF['res'][t]-RED.get(t,0)
+            r_=resef[t]-RED.get(t,0)
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
             resef[t]=max(0,r_-p_) if r_>0 else r_
     res={}
@@ -244,6 +249,16 @@ def stats_gema(nombre,nivel,calidad=0,calidad_stats=True):
 JEFE_CURSE_LESS=50   # keywords.json (juego): 50% less Curse effect on Unique monsters [Confirmado]
 JEFE_EXPO_LESS=50   # keywords.json: 50% less Exposure effect on Unique monsters [Confirmado]
 CURSE_INC={}
+def res_enemigo(b,t):
+    """Resistencia base del enemigo: config de PoB enemy<Tipo>Resist; si falta, 50 elemental contra jefe y 0 contra monstruo normal (enemyIsBoss None)."""
+    v=b.config.get('enemy%sResist'%t.capitalize())
+    if v not in (None,''): return float(v)
+    if t in ('fire','cold','lightning'): return 0.0 if b.config.get('enemyIsBoss')=='None' else 50.0
+    return 0.0
+def menos_rareza(b,tipo):
+    """keywords.json: 15% Magic, 30% Rare, 50% Unique menos efecto de maldición/exposición. Config de PoB enemyIsBoss: 'None' = normal."""
+    r=(b.config.get('enemyIsBoss') or 'Pinnacle')
+    return 0 if r=='None' else 50
 def buffs_activos(b,excluir=None):
     """Efectos de skills activas no principales: buffs propios y maldiciones al enemigo."""
     ef=collections.Counter(); enemigo=collections.Counter(); usados=[]
@@ -272,7 +287,7 @@ def buffs_activos(b,excluir=None):
             if not st: continue
             if 'AppliesCurse' in tipos and not blasf and x is not act[0]: continue
             if 'AppliesCurse' in tipos:
-                enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*(1+st.get('curse_effect_+%',0)/100+CURSE_INC.get('v',0)/100)*(1+bl_final/100)*(1-JEFE_CURSE_LESS/100)
+                enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*(1+st.get('curse_effect_+%',0)/100+CURSE_INC.get('v',0)/100)*(1+bl_final/100)*(1-menos_rareza(b,'curse')/100)
                 usados.append(x['nombre']); continue
             if x is not act[0]: continue
             if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
@@ -374,6 +389,7 @@ def dps_eviscerate(b,grupo,cond=None):
     if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
     for k,v in ef.items(): S[k]+=v
     frenzy=3+S['maximum_frenzy_charges_+']+S['max_frenzy_charges']   # 3 por defecto (poe2db) + mods
+    if b.config.get('overrideFrenzyCharges') not in (None,''): frenzy=min(frenzy,int(float(b.config['overrideFrenzyCharges'])))  # cargas fijadas en la config
     heighten=sum(x.get('chance_%_to_double_effect_of_removing_charges',0) for x in sup.values())
     N=frenzy*st['eviscerate_number_of_flickers_per_frenzy_charges_consumed']*(1+heighten/100)
     more=(1+st['skill_kill_zone_damage_+%_final_per_flicker']*(N-1)/2/100)
@@ -381,9 +397,10 @@ def dps_eviscerate(b,grupo,cond=None):
         more*=1+x.get('support_close_combat_attack_damage_+%_final_from_distance',0)*CLOSE_COMBAT_EFECTO/100
         if cond['low_life']: more*=1+x.get('support_executioner_damage_+%_final_while_on_low_life',0)/100
         more*=1+x.get('support_rageforged_enraged_damage_+%_final',0)/100
-    fis_more=1.0; vel_more=1.0
+    fis_more=1.0; vel_more=1.0; ele_more=1.0
     for n,x in sup.items():
         fis_more*=1+x.get('support_melee_physical_damage_+%_final',0)/100       # Heavy Swing: más daño físico
+        ele_more*=1+x.get('support_steel_infusion_elemental_damage_+%_final',0)/100   # Brutality: menos elemental
         vel_more*=1+x.get('support_melee_physical_damage_attack_speed_+%_final',0)/100   # Heavy Swing: menos velocidad
     more*=1+S['_attack_more']/100
     CURSE_INC['v']=S['curse_effect_+%']
@@ -396,10 +413,11 @@ def dps_eviscerate(b,grupo,cond=None):
         m=escalar(b,out,R,cond)
     finally:
         b.config['multiplierRage']=rage0; ENEMIGO_DEF['res'].update(viejo)
-    if fis_more!=1.0:
+    if fis_more!=1.0 or ele_more!=1.0:
         for s_,o_ in out.items():
             g_=o_['golpe']; tot=sum((v[0]+v[1])/2 for v in g_.values()); fis=(g_['physical'][0]+g_['physical'][1])/2
-            if tot: m[s_]*=(tot+fis*(fis_more-1))/tot
+            ele=sum((g_[t][0]+g_[t][1])/2 for t in ELEM)
+            if tot: m[s_]*=(tot+fis*(fis_more-1)+ele*(ele_more-1))/tot
     m={k:v*more for k,v in m.items()}
     rage=float(rage0 or 0)
     for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
@@ -531,7 +549,7 @@ def hechizo(b,grupo,cond=None):
     efm={}
     for t in TIPOS:
         r=ENEMIGO_DEF.get(t,0) if isinstance(ENEMIGO_DEF,dict) else 0
-        r=(50-RED_EN.get(t,0)) if t in ELEM else (float(b.config.get('enemyChaosResist',0) or 0)-RED_EN.get(t,0) if t=='chaos' else 0)
+        r=(res_enemigo(b,t)-RED_EN.get(t,0)) if t in ELEM+('chaos',) else 0
         rn=max(0,r-pen[t]) if r>0 else r  # la penetración no baja de 0
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
@@ -653,7 +671,7 @@ def enemigo_elemental(b,grupo,S):
             st=st or {}
             if 'AppliesCurse' in t:  # lanzada a mano, por Blasphemy o por una gema Meta (Demon Magus)
                 sup_ce=sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('curse_effect_+%',0) for y,ty in tip if not ty)
-                ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%']+sup_ce)/100)*(1-JEFE_CURSE_LESS/100)
+                ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%']+sup_ce)/100)*(1-menos_rareza(b,'curse')/100)
                 bl=[y for y,ty in tip if y['nombre']=='Blasphemy']
                 if bl:
                     stb,_=stats_gema('Blasphemy',nivel_gema(S,bl[0],stats_gema('Blasphemy',1)[1]),bl[0]['calidad'])
@@ -663,7 +681,7 @@ def enemigo_elemental(b,grupo,S):
                 rc['armadura']=st.get('base_skill_buff_total_armour_-_to_grant',0)*ef
                 maldic.append((x['nombre'],rc))
             if st.get('active_skill_all_elemental_exposure_magnitude'):
-                v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
+                v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-menos_rareza(b,'expo')/100))
                 for tt in ELEM: red[tt]=red[tt]+v
     # Límite de maldiciones por enemigo: 1 (keywords.json) + Whispers of Doom (keystone_hex_master) + adicionales.
     # Elección: la lista de config '_maldiciones' o, si no hay, las que más bajan resistencias (como elegiría el jugador).
