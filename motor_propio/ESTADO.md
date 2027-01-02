@@ -86,3 +86,22 @@ ChaosResistTotal       189/223 =  84.8% [(
 ```
 - Eldritch Battery: el ES convertido se suma a la BASE de maná y lo escalan los modificadores de maná (no los de ES). Maná 55% → 80%.
 - 11:15 Crimson Power (Blood Mage): vida + 100% del ES del pecho → Life 93%.
+## 2027-01-02 11:30 — módulo de gemas v0 (buffs persistentes: Purity, Charge Regulation)
+Medición CON skills (oráculo completo):
+```
+builds 223 fallos 2
+Str                    205/221 =  92.8% 
+Dex                    205/221 =  92.8% 
+Int                    186/221 =  84.2% 
+Life                   205/221 =  92.8% 
+Mana                   175/221 =  79.2% 
+EnergyShield           181/221 =  81.9% 
+Evasion                188/221 =  85.1% 
+Armour                 206/221 =  93.2% 
+Spirit                 192/221 =  86.9% 
+FireResistTotal        197/221 =  89.1% 
+ColdResistTotal        198/221 =  89.6% 
+LightningResistTotal   199/221 =  90.0% 
+ChaosResistTotal       184/221 =  83.3% 
+```
+- Ojo: Purity of Lightning del cinturón «Level 17» → el juego daría +38%; PoB aplica +22% (nivel 1 guardado en el XML). Uso el nivel del XML para comparar; discrepancia anotada.

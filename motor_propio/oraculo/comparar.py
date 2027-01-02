@@ -7,7 +7,7 @@ K=['Str','Dex','Int','Life','Mana','EnergyShield','Evasion','Armour','Spirit','F
 ok=collections.Counter(); tot=collections.Counter(); err=collections.defaultdict(list); fallos=0
 for f,o in OR.items():
     try:
-        b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read()); b.config['_phylactery']='pob'
+        b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read()); b.config['_phylactery']='pob'; b.config['_skills']=('no' if 'sin_skills' in sys.argv[1:2][0] else 'si') if len(sys.argv)>1 else 'no'
         O,_=calcular(b)
     except Exception as e:
         fallos+=1; continue

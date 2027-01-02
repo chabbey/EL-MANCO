@@ -167,6 +167,8 @@ def calcular(b):
         ef=P.get(str(n),{}).get('stats',{}).get('phylactery_jewel_socket_effect_+%',0) if (n in b.nodos and b.config.get('_phylactery','juego')=='juego') else 0
         item_stats(it,R,efecto=ef)
     arbol_stats(b,R)
+    if b.config.get('_skills','si')=='si':
+        from . import gemas; gemas.buffs(b,R)
     # afinidades: cada objeto equipado con un mod del tag cuenta una vez
     eq=[it for s,it in b.items.items() if activo(s)]
     for a in R.afinidades:
@@ -209,6 +211,9 @@ def calcular(b):
     O['Spirit']=round(sp*(1+S['spirit_+%']/100)*(0.5 if S['keystone_lord_of_the_wilds'] else 1))
     if S['keystone_darkness']: O['Spirit']=0
     # keystones de conversión
+    mm=1+S['_defensas_more_%']/100
+    if mm!=1:
+        for k in ('EnergyShield','Evasion','Armour'): O[k]=round(O[k]*mm)
     if S['keystone_eldritch_battery']:
         O['Mana']=round((manabase+es_base)*(1+S['maximum_mana_+%']/100)); O['EnergyShield']=0
     if S['keystone_iron_reflexes']: O['Armour']+=O['Evasion']; O['Evasion']=0
