@@ -150,3 +150,6 @@ Reglas:
 3. Se dice qué parte NO es segura (textos escritos a mano, supuestos de calidad, precios de anuncio, piezas futuras).
 4. Se prefiere compra instantánea; lo que sea «en persona» se marca, porque a menudo no contestan.
 5. No se recomienda nada sin esta tabla. Si falta un dato, se dice «no lo sé» y qué haría falta para saberlo.
+
+## Benchmark del usuario: RARITY (02/01/2027 05:18)
+Guantes, anillos y casco tienen que llevar «increased Rarity of Items found» (prefijo o sufijo). Va en todas las búsquedas y planes de esas piezas, junto con los obligatorios (spirit, resistencias, atributos, EHP).

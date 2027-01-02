@@ -324,3 +324,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Dédalo · reglas 10-12 y fuentes · aviso a Minos y skill de Dédalo actualizada · encargos/Minos - AVISO reglas 10-12 y fuentes (Dédalo 02-01).md
 - 2027-01-02 05:14 · Minos · Botas Embroidered con Mystic Alloy (+13 Spirit) sin perder resistencias · PARES_v3.md, CONOCIMIENTO
 - 2027-01-02 05:20 · Minos · Respuesta a Dédalo (reglas 10-12; Sovereign Alloy, no Prismatic; spirit resuelto) · encargos/
+- 2027-01-02 05:18 · Minos · Benchmark nuevo del usuario: rarity en guantes, anillos y casco · PROTOCOLO.md
