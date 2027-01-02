@@ -354,3 +354,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · Ice Shot: 22 builds de −40/−80% a −2/−12% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · Ballistics como PoB (opción); 9 Ice Shot exactas; 22 de 61 dentro de ±2% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · Feathered Fletching + Ballistics: 17 Ice Shot exactas; 29 de 61 dentro de ±2% · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · Hit and Run, joyas solo en zócalos activos; 32 de 61 dentro de ±2% · motor_propio/ESTADO.md

@@ -248,3 +248,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · 17 Ice Shot dentro de ±0.4% (mazz +0.1, trapik −0.1, limbo +0.1, limbo_cadiro −0.1, ResurrectEndlessFlame +0.4, tolomea/giudecca/antenora/caina/gr_ice/rl_ice ±0.0).
   · comparar_dano: 61 medidas, 29 dentro de ±2% (antes 22).
   · Quedan Ice Shot: hitandrun −29% (velocidad), tree_68 +48%, tree_88 +14%, nv50/65 −40%.
+- 00:20 (03/01) Hit and Run: more de velocidad de skill de supports (support_mobile_assault_skill_speed_+%_final 40%) → hitandrun +0.0%.
+  · Joyas: solo cuentan si su zócalo está asignado en el árbol, o si es un zócalo especial sin conexiones que da un objeto (Sinister Jewel Sockets, Zarokh's Gift) → tree_68 +48%→+0.0%, tree_88 +14%→−0.0% (eran árboles de progresión con joyas en zócalos sin asignar). Core sin pérdidas.
+  · Arreglo: el foco vuelve a tener defensas locales (solo el carcaj tiene mods globales); había bajado Mana/ES al haberlo incluido.
+  · comparar_dano: 61 medidas, 32 dentro de ±2%. Ice Shot: 20 de 22 exactas; quedan monk_nv50/65 (−40%).

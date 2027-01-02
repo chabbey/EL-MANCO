@@ -36,19 +36,22 @@ def resumen(b):
 DUAL_EVISC=40  # Eviscerate con dos armas: factor del oráculo (PoB); SIN confirmar
 DUAL_MORE=30   # 'dual_wield_inherent_attack_speed_+%_final': valor deducido del oráculo (PoB); sin confirmar en datos del juego
 def velocidad(b,W,R,cond=None):
-    S=R.st; cond=cond or {}
+    S=R.st; cond=cond or {}; spd_more=[1.0]
     inc=S['attack_speed_+%']+S['skill_speed_+%']
     if cond.get('frenzy_consumida',True): inc+=S['skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds']
     if cond.get('_genericos'):
         if not cond.get('low_mana'): inc+=S['attack_speed_+%_while_not_on_low_mana']
         if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
         for x in [x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']][1:]:
-            inc+=(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('attack_speed_+%',0)
+            st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
+            inc+=st_.get('attack_speed_+%',0)
+            for k_,v_ in st_.items():
+                if k_.startswith('support') and (k_.endswith('skill_speed_+%_final') or k_.endswith('attack_speed_+%_final')): spd_more[0]*=1+v_/100
     dual=len(W)==2 and all(w['clase'] not in('Shield','Buckler','Focus','Quiver') for w in W.values())
     out={}
     for s,w in W.items():
         asm=(datos.skills().get(cond.get('_sk',''),{}).get('static') or {}).get('attack_speed_multiplier',0) if cond.get('_genericos') else 0
-        out[s]=w['aps']*(1+asm/100)*(1+inc/100)*(1+(DUAL_MORE+S['attack_speed_while_dual_wielding_+%']*0)/100 if dual else 1)
+        out[s]=spd_more[0]*w['aps']*(1+asm/100)*(1+inc/100)*(1+(DUAL_MORE+S['attack_speed_while_dual_wielding_+%']*0)/100 if dual else 1)
     return out,inc,dual
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
 def nivel_skill(b,grupo_idx,R):

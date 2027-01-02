@@ -59,7 +59,7 @@ def item_stats(it,R,efecto=0,extra=None):
                 r=tr().linea(l,local=False)
                 if r: R.add(r[0],'charm '+bn[0])
     loc=es_local(it.slot)
-    if loc and (base_de(it.base) or {}).get('item_class') in ('Quiver','Focus'): loc=False  # carcaj/foco: sus mods son globales
+    if loc and (base_de(it.base) or {}).get('item_class') == 'Quiver': loc=False  # carcaj: sus mods son globales
     L=collections.Counter()
     pre,suf,resm=magnitudes(it)
     for idx,l in enumerate(it.lines):
@@ -176,6 +176,7 @@ def calcular(b):
         d,_=item_stats(it,R,extra=EXTRA.get(s)); dfs[s]=d
     P=datos.pasivos()['passives']
     for n,it in b.joyas.items():
+        if not zocalo_activo(b,n): continue  # una joya solo cuenta si su zócalo está asignado (o es un zócalo especial dado por un objeto)
         ef=P.get(str(n),{}).get('stats',{}).get('phylactery_jewel_socket_effect_+%',0) if (n in b.nodos and b.config.get('_phylactery','juego')=='juego') else 0
         item_stats(it,R,efecto=ef)
     joyas_radio(b,R)
@@ -301,3 +302,9 @@ def joyas_radio(b,R):
             if not tr_: R.no.append(('radio',it.name,l)); continue
             # cada nodo del radio recibe el bono aumentado por «Effect of … in Radius», redondeado hacia abajo (PoB: 9×1.23→11, 1×1.23→1)
             R.add({st:math.floor(v*(1+ef[m.group(1)]/100))*cnt for st,v in tr_[0].items()},'radio %s'%it.name)
+
+def zocalo_activo(b,n):
+    """Zócalo asignado en el árbol, o zócalo especial sin conexiones (Sinister Jewel Sockets, Zarokh's Gift…) que da un objeto único."""
+    if n in b.nodos: return True
+    t=datos.arbol_ggg()['nodes'].get(str(n),{})
+    return bool(t) and not t.get('in') and not t.get('out')
