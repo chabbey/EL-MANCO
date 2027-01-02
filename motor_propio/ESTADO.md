@@ -118,3 +118,9 @@ ChaosResistTotal       184/221 =  83.3%
   - Fallaban: (1) implícito «8% increased Attack Speed» de guantes se trataba como local de arma → en armaduras solo las defensas son locales; (2) catalizadores (Reaver +40% en mods de ataque del anillo: 9→12%). Tabla de catalizadores de poe2db. También sube maná 82% y caos 86%.
   - Condición «consumiste una Frenzy Charge en los últimos 8 s»: PoB la da por activa (Megalomaniac The Frenzied Bear +5% velocidad de skill).
   - Doble empuñadura: ×1.30 more (stat del juego 'dual_wield_inherent_attack_speed_+%_final'; valor 30 deducido del oráculo, sin fuente primaria todavía).
+- 13:00 Daño base del golpe (Sword Slash, muda, mano principal) EXACTO contra PoB: fuego 163.0–344.7 y caos 2207.8–4669.7 antes de increased/more.
+  - Nivel de la skill 31 = gema 20 + 10 (+Melee) + 1 (+Strike) → damage_multiplier 533% (datos del juego por nivel).
+  - Daño añadido global a ataques con catalizador (anillos Reaver 40%).
+  - Conversión «Chaos Incarnate» (keywords.json del juego: 100% del daño de ataque a caos).
+  - «Gain as extra»: Heart of the Well + árbol + Unholy Might (keywords.json: 30% del daño como caos extra), calculados sobre el total antes de convertir.
+  - Pendiente: increased por tipo (PoB usa 249% genérico + 268% caos), Rage (×1.30 more), efectividad contra el enemigo (caos ×1.8, fuego ×0.5) y crítico.

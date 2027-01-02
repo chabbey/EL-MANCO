@@ -35,3 +35,39 @@ def velocidad(b,W,R,cond=None):
     for s,w in W.items():
         out[s]=w['aps']*(1+inc/100)*(1+(DUAL_MORE+S['attack_speed_while_dual_wielding_+%']*0)/100 if dual else 1)
     return out,inc,dual
+KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
+def nivel_skill(b,grupo_idx,R):
+    from . import gemas
+    g=b.gemas[grupo_idx]; main=[x for x in g['gemas'] if x['on']][0]
+    sk=gemas.indice()[main['nombre']][0]; tipos=datos.skills()[sk]['active_skill']['types']
+    S=R.st; lv=main['nivel']+S['all_skill_gem_level_+']
+    if 'Melee' in tipos: lv+=S['melee_skill_gem_level_+']
+    if 'Strike' in tipos: lv+=S['strike_skill_gem_level_+']
+    if 'Attack' in tipos: lv+=S['attack_skill_gem_level_+']
+    return sk,int(lv),tipos
+def golpe(b,grupo_idx,cond=None):
+    cond=cond or {}
+    W,O,R=resumen(b); S=R.st
+    sk,lv,tipos=nivel_skill(b,grupo_idx,R)
+    ss=datos.skills()[sk]['stat_sets'][0]['per_level']
+    dm=(ss.get(str(lv)) or ss[max(ss,key=int)]).get('damage_multiplier',100)/100
+    conv=None
+    for it in b.items.values():
+        for l in it.lines:
+            t,_=resolver(l)
+            if t in KEYWORD_CONV: conv=KEYWORD_CONV[t]
+    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
+    out={}
+    for s,w in W.items():
+        base={t:[(w['dano'][t][0]+S['attack_minimum_added_%s_damage'%t])*dm,(w['dano'][t][1]+S['attack_maximum_added_%s_damage'%t])*dm] for t in TIPOS}
+        tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
+        final={t:[0,0] for t in TIPOS}
+        for t in TIPOS:
+            for i in (0,1):
+                if conv and t!=conv[1]: final[conv[1]][i]+=base[t][i]*conv[2]/100; final[t][i]+=base[t][i]*(1-conv[2]/100)
+                else: final[t][i]+=base[t][i]
+        for t in TIPOS:
+            for i in (0,1): final[t][i]+=tot[i]*gain[t]/100
+        out[s]=dict(nivel=lv,dm=dm,base=base,final=final)
+    return out,R
