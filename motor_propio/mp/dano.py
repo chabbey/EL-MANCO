@@ -240,3 +240,30 @@ def dps_eviscerate(b,grupo,cond=None):
     fdual=(1+DUAL_EVISC/100)/(1+DUAL_MORE/100) if dual else 1
     spd=sum(v.values())/len(v)*eff*fdual
     return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)
+ELEM=('fire','cold','lightning')
+def hechizo(b,grupo,cond=None):
+    cond=dict(cond or {})
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on']]
+    main=act[min(len(act),g.get('activa',1))-1]
+    from . import gemas
+    sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
+    O,R=calcular(b); S=R.st
+    lv=main['nivel']+S['all_skill_gem_level_+']
+    if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
+    for t in ELEM+('chaos','physical'):
+        if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]+S['%s_skill_gem_level_+'%t]
+    ss=Sd['stat_sets'][0]
+    pl=ss['per_level'].get(str(int(lv))) or ss['per_level'][max(ss['per_level'],key=int)]
+    st={}
+    for i,d in enumerate(ss['static'].get('stats',[])):
+        v=d.get('value'); pls=pl.get('stats') or []
+        if i<len(pls) and pls[i] is not None: v=pls[i].get('value',v)
+        if v is not None: st[d['id']]=v
+    base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
+    tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
+    gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    final={t:[base[t][i]+tot[i]*gain[t]/100 for i in (0,1)] for t in TIPOS}
+    gen=S['damage_+%']+S['spell_damage_+%']
+    inc={t:gen+S['%s_damage_+%%'%t]+(S['elemental_damage_+%'] if t in ELEM else 0) for t in TIPOS}
+    crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
+    return dict(nivel=int(lv),base=base,final=final,inc=inc,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
