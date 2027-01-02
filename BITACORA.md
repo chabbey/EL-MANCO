@@ -372,3 +372,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Infernal Step +1.8%, set 3, auras/estandartes, ignora resistencia (42/62) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Comet ×2 dentro, Spirit 98.2%, Prospero/Grand Spectrum, invocaciones (44/62) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Engulf −0.3%, Leap Slam +5.8%, Crown of Eyes, crítico vs únicos/dagas (45/62) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Living Bomb 0.0%, daño vs ailments; maa y Comet Infernalist = diferencias de árbol (45/62) · motor_propio/ESTADO.md

@@ -339,3 +339,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Crítico en ataques: «Critical Damage Bonus vs Unique», «with Daggers», «+1% per X Accuracy Rating».
 - «increased Damage with Hits against Unique enemies» si el objetivo es jefe (config por defecto).
 - Diferencias de versión de datos con PoB (no se copian): Runemastered Aberrant Sledge (mis datos 138–288 físico, PoB usa 68–141); Tasalio's Charge (PoB −20% de velocidad de skill que mis datos no tienen) → Shadow-Assassin pasa a +21% solo por velocidad. Leap Slam: PoB cuenta a la vez «on Full Life» y «on Low Life» (Killer Instinct).
+
+## 2027-01-02 (7) · Living Bomb −8.7% → 0.0% (45/62 dentro de ±2%; p3112b entra, Lippe sale)
+- «increased Damage against Enemies affected by Ailments» (status ailments) cuando la skill puede prender o la config marca ailments; en hechizos también «Hits vs enemies affected by Ailments».
+- Lippe (Arc) pasa de +0.9% a +4.8%: la config marca al enemigo con Ignite y tiene Wasting por Megalomaniac (+30%); PoB no lo cuenta (su Megalomaniac/árbol difiere). El motor sigue al juego.
+- maa/ref1 (−20%): el daño base coincide y el increased también (PoB 361, yo 371), pero PoB hace que el golpe máximo sea ×1.3 sin fuente visible en sus listas (no es Pit Fighter: esa opción da Blood of the Arena, sin daño). Queda como diferencia de árbol de Master at Arms. Pendiente.
+- Comet Infernalist (+4.5%): la joya del zócalo especial 11184 (Zarokh's Gift) que PoB no cuenta (diferencia de árbol ya conocida).

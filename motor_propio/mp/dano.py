@@ -262,7 +262,7 @@ def escalar(b,out,R,cond=None):
     # Ignite: PoB da al enemigo por prendido si la skill hace daño de fuego (puede prender) [observado en Chaos Bolt y Explosive Spear, Sin confirmar]
     prende=C.get('conditionEnemyIgnited')=='true' or any(o_.get('final',{}).get('fire',[0,0])[1]>0 for o_ in out.values())
     if prende: gen+=S['hit_damage_+%_vs_ignited_enemies']+S['damage_+%_vs_burning_enemies']
-    if prende or nail or C.get('conditionEnemyBleeding')=='true' or C.get('conditionEnemyPoisoned')=='true': gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments']
+    if prende or nail or C.get('conditionEnemyBleeding')=='true' or C.get('conditionEnemyPoisoned')=='true': gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments']+S['damage_+%_vs_enemies_affected_by_status_ailments']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
     sk_=cond.get('_sk') or ''
@@ -679,6 +679,8 @@ def hechizo(b,grupo,cond=None):
     # golpes contra enemigos con Ignite: PoB lo cuenta si el enemigo está marcado con Ignite o si la skill hace daño de fuego (puede prender) [observado, Sin confirmar]
     prende_=b.config.get('conditionEnemyIgnited')=='true' or final['fire'][1]>0
     if prende_: gen+=S['hit_damage_+%_vs_ignited_enemies']+S['damage_+%_vs_burning_enemies']
+    if prende_ or any(b.config.get(k_)=='true' for k_ in ('conditionEnemyChilled','conditionEnemyShocked','conditionEnemyFrozen','conditionEnemyPoisoned','conditionEnemyBleeding')):
+        gen+=S['damage_+%_vs_enemies_affected_by_status_ailments']+S['hit_damage_+%_vs_enemies_affected_by_ailments']
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
     crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
     cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
