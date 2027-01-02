@@ -5,7 +5,7 @@ from mp import dano,datos,gemas
 # Maldiciones que PoB pone en el enemigo (salida curseSlots, observada); mi motor elige por defecto las que más bajan resistencias
 MALD_POB={'x_Lippe_CoW.xml':['Temporal Chains']}
 OR=json.load(open('/home/claude/mp/oraculo/oraculo_pob.json'))
-res=[];nosop=collections.Counter()
+res=[];ign=[];nosop=collections.Counter()
 for f,o in OR.items():
     try: b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read())
     except Exception: continue
@@ -40,7 +40,11 @@ for f,o in OR.items():
     except Exception as e:
         nosop['error %s: %s'%(nm,repr(e)[:60])]+=1; continue
     res.append((f.replace('/home/claude/study/','')[:42],b.asc,nm,r['dps'],o.get('TotalDPS',0),r['velocidad'],o.get('Speed',0)))
+    if o.get('IgniteDPS') and r.get('ignite'): ign.append((f.replace('/home/claude/study/','')[:42],nm,r['ignite']['dps'],o['IgniteDPS']))
 ok=sum(1 for x in res if x[4] and abs(x[3]-x[4])<=0.02*x[4])
 print('medidas',len(res),'dentro de ±2%',ok)
 for x in res: print('%-42s %-18s %-16s mio %12.0f PoB %12.0f (%+.1f%%) vel %.3f/%.3f'%(x[0],x[1],x[2],x[3],x[4],100*(x[3]/x[4]-1) if x[4] else 0,x[5],x[6]))
+oki=sum(1 for x in ign if abs(x[2]-x[3])<=0.02*x[3])
+print('ignite medidas',len(ign),'dentro de ±2%',oki)
+for x in ign: print('IGN %-42s %-16s mio %12.0f PoB %12.0f (%+.1f%%)'%(x[0],x[1],x[2],x[3],100*(x[2]/x[3]-1)))
 print('no soportadas:',nosop.most_common(25))

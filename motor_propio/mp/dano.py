@@ -345,6 +345,7 @@ def escalar(b,out,R,cond=None):
             dfis=(h['physical'][0]+h['physical'][1])/2*(1+min(100,o['crit'])/100*(o['mult_crit']-1))*cond.get('_more_ext',1.0)   # la armadura se evalúa con el golpe final (PoB: incluye los more posteriores)
             if A>0 and dfis>0: h['physical']=[x*(1-A/(A+10*dfis)) for x in h['physical']]
         o['_gen']=gen; o['_tipo']=dict(tipo); o['_more']=more; o['_tmore']=dict(tmore); o['_res']=dict(resef); o['_taken']=dict(taken)
+        o['_pre']={t:[x*(1+(gen+tipo[t])/100)*more*tmore[t] for x in o['final'][t]] for t in TIPOS}   # golpe antes de la mitigación del enemigo (fuente de ailments)
         o['golpe']=h; o['medio_sin_crit']=sum((v[0]+v[1])/2 for v in h.values())
         o['medio']=o['medio_sin_crit']*(1+min(100,o['crit'])/100*(o['mult_crit']-1))
         res[s]=o['medio']
@@ -552,7 +553,16 @@ def dps(b,grupo,cond=None,buffs=True):
                     st_,_=stats_gema('Barrage',x['nivel'],x['calidad'])
                     rep=st_.get('empower_barrage_base_number_of_barrage_repeats',0)+st_.get('empower_barrage_number_of_barrage_repeats_per_frenzy_charge',0)*int(float(b.config.get('_frenesi_barrage',0)))
                     mult*=1+rep*(1-st_.get('empower_barrage_damage_-%_final_with_repeated_projectiles',0)/100)
-    return dict(medio=avg,velocidad=spd,dps=avg*spd*mult,buffs=us,manos=m,mult_dps=mult)
+    ign=None
+    try:
+        fuentes=[]
+        for s_,o_ in out.items():
+            f_=[x*(1+R.st['_attack_more']/100) for x in o_['_pre']['fire']]
+            fuentes.append((f_,o_['crit']*hit,o_['mult_crit']))
+        cond['_taken_dot']=o_['_taken'] if out else {}
+        ign=ignite(b,R.st,fuentes,spd,hit,b.gemas[grupo],cond.get('_tipos',[]),o_['_res'] if out else {},cond)
+    except Exception as e: ign=None
+    return dict(medio=avg,velocidad=spd,dps=avg*spd*mult,buffs=us,manos=m,mult_dps=mult,ignite=ign)
 
 CLOSE_COMBAT_EFECTO=0.6   # Close Combat «from distance»: fracción del máximo según distancia (supuesto del oráculo: 30→18)
 def supports_de(b,grupo):
@@ -876,7 +886,13 @@ def dps_hechizo(b,grupo,cond=None):
             fin=stp.get('channel_skill_end_animation_duration_override_ms',0)/1000
             t_canal=n/vel+fin   # canalizar n etapas + animación final [Sin confirmar en juego]
             avg*=1+per*n/100; vel=1/t_canal
-    return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
+    ign=None
+    try:
+        pre={t:[h['golpe'][t][i]/h['efm'][t]*sp['more']*sp['tipo_more'][t]*(sp['max_more'][t] if i==1 else 1) if h['efm'][t] else 0 for i in (0,1)] for t in TIPOS}
+        src=pre['fire'] if not S['keystone_fire_spells_become_chaos_spells'] else [pre['fire'][i]+pre['chaos'][i] for i in (0,1)]
+        ign=ignite(b,S,[(src,min(h['crit'],100),mc)],vel,1.0,g,tipos,{t:(1-h['efm'][t])*100 for t in TIPOS},cond)
+    except Exception as e: ign=None
+    return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs,ignite=ign)
 
 def nivel_gema(S,x,tipos):
     lv=x['nivel']+S['all_skill_gem_level_+']
@@ -995,3 +1011,43 @@ def dps_dot(b,grupo,cond=None):
         d=v*(1+inc/100)*h['more']*r['sp']['more']*r['sp']['tipo_more'][t]*res*(1+taken/100)
         det[t]=d; tot+=d
     return dict(dot=tot,det=det,base=base)
+
+def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
+    """Ignite (keywords.json del juego): 20% del daño de fuego del golpe (final, antes de la mitigación) por segundo; dura 5 s.
+    Solo cuenta el Ignite más fuerte (PoB y juego: un Ignite activo por defecto). Modelo de «el más fuerte de los recientes»:
+    P = golpes durante la duración / máx. stacks; tirada media = (P − (N−1)/2)/(P+1); parte de Ignites de crítico = 1 − (1−c)^P.
+    Magnitud = (1 + increased Ignite/Ailment Magnitude) × finales de supports; ritmo = 1 + faster burn; mitigación sin penetración."""
+    cond=cond or {}
+    if not fuentes or not any(f[0][1] for f in fuentes): return None
+    sup=[x for x in grupo_g['gemas'] if x['on']][1:]
+    mag=1+(S['base_ignite_effect_+%']+S['ignite_effect_+%']+S['ailment_effect_+%']+S['damaging_ailment_effect_+%'])/100
+    for x in sup:
+        st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
+        for k_,v_ in st_.items():
+            if k_.startswith('support') and k_.endswith('ignite_effect_+%_final'): mag*=1+v_/100   # Searing Flame, Scouring Flame
+    rapido=1+(S['faster_burn_%']+S['damaging_ailments_deal_damage_+%_faster'])/100
+    dur=5*(1+(S['ignite_duration_+%']+S['damaging_ailment_duration_+%'])/100)/rapido
+    # Temporal Chains en el enemigo: sus debuffs pasan más despacio (solo alarga la duración, no cambia el DPS)
+    if any(x['on'] and x['nombre']=='Temporal Chains' for g_ in b.gemas if g_['on'] for x in g_['gemas']):
+        tc=(stats_gema('Temporal Chains',20,0)[0] or {}).get('base_temporal_chains_other_buff_time_passed_+%_to_apply',0)*(1+CURSE_INC.get('v',0)/100)*(1-menos_rareza(b,'curse')/100)
+        dur/=max(0.1,1+math.floor(tc)/100) if tc>0 else 1+math.ceil(tc)/100
+    N=1+S['number_of_additional_ignites_allowed']
+    P=max(1e-9,hit*dur*vel/N)
+    roll=(P-(N-1)/2)/(P+1) if P>=1 else P/2
+    tot=0
+    for (mn,mx),c,mc in fuentes:
+        nc=mn+(mx-mn)*roll; cr=nc*mc
+        w=1-(1-min(c,100)/100)**P if P>=1 else min(c,100)/100
+        tot+=(nc*(1-w)+cr*w)/len(fuentes)
+    tipo='chaos' if S['base_ignite_deals_chaos_instead'] else 'fire'
+    # mitigación del DoT: resistencia base − maldiciones/exposición; sin penetración ni «treat as negated/inverted» (keywords.json: lo que aplica solo a golpes no cuenta)
+    red_=enemigo_elemental(b,b.grupo_principal,S) if cond.get('buffs',True) else {}
+    r=res_enemigo(b,tipo)-red_.get(tipo,0)
+    wst=float(b.config.get('multiplierWitheredStackCount',0) or 0)
+    wither=any(x['on'] and x['nombre']=='Withering Presence' for g_ in b.gemas if g_['on'] for x in g_['gemas'])
+    taken=5*min(10,wst)*(1+S['withered_magnitude_+%']/100) if wither else 0
+    td=(cond.get('_taken_dot') or {}).get(tipo,0)
+    if b.config.get('_wither_golpes')=='pob' and wither and tipo!='physical': td-=5*min(10,wst)*(1+S['withered_magnitude_+%']/100)   # ya contado arriba
+    taken+=td   # «Enemies take increased Damage» (Yoke of Suffering, Asphyxia…) también afecta al Ignite
+    dps=tot*0.2*mag*rapido*(1-r/100)*(1+taken/100)
+    return dict(dps=dps,mag=mag,rapido=rapido,dur=dur,P=P,roll=roll,res=r)
