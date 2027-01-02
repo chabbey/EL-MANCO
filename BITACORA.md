@@ -380,3 +380,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Ignite: magnitud de skill, críticos, P<1, cooldown (20/33) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Ignite: ritmo de Flammability con cooldown; Stormweaver pendiente (Ignite 20/33) · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Pinnacle of Power contribuye al Ignite; evaluador para el optimizador (Ignite 21/33) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Runic Ward y pools de defensa v1 · motor_propio/ESTADO.md

@@ -390,3 +390,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Pinnacle of Power: el texto del juego dice «Buff causes all Elemental Damage to Contribute to Flammability and Ignite Magnitudes, Shock chance, and Freeze buildup» (poe2wiki Freeze, poebuilds.cc). Con el buff activo, frío y rayo también causan Ignite. Living Bomb −22% → −0.2%.
 - Nuevo `mp/evaluar.py`: evaluar(xml, {ranura: texto del objeto}) → DPS (golpe + Ignite), Life, ES, Mana, Spirit, atributos, resistencias, rarity. Sin PoB. Build de Pablo (dedalo_evis/version_dedalo.xml): 15.08 M de golpe (modo juego; con las opciones de PoB 14.76 M = PoB), Ignite 0. 0.07 s por evaluación tras la primera (3.9 s).
 - El optimizador actual (motor_combinaciones/opt.py) mide con el motor viejo (study/motor) y pide EHP ≥ 43 876 (TotalEHP de PoB). Falta calcular EHP propio para poder conectarlo.
+
+## 2027-01-02 (15) · Defensa v1: Runic Ward 217/223, pools 165/223
+- Runic Ward: base de la pieza (datos del juego) + plano local, × increased local × calidad; total × increased global. 217/223 builds dentro de ±2% de PoB.
+- `mp/defensa.py` pools(): vida sin reservar + ES (el caos quita el doble de ES) + maná por «damage taken from mana before life» (Mind Over Matter = 100%, keywords.json) + Runic Ward. Vida reservada 211/223; pool físico 165/223 y de caos 162/223 dentro de ±2%.
+- Falta: Eternal Life (Lich: «your life cannot change while you have energy shield»; PoB añade «Life change prevented» ≈ 11–33% del ES), monjes (PoB da pools menores), ward 50 de las builds f1 (posible recompensa de misión), y después multiplicadores de daño recibido, golpe máximo por tipo y TotalEHP (PoB: nº medio de golpes × daño entrante, con evasión/deflect/bloqueo).

@@ -130,6 +130,10 @@ def item_stats(it,R,efecto=0,extra=None):
             flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all+(extra or {}).get(nm,0)
             out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
     bb=base_de(it.base) if loc else None
+    if bb and ((bb.get('properties') or {}).get('ward') or {}).get('min'):
+        # Runic Ward de la base (datos del juego) + plano local, × increased local × calidad
+        wb=bb['properties']['ward']['min']+L['local_ward']+L['local_base_ward']
+        out['ward']=round(wb*(1+(L['local_ward_+%']+L['local_armour_and_ward_+%']+L['local_evasion_and_ward_+%']+L['local_energy_shield_and_ward_+%'])/100)*(1+it.quality/100))
     if bb and (bb.get('properties') or {}).get('block'):
         # bloqueo del escudo: base + adicional local, × increased local (PoB redondea hacia abajo: 26×1.3→33)
         out['block']=(bb['properties']['block']+L['local_additional_block_chance_%'])*(1+L['local_block_chance_+%']/100)
@@ -292,6 +296,7 @@ def calcular(b):
     O['Evasion']=round(ev_base*(1+ev_inc/100))
     ar_items=sum(d.get('armour',0) for d in dfs.values())
     O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100))
+    O['Ward']=round((sum(d.get('ward',0) for d in dfs.values())+S['base_maximum_ward']+S['maximum_ward'])*(1+(S['maximum_ward_+%']+S['ward_+%'])/100))
     sp=S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values())
     # ranuras de charm: cinturón + «+N Charm Slot» (objetos y árbol); vacías = total − charms equipados (PoB CharmLimit)
     n_charm=nch+S['num_charm_slots']
