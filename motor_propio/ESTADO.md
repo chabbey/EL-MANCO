@@ -124,3 +124,10 @@ ChaosResistTotal       184/221 =  83.3%
   - Conversión «Chaos Incarnate» (keywords.json del juego: 100% del daño de ataque a caos).
   - «Gain as extra»: Heart of the Well + árbol + Unholy Might (keywords.json: 30% del daño como caos extra), calculados sobre el total antes de convertir.
   - Pendiente: increased por tipo (PoB usa 249% genérico + 268% caos), Rage (×1.30 more), efectividad contra el enemigo (caos ×1.8, fuego ×0.5) y crítico.
+## 2027-01-02 13:20 — primer DPS completo de un ataque
+Sword Slash de muda (skills de apoyo apagadas): golpe medio 63,197 vs PoB 63,221 (−0.04%), velocidad 2.9203 vs 2.92175, **DPS 184,552 vs 184,716 (−0.09%)**. Golpe de caos MH 31,876–67,420 = PoB exacto.
+- Escalado: (1 + increased genéricos + del tipo) × Rage (keywords.json: 1% more de ataque por Rage) × (1 − res. del enemigo) × (1 + daño recibido).
+- Withered con Withering Disintegration: 5% por stack (keywords.json) × 10 stacks × (1 + 60% de magnitud) = +80% daño de caos recibido.
+- Enemigo por defecto: res. elementales 50%, caos 0% (mismo supuesto que PoB; configurable).
+- Crítico: media × (1 + prob. × (multiplicador − 1)).
+- AVISO: el glosario del juego (keywords.json) dice que la doble empuñadura «no da beneficios pasivos», pero PoB aplica ×1.30 de velocidad. Uso ×1.30 solo para comparar; hay que comprobarlo en el juego.

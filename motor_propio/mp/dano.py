@@ -69,5 +69,28 @@ def golpe(b,grupo_idx,cond=None):
                 else: final[t][i]+=base[t][i]
         for t in TIPOS:
             for i in (0,1): final[t][i]+=tot[i]*gain[t]/100
-        out[s]=dict(nivel=lv,dm=dm,base=base,final=final)
+        out[s]=dict(nivel=lv,dm=dm,base=base,final=final,crit=w['crit']*(1+S['critical_strike_chance_+%']/100),mult_crit=1+(100+S['base_critical_strike_multiplier_+'])/100)
     return out,R
+ENEMIGO_DEF={'res':{'fire':50,'cold':50,'lightning':50,'chaos':0,'physical':0}}   # supuesto de jefe (igual que PoB por defecto); configurable
+def escalar(b,out,R,cond=None):
+    cond=cond or {}; S=R.st
+    rage=float(b.config.get('multiplierRage',0))
+    wst=float(b.config.get('multiplierWitheredStackCount',0))
+    gen=S['attack_damage_+%']+S['damage_+%']
+    if cond.get('frenzy_consumida',True): gen+=S['damage_+%_if_consumed_frenzy_charge_in_past_8_seconds']
+    if cond.get('raro_unico',True): gen+=S['damage_+%_to_rare_and_unique_enemies']
+    tipo={'physical':S['physical_damage_+%'],'fire':S['fire_damage_+%']+S['elemental_damage_+%'],'cold':S['cold_damage_+%']+S['elemental_damage_+%'],
+          'lightning':S['lightning_damage_+%']+S['elemental_damage_+%'],'chaos':S['chaos_damage_+%']}
+    more=1+rage/100   # keywords.json: Rage = 1% more daño de ataque por Rage
+    taken={t:0 for t in TIPOS}
+    if S['keystone_withering_disintegration']: taken['chaos']+=5*wst*(1+S['withered_magnitude_+%']/100)   # Withered: 5% por stack (keywords.json)
+    res={}
+    for s,o in out.items():
+        h={}
+        for t in TIPOS:
+            f=(1+(gen+tipo[t])/100)*more*(1-ENEMIGO_DEF['res'][t]/100)*(1+taken[t]/100)
+            h[t]=[x*f for x in o['final'][t]]
+        o['golpe']=h; o['medio_sin_crit']=sum((v[0]+v[1])/2 for v in h.values())
+        o['medio']=o['medio_sin_crit']*(1+min(100,o['crit'])/100*(o['mult_crit']-1))
+        res[s]=o['medio']
+    return res
