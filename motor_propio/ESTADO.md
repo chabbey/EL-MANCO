@@ -430,3 +430,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 ## 2027-01-02 (21) · EHP v1 y golpe máximo ~86%
 - Guard de charm: las líneas con rango «(205-260) Guard» se resuelven con su valor → golpe máximo físico 197, fuego 186, frío 184, rayo 189, caos 194 de 223.
 - mp/ehp.py: daño enemigo por tipo (config), golpes hasta morir (Guard → Ward → ES con caos doble → maná/vida). NumberOfDamagingHits: 145/223 con el daño de PoB, 106/223 con el mío. Detalle y pendientes en notas/ehp_pob.md.
+
+## 2027-01-02 (22) · EHP v2: TotalEHP ±10% en 192/223 (±2% en 99)
+- mp/ehp.py: simulación golpe a golpe (caos primero contra ES ×2; Guard → ES → Ward → maná/vida; fracción del último golpe), evasión ajustada a PoB, bloqueo, deflect aproximado.
+- Evasión ±1 punto en 216/223. Tu build (version_dedalo): 17.307 vs PoB 17.327.
+- Pendientes: deflect (curva propia + mods), bloqueo 25%, golpes «enteros» de PoB (49, 29…), mi daño por golpe vs TakenHit de PoB.

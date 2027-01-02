@@ -11,3 +11,9 @@
 - Golpes hasta morir = simulación Guard → Ward → ES (caos quita doble, bypass a la vida salvo Eternal Life) → maná (MoM) / vida (life loss over 4 s). Con el daño por golpe de PoB: 145/223 builds ±2%; con mi daño: 106/223.
 - Sin ES cuadra exacto (sotsunaku, Toads: pool/daño = golpes). Con ES hay un desfase 0.85–0.95 en algunas (f1, minos-demo, desnudo, C05): la regla del caos contra ES en PoB no es ni ×2 puro ni ×1 (C05 cuadra ~×1.5). Pendiente.
 - Builds con golpes «enteros» (49.0, 29.001, 24.001, 13.003, 8.002): PoB usa otra cosa (¿regeneración/recuperación entre golpes?). Pendiente.
+
+## Avance 2 (2027-01-02)
+- Cada golpe: el caos se aplica primero y quita el ES doble; luego el resto. Orden: Guard → ES → Ward → maná (MoM) / vida. El último golpe cuenta la fracción absorbida (minos-demo 1478.9/5563.6 = 0.2658; Duelist 1220/5667; desnudo 2303).
+- TotalNumberOfHits = NumberOfMitigatedDamagingHits / (1 − evasión) exacto. Bloqueo: ÷ (1 − bloqueo) (20% → 1.25 exacto; 25% varía 1.28–1.33, pendiente). Deflect: reduce el daño un 40% en la fracción desviada (aprox., pendiente).
+- Evasión: ajuste a PoB 1 − 0.9987·A/(A + (0.3406·E)^0.9508), A = 2114 (nivel 82). La fórmula publicada 1 − 1.25A/(A+0.3E) no cuadra con PoB 1.0.1. El deflect no sigue esta curva (otros mods): pendiente.
+- Resultado: TotalEHP ±2% en 99/223, ±10% en 192/223; EvadeChance ±1 en 216/223. version_dedalo 17.307 vs PoB 17.327.

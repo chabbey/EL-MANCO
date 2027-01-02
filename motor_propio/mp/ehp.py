@@ -1,7 +1,7 @@
 """EHP propio: nº medio de golpes hasta morir contra un golpe mixto (físico/fuego/frío/rayo/caos), como el TotalEHP de PoB.
 Modelo (observado contra PoB, no copiado): recursos Guard → Ward → ES → (maná por MoM / vida). El caos quita el ES doble,
 la parte que salta el ES va a la vida (salvo Eternal Life), «life loss over 4 s» alarga la vida."""
-import re
+import re, math
 from . import defensa
 from .calc import calcular, resolver
 
@@ -17,36 +17,51 @@ def dano_enemigo(b):
         out[t]=base*fc
     return out
 
-def golpes(rec,D,byp=0.0,eternal=False,mom=0.0,dif=0.0,chaos_es=True):
-    """rec: dict guard, ward, es, mana, life. D: daño recibido por golpe y tipo (ya mitigado). Devuelve golpes (fraccional)."""
-    g,w,es,mana,life=rec['guard'],rec['ward'],rec['es'],rec['mana'],rec['life']
-    tot=sum(D.values()); ch=D.get('chaos',0); n=0.0
-    for _ in range(50):
-        if tot<=0: return float('inf')
-        if g>0:
-            k=g/tot; n+=k; g=0; continue
-        if w>0:
-            k=w/tot; n+=k; w=0; continue
-        # drenajes por golpe
-        if es>0:
-            d_es=(tot-ch)*(1-byp)+(2 if chaos_es else 1)*ch*(1-byp)
-            resto=tot*byp if not eternal else 0.0
-        else:
-            d_es=0; resto=tot
-        d_mana=resto*mom if mana>0 else 0
-        d_life=(resto-d_mana)*(1-dif)
-        ks=[]
-        if d_es>0: ks.append(es/d_es)
-        if d_mana>0: ks.append(mana/d_mana)
-        if d_life>0: ks.append(life/d_life)
-        if not ks: return float('inf')
-        k=min(ks)
-        if d_life>0 and abs(k-life/d_life)<1e-12:
-            return n+k
-        n+=k; es-=d_es*k; mana-=d_mana*k; life-=d_life*k
-        if es<1e-9: es=0
-        if mana<1e-9: mana=0
-    return n
+def golpes(rec,D,byp=0.0,eternal=False,mom=0.0,dif=0.0,chaos_es=True,max_golpes=10000):
+    """Simulación golpe a golpe (observado contra PoB): en cada golpe el caos se aplica primero y quita el ES doble;
+    después el resto. Orden de recursos: Guard → ES → Ward → maná (MoM) / vida (life loss over 4 s).
+    El último golpe cuenta como fracción = daño absorbido / daño del golpe (minos-demo 1478.9/5563.6 = 0.2658, Duelist 1220/5667)."""
+    r=dict(rec); tot=sum(D.values())
+    if tot<=0: return float('inf')
+    orden=[('chaos',D.get('chaos',0))]+[(t,D[t]) for t in D if t!='chaos']
+    def aplicar(t,x):
+        """aplica x de daño de tipo t; devuelve lo que se ha podido absorber sin morir"""
+        abs_=0.0
+        if x>0 and r['guard']>0:
+            u=min(r['guard'],x); r['guard']-=u; x-=u; abs_+=u
+        if x<=0: return abs_
+        if r['es']>0:
+            f=2.0 if (t=='chaos' and chaos_es) else 1.0
+            a_es=x*(1-byp); pas=x*byp
+            u=min(a_es, r['es']/f); r['es']-=u*f; a_es-=u; abs_+=u
+            x=a_es+(pas if not eternal or r['es']<=0 else 0.0)
+            if eternal and r['es']>0: abs_+=pas
+        if x<=0: return abs_
+        if r['ward']>0:   # el Ward va después del ES (desnudo: 294+15.5+1399+73.6+103+417.9 = 2303 = PoB)
+            u=min(r['ward'],x); r['ward']-=u; x-=u; abs_+=u
+        if x<=0: return abs_
+        # maná por MoM: fracción mom del daño mientras quede maná; la vida toma el resto (× (1−dif))
+        m_=mom if r['mana']>0 else 0.0
+        por_vida=(1-m_)*(1-dif)   # vida perdida por punto de daño
+        cap=r['life']/por_vida if por_vida>0 else float('inf')
+        if m_>0: cap=min(cap, r['mana']/m_ + 0) if r['mana']/m_<cap else cap
+        u=min(x,cap)
+        r['mana']-=u*m_; r['life']-=u*por_vida; abs_+=u; x-=u
+        if x>1e-9:
+            if r['life']>1e-9 and r['mana']<=1e-9:   # se acabó el maná: el resto va a la vida
+                u2=min(x, r['life']/(1-dif)); r['life']-=u2*(1-dif); abs_+=u2; x-=u2
+            if x>1e-9: r['life']=-1
+        return abs_
+    n=0
+    while n<max_golpes:
+        absorbido=0.0
+        for t,x in orden:
+            if x<=0: continue
+            absorbido+=aplicar(t,x)
+            if r['life']<0: return n+absorbido/tot
+        if r['life']<=1e-9: return n+1
+        n+=1
+    return float(n)
 
 def ehp(b,O=None,R=None,D=None):
     if O is None: O,R=calcular(b)
@@ -69,3 +84,25 @@ def ehp(b,O=None,R=None,D=None):
     ces=not S['chaos_damage_does_not_bypass_energy_shield'] and b.config.get('_ehp_caos')!='simple'
     n=golpes(rec,D,byp,eternal,pp['mom'],dif,ces)
     return dict(golpes=n,dano_por_golpe=D,entrante=sum(E.values()),dano_enemigo=E)
+
+PREC_ENEMIGA={82:2114}   # precisión media del enemigo a nivel 82 (PoB, observado)
+def prob_evadir(rating,prec=2114):
+    """Ajuste a PoB (55/71 exactos, el resto ±1): evade = 1 − 0.9987·A/(A + (0.3406·E)^0.9508), tope 95%.
+    [Calculado; la fórmula publicada 1 − 1.25A/(A+0.3E) (mobalytics) no cuadra con PoB 1.0.1]"""
+    if rating<=0: return 0.0
+    hit=0.99865577*prec/(prec+(0.34061964*rating)**0.95082773)
+    return min(0.95,max(0.0,1-hit))
+
+def total(b,O=None,R=None,D=None):
+    """TotalEHP como PoB: golpes con daño reducido por deflect, ÷ (1 − bloqueo), ÷ (1 − evasión) × daño entrante."""
+    if O is None: O,R=calcular(b)
+    S=R.st; r=ehp(b,O,R,D)
+    ev=math.floor(prob_evadir(O.get('Evasion',0))*100)/100
+    drat=O.get('Evasion',0)*S['base_deflection_rating_%_of_evasion_rating']/100+S['base_deflection_rating']
+    dc=math.floor(prob_evadir(drat)*100)/100   # [aproximado: el deflect de PoB no sigue bien esta curva, pendiente]
+    de=0.40+S['deflection_damage_prevented_+%']/100 if 'deflection_damage_prevented_+%' in S else 0.40
+    blk=O.get('BlockChance',0)/100
+    Dd={t:x*(1-dc*de) for t,x in r['dano_por_golpe'].items()}
+    mit=ehp(b,O,R,Dd)['golpes']/(1-min(0.95,blk)) if blk<1 else float('inf')
+    tot=mit/(1-ev) if ev<1 else float('inf')
+    return dict(TotalEHP=tot*r['entrante'],TotalNumberOfHits=tot,NumberOfMitigatedDamagingHits=mit,NumberOfDamagingHits=r['golpes'],EvadeChance=ev*100,DeflectChance=dc*100,BlockChance=blk*100)
