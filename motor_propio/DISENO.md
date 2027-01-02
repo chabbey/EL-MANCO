@@ -26,3 +26,12 @@ Cada dato guarda fuente, versión y fecha; se revisa con cada parche (tarea «Mi
 ## Reglas
 - Lo no implementado se marca; nunca se devuelve un número inventado.
 - Tolerancia de validación: se publica por estadística.
+
+## Investigación mundial (aclaración de Pablo 02-01-2027 08:04)
+«En cualquier idioma» significa BUSCAR en comunidades de todas las regiones, no solo tener los datos traducidos. Cada mecánica se investiga también en:
+- China: bilibili (vídeos y artículos), NGA (bbs.nga.cn), 17173, foro oficial de Tencent, poedb (TW/CN).
+- Corea: Inven (inven.co.kr), foro oficial de Kakao, poedb KR.
+- Rusia: foro oficial ruso, comunidades rusas de PoE.
+- Japón, Brasil, Tailandia, Alemania, Francia: foros oficiales y wikis locales.
+- EE. UU./global: foro oficial, notas de parche, poe2db, wiki, vídeos de YouTube.
+Reglas que se mantienen: nada de Reddit ni espejos, nada de webs RMT, no saltar bloqueos ni CAPTCHAs, webs privadas solo con permiso y en modo lectura. Cada hallazgo se guarda con fuente, región, idioma, versión y fecha, y se contrasta con pruebas propias antes de usarlo.
