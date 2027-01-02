@@ -139,3 +139,13 @@ Vale para todos los encargos de equipo a Dédalo (los escriba Minos, Dante o qui
 5. **Etiquetas:** [Confirmado] = prueba propia, o dos fuentes independientes que coinciden. [Condicional] = una sola fuente. [Sin confirmar] = nada. Si dos fuentes se contradicen, se apunta la contradicción y manda la prueba propia.
 6. **Cada crafteo del usuario es una prueba:** qué se usó, sobre qué objeto y qué salió → observaciones.csv el mismo día, acierte o falle.
 7. Si el usuario escribe «para las notas», lo pegado se ordena, se compara con lo que ya sabemos y se avisa de cualquier contradicción.
+
+## Regla «TODO EN CUENTA» (usuario, 02/01/2027 04:34) — obligatoria en toda recomendación de compra o crafteo
+Antes de recomendar una pieza, se mide en el motor CON las piezas que el usuario ya tiene y se entrega SIEMPRE esta tabla, una fila por candidato (y por combinación si la pieza depende de otra):
+| Candidato | Daño (con calidad/catalizador/anoint reales) | EHP | Spirit libre (margen) | Res fuego/frío/rayo/caos | Str/Dex/Int vs requisito | Déficit que deja (res + atributos) | Mods basura / implícito | Coste TOTAL (pieza + catalizadores + anoint + crafteo) | Disponibilidad (compra instantánea / en persona) | Riesgos de crafteo |
+Reglas:
+1. Obligatorios: spirit ≥0 con margen indicado, resistencias y atributos (o dónde se cubre lo que falte y cuánto cuesta), EHP.
+2. El coste incluye TODO lo que hace falta para que la pieza rinda como se mide (p. ej. Reaver hasta 40%, anoint, runas).
+3. Se dice qué parte NO es segura (textos escritos a mano, supuestos de calidad, precios de anuncio, piezas futuras).
+4. Se prefiere compra instantánea; lo que sea «en persona» se marca, porque a menudo no contestan.
+5. No se recomienda nada sin esta tabla. Si falta un dato, se dice «no lo sé» y qué haría falta para saberlo.
