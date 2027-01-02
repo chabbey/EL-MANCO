@@ -10,7 +10,7 @@ from .calc import resolver,tr,base_de,calcular
 TIPOS=('physical','fire','cold','lightning','chaos')
 def arma(it):
     b=base_de(it.base)
-    if not b or not b.get('properties') or b['properties'].get('physical_damage_min') is None: return None  # carcaj, escudo, foco: no es arma
+    if not b or not b.get('properties') or b['properties'].get('physical_damage_min') is None or b.get('item_class')=='Sceptre': return None  # carcaj, escudo, foco, cetro: no es arma de ataque
     p=b['properties']
     L=collections.Counter(); add=collections.Counter()
     for l in it.lines:
@@ -161,6 +161,11 @@ def escalar(b,out,R,cond=None):
     for tt in ('fire','cold','lightning','chaos','physical'): tipo[tt]+=S['%s_attack_damage_+%%'%tt]
     for tt in ELEM: tipo[tt]+=S['elemental_damage_with_attack_skills_+%']
     if cond.get('crit_reciente',C.get('conditionCritRecently')=='true'): gen+=S['damage_+%_if_crit_recently']+S['attack_damage_+%_if_crit_recently']
+    if C.get('conditionMoving')=='true' or cond.get('moviendo'): gen+=S['attack_damage_+%_while_moving']
+    if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
+    if S['damage_+%_per_5_of_your_lowest_attribute']:
+        O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)
+    if 'Area' in tipos_sk: gen+=S['attack_area_damage_+%']
     tmore={t:1.0 for t in TIPOS}
     g_main=[x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']]
     for x in g_main[1:]:
@@ -191,6 +196,7 @@ def escalar(b,out,R,cond=None):
                 for t in TIPOS: taken[t]+=float(C.get('_chill_magnitud',50))  # PoB usa 50 (máximo de Chill) [Sin confirmar]
         # penetración (no baja de 0) y maldiciones/exposición como en hechizos
         RED=enemigo_elemental(b,cond.get('_grupo',b.grupo_principal),S)
+        resef['chaos']=ENEMIGO_DEF['res']['chaos']-RED.get('chaos',0)
         for t in ELEM:
             r_=ENEMIGO_DEF['res'][t]-RED.get(t,0)
             p_=S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%']
