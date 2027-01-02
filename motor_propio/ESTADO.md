@@ -114,3 +114,7 @@ ChaosResistTotal       184/221 =  83.3%
 - Velocidad (PoB 20.93) depende del modelo de golpes encadenados de Eviscerate: pendiente.
 - 12:15 Velocidad (caja negra, muda, Sword Slash del set 2 como skill principal, demás skills apagadas): 2.92175 golpes/s con doble empuñadura; solo Dark Blade 2.2475; sin árbol 2.356; sin jewels 2.714. Charge Regulation +12.3% y War Banner +16% de velocidad. Base del arma 1.449 (690 ms). Mis «increased» suman 39% (+5% condicional) → con una sola arma faltan ~11% sin localizar; la doble empuñadura aporta ×1.30 (a investigar: ¿«more» por doble empuñadura o media de dos armas?).
 - Eviscerate: PoB Speed 20.93, TotalNumberOfHits 10.33, AverageBurstHits 40 → modelo de golpes encadenados propio pendiente.
+- 12:35 Velocidad resuelta: Sword Slash 2.9203 vs PoB 2.92175 (−0.05%: PoB redondea los ataques por segundo del arma a 1.45; el juego usa 690 ms).
+  - Fallaban: (1) implícito «8% increased Attack Speed» de guantes se trataba como local de arma → en armaduras solo las defensas son locales; (2) catalizadores (Reaver +40% en mods de ataque del anillo: 9→12%). Tabla de catalizadores de poe2db. También sube maná 82% y caos 86%.
+  - Condición «consumiste una Frenzy Charge en los últimos 8 s»: PoB la da por activa (Megalomaniac The Frenzied Bear +5% velocidad de skill).
+  - Doble empuñadura: ×1.30 more (stat del juego 'dual_wield_inherent_attack_speed_+%_final'; valor 30 deducido del oráculo, sin fuente primaria todavía).

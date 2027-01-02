@@ -25,3 +25,13 @@ def resumen(b):
     O,R=calcular(b)
     ws=[s for s in b.items if s.startswith('Weapon') and (('Swap' in s)==(b.set_armas==2))]
     return {s:arma(b.items[s]) for s in ws},O,R
+DUAL_MORE=30   # 'dual_wield_inherent_attack_speed_+%_final': valor deducido del oráculo (PoB); sin confirmar en datos del juego
+def velocidad(b,W,R,cond=None):
+    S=R.st; cond=cond or {}
+    inc=S['attack_speed_+%']+S['skill_speed_+%']
+    if cond.get('frenzy_consumida',True): inc+=S['skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds']
+    dual=len(W)==2 and all(w['clase'] not in('Shield','Buckler','Focus','Quiver') for w in W.values())
+    out={}
+    for s,w in W.items():
+        out[s]=w['aps']*(1+inc/100)*(1+(DUAL_MORE+S['attack_speed_while_dual_wielding_+%']*0)/100 if dual else 1)
+    return out,inc,dual

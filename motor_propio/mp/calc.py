@@ -33,6 +33,7 @@ CHARM=json.load(open('/home/claude/mp/datos/charms.json'))['buff']
 AFI=json.load(open('/home/claude/mp/datos/afinidades_poe2db_2027-01-02.json'))['afinidades']
 AFI={a['nombre']:a for a in AFI}
 TAGMAP={'Energy Shield':'energy_shield'}
+CATAL={'Flesh':('life',),'Neural':('mana',),'Carapace':('defences','armour','evasion','energy_shield'),"Uul-Netol's":('physical',),"Xoph's":('fire',),"Tul's":('cold',),"Esh's":('lightning',),"Chayula's":('chaos',),'Reaver':('attack',),'Sibilant':('caster',),'Skittering':('speed',),'Adaptive':('attribute',),'Necrotic':('minion',)}  # poe2db Catalysts 2027-01-02
 def magnitudes(it):
     pre=suf=res=0.0
     for l in it.lines:
@@ -67,6 +68,10 @@ def item_stats(it,R,efecto=0,extra=None):
         if expl and 'suffix' in fl and suf: f*=1+suf/100
         if expl and resm and 'Resistance' in t: f*=1+resm/100
         if efecto: f*=1+efecto/100
+        if it.catq and expl and it.catalyst:
+            ct=CATAL.get(it.catalyst.replace('Refined ','').replace(' Catalyst',''),())
+            tl=set(sum([m.split(',') for m in re.findall(r'\{tags:([^}]*)\}',l)],[]))
+            if tl & set(ct): f*=1+it.catq/100
         if f!=1.0: t=escalar(t,f)
         m=re.match(r'Allocates (.+)$',t)
         if m:
@@ -77,6 +82,8 @@ def item_stats(it,R,efecto=0,extra=None):
         if m and m.group(1) in AFI: R.afinidades.append(AFI[m.group(1)]); continue
         if t.startswith('Bonded:'): R.no.append(('bonded',it.slot,t)); continue
         r=tr().linea(t,local=loc)
+        if r and loc and not it.slot.startswith('Weapon') and any(k.startswith('local_') and not re.search(r'(energy_shield|evasion|armour|physical_damage_reduction|spirit|block|ward)',k) for k in r[0]):
+            r=tr().linea(t,local=False) or r
         if not r: R.no.append(('sin_traduccion',it.slot,t)); continue
         for k,v in r[0].items():
             if loc and k.startswith('local_'): L[k]+=v
