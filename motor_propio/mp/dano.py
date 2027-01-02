@@ -1,5 +1,6 @@
 import copy
 RED_EN={}
+PINNACLE=[0]
 MALDICIONES_USADAS=[]
 from . import gemas
 """Fase 3: daño propio. v0: daño local de armas, crítico y velocidad base."""
@@ -109,7 +110,7 @@ def stats_gema(nombre,nivel,calidad=0,calidad_stats=True):
     from . import gemas
     sk=gemas.indice().get(nombre)
     if not sk: return None,[]
-    S=datos.skills(); out=collections.Counter(); tipos=[]
+    S=datos.skills(); out=collections.Counter(); tipos=[]; qvistos={}
     for sid in sk:
         s=S.get(sid)
         if not s: continue
@@ -121,7 +122,9 @@ def stats_gema(nombre,nivel,calidad=0,calidad_stats=True):
                 v=d.get('value')
                 if i<len(pls) and pls[i] is not None: v=pls[i].get('value',v)
                 if v is not None and d['id'] not in out: out[d['id']]=v
-            if calidad_stats:
+            if calidad_stats and not qvistos.get(sid):
+                # la calidad se aplica una vez por skill (los stat sets extra repiten la misma lista)
+                qvistos[sid]=True
                 for q in ss['static'].get('quality_stats',[]):
                     for k,per in q['stats'].items(): out[k]+=per*calidad/1000
     return out,tipos
@@ -326,7 +329,10 @@ def hechizo(b,grupo,cond=None):
     gen+=S['damage_+%_while_using_charm'] if cond.get('usando_charm',hay_charm) else 0
     ail=any(C.get(k)=='true' for k in ('conditionEnemyIgnited','conditionEnemyChilled','conditionEnemyShocked','conditionEnemyPoisoned','conditionEnemyBleeding','conditionEnemyFrozen'))
     gen+=S['hit_damage_+%_vs_enemies_affected_by_ailments'] if cond.get('enemigo_con_ailment',ail) else 0
-    if S['gain_arcane_surge_on_crit_%_chance'] or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true': gen+=S['spell_damage_+%_while_you_have_arcane_surge']
+    if S['gain_arcane_surge_on_crit_%_chance'] or S['base_should_have_arcane_surge_from_stat'] or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true': gen+=S['spell_damage_+%_while_you_have_arcane_surge']
+    nail=sum(1 for k in ('conditionEnemyChilled','conditionEnemyShocked','conditionEnemyIgnited','conditionEnemyFrozen','conditionEnemyElectrocuted') if C.get(k)=='true')
+    gen+=S['damage_+%_per_enemy_elemental_ailment']*nail
+    if ('Area' in tipos or 'AreaSpell' in tipos) and 'Spell' in tipos: gen+=S['spell_area_damage_+%']
     if 'Projectile' in tipos: gen+=S['projectile_damage_+%']
     if 'Area' in tipos or 'AreaSpell' in tipos: gen+=S['area_damage_+%']
     rabia=int(float(C.get('multiplierRage',0) or 0))
@@ -334,10 +340,24 @@ def hechizo(b,grupo,cond=None):
     gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
     ele=S['elemental_damage_+%']+(S['elemental_damage_+%_while_shapeshifted'] if tr else 0)
     inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
-    more=1.0
+    more=1.0; PINNACLE[0]=0
     for _,v in R.src.get('foci_mod_all_spell_damage_+%_final',[]): more*=1+v/100  # cada línea «more» es un multiplicador aparte
     if S['keystone_pain_attunement'] and cond.get('vida_baja',vida_reservada_pct(b,S)>=65) and b.config.get('conditionBeenHitRecently')=='true':
         more*=1.20  # Pain Attunement (texto GGG): 20% more damage 8 s tras recibir un golpe en Low Life
+    # Pinnacle of Power (datos del juego): X% more elemental por carga de poder consumida; Heightened Charges: 25% de doblar el efecto → ×1.25 esperado
+    if any(t in ELEM for t in ('cold','fire','lightning')):
+        for i2,g2 in enumerate(b.gemas):
+            if i2==grupo or not g2['on']: continue
+            act2=[x for x in g2['gemas'] if x['on']]
+            for x in act2:
+                if x['nombre']=='Pinnacle of Power':
+                    st2,_=stats_gema(x['nombre'],nivel_gema(S,x,stats_gema(x['nombre'],1)[1]),x['calidad'])
+                    ncar=int(float(b.config.get('_cargas_poder',3+S['max_power_charges']))) if b.config.get('usePowerCharges')=='true' or cond.get('cargas_poder') else 0
+                    dob=1+sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('chance_%_to_double_effect_of_removing_charges',0) for y in act2)/100
+                    PINNACLE[0]=st2.get('elemental_power_elemental_damage_+%_final_per_power_charge',0)*ncar*dob
+                    break
+            else: continue
+            break
     for i2,g2 in enumerate(b.gemas):
         if i2==grupo or not g2['on']: continue
         for x in g2['gemas']:
@@ -359,8 +379,9 @@ def hechizo(b,grupo,cond=None):
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
     mr=round(more,2) if b.config.get('_redondeo')=='pob' else more  # PoB redondea el more total a 2 decimales (observado en salida)
-    maxmore={t:1.0 for t in TIPOS}; maxmore['lightning']*=1+S['witch_passive_maximum_lightning_damage_+%_final']/100  # Pure Power: more daño MÁXIMO de rayo
-    golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t]*(maxmore[t] if i==1 else 1) for i in (0,1)] for t in TIPOS}
+    pinn={t:(1+PINNACLE[0]/100 if t in ELEM else 1.0) for t in TIPOS}
+    maxmore={t:pinn[t] for t in TIPOS}; maxmore['lightning']*=1+S['witch_passive_maximum_lightning_damage_+%_final']/100  # Pure Power: more daño MÁXIMO de rayo
+    golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t]*(maxmore[t] if i==1 else pinn[t]) for i in (0,1)] for t in TIPOS}
     crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
     media=None
     return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
@@ -404,13 +425,19 @@ def dps_hechizo(b,grupo,cond=None):
     b2=copy.copy(b); b2.gemas=list(b.gemas); b2.gemas[grupo]=g2
     cond['gain_sup']=sp['gsup']
     h=hechizo(b2,grupo,cond); S=h['R'].st
+    # stats propios de la skill (incluida la calidad): more final condicional
+    stp,_=stats_gema(main['nombre'],h['nivel'],main['calidad'])
+    stp=stp or {}
+    if stp.get('active_skill_damage_+%_final'): sp['more']*=1+stp['active_skill_damage_+%_final']/100
+    if stp.get('active_skill_damage_+%_final_vs_chilled_enemies') and (b.config.get('conditionEnemyChilled')=='true' or cond.get('enemigo_chill')):
+        sp['more']*=1+stp['active_skill_damage_+%_final_vs_chilled_enemies']/100
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
     inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']+sp['cs_inc']
     if b.config.get('conditionCritRecently')=='true' or cond.get('critico_reciente'): inc_cs+=S['cast_speed_+%_if_have_crit_recently']
-    arcane=bool(S['gain_arcane_surge_on_crit_%_chance']) or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true'  # PoB lo da activo con fuentes «on crit» (observado)
+    arcane=bool(S['gain_arcane_surge_on_crit_%_chance'] or S['base_should_have_arcane_surge_from_stat']) or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true'  # PoB lo da activo con fuentes «on crit» (observado)
     if arcane: inc_cs+=15*(1+S['arcane_surge_effect_on_self_+%']/100)  # keywords.json: Arcane Surge 15% increased Cast Speed
     for t in ELEM+('chaos','physical'):
-        if t.capitalize() in tipos: inc_cs+=S['attack_and_cast_speed_+%%_with_%s_skills'%t]
+        if t.capitalize() in tipos: inc_cs+=S['attack_and_cast_speed_+%%_with_%s_skills'%t]+S['cast_speed_for_%s_skills_+%%'%t]
     for x in otras:
         if x['nombre']=='Demon Form':
             sd,_=stats_gema('Demon Form',x['nivel'],x['calidad']); inc_cs+=sd.get('demon_form_grants_cast_speed_+%',0)

@@ -201,3 +201,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Arcane Surge (keywords: 15% cast speed) × efecto; PoB solo lo da activo con fuentes «on crit» (observado); spell damage «while you have Arcane Surge».
   · Increased por tipo de skill: projectile_damage (Projectile), area_damage (Area). Pure Power: +10% more al daño MÁXIMO de rayo. Cast speed de supports (Rapid Casting II) y «cannot crit» (Controlled Destruction). Velocidad +x% «with Lightning Skills».
   · comparar_dano: 61 medidas, 7 dentro de ±2% (Spark nuevo). Arc SKYRAY −3.6% (Kalandra/implícito). Ice Nova −56%: faltan Pinnacle of Power (15% more por carga de poder), condicionales por ailments del enemigo (Stormbreaker ×2), «vs chilled» de Ice Nova.
+- 20:10 Ice Nova (Stormweaver, video/storm.xml): −56% → +2.1% (resto: maná 2316 vs 2271 de PoB).
+  · Pinnacle of Power (datos del juego: X% more elemental por carga de poder consumida) × cargas máximas (3 base en characters.json + «+1 Maximum Power Charges») × 1.25 con Heightened Charges (25% de doblar el efecto). PoB usa 3 cargas (no cuenta Overflowing Power: diferencia de árbol) → para comparar se usa el máximo de PoB (PowerChargesMax de su salida).
+  · Stats propios de la skill con calidad: Ice Nova «more vs Chilled» (calidad 20 → 20%). CORREGIDO un fallo: la calidad se sumaba una vez por cada stat set de la skill (Ice Nova tiene 3 → 60%); ahora una vez por skill.
+  · Stormbreaker: daño por cada ailment elemental del enemigo (config de PoB: chilled + ignited = 2); Roil (spell area damage); Arcane Surge por stat fijo (Constant Gale); cast speed de skills de frío.
+  · comparar_dano: 61 medidas, 7 dentro de ±2% (Ice Nova justo fuera: +2.1%).
