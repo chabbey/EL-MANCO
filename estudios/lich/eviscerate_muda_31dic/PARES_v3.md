@@ -39,3 +39,4 @@ Ruta: Q20 + 2 Perfect Iron Rune → Omen of Sinistral Necromancy + Rib (ev/ES pl
 ### Pechera TERMINADA (02/01 03:56)
 +61 Spirit · 87% ev/ES · {desecrated} +140 ev / +39 ES (T2, Ancient Rib, sin Echoes) · {fractured} Corrupted Blood cannot be inflicted on you (Bloodvial of Eldra, buscaba Life→ES: fallo) · +33% Cold · Deflection 17% of Evasion · Q20 · runas pendientes. Fractured Item: ya no admite marcas. Hueco de crafteado libre.
 EHP motor (pareja 1, Jade+anoint, resto muda): ~33.500; fuego 33% → falta ~42% de fuego en otra pieza.
+### Pechera FINAL (02/01 03:58): runas puestas (40% increased Armour, Evasion and ES) y CORROMPIDA → implícito «+31 to maximum Life». Evasión 1158 / ES 343. Ya no admite cambios.

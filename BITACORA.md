@@ -317,3 +317,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-01 23:20 · Minos · Bases en trade para parejas 1 y 2 (pechera Assassin Garb +59 Spirit a 1 ex) · estudios/lich/eviscerate_muda_31dic/BASES_PARES_01-01.md
 - 2027-01-02 03:46 · Minos · Pablo compra la pechera Doom Carapace (87% ev/ES, 61 Spirit) por 5 chaos · estudios/lich/eviscerate_muda_31dic/PARES_v3.md
 - 2027-01-02 03:56 · Minos · Pechera Doom Carapace terminada (desecrado T2 ev/ES; Bloodvial dio Corrupted Blood immunity, no Life→ES) · PARES_v3.md + observaciones
+- 2027-01-02 03:58 · Minos · Pechera final: runas + corrupción (+31 vida implícito) · PARES_v3.md
