@@ -41,6 +41,7 @@ def velocidad(b,W,R,cond=None):
     if cond.get('frenzy_consumida',True): inc+=S['skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds']
     if cond.get('_genericos'):
         if not cond.get('low_mana'): inc+=S['attack_speed_+%_while_not_on_low_mana']
+        if cond.get('frasco_vida',True): inc+=S['attack_speed_+%_if_used_flask_in_past_8_seconds']   # PoB da por usados los frascos
         if b.config.get('conditionBeenHitRecently')=='true': inc+=S['attack_speed_+%_if_have_been_hit_recently']
         for x in [x for x in b.gemas[cond.get('_grupo',b.grupo_principal)]['gemas'] if x['on']][1:]:
             st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
@@ -133,6 +134,11 @@ def golpe(b,grupo_idx,cond=None):
                 else: final[t][i]+=base[t][i]
         for t in TIPOS:
             for i in (0,1): final[t][i]+=tot[i]*gain[t]/100
+        for src in TIPOS:   # gain de un tipo a otro (p. ej. físico como caos extra), sobre el daño base de ese tipo
+            for dst in TIPOS:
+                v_=S['non_skill_base_%s_damage_%%_to_gain_as_%s'%(src,dst)] if src!=dst else 0
+                if v_:
+                    for i in (0,1): final[dst][i]+=base[src][i]*v_/100
         out[s]=dict(nivel=lv,dm=dm,base=base,final=final,crit=w['crit']*(1+S['critical_strike_chance_+%']/100),mult_crit=1+(100+S['base_critical_strike_multiplier_+'])/100)
     return out,R
 ENEMIGO_DEF={'res':{'fire':50,'cold':50,'lightning':50,'chaos':0,'physical':0}}
@@ -152,6 +158,9 @@ def escalar(b,out,R,cond=None):
     # ---- genérico (aprendido en hechizos): tipos de la skill, condicionales de config, heraldos, supports
     tipos_sk=cond.get('_tipos',[])
     C=b.config
+    if '_armas' not in cond:
+        try: cond['_armas']=list(resumen(b)[0].values())
+        except Exception: cond['_armas']=[]
     gen0,more0=gen,more
     if 'Projectile' in tipos_sk: gen+=S['projectile_damage_+%']
     if 'Bow' in tipos_sk: gen+=S['bow_damage_+%']
@@ -170,6 +179,11 @@ def escalar(b,out,R,cond=None):
     for tt in ELEM: tipo[tt]+=S['elemental_damage_with_attack_skills_+%']
     if cond.get('crit_reciente',C.get('conditionCritRecently')=='true'): gen+=S['damage_+%_if_crit_recently']+S['attack_damage_+%_if_crit_recently']
     if C.get('conditionMoving')=='true' or cond.get('moviendo'): gen+=S['attack_damage_+%_while_moving']
+    if cond.get('crit_reciente',C.get('conditionCritRecently')=='true'): gen+=S['damage_+%_if_have_crit_in_past_8_seconds']
+    if cond.get('frasco_vida',True): gen+=S['damage_+%_if_used_life_flask_in_past_8_seconds']   # PoB da por usados los frascos (modo efectivo)
+    clases=[w.get('clase','') for w in cond.get('_armas',[])]
+    for cl,st_ in (('Sword','sword_damage_+%'),('Axe','axe_damage_+%'),('Mace','mace_damage_+%'),('Claw','claw_damage_+%'),('Dagger','dagger_damage_+%'),('Spear','spear_damage_+%'),('Flail','flail_damage_+%'),('Staff','staff_damage_+%'),('Crossbow','crossbow_damage_+%')):
+        if any(cl in c for c in clases): gen+=S[st_]
     if C.get('conditionEnemyBleeding')=='true': gen+=S['attack_damage_+%_vs_bleeding_enemies']+S['damage_+%_vs_bleeding_enemies']
     if S['damage_+%_per_5_of_your_lowest_attribute']:
         O_=calcular(b)[0]; gen+=S['damage_+%_per_5_of_your_lowest_attribute']*(min(O_['Str'],O_['Dex'],O_['Int'])//5)

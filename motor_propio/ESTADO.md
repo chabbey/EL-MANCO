@@ -272,3 +272,5 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - 03:00 Increased cuerpo a cuerpo: melee_damage (skills Melee) y «Melee Damage with Hits on targets within 2 metres» (config enemyDistance 20 = 2 m, valor por defecto de PoB); attack_area_damage no se aplica a Strikes (PoB no lo cuenta en Eviscerate) [observado].
   · Blood Mage Eviscerate: out1 −1.3%, out2/3 −0.5% → dentro. yharnam −21.6% (config distinta) [Pendiente]. Lich intactas.
   · comparar_dano: 61 medidas, 36 dentro de ±2%.
+- 03:20 Más condicionales de ataque (PoB «modo efectivo»): «if you've dealt a Critical Hit in the past 8 seconds» (con conditionCritRecently), «if you've used a Life Flask / a Flask in the past 8 seconds» (daño y velocidad; PoB los da por usados), daño por tipo de arma (Sword/Axe/Mace/Claw/Dagger/Spear/Flail/Staff/Crossbow), gain entre tipos en ataques (físico → caos de nodos).
+  · yharnam −21.6%→−2.3% (velocidad 10.152/10.167). Lich e Ice Shot intactas. comparar_dano: 36 dentro de ±2% (yharnam justo fuera).

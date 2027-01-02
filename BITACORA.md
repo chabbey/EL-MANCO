@@ -362,3 +362,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-03 · Minos · motor propio · coste de skills exacto (409 vs 408) y físico por coste de vida · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · config del enemigo (jefe/normal, resistencias), cargas fijadas, Brutality · motor_propio/ESTADO.md
 - 2027-01-03 · Minos · motor propio · melee/close range; Blood Mage Eviscerate out1-3 dentro; 36 de 61 · motor_propio/ESTADO.md
+- 2027-01-03 · Minos · motor propio · condicionales de crítico/frascos, daño por tipo de arma; yharnam −2.3% · motor_propio/ESTADO.md
