@@ -94,3 +94,65 @@ def escalar(b,out,R,cond=None):
         o['medio']=o['medio_sin_crit']*(1+min(100,o['crit'])/100*(o['mult_crit']-1))
         res[s]=o['medio']
     return res
+def stats_gema(nombre,nivel,calidad=0):
+    from . import gemas
+    sk=gemas.indice().get(nombre)
+    if not sk: return None,[]
+    S=datos.skills(); out=collections.Counter(); tipos=[]
+    for sid in sk:
+        s=S.get(sid)
+        if not s: continue
+        tipos+=s.get('active_skill',{}).get('types',[])
+        for ss in s.get('stat_sets',[]):
+            st=ss['static'].get('stats',[]); pl=ss['per_level'].get(str(nivel)) or ss['per_level'].get(str(max(int(x) for x in ss['per_level'])))
+            pls=(pl or {}).get('stats') or []
+            for i,d in enumerate(st):
+                v=d.get('value')
+                if i<len(pls) and pls[i] is not None: v=pls[i].get('value',v)
+                if v is not None and d['id'] not in out: out[d['id']]=v
+    return out,tipos
+def buffs_activos(b,excluir=None):
+    """Efectos de skills activas no principales: buffs propios y maldiciones al enemigo."""
+    ef=collections.Counter(); enemigo=collections.Counter(); usados=[]
+    for i,g in enumerate(b.gemas):
+        if i==excluir or not g['on']: continue
+        act=[x for x in g['gemas'] if x['on']]
+        if not act: continue
+        blasf=any(x['nombre']=='Blasphemy' for x in act)
+        for x in act:
+            st,tipos=stats_gema(x['nombre'],x['nivel'],x['calidad'])
+            if not st: continue
+            if 'AppliesCurse' in tipos and not blasf and x is not act[0]: continue
+            if 'AppliesCurse' in tipos:
+                enemigo['chaos_res']+=st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)
+                usados.append(x['nombre']); continue
+            if x is not act[0]: continue
+            if 'Persistent' in tipos or 'Banner' in tipos or 'Buff' in tipos:
+                ef['attack_speed_+%']+=st.get('base_skill_buff_banner_attack_speed_+%_to_apply',0)
+                ef['_attack_more']+=st.get('base_skill_buff_attack_damage_+%_final_to_apply',0)
+                ef['skill_speed_+%']+=st.get('charge_mastery_skill_speed_+%_with_frenzy_charges',0)
+                ef['critical_strike_chance_+%']+=st.get('charge_mastery_crit_chance_+%_with_power_charges',0)
+                ef['rage_effect_+%']+=st.get('skill_base_rage_effect_+%_to_apply',0)
+                usados.append(x['nombre'])
+    return ef,enemigo,usados
+
+def dps(b,grupo,cond=None,buffs=True):
+    cond=cond or {}
+    out,R=golpe(b,grupo,cond)
+    ef,en,us=buffs_activos(b,excluir=grupo) if buffs else ({},{},[])
+    if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
+    for k,v in ef.items(): R.st[k]+=v
+    for s,o in out.items():
+        o['crit']=o['crit']*(1+ef.get('critical_strike_chance_+%',0)/100)
+    viejo=dict(ENEMIGO_DEF['res']); ENEMIGO_DEF['res']['chaos']+=en.get('chaos_res',0)
+    rage0=b.config.get('multiplierRage',0)
+    try:
+        b.config['multiplierRage']=float(rage0 or 0)*(1+R.st['rage_effect_+%']/100)
+        m=escalar(b,out,R,cond)
+    finally:
+        b.config['multiplierRage']=rage0; ENEMIGO_DEF['res'].update(viejo)
+    more=1+R.st['_attack_more']/100
+    m={k:v*more for k,v in m.items()}
+    W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
+    avg=sum(m.values())/len(m); spd=sum(v.values())/len(v)
+    return dict(medio=avg,velocidad=spd,dps=avg*spd,buffs=us,manos=m)

@@ -131,3 +131,6 @@ Sword Slash de muda (skills de apoyo apagadas): golpe medio 63,197 vs PoB 63,221
 - Enemigo por defecto: res. elementales 50%, caos 0% (mismo supuesto que PoB; configurable).
 - Crítico: media × (1 + prob. × (multiplicador − 1)).
 - AVISO: el glosario del juego (keywords.json) dice que la doble empuñadura «no da beneficios pasivos», pero PoB aplica ×1.30 de velocidad. Uso ×1.30 solo para comparar; hay que comprobarlo en el juego.
+- 13:40 Buffs de otras skills (dano.dps): War Banner (+25% attack speed, 25% more daño de ataque), Charge Regulation (+19% velocidad de skill con Frenzy), Berserk (efecto de Rage), maldiciones vía Blasphemy (Despair: −res. caos). Sword Slash con todo activo: velocidad 3.749 vs PoB 3.751; golpe medio 132,955 vs 142,437 (−6.7%).
+  - Diferencias localizadas: Berserk en PoB da +73% de efecto de Rage (yo 58% con nivel 19 → faltan supports/niveles: Dialla's Desire, Uhtred's Augury, Direstrike); Despair en PoB quita −17% de res. caos (yo −49%): reducción del efecto de maldición (¿jefes?/supports Blasphemy) por confirmar con fuentes. El árbol suma −3% (Void, con enemigo maldito).
+  - Cargas de poder: PoB NO las da por activas (crítico sin cambios); las de Frenzy sí.
