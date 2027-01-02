@@ -539,6 +539,7 @@ def dps(b,grupo,cond=None,buffs=True):
         N=st_sk['passions_rebuke_base_flicker_count']+st_sk['passions_rebuke_extra_flickers_per_sacrificial_flame_stack']*ll
         spd*=N/(1+(N-1)/(1+st_sk['flicker_strike_repeat_attack_speed_+%_final']/100))
         mult*=1+st_sk['damage_+%_final_per_sacrificial_flame_stack']*ll/100
+        mult_dano=1+st_sk['damage_+%_final_per_sacrificial_flame_stack']*ll/100
     # Réplicas de supports (Tectonic Slams: N réplicas con X% less); PoB las suma al DPS [observado]
     for x in [x for x in b.gemas[grupo]['gemas'] if x['on']][1:]:
         st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
@@ -557,10 +558,11 @@ def dps(b,grupo,cond=None,buffs=True):
     try:
         fuentes=[]
         for s_,o_ in out.items():
-            f_=[x*(1+R.st['_attack_more']/100) for x in o_['_pre']['fire']]
+            f_=[x*(1+R.st['_attack_more']/100)*(mult_dano if 'mult_dano' in dir() else 1) for x in o_['_pre']['fire']]
             fuentes.append((f_,o_['crit']*hit,o_['mult_crit']))
         cond['_taken_dot']=o_['_taken'] if out else {}
-        cond['_golpes_por_uso']=mult/hit if hit else mult   # proyectiles/repeticiones que golpean (PoB «DPS multiplier for this skill»)
+        cond['_golpes_por_uso']=(mult/hit if hit else mult)/(mult_dano if 'mult_dano' in dir() else 1)   # proyectiles/repeticiones que golpean (PoB «DPS multiplier for this skill»)
+        cond['_stp']=stats_gema(datos.skills()[cond['_sk']]['active_skill'].get('display_name',''),nivel_skill(b,grupo,R)[1],0)[0] or {}
         ign=ignite(b,R.st,fuentes,spd,hit,b.gemas[grupo],cond.get('_tipos',[]),o_['_res'] if out else {},cond)
     except Exception as e: ign=None
     return dict(medio=avg,velocidad=spd,dps=avg*spd*mult,buffs=us,manos=m,mult_dps=mult,ignite=ign)
@@ -891,6 +893,8 @@ def dps_hechizo(b,grupo,cond=None):
     try:
         pre={t:[h['golpe'][t][i]/h['efm'][t]*sp['more']*sp['tipo_more'][t]*(sp['max_more'][t] if i==1 else 1) if h['efm'][t] else 0 for i in (0,1)] for t in TIPOS}
         src=pre['fire'] if not S['keystone_fire_spells_become_chaos_spells'] else [pre['fire'][i]+pre['chaos'][i] for i in (0,1)]
+        cond['_stp']=stp; cond['_sk']=sk
+        if sp['cd']: cond['_vel_ailment']=min(vel,1/(math.ceil(sp['cd']/TICK-1e-9)*TICK))
         ign=ignite(b,S,[(src,min(h['crit'],100),mc)],vel,1.0,g,tipos,{t:(1-h['efm'][t])*100 for t in TIPOS},cond)
     except Exception as e: ign=None
     return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs,ignite=ign)
@@ -1026,6 +1030,11 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
         st_=stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}
         for k_,v_ in st_.items():
             if k_.startswith('support') and k_.endswith('ignite_effect_+%_final'): mag*=1+v_/100   # Searing Flame, Scouring Flame
+    # magnitud propia de la skill (p. ej. Living Bomb +30% final); Explosive Spear la tiene solo para su golpe «falso» de Ignite (PoB no la aplica)
+    sk_i=cond.get('_sk') or ''
+    ids_i={d_['id'] for ss_ in (datos.skills().get(sk_i,{}).get('stat_sets') or []) for d_ in ss_['static'].get('stats',[])}
+    if 'display_fake_attack_hit_ignite' not in ids_i:
+        mag*=1+(cond.get('_stp') or {}).get('active_skill_ignite_effect_+%_final',0)/100
     rapido=1+(S['faster_burn_%']+S['damaging_ailments_deal_damage_+%_faster'])/100
     dur=5*(1+(S['ignite_duration_+%']+S['damaging_ailment_duration_+%']+S['ignite_shock_chill_duration_+%'])/100)/rapido
     # Temporal Chains en el enemigo: sus debuffs pasan más despacio (solo alarga la duración, no cambia el DPS)
@@ -1040,18 +1049,26 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
     mult_h=cond.get('_golpes_por_uso',1.0)
     dmedio=sum(((mn+mx)/2)*(1+min(c,100)/100*(mc-1)) for (mn,mx),c,mc in fuentes)/len(fuentes)
     p_golpe=dmedio/T*20*(1+(S['ignite_chance_+%']+S['chance_to_inflict_ailments_+%'])/100)/100
+    vel=cond.get('_vel_ailment',vel)
     prob=1.0 if S['always_ignite'] else min(1.0,p_golpe*8*vel*hit*mult_h)
     P=max(1e-9,hit*prob*dur*vel*mult_h/N)
-    roll=(P-(N-1)/2)/(P+1) if P>=1 else P/2
+    # con P < 1 no se solapan: tirada media 50%, parte de crítico = c y solo hay Ignite una fracción P del tiempo
+    roll=(P-(N-1)/2)/(P+1) if P>=1 else 0.5
+    uptime=1.0 if P>=1 else P
+    cg=S['critical_hit_damaging_ailment_effect_+%']
+    if b.config.get('_ailment_crit_global')=='pob': mag+=cg/100; cg=0   # PoB lo suma a todos los Ignites (observado); el juego: solo los de crítico
     tot=0
     for (mn,mx),c,mc in fuentes:
-        nc=mn+(mx-mn)*roll; cr=nc*mc
+        nc=mn+(mx-mn)*roll; cr=nc*mc*(1+cg/mag/100)   # «Damaging Ailments from Critical Hits have X% increased Magnitude»
         w=1-(1-min(c,100)/100)**P if P>=1 else min(c,100)/100
         tot+=(nc*(1-w)+cr*w)/len(fuentes)
+    tot*=uptime
     tipo='chaos' if S['base_ignite_deals_chaos_instead'] else 'fire'
     # mitigación del DoT: resistencia base − maldiciones/exposición; sin penetración ni «treat as negated/inverted» (keywords.json: lo que aplica solo a golpes no cuenta)
     red_=enemigo_elemental(b,b.grupo_principal,S) if cond.get('buffs',True) else {}
     r=res_enemigo(b,tipo)-red_.get(tipo,0)
+    if tipo!='chaos' and S['enemies_in_presence_elemental_damage_resisted_by_lowest_elemental_resistance']:
+        r=min(res_enemigo(b,t_)-red_.get(t_,0) for t_ in ELEM)   # Sacred Flame: resisten con su resistencia elemental más baja
     wst=float(b.config.get('multiplierWitheredStackCount',0) or 0)
     wither=any(x['on'] and x['nombre']=='Withering Presence' for g_ in b.gemas if g_['on'] for x in g_['gemas'])
     taken=5*min(10,wst)*(1+S['withered_magnitude_+%']/100) if wither else 0

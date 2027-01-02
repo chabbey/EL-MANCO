@@ -373,3 +373,10 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Duración: también «Ignite, Shock and Chill duration» (Yoke of Suffering −39%).
 - Fuentes: https://poe2wiki.net/wiki/Ignite , https://poe2db.tw/Flammability , https://mobalytics.gg/poe-2/guides/ignite
 - Fuera aún: Leap Slam +9.6%, Living Bomb −40%, Infernal Step −20%, Lippe −19%, Spark −56%, Comet (ref, Infernalist), Flameblast, Ice Nova y builds de Ignite casi nulo (Oil Grenade, Falling Thunder).
+
+## 2027-01-02 (12) · Ignite 20/33 (reparto mejor: Lippe −19→+5.6, Infernal Step −20→+5.2, Falling Thunder dentro)
+- Magnitud propia de la skill (active_skill_ignite_effect_+%_final, p. ej. Living Bomb +30%); Explosive Spear la tiene solo para su Ignite «falso» y no se aplica (igual que PoB).
+- «Damaging Ailments from Critical Hits have X% increased Magnitude»: el juego lo limita a los Ignites de crítico; PoB lo suma a todos (opción `_ailment_crit_global='pob'` solo en el comparador).
+- P < 1 (golpes raros respecto a la duración): tirada media 50%, parte de crítico = c, y el Ignite solo está activo una fracción P del tiempo. Con cooldown, el ritmo de golpes es el del cooldown.
+- Sacred Flame: el Ignite usa la resistencia elemental más baja del enemigo. Infernal Step: su more por llama sí sube el golpe que causa el Ignite.
+- Siguen fuera: Living Bomb −22% (PoB suma el frío y rayo ganados del fuego al daño que causa el Ignite), Leap Slam +9.6% (viene del golpe), Comet ref +13.6%, Comet Infernalist −59%, Spark −68%, Ice Nova, Flameblast, Oil Grenade.
