@@ -93,7 +93,9 @@ def item_stats(it,R,efecto=0,extra=None):
             if not base: continue
             flat=sum(L[f] for f in fl); pct=sum(L[i] for i in inc)+inc_all+(extra or {}).get(nm,0)
             out[nm]=round((base+flat)*(1+pct/100)*(1+q/100))
-    if L['local_spirit']: out['spirit']=L['local_spirit']
+    bs=base_de(it.base) if it.slot.startswith('Weapon') else None
+    basesp=100 if (bs and bs.get('item_class')=='Sceptre') else 0   # poe2db Sceptres: Spirit 100 (2027-01-02)
+    if L['local_spirit'] or basesp: out['spirit']=round((basesp+L['local_spirit'])*(1+L['local_spirit_+%']/100))
     return out,L
 def conectados(b):
     t=datos.arbol_ggg(); N=t['nodes']

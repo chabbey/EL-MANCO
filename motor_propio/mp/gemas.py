@@ -13,7 +13,7 @@ def skill_stats(skill_id,nivel,calidad=0):
     if not S: return None
     out=collections.Counter(); tipos=S.get('active_skill',{}).get('types',[])
     for ss in S.get('stat_sets',[]):
-        st=ss['static']['stats']; pl=ss['per_level'].get(str(nivel)) or ss['per_level'].get(str(max(int(x) for x in ss['per_level'])))
+        st=ss['static'].get('stats',[]); pl=ss['per_level'].get(str(nivel)) or ss['per_level'].get(str(max(int(x) for x in ss['per_level'])))
         for i,d in enumerate(st):
             v=d.get('value')
             pls=(pl or {}).get('stats') or []

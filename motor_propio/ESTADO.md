@@ -105,3 +105,5 @@ LightningResistTotal   199/221 =  90.0%
 ChaosResistTotal       184/221 =  83.3% 
 ```
 - Ojo: Purity of Lightning del cinturón «Level 17» → el juego daría +38%; PoB aplica +22% (nivel 1 guardado en el XML). Uso el nivel del XML para comparar; discrepancia anotada.
+- 11:45 Spirit base de los Sceptres (100, poe2db) → Spirit 96%. Arreglados los 2 builds que fallaban.
+- Int −10 en 17 builds (sobre todo Lich): comprobado que el árbol de PoB (1_0) NO tiene algunas conexiones que sí tiene el árbol oficial GGG 1.0.1 (p. ej. 59093↔23382). PoB deja esos nodos sin conectar; el motor propio usa el árbol oficial actual. Probablemente el motor propio es el correcto para el juego actual; a confirmar.
