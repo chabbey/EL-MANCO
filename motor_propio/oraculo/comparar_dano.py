@@ -10,18 +10,24 @@ for f,o in OR.items():
     b.config['_phylactery']='pob'
     g=b.grupo_principal
     if g>=len(b.gemas) or not b.gemas[g]['gemas']: continue
-    main=[x for x in b.gemas[g]['gemas'] if x['on']]
+    main=[x for x in b.gemas[g]['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
     if not main: continue
+    main=[main[min(len(main),b.gemas[g].get('activa',1))-1]]
     nm=main[0]['nombre']; sk=gemas.indice().get(nm)
     if not sk: nosop[nm+' (sin datos)']+=1; continue
     tipos=datos.skills()[sk[0]]['active_skill']['types']
-    if 'Attack' not in tipos: nosop['hechizo/otro: '+nm]+=1; continue
+    es_h='Spell' in tipos and 'Attack' not in tipos
+    if 'Attack' not in tipos and not es_h: nosop['otro: '+nm]+=1; continue
+    if es_h and (o.get('SkillTriggerRate') or not o.get('TotalDPS')): nosop['hechizo activado o sin DPS: '+nm]+=1; continue
     try:
-        r=dano.dps_eviscerate(b,g) if nm=='Eviscerate' else dano.dps(b,g)
+        if es_h:
+            b.config['_redondeo']='pob'; r=dano.dps_hechizo(b,g); r['velocidad']=r['vel']
+        else:
+            r=dano.dps_eviscerate(b,g) if nm=='Eviscerate' else dano.dps(b,g)
     except Exception as e:
         nosop['error %s: %s'%(nm,repr(e)[:60])]+=1; continue
     res.append((f.replace('/home/claude/study/','')[:42],b.asc,nm,r['dps'],o.get('TotalDPS',0),r['velocidad'],o.get('Speed',0)))
 ok=sum(1 for x in res if x[4] and abs(x[3]-x[4])<=0.02*x[4])
-print('ataques medidos',len(res),'dentro de ±2%',ok)
+print('medidas',len(res),'dentro de ±2%',ok)
 for x in res: print('%-42s %-18s %-16s mio %12.0f PoB %12.0f (%+.1f%%) vel %.3f/%.3f'%(x[0],x[1],x[2],x[3],x[4],100*(x[3]/x[4]-1) if x[4] else 0,x[5],x[6]))
 print('no soportadas:',nosop.most_common(25))

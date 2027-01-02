@@ -1,3 +1,6 @@
+import copy
+RED_EN={}
+from . import gemas
 """Fase 3: daño propio. v0: daño local de armas, crítico y velocidad base."""
 import re,math,collections
 from . import datos
@@ -58,6 +61,7 @@ def golpe(b,grupo_idx,cond=None):
             t,_=resolver(l)
             if t in KEYWORD_CONV: conv=KEYWORD_CONV[t]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
     out={}
     for s,w in W.items():
@@ -117,7 +121,8 @@ def stats_gema(nombre,nivel,calidad=0,calidad_stats=True):
                 for q in ss['static'].get('quality_stats',[]):
                     for k,per in q['stats'].items(): out[k]+=per*calidad/1000
     return out,tipos
-JEFE_CURSE_LESS=50   # supuesto del oráculo (PoB, jefe pináculo); sin fuente primaria en PoE2
+JEFE_CURSE_LESS=50   # keywords.json (juego): 50% less Curse effect on Unique monsters [Confirmado]
+JEFE_EXPO_LESS=50   # keywords.json: 50% less Exposure effect on Unique monsters [Confirmado]
 CURSE_INC={}
 def buffs_activos(b,excluir=None):
     """Efectos de skills activas no principales: buffs propios y maldiciones al enemigo."""
@@ -262,6 +267,7 @@ def hechizo(b,grupo,cond=None):
     base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
     tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
+    gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
     otras=[x['nombre'] for i,g2 in enumerate(b.gemas) if i!=grupo and g2['on'] for x in g2['gemas'] if x['on']]
     # Demon Form es una transformación (shapeshift): si está activa, cuentan los «while shapeshifted»
     cond.setdefault('transformado','Demon Form' in otras or b.config.get('_shapeshift')=='pob')
@@ -270,13 +276,18 @@ def hechizo(b,grupo,cond=None):
         for t in TIPOS: gain[t]+=S['non_skill_base_all_damage_%%_to_gain_as_%s_while_shapeshifted'%t]
     # Pyromantic Pact (datos del juego): 4% como fuego extra por cada 100 de maná actual; doble con High Mana
     if 'Spell' in tipos and 'Channel' not in tipos:
-        for i,g2 in enumerate(b.gemas):
-            if i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Pyromantic Pact' for x in g2['gemas']):
-                gain['fire']+=4*int(O['Mana']//100)*(2 if cond.get('mana_alto') else 1)
-    final={t:[base[t][i]+tot[i]*gain[t]/100 for i in (0,1)] for t in TIPOS}
+        if any(i!=grupo and g2['on'] and any(x['on'] and x['nombre']=='Pyromantic Pact' for x in g2['gemas']) for i,g2 in enumerate(b.gemas)):
+            gain['fire']+=4*int(O['Mana']//100)*(2 if cond.get('mana_alto') else 1)
+    tele=[sum(base[t][i] for t in ELEM) for i in (0,1)]
+    final={t:[base[t][i]+tot[i]*gain[t]/100+tele[i]*gele[t]/100 for i in (0,1)] for t in TIPOS}
     tr=cond['transformado']
     gen=S['damage_+%']+S['spell_damage_+%']+(S['damage_+%_while_shapeshifted'] if tr else 0)+(S['spell_damage_+%_with_spells_that_cost_life'] if cond['coste_vida'] else 0)
+    # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
+    crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
+    cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
+    cond.setdefault('critico_reciente',crit0 and not cond['activado'])
     gen+=S['spell_damage_+%_if_have_crit_recently'] if cond.get('critico_reciente') else 0
+    gen+=S['spell_damage_+%_per_100_maximum_mana']*int(O['Mana']//100)
     gen+=S['spell_damage_+%_if_minion_died_recently'] if cond.get('esbirro_muerto') else 0
     ele=S['elemental_damage_+%']+(S['elemental_damage_+%_while_shapeshifted'] if tr else 0)
     inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
@@ -285,12 +296,14 @@ def hechizo(b,grupo,cond=None):
         sd,_=stats_gema('Demon Form',20); more*=1+sd.get('demon_form_spell_damage_+%_final_per_stack',3)*int(float(b.config.get('demonFormStacks',0)))/100
     # resistencia efectiva del enemigo: penetración no baja de 0; «treat as negated» (PoB lo trata como invertir) [Sin confirmar]
     pen={t:S['base_reduce_enemy_%s_resistance_%%'%t]+S['reduce_enemy_%s_resistance_%%'%t]+(S['reduce_enemy_elemental_resistance_%']+S['base_penetrate_elemental_resistances_%'] if t in ELEM else 0) for t in TIPOS}
+    global RED_EN
+    RED_EN=enemigo_elemental(b,grupo,S) if cond.get('buffs',True) else {}
     inv=S['treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance']/100
     efm={}
     for t in TIPOS:
         r=ENEMIGO_DEF.get(t,0) if isinstance(ENEMIGO_DEF,dict) else 0
-        r=50 if t in ELEM else 0
-        rn=max(0,r-pen[t]) if r>0 else r
+        r=(50-RED_EN.get(t,0)) if t in ELEM else 0
+        rn=max(0,r-pen[t]) if r>0 else r  # la penetración no baja de 0
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
     mr=round(more,2) if b.config.get('_redondeo')=='pob' else more  # PoB redondea el more total a 2 decimales (observado en salida)
@@ -298,3 +311,77 @@ def hechizo(b,grupo,cond=None):
     crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
     media=None
     return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
+
+import math,re as _re
+TICK=0.033  # PoB redondea cooldown a ticks de servidor de 33 ms (observado en salida) [Sin confirmar en juego]
+def soportes_hechizo(b,grupo,main,tipos,cond):
+    g=b.gemas[grupo]; lv=0; more=1.0; cs_more=1.0; cd=None; usos=1; cascadas=0
+    for x in g['gemas']:
+        if not x['on'] or x is main: continue
+        st,_=stats_gema(x['nombre'],x['nivel'],x['calidad'])
+        if not st: continue
+        for k,v in st.items():
+            m=_re.match(r'supported_(\w+?)_skill_gem_level_\+$',k)
+            if m and m.group(1).capitalize() in tipos or k=='supported_active_skill_gem_level_+': lv+=v
+            if k.startswith('support') and k.endswith('damage_+%_final') and ('spell' in k or '_all_' in k or 'slow_cast' in k): more*=1+v/100
+            if k.startswith('support') and 'damage_+%_final_while_above_90%_maximum_mana' in k and cond.get('mana_alto',False): more*=1+v/100
+            if k.startswith('support') and k.endswith('cast_speed_+%_final'): cs_more*=1+v/100
+            if k=='support_spell_echo_number_of_echo_cascades': cascadas+=v
+        sk=gemas.indice().get(x['nombre'],[None])[0]
+        stc=datos.skills().get(sk,{}).get('static',{}) if sk else {}
+        if stc.get('cooldown'): cd=stc['cooldown']/1000; usos=stc.get('stored_uses',1)
+    return dict(lv=lv,more=more,cs_more=cs_more,cd=cd,usos=usos,cascadas=cascadas)
+
+def dps_hechizo(b,grupo,cond=None):
+    cond=dict(cond or {})
+    g=b.gemas[grupo]; act=[x for x in g['gemas'] if x['on'] and not datos.skills().get(gemas.indice().get(x['nombre'],[''])[0],{}).get('is_support')]
+    main=act[min(len(act),g.get('activa',1))-1]
+    sk=gemas.indice()[main['nombre']][0]; Sd=datos.skills()[sk]; tipos=Sd['active_skill']['types']
+    sp=soportes_hechizo(b,grupo,main,tipos,cond)
+    main2=dict(main); main2['nivel']+=sp['lv']
+    g2=dict(g); g2['gemas']=[main2 if x is main else x for x in g['gemas']]
+    b2=copy.copy(b); b2.gemas=list(b.gemas); b2.gemas[grupo]=g2
+    h=hechizo(b2,grupo,cond); S=h['R'].st
+    otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
+    inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']
+    for x in otras:
+        if x['nombre']=='Demon Form':
+            sd,_=stats_gema('Demon Form',x['nivel'],x['calidad']); inc_cs+=sd.get('demon_form_grants_cast_speed_+%',0)
+    vel=(1/h['cast'])*(1+inc_cs/100)*sp['cs_more']
+    if sp['cd']:
+        cdt=math.ceil(sp['cd']/TICK-1e-9)*TICK
+        vel=min(vel,sp['usos']*(1+sp['cascadas'])/cdt)
+    if b.config.get('_redondeo')=='pob': vel=round(vel,2)  # PoB muestra/usa la tasa redondeada a 2 decimales (observado)
+    c=min(h['crit'],100)/100
+    golpe={t:[v*sp['more'] for v in h['golpe'][t]] for t in TIPOS}
+    avg=sum((v[0]+v[1])/2 for v in golpe.values())*(1+c*(h['mult_crit']-1))
+    return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
+
+def nivel_gema(S,x,tipos):
+    lv=x['nivel']+S['all_skill_gem_level_+']
+    if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
+    for t in ELEM+('chaos','physical'):
+        if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]*('Spell' in tipos)+S['%s_skill_gem_level_+'%t]
+    if 'AppliesCurse' in tipos: lv+=S['curse_skill_gem_level_+']
+    return int(lv)
+
+def enemigo_elemental(b,grupo,S):
+    """Reducción de resistencias elementales del enemigo por maldiciones y exposición de otras skills."""
+    red={t:0.0 for t in TIPOS}
+    for i,g in enumerate(b.gemas):
+        if not g['on']: continue
+        act=[x for x in g['gemas'] if x['on']]
+        tip=[(x,stats_gema(x['nombre'],1)[1]) for x in act]
+        padre_meta=any(('Meta' in t) or x['nombre']=='Blasphemy' for x,t in tip)
+        expo_inc=sum(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0].get('exposure_effect_+%',0) for x,t in tip)+S['exposure_effect_+%']
+        for x,t in tip:
+            if not t: continue
+            st,_=stats_gema(x['nombre'],nivel_gema(S,x,t),x['calidad'])
+            if 'AppliesCurse' in t and (padre_meta or i==grupo):
+                ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%'])/100)*(1-JEFE_CURSE_LESS/100)
+                for tt in ELEM: red[tt]+=-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef
+                for tt in ELEM: red[tt]+=-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef
+            if st.get('active_skill_all_elemental_exposure_magnitude'):
+                v=math.floor(st['active_skill_all_elemental_exposure_magnitude']*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
+                for tt in ELEM: red[tt]=red[tt]+v
+    return {t:math.floor(v) if v else 0 for t,v in red.items()}
