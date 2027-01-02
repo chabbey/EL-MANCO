@@ -148,3 +148,11 @@ Modelo propio (documentado):
 - Supports: Close Combat (30% «según distancia»; se usa 60% = 18% como PoB, supuesto), Execute III 30% en Low Life, Rageforged II 35% (enfurecido), Medved's Felling +5% attack speed por 5 Rage.
 - DPS = (golpe medio mano principal + mano secundaria) × usos… (las dos armas golpean por separado).
 Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en Eviscerate (en Sword Slash ×1.30); el glosario del juego dice que la doble empuñadura no da bonos pasivos → comprobar en el juego. Golpe −1.5% sin localizar.
+- 14:40 Eviscerate: golpe medio 531,204 vs PoB 530,522 (+0.13%) tras corregir el orden del efecto de maldición. Con el factor de doble empuñadura del oráculo (×1.40) el DPS cuadra con PoB (ver commit).
+- DOBLE EMPUÑADURA — fuentes contradictorias, SIN resolver:
+  - poe2wiki (Dual wielding): «no da bonos de stats inherentes»; las skills que golpean con las dos armas usan la velocidad media de ambas.
+  - Notas del parche 1.0 (recogidas por varias webs): los ataques que golpean con ambas armas usan siempre la velocidad media.
+  - mgn.gg: «dos espadas dan 1.3× de golpes de arma a igual velocidad base (0.65 × 2)» → sugiere 35% menos daño por mano.
+  - Datos del juego de Sword Slash y Eviscerate: solo «Both weapons Hit separately»; ningún stat de velocidad por doble empuñadura.
+  - PoB: ×1.30 (Sword Slash) y ×1.40 (Eviscerate).
+  → Prueba en el juego propuesta a Pablo antes de dar por buena una regla.

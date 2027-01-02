@@ -25,6 +25,7 @@ def resumen(b):
     O,R=calcular(b)
     ws=[s for s in b.items if s.startswith('Weapon') and (('Swap' in s)==(b.set_armas==2))]
     return {s:arma(b.items[s]) for s in ws},O,R
+DUAL_EVISC=40  # Eviscerate con dos armas: factor del oráculo (PoB); SIN confirmar
 DUAL_MORE=30   # 'dual_wield_inherent_attack_speed_+%_final': valor deducido del oráculo (PoB); sin confirmar en datos del juego
 def velocidad(b,W,R,cond=None):
     S=R.st; cond=cond or {}
@@ -209,6 +210,7 @@ def dps_eviscerate(b,grupo,cond=None):
     lvl=list(out.values())[0]['nivel']
     st,_=stats_gema('Eviscerate',lvl,main['calidad'])
     sup=supports_de(b,grupo)
+    CURSE_INC['v']=S['curse_effect_+%']
     ef,en,us=buffs_activos(b,excluir=grupo)
     if not cond.get('carga_poder',False): ef=dict(ef); ef.pop('critical_strike_chance_+%',None)
     for k,v in ef.items(): S[k]+=v
@@ -235,5 +237,6 @@ def dps_eviscerate(b,grupo,cond=None):
     for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
     eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
-    spd=sum(v.values())/len(v)*eff
+    fdual=(1+DUAL_EVISC/100)/(1+DUAL_MORE/100) if dual else 1
+    spd=sum(v.values())/len(v)*eff*fdual
     return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m)
