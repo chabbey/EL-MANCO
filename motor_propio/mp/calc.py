@@ -9,6 +9,7 @@ def tr():
     return _TR
 DEF=json.load(open('/home/claude/mp/datos/personaje_defecto.json'))['stats']
 LOCAL_SLOTS=('Weapon','Helmet','Body Armour','Gloves','Boots','Offhand')
+def es_local(slot): return slot.startswith(LOCAL_SLOTS) and 'Jewel' not in slot
 RANGE=re.compile(r'\{range:([\d.]+)\}')
 def resolver(l):
     """devuelve (texto, flags) con rangos resueltos"""
@@ -54,7 +55,7 @@ def item_stats(it,R,efecto=0,extra=None):
             for l in CHARM[bn[0]]:
                 r=tr().linea(l,local=False)
                 if r: R.add(r[0],'charm '+bn[0])
-    loc=it.slot.startswith(LOCAL_SLOTS)
+    loc=es_local(it.slot)
     L=collections.Counter()
     pre,suf,resm=magnitudes(it)
     for idx,l in enumerate(it.lines):
@@ -81,7 +82,7 @@ def item_stats(it,R,efecto=0,extra=None):
             if loc and k.startswith('local_'): L[k]+=v
             else: R.add({k:v},it.slot)
     # defensas locales
-    b=base_de(it.base); out={}
+    b=base_de(it.base) if loc else None; out={}
     if b and loc and b['item_class'] not in('One Hand Sword','Two Hand Sword'):
         p=b['properties']; q=it.quality
         inc_all=L['local_armour_and_evasion_and_energy_shield_+%']
@@ -149,6 +150,10 @@ def calcular(b):
         for l in b.items['Belt'].lines:
             m=re.search(r'Has (\d+) Charm Slot',resolver(l)[0])
             if m: nch=int(m.group(1))
+    import copy as _c
+    for a_,b_ in (('Ring 1','Ring 2'),('Ring 2','Ring 1')):
+        if a_ in b.items and b_ in b.items and any('Reflects opposite Ring' in l for l in b.items[a_].lines):
+            it=_c.copy(b.items[b_]); it.lines=b.items[b_].lines[b.items[b_].implicits:]; it.implicits=0; it.slot=a_; b.items=dict(b.items); b.items[a_]=it
     def activo(s):
         if s.startswith('Flask'): return False
         if s.startswith('Charm'): return int(s.split()[1])<=nch
@@ -206,7 +211,14 @@ def calcular(b):
     if S['keystone_iron_reflexes']: O['Armour']+=O['Evasion']; O['Evasion']=0
     if S['keystone_chaos_inoculation']: O['Life']=1
     if S['keystone_blood_magic']: O['Mana']=0
+    def hib(k):
+        v=0
+        for kk,vv in S.items():
+            m=re.match(r'^(?:base_)?([a-z_]+)_damage_resistance_%$',kk)
+            if m and '_and_' in m.group(1) and k in m.group(1).split('_and_'): v+=vv
+        return v
     for e,k in (('Fire','fire'),('Cold','cold'),('Lightning','lightning')):
-        O[e+'ResistTotal']=S['base_%s_damage_resistance_%%'%k]+S['base_resist_all_elements_%']+pen
-    O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']
+        O[e+'ResistTotal']=S['base_%s_damage_resistance_%%'%k]+S['base_resist_all_elements_%']+hib(k)+pen
+    O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']+hib('chaos')
+    if S['chaos_damage_resistance_is_doubled']: O['ChaosResistTotal']*=2
     return O,R
