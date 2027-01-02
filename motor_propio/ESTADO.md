@@ -67,3 +67,21 @@ ChaosResistTotal       142/223 =  63.7% [(
 - Abierto: Lich_98 Int 204 vs 193 (sobran 10 de base, sin localizar); maná de Blood Mage −4%; builds nivel 88 maná +2.5%.
 - Lich_98: PoB no cuenta los nodos 31950 y 59093 (atributo), aunque están en la lista y conectados. Hipótesis sin confirmar: diferencia de versión de árbol (PoB 1_0 vs GGG 1.0.1).
 - 10:55 Kalandra's Touch (refleja el otro anillo), resistencias híbridas (p. ej. Fire and Chaos), caos doblado (Chayula's Gift), jewels engastadas en piezas no son locales → res fuego 89%, frío 90%, rayo 90%, caos 85%.
+## 2027-01-02 11:05
+```
+builds 223 fallos 0
+Str                    207/223 =  92.8% [(
+Dex                    207/223 =  92.8% [(
+Int                    188/223 =  84.3% [(
+Life                   186/223 =  83.4% [(
+Mana                   178/223 =  79.8% [(
+EnergyShield           183/223 =  82.1% [(
+Evasion                194/223 =  87.0% [(
+Armour                 209/223 =  93.7% [(
+Spirit                 194/223 =  87.0% [(
+FireResistTotal        199/223 =  89.2% [(
+ColdResistTotal        200/223 =  89.7% [(
+LightningResistTotal   200/223 =  89.7% [(
+ChaosResistTotal       189/223 =  84.8% [(
+```
+- Eldritch Battery: el ES convertido se suma a la BASE de maná y lo escalan los modificadores de maná (no los de ES). Maná 55% → 80%.

@@ -187,7 +187,8 @@ def calcular(b):
     life0=round((C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
     conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
     O['Life']=round(life0*(1-conv/100))
-    O['Mana']=round((C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana'])*(1+S['maximum_mana_+%']/100))
+    manabase=C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana']
+    O['Mana']=round(manabase*(1+S['maximum_mana_+%']/100))
     g=S['global_armour_evasion_energy_shield_+%']
     body=dfs.get('Body Armour',{})
     es_items=sum(d.get('energy_shield',0) for d in dfs.values())
@@ -207,7 +208,8 @@ def calcular(b):
     O['Spirit']=round(sp*(1+S['spirit_+%']/100)*(0.5 if S['keystone_lord_of_the_wilds'] else 1))
     if S['keystone_darkness']: O['Spirit']=0
     # keystones de conversión
-    if S['keystone_eldritch_battery']: O['Mana']+=O['EnergyShield']; O['EnergyShield']=0
+    if S['keystone_eldritch_battery']:
+        O['Mana']=round((manabase+es_base)*(1+S['maximum_mana_+%']/100)); O['EnergyShield']=0
     if S['keystone_iron_reflexes']: O['Armour']+=O['Evasion']; O['Evasion']=0
     if S['keystone_chaos_inoculation']: O['Life']=1
     if S['keystone_blood_magic']: O['Mana']=0
