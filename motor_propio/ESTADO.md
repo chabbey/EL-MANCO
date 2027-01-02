@@ -107,3 +107,8 @@ ChaosResistTotal       184/221 =  83.3%
 - Ojo: Purity of Lightning del cinturón «Level 17» → el juego daría +38%; PoB aplica +22% (nivel 1 guardado en el XML). Uso el nivel del XML para comparar; discrepancia anotada.
 - 11:45 Spirit base de los Sceptres (100, poe2db) → Spirit 96%. Arreglados los 2 builds que fallaban.
 - Int −10 en 17 builds (sobre todo Lich): comprobado que el árbol de PoB (1_0) NO tiene algunas conexiones que sí tiene el árbol oficial GGG 1.0.1 (p. ej. 59093↔23382). PoB deja esos nodos sin conectar; el motor propio usa el árbol oficial actual. Probablemente el motor propio es el correcto para el juego actual; a confirmar.
+## 2027-01-02 12:00 — fase 3 (daño) empezada: mp/dano.py
+- Daño local de armas de muda: EXACTO contra PoB (Dark Blade físico 40–83, caos 141–232; Commander Sword físico 48–65, caos 175–374). Fórmula: (base + plano local) × (1 + % físico local) × (1 + calidad).
+- Multiplicador de crítico 2.35: EXACTO (100% base + 35).
+- Probabilidad de crítico: 10.5% (media de las dos armas 5% y 16%) vs PoB 10.53%: PoB no redondea el «+11.06%» del arma; el juego muestra enteros. Diferencia anotada.
+- Velocidad (PoB 20.93) depende del modelo de golpes encadenados de Eviscerate: pendiente.
