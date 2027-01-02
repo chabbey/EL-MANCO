@@ -169,7 +169,7 @@ def escalar(b,out,R,cond=None):
             elif k.startswith('support') and k.endswith('_damage_+%_final') and k.count('_')<=5 and 'spell' not in k and 'minion' not in k: more*=1+v/100  # p. ej. support_deliberation_damage_+%_final
             elif k=='projectile_speed_additive_modifiers_also_apply_to_projectile_damage' and 'Projectile' in tipos_sk:
                 ps_=S['base_projectile_speed_+%']+S['projectile_speed_+%']+sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('base_projectile_speed_+%',0) for y in g_main[1:])
-                gen+=ps_
+                gen+=ps_*(2 if b.config.get('_ballistics')=='pob' else 1)  # PoB suma estos modificadores dos veces (observado en INC Damage) [¿fallo de PoB? Sin confirmar]
     if not cond.get('_genericos'): gen,more,tmore=gen0,more0,{t:1.0 for t in TIPOS}  # Eviscerate tiene su propio modelo validado
     taken={t:0 for t in TIPOS}
     if S['keystone_withering_disintegration']: taken['chaos']+=5*wst*(1+S['withered_magnitude_+%']/100)   # Withered: 5% por stack (keywords.json)

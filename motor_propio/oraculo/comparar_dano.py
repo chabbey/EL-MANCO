@@ -9,7 +9,7 @@ res=[];nosop=collections.Counter()
 for f,o in OR.items():
     try: b=from_pob_xml(open(f,encoding='utf-8',errors='ignore').read())
     except Exception: continue
-    b.config['_phylactery']='pob'
+    b.config['_phylactery']='pob'; b.config['_ballistics']='pob'
     for k,v in MALD_POB.items():
         if f.endswith(k): b.config['_maldiciones']=v
     g=b.grupo_principal

@@ -5,7 +5,7 @@ b=from_pob_xml(open(sys.argv[1]).read())
 r=dano.dps(b,b.grupo_principal)
 cond={}
 out,R=dano.golpe(b,b.grupo_principal,cond)
-cond['low_life']=dano.vida_reservada_pct(b,R.st)>=65; cond['_grupo']=b.grupo_principal; cond['_sk'],_,cond['_tipos']=dano.nivel_skill(b,b.grupo_principal,R); cond['_genericos']=True
+cond['low_life']=dano.vida_reservada_pct(b,R.st)>=65 or b.config.get('conditionLowLife')=='true'; cond['_grupo']=b.grupo_principal; cond['_sk'],_,cond['_tipos']=dano.nivel_skill(b,b.grupo_principal,R); cond['_genericos']=True
 ef,en,us=dano.buffs_activos(b,excluir=b.grupo_principal)
 for k,v in ef.items(): R.st[k]+=v
 m=dano.escalar(b,out,R,cond)

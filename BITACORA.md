@@ -352,3 +352,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · revisión de parches 1.0.1 Hotfix 10 · hotfix del 02/01: Veteran/Elite enemigos en Missions 50%/100% → 5%/10% more Damage/Life; nada cambia en crafteo ni en la build; Versión comprobada actualizada; poe2db bloqueado (sin permiso) · conocimiento/*.md, conocimiento/liga_conquerors_misiones.md
 - 2027-01-02 · Minos · motor propio · ataques genéricos: Ice Shot mazz −95%→−2% (Into the Breach, Barrage, conversión de skill, carcaj global) · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · Ice Shot: 22 builds de −40/−80% a −2/−12% · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · Ballistics como PoB (opción); 9 Ice Shot exactas; 22 de 61 dentro de ±2% · motor_propio/ESTADO.md

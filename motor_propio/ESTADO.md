@@ -240,3 +240,7 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · «+N to Level of all <Skill> Skills» (Prism of Belief) también en ataques; Low Life por config de PoB (conditionLowLife); supports «…_damage_+%_final» genéricos (Deliberation 20%); Ballistics (la velocidad de proyectil aumenta también el daño del proyectil); Freezing Mark (30% como frío extra); gain «with Attacks» del carcaj; velocidad «while not on Low Mana» y «if Hit Recently»; carcaj Asphyxia's Wrath: el enemigo con Chill recibe + daño igual a la magnitud del Chill (PoB usa 50) [Sin confirmar].
   · Herramienta: oraculo/mio_diag_ataque.py (desglose de mi motor para ataques).
   · comparar_dano: 61 medidas, 13 dentro de ±2% (ninguna Ice Shot entra aún; mazz en −2.0%).
+- 23:35 Ballistics: PoB suma dos veces los modificadores de velocidad de proyectil convertidos en daño (INC Damage: support +40, nodos 8/15/8 aparecen dos veces). Opción _ballistics='pob' para comparar; por defecto mi motor los suma una vez (lo que dice el texto del juego) [¿fallo de PoB? Sin confirmar].
+  · Con ello 9 Ice Shot quedan EXACTAS (tolomea, giudecca, antenora, caina, gr_ice, rl_ice: ±0.0%).
+  · comparar_dano: 61 medidas, 22 dentro de ±2% (antes 13).
+  · Quedan Ice Shot: limbo/limbo_cadiro/trapik −4.6…−4.8%, mazz −2.0%, ResurrectEndlessFlame −10%, hitandrun −29% (velocidad 2.23 vs 3.13), tree_68 +48%, tree_88 +14%, nv50/65 −40%.
