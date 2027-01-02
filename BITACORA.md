@@ -378,3 +378,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Motor propio · Ignite v1 (Explosive Spear −0.3%); falta probabilidad de Ignite · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Ignite con Flammability: 20/33 dentro de ±2% · motor_propio/ESTADO.md
 - 2027-01-02 · Motor propio · Ignite: magnitud de skill, críticos, P<1, cooldown (20/33) · motor_propio/ESTADO.md
+- 2027-01-02 · Motor propio · Ignite: ritmo de Flammability con cooldown; Stormweaver pendiente (Ignite 20/33) · motor_propio/ESTADO.md

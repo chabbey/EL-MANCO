@@ -380,3 +380,8 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - P < 1 (golpes raros respecto a la duración): tirada media 50%, parte de crítico = c, y el Ignite solo está activo una fracción P del tiempo. Con cooldown, el ritmo de golpes es el del cooldown.
 - Sacred Flame: el Ignite usa la resistencia elemental más baja del enemigo. Infernal Step: su more por llama sí sube el golpe que causa el Ignite.
 - Siguen fuera: Living Bomb −22% (PoB suma el frío y rayo ganados del fuego al daño que causa el Ignite), Leap Slam +9.6% (viene del golpe), Comet ref +13.6%, Comet Infernalist −59%, Spark −68%, Ice Nova, Flameblast, Oil Grenade.
+
+## 2027-01-02 (13) · Ignite 20/33, golpes 47/63
+- Con cooldown, PoB acumula Flammability al ritmo de lanzamiento (no al del cooldown) y usa el cooldown para el solapamiento de Ignites; el motor usa el ritmo real de golpes en ambos. Opción `_flam_vel='pob'` solo en el comparador. Comet Infernalist: −59% → +24% (la magnitud aún difiere).
+- Stormweaver (Ice Nova en video/storm, Living Bomb): PoB suma el frío (y rayo) al daño que causa el Ignite; no encuentro en el juego qué lo permite (no hay «contributes» en sus objetos ni ascendencia; posiblemente las Infusiones elementales). Pendiente de buscar.
+- Bleed/Poison: el oráculo no tiene builds con Bleed ni Poison (WithBleedDPS = WithPoisonDPS = TotalDPS en las 223), así que no se pueden validar todavía.

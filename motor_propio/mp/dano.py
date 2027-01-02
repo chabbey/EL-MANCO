@@ -1049,8 +1049,9 @@ def ignite(b,S,fuentes,vel,hit,grupo_g,tipos,resef,cond=None):
     mult_h=cond.get('_golpes_por_uso',1.0)
     dmedio=sum(((mn+mx)/2)*(1+min(c,100)/100*(mc-1)) for (mn,mx),c,mc in fuentes)/len(fuentes)
     p_golpe=dmedio/T*20*(1+(S['ignite_chance_+%']+S['chance_to_inflict_ailments_+%'])/100)/100
+    vel_f=vel if b.config.get('_flam_vel')=='pob' else cond.get('_vel_ailment',vel)   # PoB acumula Flammability al ritmo de lanzamiento aunque haya cooldown (observado)
     vel=cond.get('_vel_ailment',vel)
-    prob=1.0 if S['always_ignite'] else min(1.0,p_golpe*8*vel*hit*mult_h)
+    prob=1.0 if S['always_ignite'] else min(1.0,p_golpe*8*vel_f*hit*mult_h)
     P=max(1e-9,hit*prob*dur*vel*mult_h/N)
     # con P < 1 no se solapan: tirada media 50%, parte de crítico = c y solo hay Ignite una fracción P del tiempo
     roll=(P-(N-1)/2)/(P+1) if P>=1 else 0.5
