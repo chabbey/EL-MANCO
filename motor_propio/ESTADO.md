@@ -206,3 +206,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Stats propios de la skill con calidad: Ice Nova «more vs Chilled» (calidad 20 → 20%). CORREGIDO un fallo: la calidad se sumaba una vez por cada stat set de la skill (Ice Nova tiene 3 → 60%); ahora una vez por skill.
   · Stormbreaker: daño por cada ailment elemental del enemigo (config de PoB: chilled + ignited = 2); Roil (spell area damage); Arcane Surge por stat fijo (Constant Gale); cast speed de skills de frío.
   · comparar_dano: 61 medidas, 7 dentro de ±2% (Ice Nova justo fuera: +2.1%).
+- 20:40 Chaos Bolt (Lich, val/x_嘉哥的三角是只小阿比.xml): −55% → −1.0%.
+  · Unholy Might (keywords.json: 30% de todo el daño como caos extra), activo con «grant Unholy Might to self while not on Low Mana» (Necromantic Conduit).
+  · Gain «all damage as X» desde supports (Extraction 35% como caos).
+  · Resistencia al caos del enemigo: maldiciones de caos (Despair), «enemies you Curse have −X% chaos res» (Void), config enemyChaosResist. Blasphemy reduce el efecto de sus maldiciones (support_blasphemy_curse_effect_+%_final) → Despair −21 = PoB.
+  · Cast speed en Low Life (Final Barrage).
+  · comparar_dano: 61 medidas, 8 dentro de ±2%.

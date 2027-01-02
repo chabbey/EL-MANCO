@@ -344,3 +344,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Minos · motor propio · joyas de radio, catalizador en implícitos, Gem Enthusiast; regla Bonded documentada · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · Spark −0.2%: Inevitable crits, Arcane Surge, gains entre tipos; 7 de 61 dentro de ±2% · motor_propio/ESTADO.md
 - 2027-01-02 · Minos · motor propio · Ice Nova −56%→+2.1%: Pinnacle of Power, calidad corregida · motor_propio/ESTADO.md
+- 2027-01-02 · Minos · motor propio · Chaos Bolt −1.0%: Unholy Might, maldiciones de caos con Blasphemy; 8 de 61 dentro de ±2% · motor_propio/ESTADO.md

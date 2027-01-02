@@ -305,6 +305,10 @@ def hechizo(b,grupo,cond=None):
             sa,_=stats_gema('Archmage',20); gain['lightning']+=sa.get('archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells_per_100_max_mana',4)*int(O['Mana']//100)
     tele=[sum(base[t][i] for t in ELEM) for i in (0,1)]
     # «random element»: PoB reparte a partes iguales entre los tres elementos (media)
+    for (src,dst),v in collections.Counter(cond.get('gain_sup',{})).items():
+        if src=='all': gain[dst]+=v
+    # Unholy Might (keywords.json): 30% de todo el daño como caos extra
+    if S['grant_unholy_might_to_self_while_not_on_low_mana'] or cond.get('unholy_might'): gain['chaos']+=30
     for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_random_element']/3+S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']
     final={t:[base[t][i]+tot[i]*gain[t]/100+tele[i]*gele[t]/100 for i in (0,1)] for t in TIPOS}
     # gain de un tipo concreto a otro (p. ej. Esh's Radiance: 40% del rayo como caos extra); sobre el daño base de ese tipo
@@ -312,6 +316,7 @@ def hechizo(b,grupo,cond=None):
     for src in TIPOS:
         for dst in TIPOS:
             v=gs[(src,dst)]+S['non_skill_base_%s_damage_%%_to_gain_as_%s'%(src,dst)]
+            if src=='physical': v+=0
             if v and src!=dst:
                 for i in (0,1): final[dst][i]+=base[src][i]*v/100
     tr=cond['transformado']
@@ -374,7 +379,7 @@ def hechizo(b,grupo,cond=None):
     efm={}
     for t in TIPOS:
         r=ENEMIGO_DEF.get(t,0) if isinstance(ENEMIGO_DEF,dict) else 0
-        r=(50-RED_EN.get(t,0)) if t in ELEM else 0
+        r=(50-RED_EN.get(t,0)) if t in ELEM else (float(b.config.get('enemyChaosResist',0) or 0)-RED_EN.get(t,0) if t=='chaos' else 0)
         rn=max(0,r-pen[t]) if r>0 else r  # la penetración no baja de 0
         re_=(1-inv)*rn+(inv*(-r) if t in ELEM else inv*rn)
         efm[t]=1-re_/100
@@ -434,6 +439,7 @@ def dps_hechizo(b,grupo,cond=None):
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
     inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']+sp['cs_inc']
     if b.config.get('conditionCritRecently')=='true' or cond.get('critico_reciente'): inc_cs+=S['cast_speed_+%_if_have_crit_recently']
+    if cond.get('vida_baja'): inc_cs+=S['cast_speed_+%_when_on_low_life']
     arcane=bool(S['gain_arcane_surge_on_crit_%_chance'] or S['base_should_have_arcane_surge_from_stat']) or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true'  # PoB lo da activo con fuentes «on crit» (observado)
     if arcane: inc_cs+=15*(1+S['arcane_surge_effect_on_self_+%']/100)  # keywords.json: Arcane Surge 15% increased Cast Speed
     for t in ELEM+('chaos','physical'):
@@ -487,7 +493,12 @@ def enemigo_elemental(b,grupo,S):
             if 'AppliesCurse' in t:  # lanzada a mano, por Blasphemy o por una gema Meta (Demon Magus)
                 sup_ce=sum((stats_gema(y['nombre'],y['nivel'],y['calidad'])[0] or {}).get('curse_effect_+%',0) for y,ty in tip if not ty)
                 ef=(1+(st.get('curse_effect_+%',0)+S['curse_effect_+%']+sup_ce)/100)*(1-JEFE_CURSE_LESS/100)
+                bl=[y for y,ty in tip if y['nombre']=='Blasphemy']
+                if bl:
+                    stb,_=stats_gema('Blasphemy',nivel_gema(S,bl[0],stats_gema('Blasphemy',1)[1]),bl[0]['calidad'])
+                    ef*=1+(stb or {}).get('support_blasphemy_curse_effect_+%_final',0)/100
                 rc={tt:-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef for tt in ELEM}
+                rc['chaos']=-st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*ef
                 maldic.append((x['nombre'],rc))
             if st.get('active_skill_all_elemental_exposure_magnitude'):
                 v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
@@ -503,6 +514,7 @@ def enemigo_elemental(b,grupo,S):
     for nm,rc in maldic:
         if nm in vistos or len(vistos)>=lim: continue
         vistos.add(nm)
-        for tt in ELEM: red[tt]+=math.floor(rc[tt]+0.5)  # PoB redondea la maldición (observado: 28.5→29, 55.65→56)
+        for tt in ELEM+('chaos',): red[tt]+=math.floor(rc.get(tt,0)+0.5)  # PoB redondea la maldición (observado: 28.5→29, 55.65→56)
+    if vistos: red['chaos']+=-S['enemies_chaos_resistance_%_while_cursed']
     MALDICIONES_USADAS[:]=sorted(vistos)
     return {t:v for t,v in red.items()}
