@@ -293,6 +293,13 @@ def calcular(b):
     ar_items=sum(d.get('armour',0) for d in dfs.values())
     O['Armour']=round((ar_items+S['base_physical_damage_reduction_rating'])*(1+(S['physical_damage_reduction_rating_+%']+g+S['evasion_and_physical_damage_reduction_rating_+%'])/100))
     sp=S['base_spirit']+sum(d.get('spirit',0) for d in dfs.values())
+    # ranuras de charm: cinturón + «+N Charm Slot» (objetos y árbol); vacías = total − charms equipados (PoB CharmLimit)
+    n_charm=nch+S['num_charm_slots']
+    vacias=max(0,int(n_charm)-sum(1 for s_ in b.items if s_.startswith('Charm')))
+    O['CharmSlots']=int(n_charm)
+    sp+=S['spirit_+_per_empty_charm_slot']*vacias   # Prospero's Coin
+    n_stack=sum(1 for it_ in b.joyas.values() if any(re.search(r'per socketed Grand Spectrum|per Stackable Unique Jewel',resolver(l)[0]) for l in it_.lines))
+    S['spirit_+%']+=S['spirit_+%_per_stackable_unique_jewel']*n_stack   # Grand Spectrum: cada joya da su valor × nº de Grand Spectrum (PoB: 2%×3 por joya)
     if S['ascendancy_beidats_will_spirit_+_per_X_maximum_life']: sp+=math.floor(O['Life']/S['ascendancy_beidats_will_spirit_+_per_X_maximum_life'])
     O['Spirit']=round(sp*(1+S['spirit_+%']/100)*(0.5 if S['keystone_lord_of_the_wilds'] else 1))
     if S['keystone_darkness']: O['Spirit']=0

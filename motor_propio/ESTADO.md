@@ -321,3 +321,13 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Joyas con «increased Effect of Notable/Small Passive Skills in Radius»: ahora también aumentan los stats de esos nodos (PoB: Knight of Izaro 15→18).
 - Velocidad por tipo de arma (sword_attack_speed_+%, etc.).
 - PoB cuenta dos veces los nodos de Banner Aura Magnitudes (mod del jugador sin el aumento de la joya + mod de la skill): War Banner 25 → 77 en vez de 63. El motor usa una vez; opción `_banner_doble='pob'` solo en el comparador [observado, Sin confirmar en juego].
+
+## 2027-01-02 (5) · Comet Blood Mage −74% → −1.7%; Comet Assassin −97% → −1.2% (44/62 dentro de ±2%)
+- Gemas corruptas: «+N to Level of all Corrupted Skill Gems» (el XML marca corrupted="true").
+- Hechizos con Atalui's Bloodletting: cuestan vida → «more Spell Damage with Spells that cost Life» (Abyss) y gain físico 2%/20 de coste (tope 40).
+- Concentrated Area en hechizos. «Spells have a Base Critical Hit Chance of 15%» (Sunder the Flesh).
+- Invocaciones (Spellslinger): «Invocated Spells deal X% increased Damage», «Triggered Spells…», y PoB sí da «crit recently».
+- Spirit: «Spell Damage per 10 Spirit», «Cast Speed per 20 Spirit»; ranuras de charm = cinturón + «+N Charm Slot» (objetos y árbol) → Prospero's Coin «+Spirit por ranura vacía»; Grand Spectrum «2% increased Spirit per socketed Grand Spectrum» (valor × nº de joyas, por joya). Spirit 98.2% de builds.
+- Reaper's Touch (Assassin): 15% more contra raros y únicos.
+- «X to Y Added Attack Fire Damage per 25 Strength» (Brutus' Lead Sprinkler).
+- Molten Shower (wev −48%): PoB usa el daño base del arma sin sus mods locales y 100% de conversión (mis datos dan 80%); parece diferencia de versión/único. Pendiente.

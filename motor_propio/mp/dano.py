@@ -110,6 +110,7 @@ def nivel_skill(b,grupo_idx,R):
     # «+N to Level of all Strength/Dexterity/Intelligence Skill Gems»: color de la gema (skill_gems.json r/g/b)
     col=COLOR_GEMA().get(sk)
     if col: lv+=S['%s_skill_gem_level_+'%{'r':'strength','g':'dexterity','b':'intelligence'}[col]]
+    if main.get('corrupta'): lv+=S['corrupted_skill_gem_level_+']   # «+N to Level of all Corrupted Skill Gems»
     nom=datos.skills()[sk]['active_skill'].get('display_name',main['nombre'])
     for it in list(b.items.values())+list(b.joyas.values()):
         for l in it.lines:
@@ -178,6 +179,10 @@ def golpe(b,grupo_idx,cond=None):
     add_fis=0
     if S['attack_added_physical_damage_%_of_life_cost'] and 'Attack' in tipos:
         add_fis=S['attack_added_physical_damage_%_of_life_cost']/100*coste_skill(b,grupo_idx,S,sk,lv)['vida']   # «Attacks gain added Physical damage equal to X% of their Life Cost»
+    nstr=int(O['Str']//25)   # «X to Y Added Attack Fire Damage per 25 Strength» (Brutus' Lead Sprinkler)
+    for t in TIPOS:
+        S['attack_minimum_added_%s_damage'%t]+=S['minimum_added_%s_damage_to_attacks_per_25_strength'%t]*nstr
+        S['attack_maximum_added_%s_damage'%t]+=S['maximum_added_%s_damage_to_attacks_per_25_strength'%t]*nstr
     for s,w in W.items():
         base={t:[(w['dano'][t][0]+S['attack_minimum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm,(w['dano'][t][1]+S['attack_maximum_added_%s_damage'%t]+(add_fis if t=='physical' else 0))*dm] for t in TIPOS}
         tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
@@ -209,6 +214,7 @@ def escalar(b,out,R,cond=None):
     tipo={'physical':S['physical_damage_+%'],'fire':S['fire_damage_+%']+S['elemental_damage_+%'],'cold':S['cold_damage_+%']+S['elemental_damage_+%'],
           'lightning':S['lightning_damage_+%']+S['elemental_damage_+%'],'chaos':S['chaos_damage_+%']}
     more=1+rage/100   # keywords.json: Rage = 1% more daño de ataque por Rage
+    if cond.get('raro_unico',True): more*=1+S['ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final']/100   # Reaper's Touch
     # ---- genérico (aprendido en hechizos): tipos de la skill, condicionales de config, heraldos, supports
     tipos_sk=cond.get('_tipos',[])
     C=b.config
@@ -585,6 +591,7 @@ def hechizo(b,grupo,cond=None):
     if 'Spell' in tipos: lv+=S['spell_skill_gem_level_+']
     col_=COLOR_GEMA().get(sk)
     if col_: lv+=S['%s_skill_gem_level_+'%{'r':'strength','g':'dexterity','b':'intelligence'}[col_]]
+    if main.get('corrupta'): lv+=S['corrupted_skill_gem_level_+']
     for t in ELEM+('chaos','physical'):
         if t.capitalize() in tipos: lv+=S['%s_spell_skill_gem_level_+'%t]*('Spell' in tipos)+S['%s_skill_gem_level_+'%t]
     for t in tipos:
@@ -613,7 +620,13 @@ def hechizo(b,grupo,cond=None):
     cv_juego=('Life' in costes or 'LifePercent' in costes) or ('Mana' in costes or (pl.get('costs') or {}).get('Mana') or any((v.get('costs') or {}).get('Mana') for v in Sd.get('per_level',{}).values())) and (S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0)
     # PoB solo cuenta coste de vida «plano» (no el % de vida como Exsanguinate): opción _coste_vida='pob' (observado en salida)
     cv_pob=bool(any((v.get('costs') or {}).get('Mana') for v in Sd.get('per_level',{}).values()) and (S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0))
+    sup_vida=any((stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('base_skill_cost_life_instead_of_mana_%',0) for x in g['gemas'] if x['on'])   # Atalui's Bloodletting
+    cv_juego=cv_juego or sup_vida; cv_pob=cv_pob or sup_vida
     cond.setdefault('coste_vida',cv_pob if b.config.get('_coste_vida')=='pob' else cv_juego)
+    if sup_vida:   # Atalui's Bloodletting: 2% de físico extra por 20 de coste de vida, tope 40
+        for x in g['gemas']:
+            v_=(stats_gema(x['nombre'],x['nivel'],x['calidad'])[0] or {}).get('gain_%_of_damage_as_physical_per_20_life_cost_up_to_40_%',0) if x['on'] else 0
+            if v_: gain['physical']+=min(40,v_*int(coste_skill(b,grupo,S,sk,int(lv))['vida']//20))
     if cond['transformado']:
         for t in TIPOS: gain[t]+=S['non_skill_base_all_damage_%%_to_gain_as_%s_while_shapeshifted'%t]
     # Pyromantic Pact (datos del juego): 4% como fuego extra por cada 100 de maná actual; doble con High Mana
@@ -646,9 +659,15 @@ def hechizo(b,grupo,cond=None):
     # PoB (observado en salida): da «crit recently» por hecho en hechizos lanzados a mano con crítico > 0, no en los activados [Sin confirmar]
     crit0=ss['static'].get('crit_chance',0)>0 if isinstance(ss.get('static'),dict) else False
     cond.setdefault('activado',any('Meta' in (stats_gema(x['nombre'],1)[1] or []) for x in b.gemas[grupo]['gemas'] if x['on']))
-    cond.setdefault('critico_reciente',b.config.get('conditionCritRecently')=='true' or (crit0 and not cond['activado']))
+    metas=[stats_gema(x['nombre'],1)[1] or [] for x in b.gemas[grupo]['gemas'] if x['on'] and 'Meta' in (stats_gema(x['nombre'],1)[1] or [])]
+    invocada=any('Invocation' in t_ for t_ in metas)
+    # Invocaciones (Spellslinger): PoB sí da «crit recently» (observado en Comet con Spellslinger)
+    cond.setdefault('critico_reciente',b.config.get('conditionCritRecently')=='true' or (crit0 and (not cond['activado'] or invocada)))
+    if invocada: gen+=S['damage_+%_with_invocated_spells']
+    if metas or 'Triggered' in tipos: gen+=S['triggered_spell_spell_damage_+%']
     gen+=S['spell_damage_+%_if_have_crit_recently'] if cond.get('critico_reciente') else 0
     gen+=S['spell_damage_+%_per_100_maximum_mana']*int(O['Mana']//100)
+    gen+=S['spell_damage_+%_per_10_spirit']*int(O['Spirit']//10)   # «X% increased Spell Damage per 10 Spirit»
     C=b.config
     cond.setdefault('raro_unico',True)  # objetivo por defecto: jefe (Unique)
     gen+=S['damage_+%_to_rare_and_unique_enemies'] if cond['raro_unico'] else 0
@@ -669,6 +688,9 @@ def hechizo(b,grupo,cond=None):
     inc={t:gen+S['%s_damage_+%%'%t]+(ele if t in ELEM else 0) for t in TIPOS}
     more=1.0; PINNACLE[0]=0
     for _,v in R.src.get('foci_mod_all_spell_damage_+%_final',[]): more*=1+v/100  # cada línea «more» es un multiplicador aparte
+    if cond.get('raro_unico',True): more*=1+S['ascendancy_assassin_damage_vs_rare_and_unique_enemies_+%_final']/100   # Reaper's Touch
+    if cond['coste_vida']:
+        for _,v in R.src.get('abyss_mod_spell_damage_+%_final_with_spells_that_cost_life',[]): more*=1+v/100   # «more Spell Damage with Spells that cost Life»
     if S['keystone_pain_attunement'] and cond.get('vida_baja',vida_reservada_pct(b,S)>=65) and b.config.get('conditionBeenHitRecently')=='true':
         more*=1.20  # Pain Attunement (texto GGG): 20% more damage 8 s tras recibir un golpe en Low Life
     # Pinnacle of Power (datos del juego): X% more elemental por carga de poder consumida; Heightened Charges: 25% de doblar el efecto → ×1.25 esperado
@@ -710,7 +732,9 @@ def hechizo(b,grupo,cond=None):
     pinn={t:(1+PINNACLE[0]/100 if t in ELEM else 1.0) for t in TIPOS}
     maxmore={t:pinn[t] for t in TIPOS}; maxmore['lightning']*=1+S['witch_passive_maximum_lightning_damage_+%_final']/100  # Pure Power: more daño MÁXIMO de rayo
     golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t]*(maxmore[t] if i==1 else pinn[t]) for i in (0,1)] for t in TIPOS}
-    crit=ss['static'].get('crit_chance',0)/100*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
+    cb=ss['static'].get('crit_chance',0)/100
+    if S['base_spell_critical_strike_chance_override_permyriad']: cb=S['base_spell_critical_strike_chance_override_permyriad']/100   # «Spells have a Base Critical Hit Chance of 15%» (Sunder the Flesh)
+    crit=cb*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
     media=None
     return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
 
@@ -735,6 +759,7 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
             if k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('vida_baja'): more*=1+v/100
             if k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             if k=='support_spell_echo_number_of_echo_cascades': cascadas+=v
+            if k=='support_area_concentrate_area_damage_+%_final' and 'Area' in tipos: more*=1+v/100   # Concentrated Area
             if k=='global_cannot_crit': sin_crit=True
             if k=='base_cast_speed_+%': cs_inc+=v
             m2=_re.match(r'non_skill_base_(\w+?)_damage_%_to_gain_as_(\w+)$',k)
@@ -766,6 +791,7 @@ def dps_hechizo(b,grupo,cond=None):
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
     inc_cs=S['base_cast_speed_+%']+S['cast_speed_+%']+sp['cs_inc']
     if b.config.get('conditionCritRecently')=='true' or cond.get('critico_reciente'): inc_cs+=S['cast_speed_+%_if_have_crit_recently']
+    inc_cs+=S['cast_speed_+%_per_20_spirit']*int(calcular(b)[0]['Spirit']//20)
     if cond.get('vida_baja'): inc_cs+=S['cast_speed_+%_when_on_low_life']
     arcane=bool(S['gain_arcane_surge_on_crit_%_chance'] or S['base_should_have_arcane_surge_from_stat']) or cond.get('arcane_surge') or b.config.get('buffArcaneSurge')=='true'  # PoB lo da activo con fuentes «on crit» (observado)
     if arcane: inc_cs+=15*(1+S['arcane_surge_effect_on_self_+%']/100)  # keywords.json: Arcane Surge 15% increased Cast Speed
