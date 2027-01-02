@@ -407,8 +407,9 @@ def dps_eviscerate(b,grupo,cond=None):
     for k,v in ef.items(): S[k]+=v
     frenzy=3+S['maximum_frenzy_charges_+']+S['max_frenzy_charges']   # 3 por defecto (poe2db) + mods
     if b.config.get('overrideFrenzyCharges') not in (None,''): frenzy=min(frenzy,int(float(b.config['overrideFrenzyCharges'])))  # cargas fijadas en la config
+    if b.config.get('useFrenzyCharges')!='true' and not cond.get('frenesi'): frenzy=0   # PoB: sin «usar cargas de frenesí» en la config, Eviscerate no consume cargas
     heighten=sum(x.get('chance_%_to_double_effect_of_removing_charges',0) for x in sup.values())
-    N=frenzy*st['eviscerate_number_of_flickers_per_frenzy_charges_consumed']*(1+heighten/100)
+    N=frenzy*st['eviscerate_number_of_flickers_per_frenzy_charges_consumed']*(1+heighten/100) if frenzy else 1
     more=(1+st['skill_kill_zone_damage_+%_final_per_flicker']*(N-1)/2/100)
     for n,x in sup.items():
         more*=1+x.get('support_close_combat_attack_damage_+%_final_from_distance',0)*CLOSE_COMBAT_EFECTO/100
@@ -440,7 +441,7 @@ def dps_eviscerate(b,grupo,cond=None):
     for x in sup.values(): S['attack_speed_+%']+=x.get('support_medveds_felling_attack_speed_+%_per_5_rage',0)*rage/5
     cond.setdefault('_sk',nivel_skill(b,grupo,R)[0])
     W,_,_=resumen(b); v,inc,dual=velocidad(b,W,R,cond)
-    eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1)
+    eff=N/(N/(1+st['eviscerate_attack_speed_+%_final_while_flickering']/100)+1) if frenzy else 1.0
     fdual=1  # el «1.40 de doble arma» era el attack_speed_multiplier +40 de Eviscerate (skills.json)
     spd=sum(v.values())/len(v)*eff*fdual  # la velocidad de supports (Heavy Swing) ya la aplica velocidad()
     return dict(golpes=N,more=more,medio=sum(m.values())/len(m),velocidad=spd,dps=sum(m.values())*spd,manos=m,_out=out)
