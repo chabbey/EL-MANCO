@@ -85,3 +85,4 @@ LightningResistTotal   200/223 =  89.7% [(
 ChaosResistTotal       189/223 =  84.8% [(
 ```
 - Eldritch Battery: el ES convertido se suma a la BASE de maná y lo escalan los modificadores de maná (no los de ES). Maná 55% → 80%.
+- 11:15 Crimson Power (Blood Mage): vida + 100% del ES del pecho → Life 93%.

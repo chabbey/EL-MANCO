@@ -184,7 +184,8 @@ def calcular(b):
         O[a]=round(flat*(1+(S[k+'_+%']+S['all_attributes_+%'])/100))
     lvl=b.nivel
     strlife=1 if S['keystone_giants_blood'] else 2
-    life0=round((C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life'])*(1+S['maximum_life_+%']/100))
+    bodyes=dfs.get('Body Armour',{}).get('energy_shield',0)*S['gain_%_life_from_body_es']/100
+    life0=round((C['life']+DEF['life_per_level']*lvl+strlife*O['Str']+S['base_maximum_life']+bodyes)*(1+S['maximum_life_+%']/100))
     conv=S['maximum_life_%_to_convert_to_maximum_energy_shield']
     O['Life']=round(life0*(1-conv/100))
     manabase=C['mana']+DEF['mana_per_level']*lvl+2*O['Int']+S['base_maximum_mana']
