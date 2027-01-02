@@ -218,3 +218,6 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · «with Spells that cost Life»: Exsanguinate cuesta % de vida (skills.json: costs LifePercent 5). Mi motor lo cuenta (cuesta vida); PoB solo cuenta coste de vida plano → opción _coste_vida='pob' para comparar [Sin confirmar cuál es la regla del juego].
   · Pendiente: mitigación por armadura del enemigo en golpes físicos (PoB 0.983 en kaid: enemyArmour 8063 − Vulnerability).
   · comparar_dano: 61 medidas, 11 dentro de ±2%.
+- 21:30 Armadura del enemigo en golpes físicos de hechizo: DR = A / (A + 10·daño del golpe) (fórmula PoE2 publicada por mobalytics/vulkk; keywords.json: «proporcional al daño, más eficaz contra golpes pequeños»). A = enemyArmour de la config − reducción de maldiciones (Vulnerability: base_skill_buff_total_armour_-_to_grant × efecto × 50% en Unique × Blasphemy). Se evalúa con el golpe físico medio (con crítico).
+  · Exsanguinate CON_TU_EQUIPO +0.3% → +0.0%; Exsang_88 +0.0%; kaid −3.8% (armadura 1.3% mía vs 1.7% PoB; y PoB suma +20% spell damage del arma Screamcatcher que no aparece en el texto del objeto [Pendiente]). Lich Eviscerate sin cambios.
+  · comparar_dano: 61 medidas, 11 dentro de ±2%.

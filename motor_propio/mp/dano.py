@@ -474,7 +474,12 @@ def dps_hechizo(b,grupo,cond=None):
         # «Lucky»: se tira dos veces y se queda el mayor; para un reparto uniforme la media es min+2/3·(max−min)
         p=min(1,(S['chance_for_extra_damage_roll_with_%s_damage_%%'%t])/100)
         return v[0]+(v[1]-v[0])*(0.5+p/6)
-    avg=sum(media_tipo(t,v) for t,v in golpe.items())*(1+c*(mc-1))
+    fc=(1+c*(mc-1))
+    # Armadura del enemigo contra golpes físicos (PoE2: DR = A / (A + 10·daño), fuentes: mobalytics/vulkk); se evalúa con el golpe físico medio
+    A=max(0.0,float(b.config.get('enemyArmour',0) or 0)-RED_EN.get('armadura',0))
+    dfis=media_tipo('physical',golpe['physical'])*fc
+    if A>0 and dfis>0: golpe['physical']=[x*(1-A/(A+10*dfis)) for x in golpe['physical']]
+    avg=sum(media_tipo(t,v) for t,v in golpe.items())*fc
     return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
 
 def nivel_gema(S,x,tipos):
@@ -507,6 +512,7 @@ def enemigo_elemental(b,grupo,S):
                     ef*=1+(stb or {}).get('support_blasphemy_curse_effect_+%_final',0)/100
                 rc={tt:-st.get('base_skill_buff_all_elements_resistance_%_to_apply',0)*ef-st.get('base_skill_buff_%s_damage_resistance_%%_to_apply'%tt,0)*ef for tt in ELEM}
                 rc['chaos']=-st.get('base_skill_buff_chaos_damage_resistance_%_to_apply',0)*ef
+                rc['armadura']=st.get('base_skill_buff_total_armour_-_to_grant',0)*ef
                 maldic.append((x['nombre'],rc))
             if st.get('active_skill_all_elemental_exposure_magnitude'):
                 v=math.floor((st['active_skill_all_elemental_exposure_magnitude']+S['exposure_you_inflict_lowers_affected_resistance_by_extra_%'])*(1+expo_inc/100)*(1-JEFE_EXPO_LESS/100))
@@ -524,5 +530,6 @@ def enemigo_elemental(b,grupo,S):
         vistos.add(nm)
         for tt in ELEM+('chaos',): red[tt]+=math.floor(rc.get(tt,0)+0.5)  # PoB redondea la maldición (observado: 28.5→29, 55.65→56)
     if vistos: red['chaos']+=-S['enemies_chaos_resistance_%_while_cursed']
+    red['armadura']=sum(rc.get('armadura',0) for nm,rc in maldic if nm in vistos)
     MALDICIONES_USADAS[:]=sorted(vistos)
     return {t:v for t,v in red.items()}
