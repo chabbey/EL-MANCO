@@ -4,7 +4,7 @@ from dataclasses import dataclass,field
 @dataclass
 class Item:
     slot:str; rarity:str; name:str; base:str; lines:list; implicits:int; quality:int=0; ilvl:int=0
-    corrupted:bool=False; catalyst:str=''; catq:int=0; runes:list=field(default_factory=list); raw:str=''
+    corrupted:bool=False; catalyst:str=''; catq:int=0; runes:list=field(default_factory=list); raw:str=''; radio:str=''
 @dataclass
 class Build:
     clase:str=''; asc:str=''; nivel:int=1; nodos:list=field(default_factory=list); items:dict=field(default_factory=dict)
@@ -26,6 +26,7 @@ def parse_item(slot,txt):
         elif l.startswith('Catalyst:'): it.catalyst=l.split(':',1)[1].strip()
         elif l.startswith('Rune:'): it.runes.append(l.split(':',1)[1].strip())
         elif l=='Corrupted': it.corrupted=True
+        elif l.startswith('Radius:'): it.radio=l.split(':',1)[1].strip()
         elif l.startswith(HDR) or l in(it.name,it.base) and imp is None: continue
         elif imp is not None: body.append(l)
     it.implicits=imp or 0; it.lines=body

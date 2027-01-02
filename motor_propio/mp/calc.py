@@ -1,3 +1,4 @@
+import math
 """Cálculo propio. v0: atributos, vida, maná, ES, evasión, armour, spirit, resistencias."""
 import re,json,math,collections
 from . import datos
@@ -69,7 +70,7 @@ def item_stats(it,R,efecto=0,extra=None):
         if expl and 'suffix' in fl and suf: f*=1+suf/100
         if expl and resm and 'Resistance' in t: f*=1+resm/100
         if efecto: f*=1+efecto/100
-        if it.catq and expl and it.catalyst:
+        if it.catq and it.catalyst and not ({'enchant','rune'}&fl):  # PoB aplica el catalizador también a implícitos con el tag (observado)
             ct=CATAL.get(it.catalyst.replace('Refined ','').replace(' Catalyst',''),())
             tl=set(sum([m.split(',') for m in re.findall(r'\{tags:([^}]*)\}',l)],[]))
             if tl & set(ct): f*=1+it.catq/100
@@ -176,6 +177,7 @@ def calcular(b):
     for n,it in b.joyas.items():
         ef=P.get(str(n),{}).get('stats',{}).get('phylactery_jewel_socket_effect_+%',0) if (n in b.nodos and b.config.get('_phylactery','juego')=='juego') else 0
         item_stats(it,R,efecto=ef)
+    joyas_radio(b,R)
     arbol_stats(b,R)
     if b.config.get('_skills','si')=='si':
         from . import gemas; gemas.buffs(b,R)
@@ -188,6 +190,24 @@ def calcular(b):
             r=tr().linea(bono,local=False)
             if r: R.add(r[0],a['nombre'])
             else: R.no.append(('afinidad',a['nombre'],bono))
+    # Gem Enthusiast y similares: «if you have at least 10 Red/Blue/Green Support Gems Socketed» (skill_gems.json: color r/b/g)
+    if any(k.endswith('_supports_socketed') for k in R.st):
+        G=datos.gemas_repoe() if hasattr(datos,'gemas_repoe') else None
+        col=collections.Counter()
+        import json as _j
+        global _SKG
+        try: _SKG
+        except NameError: _SKG=_j.load(open('/home/claude/mp/fuentes/repoe-poe2/data/skill_gems.json'))
+        for g in b.gemas:
+            if not g['on']: continue
+            for x in g['gemas']:
+                if not x['on']: continue
+                d=_SKG.get(x.get('id',''))
+                if d and d.get('gem_type')=='support': col[d.get('color')]+=1
+        for cc,nm in (('r','red'),('b','blue'),('g','green')):
+            if col[cc]>=10:
+                for k,v in list(R.st.items()):
+                    if k.endswith('_if_10_%s_supports_socketed'%nm): R.add({k.replace('_if_10_%s_supports_socketed'%nm,''):v},'10 soportes '+nm)
     S=R.st; O={}
     pen=float(b.config.get('resistancePenalty',-60))
     allat=S['additional_all_attributes']
@@ -241,3 +261,42 @@ def calcular(b):
     O['ChaosResistTotal']=S['base_chaos_damage_resistance_%']+hib('chaos')
     if S['chaos_damage_resistance_is_doubled']: O['ChaosResistTotal']*=2
     return O,R
+
+# Radios de joya en unidades del árbol. Valores de PoE1 (wiki: Small 800, Medium 1200, Large 1500); en PoE2 1.0.1 SIN confirmar.
+# Comprobación con el oráculo: joya Small en el zócalo 33631 (SKYRAY): notables a 443, 448, 598 dentro; el siguiente a 1816 fuera (PoB cuenta 3).
+RADIO={'Small':800,'Medium':1200,'Large':1500,'Very Large':1800,'Massive':2400}
+def nodos_en_radio(b,socket,radio):
+    T=datos.arbol_ggg()['nodes']; P=datos.pasivos()['passives']
+    s=T.get(str(socket)); 
+    if not s or 'x' not in s: return [],[]
+    nota=[];peq=[]
+    for n in b.nodos:
+        t=T.get(str(n)); p=P.get(str(n)) or {}
+        if not t or 'x' not in t or n==socket or p.get('is_jewel_socket') or p.get('is_keystone') or p.get('ascendancy_name'): continue
+        if math.hypot(t['x']-s['x'],t['y']-s['y'])<=radio:
+            (nota if p.get('is_notable') else peq).append(n)
+    return nota,peq
+def joyas_radio(b,R):
+    """«Notable/Small Passive Skills in Radius also grant …» y «increased Effect of … in Radius»."""
+    for n,it in b.joyas.items():
+        if n not in b.nodos: continue
+        lineas=[resolver(l)[0] for l in it.lines]
+        if not any('in Radius' in l for l in lineas): continue
+        r=RADIO.get(it.radio or 'Small',800)
+        for l in lineas:
+            m=re.match(r'Upgrades Radius to (\w[\w ]*)',l)
+            if m: r=RADIO.get(m.group(1).strip(),r)
+        nota,peq=nodos_en_radio(b,n,r)
+        ef={'Notable':0,'Small':0}
+        for l in lineas:
+            m=re.match(r'(\d+)% increased Effect of (Notable|Small) Passive Skills in Radius',l)
+            if m: ef[m.group(2)]+=int(m.group(1))
+        for l in lineas:
+            m=re.match(r'(Notable|Small) Passive Skills in Radius also grant (.+)$',l)
+            if not m: continue
+            cnt=len(nota) if m.group(1)=='Notable' else len(peq)
+            if not cnt: continue
+            tr_=tr().linea(m.group(2),local=False)
+            if not tr_: R.no.append(('radio',it.name,l)); continue
+            # cada nodo del radio recibe el bono aumentado por «Effect of … in Radius», redondeado hacia abajo (PoB: 9×1.23→11, 1×1.23→1)
+            R.add({st:math.floor(v*(1+ef[m.group(1)]/100))*cnt for st,v in tr_[0].items()},'radio %s'%it.name)
