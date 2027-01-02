@@ -212,3 +212,9 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
   · Resistencia al caos del enemigo: maldiciones de caos (Despair), «enemies you Curse have −X% chaos res» (Void), config enemyChaosResist. Blasphemy reduce el efecto de sus maldiciones (support_blasphemy_curse_effect_+%_final) → Despair −21 = PoB.
   · Cast speed en Low Life (Final Barrage).
   · comparar_dano: 61 medidas, 8 dentro de ±2%.
+- 21:10 Exsanguinate (Blood Mage): −29/−45% → Exsang_88 +0.0%, CON_TU_EQUIPO +0.3%, kaid −2.5%. PoB: TotalDPS = solo golpe (el DoT va aparte en CombinedDPS) → mi DPS de hechizo sigue siendo solo golpe; DoT pendiente.
+  · Gemas renombradas (p. ej. «Brutality III» = skill SupportBrutalityPlayerThree): alias nombre→skill id al leer la build (gemas.alias). Antes esos supports no daban nada.
+  · More de supports por tipo: físico (Brutality), «more maximum physical» (Heft), −50% elemental (Brutality I/II).
+  · «with Spells that cost Life»: Exsanguinate cuesta % de vida (skills.json: costs LifePercent 5). Mi motor lo cuenta (cuesta vida); PoB solo cuenta coste de vida plano → opción _coste_vida='pob' para comparar [Sin confirmar cuál es la regla del juego].
+  · Pendiente: mitigación por armadura del enemigo en golpes físicos (PoB 0.983 en kaid: enemyArmour 8063 − Vulnerability).
+  · comparar_dano: 61 medidas, 11 dentro de ±2%.

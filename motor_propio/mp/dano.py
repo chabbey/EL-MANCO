@@ -294,7 +294,11 @@ def hechizo(b,grupo,cond=None):
     otras=[x['nombre'] for i,g2 in enumerate(b.gemas) if i!=grupo and g2['on'] for x in g2['gemas'] if x['on']]
     # Demon Form es una transformación (shapeshift): si está activa, cuentan los «while shapeshifted»
     cond.setdefault('transformado','Demon Form' in otras or b.config.get('_shapeshift')=='pob')
-    cond.setdefault('coste_vida',S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0)
+    costes=(Sd.get('static') or {}).get('costs') or {}
+    cv_juego=('Life' in costes or 'LifePercent' in costes) or ('Mana' in costes or (pl.get('costs') or {}).get('Mana') or any((v.get('costs') or {}).get('Mana') for v in Sd.get('per_level',{}).values())) and (S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0)
+    # PoB solo cuenta coste de vida «plano» (no el % de vida como Exsanguinate): opción _coste_vida='pob' (observado en salida)
+    cv_pob=bool(any((v.get('costs') or {}).get('Mana') for v in Sd.get('per_level',{}).values()) and (S['spells_cost_life_instead_of_mana_%']>0 or S['keystone_blood_magic']>0))
+    cond.setdefault('coste_vida',cv_pob if b.config.get('_coste_vida')=='pob' else cv_juego)
     if cond['transformado']:
         for t in TIPOS: gain[t]+=S['non_skill_base_all_damage_%%_to_gain_as_%s_while_shapeshifted'%t]
     # Pyromantic Pact (datos del juego): 4% como fuego extra por cada 100 de maná actual; doble con High Mana
@@ -394,7 +398,7 @@ def hechizo(b,grupo,cond=None):
 import math,re as _re
 TICK=0.033  # PoB redondea cooldown a ticks de servidor de 33 ms (observado en salida) [Sin confirmar en juego]
 def soportes_hechizo(b,grupo,main,tipos,cond):
-    g=b.gemas[grupo]; lv=0; more=1.0; cs_more=1.0; cd=None; usos=1; cascadas=0; gsup=collections.Counter(); sin_crit=False; cs_inc=0
+    g=b.gemas[grupo]; lv=0; more=1.0; cs_more=1.0; cd=None; usos=1; cascadas=0; gsup=collections.Counter(); sin_crit=False; cs_inc=0; tipo_more={t:1.0 for t in TIPOS}; max_more={t:1.0 for t in TIPOS}
     for x in g['gemas']:
         if not x['on'] or x is main: continue
         st,_=stats_gema(x['nombre'],x['nivel'],x['calidad'])
@@ -403,6 +407,10 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
             m=_re.match(r'supported_(\w+?)_skill_gem_level_\+$',k)
             if m and m.group(1).capitalize() in tipos or k=='supported_active_skill_gem_level_+': lv+=v
             if k.startswith('support') and k.endswith('damage_+%_final') and ('spell' in k or '_all_' in k or 'slow_cast' in k): more*=1+v/100
+            if k.startswith('support') and k.endswith('_physical_damage_+%_final') and 'spell' not in k and 'maximum' not in k: tipo_more['physical']*=1+v/100
+            if k.startswith('support') and k.endswith('maximum_physical_damage_+%_final'): max_more['physical']*=1+v/100
+            if k=='support_steel_infusion_elemental_damage_+%_final':
+                for t_ in ELEM: tipo_more[t_]*=1+v/100
             if k.startswith('support') and 'damage_+%_final_while_above_90%_maximum_mana' in k and cond.get('mana_alto',False): more*=1+v/100
             if k.startswith('support') and k.endswith('cast_speed_+%_final'): cs_more*=1+v/100
             if k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('vida_baja'): more*=1+v/100
@@ -415,7 +423,7 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
         sk=gemas.indice().get(x['nombre'],[None])[0]
         stc=datos.skills().get(sk,{}).get('static',{}) if sk else {}
         if stc.get('cooldown'): cd=stc['cooldown']/1000; usos=stc.get('stored_uses',1)
-    return dict(lv=lv,more=more,cs_more=cs_more,cd=cd,usos=usos,cascadas=cascadas,gsup=gsup,sin_crit=sin_crit,cs_inc=cs_inc)
+    return dict(lv=lv,more=more,cs_more=cs_more,cd=cd,usos=usos,cascadas=cascadas,gsup=gsup,sin_crit=sin_crit,cs_inc=cs_inc,tipo_more=tipo_more,max_more=max_more)
 
 def dps_hechizo(b,grupo,cond=None):
     cond=dict(cond or {})
@@ -461,7 +469,7 @@ def dps_hechizo(b,grupo,cond=None):
         q=1+fo/100; e=c/(1-q*(1-c))
         if b.config.get('_inevitable')=='pob': e=0.35
         mc=1+(mc-1)*e; c=1.0
-    golpe={t:[v*sp['more'] for v in h['golpe'][t]] for t in TIPOS}
+    golpe={t:[h['golpe'][t][0]*sp['more']*sp['tipo_more'][t],h['golpe'][t][1]*sp['more']*sp['tipo_more'][t]*sp['max_more'][t]] for t in TIPOS}
     def media_tipo(t,v):
         # «Lucky»: se tira dos veces y se queda el mayor; para un reparto uniforme la media es min+2/3·(max−min)
         p=min(1,(S['chance_for_extra_damage_roll_with_%s_damage_%%'%t])/100)

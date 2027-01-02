@@ -1,13 +1,19 @@
 """Gemas: nombre -> skill -> stats por nivel (datos del juego). v0: buffs persistentes que afectan a defensas/res."""
 import functools,collections
 from . import datos
-@functools.lru_cache(None)
+_IDX=None
 def indice():
-    G=datos.gemas(); idx={}
-    for k,v in G.items():
-        n=(v.get('base_item') or {}).get('display_name')
-        if n and v.get('grants_skills'): idx[n]=v['grants_skills']
-    return idx
+    global _IDX
+    if _IDX is None:
+        G=datos.gemas(); idx={}
+        for k,v in G.items():
+            n=(v.get('base_item') or {}).get('display_name')
+            if n and v.get('grants_skills'): idx[n]=v['grants_skills']
+        _IDX=idx
+    return _IDX
+def alias(nombre,skill_id):
+    """Nombre de gema que no está en los datos (renombrada) → su skill id, si la skill existe."""
+    if nombre and skill_id and nombre not in indice() and skill_id in datos.skills(): indice()[nombre]=[skill_id]
 def skill_stats(skill_id,nivel,calidad=0):
     S=datos.skills().get(skill_id)
     if not S: return None

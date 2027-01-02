@@ -63,6 +63,7 @@ def from_pob_xml(x):
         en=re.search(r'enabled="(\w+)"',sk); grp=[]; mas=re.search(r'mainActiveSkill="(\d+)"',sk)
         for gm in re.findall(r'<Gem [^>]*/?>',sk):
             gg=lambda k:(re.search(k+r'="([^"]*)"',gm) or [None,''])[1]
+            from . import gemas as _g; _g.alias(html.unescape(gg('nameSpec')),gg('skillId'))
             grp.append(dict(nombre=html.unescape(gg('nameSpec')),id=gg('gemId'),skill=gg('skillId'),nivel=int(gg('level') or 1)+(int(gg('corruptLevel')) if (gg('corruptLevel') or '').lstrip('-').isdigit() else 0),calidad=int(gg('quality') or 0),on=gg('enabled')!='false'))
         b.gemas.append(dict(on=(en.group(1)!='false') if en else True,gemas=grp,activa=int(mas.group(1)) if mas else 1))
     cfg=re.search(r'<Config[^>]*>(.*?)</Config>',x,re.S)
