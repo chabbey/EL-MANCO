@@ -345,3 +345,13 @@ Pendiente: PoB usa velocidad base 2.03 = 1.45 × 1.40 con doble empuñadura en E
 - Lippe (Arc) pasa de +0.9% a +4.8%: la config marca al enemigo con Ignite y tiene Wasting por Megalomaniac (+30%); PoB no lo cuenta (su Megalomaniac/árbol difiere). El motor sigue al juego.
 - maa/ref1 (−20%): el daño base coincide y el increased también (PoB 361, yo 371), pero PoB hace que el golpe máximo sea ×1.3 sin fuente visible en sus listas (no es Pit Fighter: esa opción da Blood of the Arena, sin daño). Queda como diferencia de árbol de Master at Arms. Pendiente.
 - Comet Infernalist (+4.5%): la joya del zócalo especial 11184 (Zarokh's Gift) que PoB no cuenta (diferencia de árbol ya conocida).
+
+## 2027-01-02 (8) · Flameblast +20% → +12% (diferencia de árbol) · 45/62
+- Modelo de etapas (datos del juego: cast_time 0.25 s por etapa, +75% final por etapa, máx. 10, animación final 0.6 s): por defecto el motor calcula canalizar N etapas (config `_etapas_n`, por defecto 10) y soltar → DPS = golpe×(1+0.75N)/(N/vel + 0.6) [Sin confirmar en juego].
+- PoB usa otro modelo: suelta al tiempo mínimo de canalización (base_minimum_channel_time 0.49 s) con 1 etapa (HitSpeed 2.04, MORE 75). Opción `_etapas='pob'` solo en el comparador.
+- Calidad de Flameblast: +1% more cast speed por calidad.
+- Blackflame Covenant: hechizos de fuego convierten 100% fuego → caos (antes de los gains).
+- Unholy Might: magnitud +X% por 100 de maná (Blackened Heart; PoB 30→90).
+- Searing Flame: −40% final al daño de golpe (ataques y hechizos).
+- Crítico: «+X% to Fire Spell Critical Hit Chance» se suma a la base; Critical Weakness de Malice +1% total por stack (PoB usa 10).
+- Lo que queda (+12%): lich/ref es build con diferencia de árbol (Event Horizon y Spaghettification: PoB no los cuenta; Str/Dex/Int también fallan en esta build).

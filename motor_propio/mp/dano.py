@@ -73,6 +73,10 @@ def skill_de(x):
     if s and s in datos.skills(): return s
     return (gemas.indice().get(x['nombre']) or [None])[0]
 KEYWORD_CONV={'Chaos Incarnate':('attack','chaos',100)}   # keywords.json del juego: «100% of Attack Damage Converted to Chaos»
+def DEBILIDAD_CRITICA(b):
+    # Malice aplica Critical Weakness; PoB usa 10 stacks (observado: «+10 Critical Weakness»)
+    act=any(x['on'] and x['nombre']=='Malice' for g in b.gemas if g['on'] for x in g['gemas'])
+    return min(10,int(float(b.config.get('_debilidad_critica',10)))) if act else 0
 def LLAMAS_SACRIFICIO(b):
     # keywords.json: máximo 3 Sacrificial Flame; PoB usa el máximo (observado: Infernal Step 45% = 3×15)
     return min(3,int(float(b.config.get('_llamas_sacrificio',3))))
@@ -155,7 +159,7 @@ def golpe(b,grupo_idx,cond=None):
     for st_a,v_a in calidad_alterna(b,grupo_idx,S,sk).items():   # Gemling «Advanced Thaumaturgy»: efecto de calidad alternativo (datos del juego)
         m_a=re.match(r'active_skill_base_all_damage_%_to_gain_as_(\w+)$',st_a)
         if m_a and m_a.group(1) in TIPOS: gain[m_a.group(1)]+=v_a
-    if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30   # Unholy Might (keywords.json)
+    if S['grant_unholy_might_to_self_while_not_on_low_mana'] and not cond.get('low_mana'): gain['chaos']+=30*(1+S['unholy_might_granted_magnitude_+%_per_100_maximum_mana']*int(O['Mana']//100)/100)   # Unholy Might (keywords.json)
     # Into the Breach: llamas moradas de Chayula (keywords.json: 7% del daño como caos extra por carga, hasta 10), × efecto de Remnants; PoB redondea hacia abajo por carga
     for g_ in b.gemas:
         if not g_['on']: continue
@@ -286,6 +290,7 @@ def escalar(b,out,R,cond=None):
                 for tt in ELEM: tmore[tt]*=1+v/100
             elif k=='support_close_combat_attack_damage_+%_final_from_distance': more*=1+v*CLOSE_COMBAT_EFECTO/100   # PoB: 30→18 (observado)
             elif k=='support_area_concentrate_area_damage_+%_final' and 'Area' in tipos_sk: more*=1+v/100   # Concentrated Area
+            elif k=='support_stronger_ignites_hit_damage_+%_final': more*=1+v/100   # Searing Flame
             elif k=='support_executioner_damage_+%_final_while_on_low_life' and cond.get('low_life'): more*=1+v/100
             elif k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             elif k.startswith('support') and k.endswith('_physical_damage_+%_final') and 'spell' not in k and 'maximum' not in k: tmore['physical']*=1+v/100
@@ -489,6 +494,7 @@ def dps(b,grupo,cond=None,buffs=True):
     dos_manos=any('Two Hand' in w.get('clase','') for w in W0.values())
     for s,o in out.items():
         o['crit']=o['crit']*(1+ef.get('critical_strike_chance_+%',0)/100)
+        o['crit']+=DEBILIDAD_CRITICA(b)
         o['mult_crit']+=mk/100+(R.st['two_handed_melee_critical_strike_multiplier_+']/100 if dos_manos and 'Melee' in cond.get('_tipos',[]) else 0)
         o['mult_crit']+=(R.st['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0)/100
         if any('Dagger' in w.get('clase','') for w in W0.values()): o['mult_crit']+=R.st['critical_strike_multiplier_with_dagger_+']/100
@@ -633,6 +639,8 @@ def hechizo(b,grupo,cond=None):
         if i<len(pls) and pls[i] is not None: v=pls[i].get('value',v)
         if v is not None: st[d['id']]=v
     base={t:[st.get('spell_minimum_base_%s_damage'%t,0),st.get('spell_maximum_base_%s_damage'%t,0)] for t in TIPOS}
+    if S['keystone_fire_spells_become_chaos_spells'] and 'Fire' in tipos:   # Blackflame Covenant: los hechizos de fuego convierten 100% fuego → caos
+        base['chaos']=[base['chaos'][i]+base['fire'][i] for i in (0,1)]; base['fire']=[0,0]
     tot=[sum(base[t][i] for t in TIPOS) for i in (0,1)]
     gain={t:S['damage_+%%_gained_as_%s'%t]+S['non_skill_base_all_damage_%%_to_gain_as_%s'%t]+(S['non_skill_base_all_damage_%%_to_gain_as_%s_with_spells'%t] if 'Spell' in tipos else 0) for t in TIPOS}
     gele={t:S['non_skill_base_elemental_damage_%%_to_gain_as_%s'%t] for t in TIPOS}
@@ -663,7 +671,8 @@ def hechizo(b,grupo,cond=None):
     for (src,dst),v in collections.Counter(cond.get('gain_sup',{})).items():
         if src=='all': gain[dst]+=v
     # Unholy Might (keywords.json): 30% de todo el daño como caos extra
-    if S['grant_unholy_might_to_self_while_not_on_low_mana'] or cond.get('unholy_might'): gain['chaos']+=30
+    if S['grant_unholy_might_to_self_while_not_on_low_mana'] or cond.get('unholy_might'):
+        gain['chaos']+=30*(1+S['unholy_might_granted_magnitude_+%_per_100_maximum_mana']*int(O['Mana']//100)/100)   # Blackened Heart: magnitud +4% por 100 de maná
     for t in ELEM: gain[t]+=S['non_skill_base_all_damage_%_to_gain_as_random_element']/3+S['non_skill_base_all_damage_%_to_gain_as_cold_fire_lightning']
     final={t:[base[t][i]+tot[i]*gain[t]/100+tele[i]*gele[t]/100 for i in (0,1)] for t in TIPOS}
     # gain de un tipo concreto a otro (p. ej. Esh's Radiance: 40% del rayo como caos extra); sobre el daño base de ese tipo
@@ -760,7 +769,9 @@ def hechizo(b,grupo,cond=None):
     golpe={t:[final[t][i]*(1+inc[t]/100)*mr*efm[t]*(maxmore[t] if i==1 else pinn[t]) for i in (0,1)] for t in TIPOS}
     cb=ss['static'].get('crit_chance',0)/100
     if S['base_spell_critical_strike_chance_override_permyriad']: cb=S['base_spell_critical_strike_chance_override_permyriad']/100   # «Spells have a Base Critical Hit Chance of 15%» (Sunder the Flesh)
+    if 'Fire' in tipos: cb+=S['fire_spell_additional_critical_strike_chance_permyriad']/100   # «+X% to Fire Spell Critical Hit Chance»
     crit=cb*(1+(S['critical_strike_chance_+%']+S['spell_critical_strike_chance_+%'])/100)
+    crit+=DEBILIDAD_CRITICA(b)   # Critical Weakness: +1% de crítico total por stack, hasta 10 (keywords.json)
     media=None
     return dict(nivel=int(lv),base=base,final=final,inc=inc,more=more,efm=efm,golpe=golpe,pen=pen,crit=crit,mult_crit=1+(100+S['base_critical_strike_multiplier_+']+S['base_spell_critical_strike_multiplier_+']+(S['critical_strike_multiplier_+_vs_unique_enemies'] if cond.get('raro_unico',True) else 0))/100,cast=Sd.get('cast_time',1000)/1000,R=R)
 
@@ -786,6 +797,7 @@ def soportes_hechizo(b,grupo,main,tipos,cond):
             if k=='support_executioner_damage_vs_enemies_on_low_life_+%_final' and cond.get('enemigo_vida_baja'): more*=1+v/100
             if k=='support_spell_echo_number_of_echo_cascades': cascadas+=v
             if k=='support_area_concentrate_area_damage_+%_final' and 'Area' in tipos: more*=1+v/100   # Concentrated Area
+            if k=='support_stronger_ignites_hit_damage_+%_final': more*=1+v/100   # Searing Flame: menos daño de golpe
             if k=='global_cannot_crit': sin_crit=True
             if k=='base_cast_speed_+%': cs_inc+=v
             m2=_re.match(r'non_skill_base_(\w+?)_damage_%_to_gain_as_(\w+)$',k)
@@ -812,6 +824,7 @@ def dps_hechizo(b,grupo,cond=None):
     stp,_=stats_gema(main['nombre'],h['nivel'],main['calidad'])
     stp=stp or {}
     if stp.get('active_skill_damage_+%_final'): sp['more']*=1+stp['active_skill_damage_+%_final']/100
+    if stp.get('active_skill_cast_speed_+%_final'): sp['cs_more']*=1+stp['active_skill_cast_speed_+%_final']/100   # calidad de Flameblast: more cast speed
     if stp.get('active_skill_damage_+%_final_vs_chilled_enemies') and (b.config.get('conditionEnemyChilled')=='true' or cond.get('enemigo_chill')):
         sp['more']*=1+stp['active_skill_damage_+%_final_vs_chilled_enemies']/100
     otras=[x for i,gg in enumerate(b.gemas) if i!=grupo and gg['on'] for x in gg['gemas'] if x['on']]
@@ -851,6 +864,17 @@ def dps_hechizo(b,grupo,cond=None):
     dfis=media_tipo('physical',golpe['physical'])*fc
     if A>0 and dfis>0: golpe['physical']=[x*(1-A/(A+10*dfis)) for x in golpe['physical']]
     avg=sum(media_tipo(t,v) for t,v in golpe.items())*fc
+    # Skills con etapas (Flameblast, datos del juego): cada etapa dura cast_time; al soltar hace +X% final por etapa.
+    est=stp.get('flameblast_maximum_stages') or 0
+    if est:
+        per=stp.get('charged_blast_spell_damage_+%_final_per_stack',0)
+        if b.config.get('_etapas')=='pob':
+            avg*=1+per/100; vel=1000/stp.get('base_minimum_channel_time_ms',1000)   # PoB: suelta al tiempo mínimo de canalización (0.49 s) con 1 etapa (observado: HitSpeed 2.04, MORE 75)
+        else:
+            n=int(float(b.config.get('_etapas_n',est)))
+            fin=stp.get('channel_skill_end_animation_duration_override_ms',0)/1000
+            t_canal=n/vel+fin   # canalizar n etapas + animación final [Sin confirmar en juego]
+            avg*=1+per*n/100; vel=1/t_canal
     return dict(media=avg,vel=vel,dps=avg*vel,sp=sp,nivel=h['nivel'],inc_cs=inc_cs)
 
 def nivel_gema(S,x,tipos):
