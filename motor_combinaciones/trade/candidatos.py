@@ -1,5 +1,13 @@
 # Anuncios reales (Instant Buyout), leídos en el trade 02-01-2027 ~18:44 (Conquerors of Wraeclast). Primer línea = implícito si lo tiene.
 R=[ # anillos: (nombre, base, implícitos, explícitos, precio)
+('Grim Finger','Breach Ring',['+20% to Maximum Quality'],['Adds 22 to 35 Fire damage to Attacks','+84 to maximum Mana','31% increased Rarity of Items found','+10% to all Elemental Resistances','56% increased Mana Regeneration Rate'],'14 chaos'),
+('Oblivion Turn','Breach Ring',['+20% to Maximum Quality'],['Adds 13 to 18 Cold damage to Attacks','+87 to maximum Mana','30% increased Rarity of Items found','+27 to Strength','+35% to Fire Resistance'],'3 chaos'),
+('Behemoth Grasp','Breach Ring',['+20% to Maximum Quality'],['Adds 4 to 10 Physical Damage to Attacks','Adds 23 to 33 Fire damage to Attacks','32% increased Rarity of Items found','+29 to Strength','+13% to Fire Resistance'],'10 chaos'),
+('Woe Spiral','Breach Ring',['+20% to Maximum Quality'],['+93 to maximum Mana','+29 to Dexterity','Adds 11 to 24 Fire damage to Attacks','34% increased Rarity of Items found','+37% to Cold Resistance'],'10 chaos'),
+('Entropy Eye','Breach Ring',['+20% to Maximum Quality'],['Adds 2 to 6 Physical Damage to Attacks','Adds 11 to 21 Cold damage to Attacks','26% increased Rarity of Items found','15% increased Cast Speed','+10% to all Elemental Resistances'],'5 chaos'),
+('Dire Grip','Breach Ring',['+20% to Maximum Quality'],['Adds 2 to 71 Lightning damage to Attacks','+192 to Evasion Rating','26% increased Rarity of Items found','+22% to Fire Resistance','+37% to Lightning Resistance'],'5 chaos'),
+('Onslaught Knot','Breach Ring',['+20% to Maximum Quality'],['Adds 12 to 21 Cold damage to Attacks','39% increased Cold Damage','29% increased Rarity of Items found','+39% to Cold Resistance','+15% to Lightning Resistance'],'15 chaos'),
+('Dread Eye','Dusk Ring',['+1 Prefix Modifier allowed','-1 Suffix Modifier allowed'],['Adds 13 to 24 Fire damage to Attacks','Adds 8 to 12 Cold damage to Attacks','+67 to maximum Mana','29% increased Rarity of Items found','+22 to Dexterity'],'20 chaos'),
 ('Woe Gyre','Pearl Ring',['10% increased Cast Speed'],['36% increased Fire Damage','+180 to Evasion Rating','35% increased Rarity of Items found','+22 to Strength','+33% to Fire Resistance'],'1 ex'),
 ('Sorrow Knot','Unset Ring',['Grants 1 additional Skill Slot'],['+110 to maximum Life','33% increased Rarity of Items found','+22 to Strength','+30% to Fire Resistance'],'3 ex'),
 ('Morbid Spiral','Ruby Ring',['+28% to Fire Resistance'],['Adds 3 to 6 Physical Damage to Attacks','+88 to maximum Mana','27% increased Rarity of Items found','+25 to Strength','+35% to Fire Resistance'],'5 ex'),

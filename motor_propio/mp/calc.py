@@ -115,6 +115,15 @@ def item_stats(it,R,efecto=0,extra=None):
         if it.catq and it.catalyst and not ({'enchant','rune'}&fl):  # PoB aplica el catalizador también a implícitos con el tag (observado)
             ct=CATAL.get(it.catalyst.replace('Refined ','').replace(' Catalyst',''),())
             tl=set(sum([m.split(',') for m in re.findall(r'\{tags:([^}]*)\}',l)],[]))
+            if not tl:   # texto sin {tags:} (juego/optimizador): se deducen del texto [aprox.]
+                if re.search(r'Attack|Level of all Melee',t): tl.add('attack')
+                for k_,w_ in (('fire','Fire'),('cold','Cold'),('lightning','Lightning'),('chaos','Chaos'),('physical','Physical')):
+                    if re.search(w_+r' [Dd]amage',t): tl.add(k_)
+                if 'Life' in t: tl.add('life')
+                if 'Mana' in t: tl.add('mana')
+                if re.search(r'Energy Shield|Evasion|Armour',t): tl.add('defences')
+                if re.search(r'Speed',t): tl.add('speed')
+                if re.search(r'Strength|Dexterity|Intelligence|Attributes',t): tl.add('attribute')
             if tl & set(ct): f*=1+it.catq/100
         if f!=1.0: t=escalar(t,f)
         m=re.match(r'Allocates (.+)$',t)

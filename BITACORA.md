@@ -398,3 +398,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 · Optimizador · Rarity ≥100 con equipo real: 11.99M / EHP 19.8k (perfecto); links de trade en motor_combinaciones/trade/links.md
 - 2027-01-02 · Optimizador · Afinidades de Pale en la búsqueda (rarity ≥100): 12.49M / EHP 21.8k
 - 2027-01-02 · Trade · Anuncios reales (Instant Buyout) medidos juntos: Morbid Spiral + Carrion Spiral + Corpse Keep + Dusk Clutches + Maelström Bond → 8.17M / EHP 17.4k / rarity 107 (faltan 9 frío, 11 rayo) · motor_combinaciones/trade
+- 2027-01-02 · Trade · Breach/Dusk Ring: no hay «Adds Chaos to Attacks» en raros (datos del juego); Breach + Reaver 40% ≈ +0.3–0.7M; catalizador con tags deducidos del texto · motor_combinaciones/trade
