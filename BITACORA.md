@@ -319,3 +319,4 @@ Wither Away (3 pts): el motor no lo mide (Withered mal modelado); estimado +4-6%
 - 2027-01-02 03:56 · Minos · Pechera Doom Carapace terminada (desecrado T2 ev/ES; Bloodvial dio Corrupted Blood immunity, no Life→ES) · PARES_v3.md + observaciones
 - 2027-01-02 03:58 · Minos · Pechera final: runas + corrupción (+31 vida implícito) · PARES_v3.md
 - 2027-01-02 04:40 · Minos · Regla «TODO EN CUENTA» (tabla obligatoria) + evaluación completa amuleto+botas · PROTOCOLO.md, PARES_v3.md
+- 2027-01-02 04:48 · Minos · Pablo compra amuleto Jade (MQ fracturada) y botas Vaal Greaves · PARES_v3.md
